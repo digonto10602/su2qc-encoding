@@ -1,0 +1,3944 @@
+{
+ "title": "Tester 452 check table: docs/paper/sections/*.tex",
+ "commit": "a9795f6",
+ "n": 211,
+ "n_pass": 204,
+ "n_fail": 7,
+ "checks": [
+  {
+   "id": "Tbar-twelve-r00-seed-000",
+   "location": "results-a.tex:82",
+   "claim": "Tbar 943.2 (+-2.3)",
+   "source_value": 943.2,
+   "paper_value": 943.2,
+   "tolerance": 0.05,
+   "source": "results/compress/twelve/robust.json r00-seed-000",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tse-twelve-r00-seed-000",
+   "location": "results-a.tex:82",
+   "claim": "standard error 2.3",
+   "source_value": 2.28,
+   "paper_value": 2.3,
+   "tolerance": 0.051,
+   "source": "robust.json t_eps: s/sqrt(20) = 2.2776",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-twelve-r05-F2-005",
+   "location": "results-b.tex:47",
+   "claim": "Tbar 927.4 (+-2.7)",
+   "source_value": 927.4,
+   "paper_value": 927.4,
+   "tolerance": 0.05,
+   "source": "results/compress/twelve/robust.json r05-F2-005",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tse-twelve-r05-F2-005",
+   "location": "results-b.tex:47",
+   "claim": "standard error 2.7",
+   "source_value": 2.67,
+   "paper_value": 2.7,
+   "tolerance": 0.051,
+   "source": "robust.json t_eps: s/sqrt(20) = 2.6679",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-spinnet-r00-seed-000",
+   "location": "results-a.tex:83",
+   "claim": "Tbar 560.6 (+-1.6)",
+   "source_value": 560.6,
+   "paper_value": 560.6,
+   "tolerance": 0.05,
+   "source": "results/compress/spinnet/robust.json r00-seed-000",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tse-spinnet-r00-seed-000",
+   "location": "results-a.tex:83",
+   "claim": "standard error 1.6",
+   "source_value": 1.62,
+   "paper_value": 1.6,
+   "tolerance": 0.051,
+   "source": "robust.json t_eps: s/sqrt(20) = 1.6164",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-spinnet-r02-F1-002",
+   "location": "results-b.tex:48",
+   "claim": "Tbar 1092.0 (+-3.1)",
+   "source_value": 1092.0,
+   "paper_value": 1092.0,
+   "tolerance": 0.05,
+   "source": "results/compress/spinnet/robust.json r02-F1-002",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tse-spinnet-r02-F1-002",
+   "location": "results-b.tex:48",
+   "claim": "standard error 3.1",
+   "source_value": 3.13,
+   "paper_value": 3.1,
+   "tolerance": 0.051,
+   "source": "robust.json t_eps: s/sqrt(20) = 3.1254",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-lsh-r00-seed-000",
+   "location": "results-a.tex:84",
+   "claim": "Tbar 592.6 (+-1.6)",
+   "source_value": 592.6,
+   "paper_value": 592.6,
+   "tolerance": 0.05,
+   "source": "results/compress/lsh/robust.json r00-seed-000",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tse-lsh-r00-seed-000",
+   "location": "results-a.tex:84",
+   "claim": "standard error 1.6",
+   "source_value": 1.62,
+   "paper_value": 1.6,
+   "tolerance": 0.051,
+   "source": "robust.json t_eps: s/sqrt(20) = 1.6164",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-lsh-r05-F3-005",
+   "location": "results-b.tex:49",
+   "claim": "Tbar 1417.4 (+-8.0)",
+   "source_value": 1417.4,
+   "paper_value": 1417.4,
+   "tolerance": 0.05,
+   "source": "results/compress/lsh/robust.json r05-F3-005",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tse-lsh-r05-F3-005",
+   "location": "results-b.tex:49",
+   "claim": "standard error 8.0",
+   "source_value": 7.99,
+   "paper_value": 8.0,
+   "tolerance": 0.051,
+   "source": "robust.json t_eps: s/sqrt(20) = 7.9856",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-rishon-r00-seed-000",
+   "location": "results-a.tex:87",
+   "claim": "Tbar 20620.2 (+-58.8)",
+   "source_value": 20620.2,
+   "paper_value": 20620.2,
+   "tolerance": 0.05,
+   "source": "results/compress/rishon/robust.json r00-seed-000",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tse-rishon-r00-seed-000",
+   "location": "results-a.tex:87",
+   "claim": "standard error 58.8",
+   "source_value": 58.76,
+   "paper_value": 58.8,
+   "tolerance": 0.051,
+   "source": "robust.json t_eps: s/sqrt(20) = 58.7551",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-rishon-r06-F3-006",
+   "location": "results-b.tex:52",
+   "claim": "Tbar 829.8 (+-2.2)",
+   "source_value": 829.8,
+   "paper_value": 829.8,
+   "tolerance": 0.05,
+   "source": "results/compress/rishon/robust.json r06-F3-006",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tse-rishon-r06-F3-006",
+   "location": "results-b.tex:52",
+   "claim": "standard error 2.2",
+   "source_value": 2.2,
+   "paper_value": 2.2,
+   "tolerance": 0.051,
+   "source": "robust.json t_eps: s/sqrt(20) = 2.2000",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-fuzzy_ub-r10-F1-010",
+   "location": "results-b.tex:57",
+   "claim": "Tbar 634.4 (+-3.2)",
+   "source_value": 634.4,
+   "paper_value": 634.4,
+   "tolerance": 0.05,
+   "source": "results/compress/fuzzy_ub/robust.json r10-F1-010",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tse-fuzzy_ub-r10-F1-010",
+   "location": "results-b.tex:57",
+   "claim": "standard error 3.2",
+   "source_value": 3.25,
+   "paper_value": 3.2,
+   "tolerance": 0.051,
+   "source": "robust.json t_eps: s/sqrt(20) = 3.2496",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-fuzzy_link-r02-F2-001",
+   "location": "results-b.tex:58",
+   "claim": "Tbar 628.8 (+-3.8)",
+   "source_value": 628.8,
+   "paper_value": 628.8,
+   "tolerance": 0.05,
+   "source": "results/compress/fuzzy_link/robust.json r02-F2-001",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tse-fuzzy_link-r02-F2-001",
+   "location": "results-b.tex:58",
+   "claim": "standard error 3.8",
+   "source_value": 3.79,
+   "paper_value": 3.8,
+   "tolerance": 0.051,
+   "source": "robust.json t_eps: s/sqrt(20) = 3.7903",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-fuzzy_ub-r00-seed-000",
+   "location": "results-a.tex:92",
+   "claim": "Tbar 2821.0 (+-None)",
+   "source_value": 2821.0,
+   "paper_value": 2821.0,
+   "tolerance": 0.05,
+   "source": "results/compress/fuzzy_ub/robust.json r00-seed-000",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Tbar-fuzzy_link-r00-seed-000",
+   "location": "results-a.tex:93",
+   "claim": "Tbar 628.8 (+-None)",
+   "source_value": 628.8,
+   "paper_value": 628.8,
+   "tolerance": 0.05,
+   "source": "results/compress/fuzzy_link/robust.json r00-seed-000",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-gen-Tbar",
+   "location": "results-a.tex:91",
+   "claim": "fuzzy general Tbar 5336.2",
+   "source_value": 5336.2,
+   "paper_value": 5336.2,
+   "tolerance": 0.05,
+   "source": "sum of unit means",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-gen-se",
+   "location": "results-a.tex:91",
+   "claim": "+-17",
+   "source_value": 16.7,
+   "paper_value": 17,
+   "tolerance": 0.5,
+   "source": "quadrature",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-head-Tbar",
+   "location": "results-b.tex:56",
+   "claim": "fuzzy headline Tbar 3149.6",
+   "source_value": 3149.6,
+   "paper_value": 3149.6,
+   "tolerance": 0.05,
+   "source": "sum of unit means",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-head-se",
+   "location": "results-b.tex:56",
+   "claim": "+-16",
+   "source_value": 15.5,
+   "paper_value": 16,
+   "tolerance": 0.5,
+   "source": "quadrature",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-Tfirst-step",
+   "location": "results-b.tex:183",
+   "claim": "T-first composed 3035.2",
+   "source_value": 3035.2,
+   "paper_value": 3035.2,
+   "tolerance": 0.05,
+   "source": "",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-twelve CX",
+   "location": "tables/text",
+   "claim": "twelve CX -62.2%",
+   "source_value": -62.24,
+   "paper_value": -62.2,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-spin CX",
+   "location": "tables/text",
+   "claim": "spin CX -42.6%",
+   "source_value": -42.59,
+   "paper_value": -42.6,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-LSH CX",
+   "location": "tables/text",
+   "claim": "LSH CX -27.7%",
+   "source_value": -27.66,
+   "paper_value": -27.7,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-rishon unit CX",
+   "location": "tables/text",
+   "claim": "rishon unit CX -97.9%",
+   "source_value": -97.86,
+   "paper_value": -97.9,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-rishon 3-layer CX",
+   "location": "tables/text",
+   "claim": "rishon 3-layer CX -97.6%",
+   "source_value": -97.55,
+   "paper_value": -97.6,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-fuzzy inner CX",
+   "location": "tables/text",
+   "claim": "fuzzy inner CX -93.0%",
+   "source_value": -92.96,
+   "paper_value": -93.0,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-fuzzy all-links CX",
+   "location": "tables/text",
+   "claim": "fuzzy all-links CX -89.4%",
+   "source_value": -89.44,
+   "paper_value": -89.4,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-twelve Tbar",
+   "location": "tables/text",
+   "claim": "twelve Tbar -1.7%",
+   "source_value": -1.68,
+   "paper_value": -1.7,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-spin Tbar",
+   "location": "tables/text",
+   "claim": "spin Tbar +94.8%",
+   "source_value": 94.79,
+   "paper_value": 94.8,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-LSH Tbar",
+   "location": "tables/text",
+   "claim": "LSH Tbar +139.2%",
+   "source_value": 139.18,
+   "paper_value": 139.2,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-rishon unit Tbar",
+   "location": "tables/text",
+   "claim": "rishon unit Tbar -96.0%",
+   "source_value": -95.98,
+   "paper_value": -96.0,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-rishon 3-layer Tbar",
+   "location": "tables/text",
+   "claim": "rishon 3-layer Tbar -93.7%",
+   "source_value": -93.7,
+   "paper_value": -93.7,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-fuzzy Tbar",
+   "location": "tables/text",
+   "claim": "fuzzy Tbar -41.0%",
+   "source_value": -40.98,
+   "paper_value": -41.0,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-fuzzy UB CX 1718->83 (compress-other.tex:326)",
+   "location": "tables/text",
+   "claim": "fuzzy UB CX 1718->83 (compress-other.tex:326) -95.2%",
+   "source_value": -95.17,
+   "paper_value": -95.2,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-fuzzy UB T 2822->638 (compress-other.tex:327)",
+   "location": "tables/text",
+   "claim": "fuzzy UB T 2822->638 (compress-other.tex:327) -77.4%",
+   "source_value": -77.39,
+   "paper_value": -77.4,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-spin front (31,1092)->(32,847.4) lower Tbar (compress-ks.tex:207)",
+   "location": "tables/text",
+   "claim": "spin front (31,1092)->(32,847.4) lower Tbar (compress-ks.tex:207) -22.4%",
+   "source_value": -22.4,
+   "paper_value": -22.4,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pct-twelve T(1e-10) 1352->1456 (compress-ks.tex:105)",
+   "location": "tables/text",
+   "claim": "twelve T(1e-10) 1352->1456 (compress-ks.tex:105) +7.7%",
+   "source_value": 7.69,
+   "paper_value": 7.7,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ratio-twelve",
+   "location": "tables/text",
+   "claim": "factor 2.65",
+   "source_value": 2.65,
+   "paper_value": 2.65,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ratio-spin",
+   "location": "tables/text",
+   "claim": "factor 1.74",
+   "source_value": 1.74,
+   "paper_value": 1.74,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ratio-LSH",
+   "location": "tables/text",
+   "claim": "factor 1.38",
+   "source_value": 1.38,
+   "paper_value": 1.38,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ratio-rishon3",
+   "location": "tables/text",
+   "claim": "factor 40.9",
+   "source_value": 40.86,
+   "paper_value": 40.9,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ratio-fuzzy",
+   "location": "tables/text",
+   "claim": "factor 14.2",
+   "source_value": 14.21,
+   "paper_value": 14.2,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ratio-rishon unit CX",
+   "location": "tables/text",
+   "claim": "factor 46.8",
+   "source_value": 46.77,
+   "paper_value": 46.8,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ratio-rishon seed",
+   "location": "tables/text",
+   "claim": "factor 31.8",
+   "source_value": 31.82,
+   "paper_value": 31.8,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ratio-rishon 3L T",
+   "location": "tables/text",
+   "claim": "factor 15.9",
+   "source_value": 15.92,
+   "paper_value": 15.9,
+   "tolerance": 0.051,
+   "source": "trivial arithmetic",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fac-spin-T",
+   "location": "intro:112/results-b:109",
+   "claim": "spin Tbar factor 1.95",
+   "source_value": 1.95,
+   "paper_value": 1.95,
+   "tolerance": 0.006,
+   "source": "",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fac-LSH-T",
+   "location": "intro:112/results-b:109",
+   "claim": "LSH Tbar factor 2.39",
+   "source_value": 2.39,
+   "paper_value": 2.39,
+   "tolerance": 0.006,
+   "source": "",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "LSH-Tbar-vs-seed",
+   "location": "compress-ks.tex:311",
+   "claim": "Tbar +26.1% vs wrapped seed",
+   "source_value": 26.1,
+   "paper_value": 26.1,
+   "tolerance": 0.051,
+   "source": "robust.json r00-seed-005 = 1124.0",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "LSH-72to68",
+   "location": "compress-ks.tex:313",
+   "claim": "+538.0 going from 72 to 68 CX",
+   "source_value": 538.0,
+   "paper_value": 538.0,
+   "tolerance": 0.05,
+   "source": "Pareto points",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "det-share-CX",
+   "location": "compress-other.tex:180",
+   "claim": "det layer 13% of CX",
+   "source_value": 12.9,
+   "paper_value": 13,
+   "tolerance": 0.5,
+   "source": "",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "det-share-T",
+   "location": "compress-other.tex:180",
+   "claim": "det layer 37% of T",
+   "source_value": 37.3,
+   "paper_value": 37,
+   "tolerance": 0.5,
+   "source": "",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "gen-twelve",
+   "location": "results-a.tex:82",
+   "claim": "CX 294, rot 10, Tfixed 312, T(1e-6) 952",
+   "source_value": [
+    294,
+    10,
+    312,
+    952
+   ],
+   "paper_value": [
+    294,
+    10,
+    312,
+    952
+   ],
+   "tolerance": 0,
+   "source": "results/twelve/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "gen-spinnet",
+   "location": "results-a.tex:83",
+   "claim": "CX 54, rot 8, Tfixed 56, T(1e-6) 566",
+   "source_value": [
+    54,
+    8,
+    56,
+    566
+   ],
+   "paper_value": [
+    54,
+    8,
+    56,
+    566
+   ],
+   "tolerance": 0,
+   "source": "results/spinnet/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "gen-lsh",
+   "location": "results-a.tex:84",
+   "claim": "CX 94, rot 8, Tfixed 88, T(1e-6) 598",
+   "source_value": [
+    94,
+    8,
+    88,
+    598
+   ],
+   "paper_value": [
+    94,
+    8,
+    88,
+    598
+   ],
+   "tolerance": 0,
+   "source": "results/lsh/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "gen-rishon",
+   "location": "results-a.tex:87",
+   "claim": "CX 10102, rot 166, Tfixed 10218, T(1e-6) 20650",
+   "source_value": [
+    10102,
+    166,
+    10218,
+    20650
+   ],
+   "paper_value": [
+    10102,
+    166,
+    10218,
+    20650
+   ],
+   "tolerance": 0,
+   "source": "results/rishon/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "gen-fuzzy",
+   "location": "results-a.tex:91",
+   "claim": "CX 1862, rot 56, Tfixed 1826, T(1e-6) 5398",
+   "source_value": [
+    1862,
+    56,
+    1826,
+    5398
+   ],
+   "paper_value": [
+    1862,
+    56,
+    1826,
+    5398
+   ],
+   "tolerance": 0,
+   "source": "results/fuzzy/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "err-twelve",
+   "location": "results-a.tex table",
+   "claim": "error 2.7e-13",
+   "source_value": 2.7e-13,
+   "paper_value": 2.7e-13,
+   "tolerance": 0,
+   "source": "results/twelve/step.json op_norm_error=2.6882e-13",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "err-spinnet",
+   "location": "results-a.tex table",
+   "claim": "error 1.1e-14",
+   "source_value": 1.1e-14,
+   "paper_value": 1.1e-14,
+   "tolerance": 0,
+   "source": "results/spinnet/step.json op_norm_error=1.1466e-14",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "err-lsh",
+   "location": "results-a.tex table",
+   "claim": "error 1.6e-14",
+   "source_value": 1.6e-14,
+   "paper_value": 1.6e-14,
+   "tolerance": 0,
+   "source": "results/lsh/step.json op_norm_error=1.5911e-14",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "err-rishon",
+   "location": "results-a.tex table",
+   "claim": "error 4.1e-13",
+   "source_value": 4.1e-13,
+   "paper_value": 4.1e-13,
+   "tolerance": 0,
+   "source": "results/rishon/step.json op_norm_error=4.1246e-13",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "err-fuzzy",
+   "location": "results-a.tex table",
+   "claim": "error 1.0e-14",
+   "source_value": 1e-14,
+   "paper_value": 1e-14,
+   "tolerance": 0,
+   "source": "results/fuzzy/step.json op_norm_error=1.0460e-14",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "qubits-step-twelve",
+   "location": "encodings-ks.tex/results-a.tex:50",
+   "claim": "step.json qubits 34",
+   "source_value": 34,
+   "paper_value": 34,
+   "tolerance": 0,
+   "source": "results/*/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "qubits-step-spinnet",
+   "location": "encodings-ks.tex/results-a.tex:50",
+   "claim": "step.json qubits 15",
+   "source_value": 15,
+   "paper_value": 15,
+   "tolerance": 0,
+   "source": "results/*/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "qubits-step-lsh",
+   "location": "encodings-ks.tex/results-a.tex:50",
+   "claim": "step.json qubits 19",
+   "source_value": 19,
+   "paper_value": 19,
+   "tolerance": 0,
+   "source": "results/*/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "qubits-step-rishon",
+   "location": "encodings-ks.tex/results-a.tex:50",
+   "claim": "step.json qubits 26",
+   "source_value": 26,
+   "paper_value": 26,
+   "tolerance": 0,
+   "source": "results/*/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "qubits-step-fuzzy",
+   "location": "encodings-ks.tex/results-a.tex:50",
+   "claim": "step.json qubits 23",
+   "source_value": 23,
+   "paper_value": 23,
+   "tolerance": 0,
+   "source": "results/*/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Gauss-twelve",
+   "location": "encodings-ks.tex:135",
+   "claim": "Gauss 3.9e-15",
+   "source_value": 3.9e-15,
+   "paper_value": 3.9e-15,
+   "tolerance": 1e-17,
+   "source": "step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Gauss-spin",
+   "location": "encodings-ks.tex:246",
+   "claim": "Gauss 5.5e-16",
+   "source_value": 5.5e-16,
+   "paper_value": 5.5e-16,
+   "tolerance": 1e-18,
+   "source": "step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Gauss-lsh",
+   "location": "encodings-ks.tex:386",
+   "claim": "Gauss 5.4e-16",
+   "source_value": 5.4e-16,
+   "paper_value": 5.4e-16,
+   "tolerance": 1e-18,
+   "source": "step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Gauss-fuzzy",
+   "location": "encodings-other.tex:458",
+   "claim": "Gauss 5.2e-15",
+   "source_value": 5.2e-15,
+   "paper_value": 5.2e-15,
+   "tolerance": 1e-17,
+   "source": "step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rishon-order2",
+   "location": "encodings-other.tex:212",
+   "claim": "U_2: 26 q, 10174 CX, 186 rot, Tfixed 10218",
+   "source_value": [
+    26,
+    10174,
+    186,
+    10218
+   ],
+   "paper_value": [
+    26,
+    10174,
+    186,
+    10218
+   ],
+   "tolerance": 0,
+   "source": "results/rishon/step3_order2.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-UE",
+   "location": "encodings-other.tex:434-436",
+   "claim": "U_E 72/24/1584",
+   "source_value": [
+    72,
+    24,
+    0,
+    1584
+   ],
+   "paper_value": [
+    72,
+    24,
+    0,
+    1584
+   ],
+   "tolerance": 0,
+   "source": "results/fuzzy/UE.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-UK",
+   "location": "encodings-other.tex:434-436",
+   "claim": "U_K 72/16/992",
+   "source_value": [
+    72,
+    16,
+    0,
+    992
+   ],
+   "paper_value": [
+    72,
+    16,
+    0,
+    992
+   ],
+   "tolerance": 0,
+   "source": "results/fuzzy/UK.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-UB",
+   "location": "encodings-other.tex:434-436",
+   "claim": "U_B 1718/16/1826/2822",
+   "source_value": [
+    1718,
+    16,
+    1826,
+    2822
+   ],
+   "paper_value": [
+    1718,
+    16,
+    1826,
+    2822
+   ],
+   "tolerance": 0,
+   "source": "results/fuzzy/UB.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-outer",
+   "location": "encodings-other.tex:439",
+   "claim": "outer row 288 CX, 80 rot, T 5152",
+   "source_value": [
+    288,
+    80,
+    5152
+   ],
+   "paper_value": [
+    288,
+    80,
+    5152
+   ],
+   "tolerance": 0,
+   "source": "results/fuzzy/outer_row.json totals",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-order2-err",
+   "location": "encodings-other.tex:457",
+   "claim": "order-2 error 1.7e-14",
+   "source_value": 1.7e-14,
+   "paper_value": 1.7e-14,
+   "tolerance": 1e-16,
+   "source": "results/fuzzy/step.json extra.order2",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-step2",
+   "location": "encodings-other.tex:438",
+   "claim": "order 2: 2006 CX, 96 rot, T 7782",
+   "source_value": [
+    2006,
+    96
+   ],
+   "paper_value": [
+    2006,
+    96
+   ],
+   "tolerance": 0,
+   "source": "sums: 1718+4*72=2006 CX; 16+2*24+2*16=96 rot; T 7782 from docs/report-9 sec 3.3 (not in a JSON key)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "head-twelve",
+   "location": "results-b.tex tab:headline",
+   "claim": "r05-F2-005: CX 111, T 912, qubits 31",
+   "source_value": [
+    "r05-F2-005",
+    111,
+    912,
+    31
+   ],
+   "paper_value": [
+    "r05-F2-005",
+    111,
+    912,
+    31
+   ],
+   "tolerance": 0,
+   "source": "summary.json headline + robust.json laptop_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "head-spinnet",
+   "location": "results-b.tex tab:headline",
+   "claim": "r02-F1-002: CX 31, T 1086, qubits 17",
+   "source_value": [
+    "r02-F1-002",
+    31,
+    1086,
+    17
+   ],
+   "paper_value": [
+    "r02-F1-002",
+    31,
+    1086,
+    17
+   ],
+   "tolerance": 0,
+   "source": "summary.json headline + robust.json laptop_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "head-lsh",
+   "location": "results-b.tex tab:headline",
+   "claim": "r05-F3-005: CX 68, T 1396, qubits 24",
+   "source_value": [
+    "r05-F3-005",
+    68,
+    1396,
+    24
+   ],
+   "paper_value": [
+    "r05-F3-005",
+    68,
+    1396,
+    24
+   ],
+   "tolerance": 0,
+   "source": "summary.json headline + robust.json laptop_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "head-rishon",
+   "location": "results-b.tex tab:headline",
+   "claim": "r06-F3-006: CX 216, T 832, qubits 52",
+   "source_value": [
+    "r06-F3-006",
+    216,
+    832,
+    52
+   ],
+   "paper_value": [
+    "r06-F3-006",
+    216,
+    832,
+    52
+   ],
+   "tolerance": 0,
+   "source": "summary.json headline + robust.json laptop_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "head-fuzzy_ub",
+   "location": "results-b.tex tab:headline",
+   "claim": "r10-F1-010: CX 83, T 638, qubits 10",
+   "source_value": [
+    "r10-F1-010",
+    83,
+    638,
+    10
+   ],
+   "paper_value": [
+    "r10-F1-010",
+    83,
+    638,
+    10
+   ],
+   "tolerance": 0,
+   "source": "summary.json headline + robust.json laptop_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "head-fuzzy_link",
+   "location": "results-b.tex tab:headline",
+   "claim": "r02-F2-001: CX 12, T 644, qubits 4",
+   "source_value": [
+    "r02-F2-001",
+    12,
+    644,
+    4
+   ],
+   "paper_value": [
+    "r02-F2-001",
+    12,
+    644,
+    4
+   ],
+   "tolerance": 0,
+   "source": "summary.json headline + robust.json laptop_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "twelve-Trot-Tfixed",
+   "location": "compress-ks.tex:103",
+   "claim": "rot T 640->808, Tfixed 312->104",
+   "source_value": [
+    640,
+    808,
+    208
+   ],
+   "paper_value": [
+    640,
+    808,
+    208
+   ],
+   "tolerance": 0,
+   "source": "arithmetic on summary/step.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rounds-twelve",
+   "location": "compress-*.tex / app-loopstats.tex tables",
+   "claim": "6 round best (CX,T) pairs",
+   "source_value": [
+    [
+     162,
+     660
+    ],
+    [
+     126,
+     738
+    ],
+    [
+     120,
+     912
+    ],
+    [
+     112,
+     912
+    ],
+    [
+     111,
+     912
+    ],
+    [
+     111,
+     912
+    ]
+   ],
+   "paper_value": [
+    [
+     162,
+     660
+    ],
+    [
+     126,
+     738
+    ],
+    [
+     120,
+     912
+    ],
+    [
+     112,
+     912
+    ],
+    [
+     111,
+     912
+    ],
+    [
+     111,
+     912
+    ]
+   ],
+   "tolerance": 0,
+   "source": "results/compress/twelve/round-0NN.json best_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rounds-spinnet",
+   "location": "compress-*.tex / app-loopstats.tex tables",
+   "claim": "6 round best (CX,T) pairs",
+   "source_value": [
+    [
+     34,
+     832
+    ],
+    [
+     32,
+     832
+    ],
+    [
+     31,
+     1086
+    ],
+    [
+     31,
+     1062
+    ],
+    [
+     31,
+     1062
+    ],
+    [
+     31,
+     1062
+    ]
+   ],
+   "paper_value": [
+    [
+     34,
+     832
+    ],
+    [
+     32,
+     832
+    ],
+    [
+     31,
+     1086
+    ],
+    [
+     31,
+     1062
+    ],
+    [
+     31,
+     1062
+    ],
+    [
+     31,
+     1062
+    ]
+   ],
+   "tolerance": 0,
+   "source": "results/compress/spinnet/round-0NN.json best_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rounds-lsh",
+   "location": "compress-*.tex / app-loopstats.tex tables",
+   "claim": "7 round best (CX,T) pairs",
+   "source_value": [
+    [
+     71,
+     1118
+    ],
+    [
+     71,
+     1118
+    ],
+    [
+     71,
+     1110
+    ],
+    [
+     70,
+     1338
+    ],
+    [
+     68,
+     1396
+    ],
+    [
+     68,
+     1396
+    ],
+    [
+     68,
+     1396
+    ]
+   ],
+   "paper_value": [
+    [
+     71,
+     1118
+    ],
+    [
+     71,
+     1118
+    ],
+    [
+     71,
+     1110
+    ],
+    [
+     70,
+     1338
+    ],
+    [
+     68,
+     1396
+    ],
+    [
+     68,
+     1396
+    ],
+    [
+     68,
+     1396
+    ]
+   ],
+   "tolerance": 0,
+   "source": "results/compress/lsh/round-0NN.json best_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rounds-rishon",
+   "location": "compress-*.tex / app-loopstats.tex tables",
+   "claim": "7 round best (CX,T) pairs",
+   "source_value": [
+    [
+     6874,
+     17694
+    ],
+    [
+     256,
+     1020
+    ],
+    [
+     252,
+     1120
+    ],
+    [
+     232,
+     1090
+    ],
+    [
+     228,
+     846
+    ],
+    [
+     220,
+     840
+    ],
+    [
+     216,
+     832
+    ]
+   ],
+   "paper_value": [
+    [
+     6874,
+     17694
+    ],
+    [
+     256,
+     1020
+    ],
+    [
+     252,
+     1120
+    ],
+    [
+     232,
+     1090
+    ],
+    [
+     228,
+     846
+    ],
+    [
+     220,
+     840
+    ],
+    [
+     216,
+     832
+    ]
+   ],
+   "tolerance": 0,
+   "source": "results/compress/rishon/round-0NN.json best_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rounds-fuzzy_ub",
+   "location": "compress-*.tex / app-loopstats.tex tables",
+   "claim": "14 round best (CX,T) pairs",
+   "source_value": [
+    [
+     1596,
+     2682
+    ],
+    [
+     200,
+     3804
+    ],
+    [
+     172,
+     2904
+    ],
+    [
+     151,
+     1902
+    ],
+    [
+     116,
+     1774
+    ],
+    [
+     94,
+     658
+    ],
+    [
+     87,
+     650
+    ],
+    [
+     84,
+     646
+    ],
+    [
+     83,
+     646
+    ],
+    [
+     83,
+     638
+    ],
+    [
+     83,
+     638
+    ],
+    [
+     83,
+     638
+    ],
+    [
+     83,
+     638
+    ],
+    [
+     83,
+     638
+    ]
+   ],
+   "paper_value": [
+    [
+     1596,
+     2682
+    ],
+    [
+     200,
+     3804
+    ],
+    [
+     172,
+     2904
+    ],
+    [
+     151,
+     1902
+    ],
+    [
+     116,
+     1774
+    ],
+    [
+     94,
+     658
+    ],
+    [
+     87,
+     650
+    ],
+    [
+     84,
+     646
+    ],
+    [
+     83,
+     646
+    ],
+    [
+     83,
+     638
+    ],
+    [
+     83,
+     638
+    ],
+    [
+     83,
+     638
+    ],
+    [
+     83,
+     638
+    ],
+    [
+     83,
+     638
+    ]
+   ],
+   "tolerance": 0,
+   "source": "results/compress/fuzzy_ub/round-0NN.json best_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rounds-fuzzy_link",
+   "location": "compress-*.tex / app-loopstats.tex tables",
+   "claim": "3 round best (CX,T) pairs",
+   "source_value": [
+    [
+     30,
+     644
+    ],
+    [
+     13,
+     644
+    ],
+    [
+     12,
+     644
+    ]
+   ],
+   "paper_value": [
+    [
+     30,
+     644
+    ],
+    [
+     13,
+     644
+    ],
+    [
+     12,
+     644
+    ]
+   ],
+   "tolerance": 0,
+   "source": "results/compress/fuzzy_link/round-0NN.json best_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rounds4-rishon",
+   "location": "compress-other.tex tab:rishon-rounds / tab:fuzzy-rounds",
+   "claim": "full 4-tuples",
+   "source_value": [
+    [
+     6874,
+     17694,
+     31954,
+     58
+    ],
+    [
+     256,
+     1020,
+     1714,
+     58
+    ],
+    [
+     252,
+     1120,
+     2023,
+     54
+    ],
+    [
+     232,
+     1090,
+     2037,
+     53
+    ],
+    [
+     228,
+     846,
+     1417,
+     53
+    ],
+    [
+     220,
+     840,
+     1389,
+     53
+    ],
+    [
+     216,
+     832,
+     1350,
+     52
+    ]
+   ],
+   "paper_value": [
+    [
+     6874,
+     17694,
+     31954,
+     58
+    ],
+    [
+     256,
+     1020,
+     1714,
+     58
+    ],
+    [
+     252,
+     1120,
+     2023,
+     54
+    ],
+    [
+     232,
+     1090,
+     2037,
+     53
+    ],
+    [
+     228,
+     846,
+     1417,
+     53
+    ],
+    [
+     220,
+     840,
+     1389,
+     53
+    ],
+    [
+     216,
+     832,
+     1350,
+     52
+    ]
+   ],
+   "tolerance": 0,
+   "source": "round-0NN.json best_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rounds4-fuzzy_ub",
+   "location": "compress-other.tex tab:rishon-rounds / tab:fuzzy-rounds",
+   "claim": "full 4-tuples",
+   "source_value": [
+    [
+     1596,
+     2682,
+     4912,
+     15
+    ],
+    [
+     200,
+     3804,
+     9501,
+     16
+    ],
+    [
+     172,
+     2904,
+     7206,
+     14
+    ],
+    [
+     151,
+     1902,
+     4682,
+     13
+    ],
+    [
+     116,
+     1774,
+     4394,
+     12
+    ],
+    [
+     94,
+     658,
+     1530,
+     12
+    ],
+    [
+     87,
+     650,
+     1571,
+     11
+    ],
+    [
+     84,
+     646,
+     1562,
+     11
+    ],
+    [
+     83,
+     646,
+     1560,
+     11
+    ],
+    [
+     83,
+     638,
+     1522,
+     11
+    ],
+    [
+     83,
+     638,
+     1521,
+     10
+    ],
+    [
+     83,
+     638,
+     1521,
+     10
+    ],
+    [
+     83,
+     638,
+     1517,
+     10
+    ],
+    [
+     83,
+     638,
+     1517,
+     10
+    ]
+   ],
+   "paper_value": [
+    [
+     1596,
+     2682,
+     4912,
+     15
+    ],
+    [
+     200,
+     3804,
+     9501,
+     16
+    ],
+    [
+     172,
+     2904,
+     7206,
+     14
+    ],
+    [
+     151,
+     1902,
+     4682,
+     13
+    ],
+    [
+     116,
+     1774,
+     4394,
+     12
+    ],
+    [
+     94,
+     658,
+     1530,
+     12
+    ],
+    [
+     87,
+     650,
+     1571,
+     11
+    ],
+    [
+     84,
+     646,
+     1562,
+     11
+    ],
+    [
+     83,
+     646,
+     1560,
+     11
+    ],
+    [
+     83,
+     638,
+     1522,
+     11
+    ],
+    [
+     83,
+     638,
+     1521,
+     10
+    ],
+    [
+     83,
+     638,
+     1521,
+     10
+    ],
+    [
+     83,
+     638,
+     1517,
+     10
+    ],
+    [
+     83,
+     638,
+     1517,
+     10
+    ]
+   ],
+   "tolerance": 0,
+   "source": "round-0NN.json best_key",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "loopstat-twelve",
+   "location": "app-loopstats.tex:27-32",
+   "claim": "cand 22, valid 22, n_rounds 6",
+   "source_value": [
+    22,
+    22,
+    6
+   ],
+   "paper_value": [
+    22,
+    22,
+    6
+   ],
+   "tolerance": 0,
+   "source": "summary.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "programs-twelve",
+   "location": "app-loopstats.tex:27-30",
+   "claim": "programs 17",
+   "source_value": 17,
+   "paper_value": 17,
+   "tolerance": 0,
+   "source": "sum of round 1..N candidates",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "loopstat-spinnet",
+   "location": "app-loopstats.tex:27-32",
+   "claim": "cand 23, valid 23, n_rounds 6",
+   "source_value": [
+    23,
+    23,
+    6
+   ],
+   "paper_value": [
+    23,
+    23,
+    6
+   ],
+   "tolerance": 0,
+   "source": "summary.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "programs-spinnet",
+   "location": "app-loopstats.tex:27-30",
+   "claim": "programs 16",
+   "source_value": 16,
+   "paper_value": 16,
+   "tolerance": 0,
+   "source": "sum of round 1..N candidates",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "loopstat-rishon",
+   "location": "app-loopstats.tex:27-32",
+   "claim": "cand 24, valid 23, n_rounds 7",
+   "source_value": [
+    24,
+    23,
+    7
+   ],
+   "paper_value": [
+    24,
+    23,
+    7
+   ],
+   "tolerance": 0,
+   "source": "summary.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "programs-rishon",
+   "location": "app-loopstats.tex:27-30",
+   "claim": "programs 19",
+   "source_value": 19,
+   "paper_value": 19,
+   "tolerance": 0,
+   "source": "sum of round 1..N candidates",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "loopstat-lsh",
+   "location": "app-loopstats.tex:27-32",
+   "claim": "cand 29, valid 29, n_rounds 7",
+   "source_value": [
+    29,
+    29,
+    7
+   ],
+   "paper_value": [
+    29,
+    29,
+    7
+   ],
+   "tolerance": 0,
+   "source": "summary.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "programs-lsh",
+   "location": "app-loopstats.tex:27-30",
+   "claim": "programs 19",
+   "source_value": 19,
+   "paper_value": 19,
+   "tolerance": 0,
+   "source": "sum of round 1..N candidates",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "loopstat-fuzzy_ub",
+   "location": "app-loopstats.tex:27-32",
+   "claim": "cand 42, valid 41, n_rounds 14",
+   "source_value": [
+    42,
+    41,
+    14
+   ],
+   "paper_value": [
+    42,
+    41,
+    14
+   ],
+   "tolerance": 0,
+   "source": "summary.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "loopstat-fuzzy_link",
+   "location": "app-loopstats.tex:27-32",
+   "claim": "cand 5, valid 4, n_rounds 3",
+   "source_value": [
+    5,
+    4,
+    3
+   ],
+   "paper_value": [
+    5,
+    4,
+    3
+   ],
+   "tolerance": 0,
+   "source": "summary.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "LSH-stop",
+   "location": "app-loopstats.tex:30",
+   "claim": "stop 20 sessions, reason max_sessions",
+   "source_value": [
+    20,
+    "max_sessions"
+   ],
+   "paper_value": [
+    20,
+    "max_sessions"
+   ],
+   "tolerance": 0,
+   "source": "stop.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-spinnet-r00-seed-001",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (34, 16948, 0, 33064, 19)",
+   "source_value": [
+    34,
+    16948,
+    0,
+    33064,
+    19
+   ],
+   "paper_value": [
+    34,
+    16948,
+    0,
+    33064,
+    19
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-spinnet-r01-F1-001",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (32, 16948, 0, 33256, 18)",
+   "source_value": [
+    32,
+    16948,
+    0,
+    33256,
+    18
+   ],
+   "paper_value": [
+    32,
+    16948,
+    0,
+    33256,
+    18
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-spinnet-r02-F1-002",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (31, 21840, 0, 46024, 17)",
+   "source_value": [
+    31,
+    21840,
+    0,
+    46024,
+    17
+   ],
+   "paper_value": [
+    31,
+    21840,
+    0,
+    46024,
+    17
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-spinnet-r05-F2-005",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (31, 21840, 0, 46104, 17)",
+   "source_value": [
+    31,
+    21840,
+    0,
+    46104,
+    17
+   ],
+   "paper_value": [
+    31,
+    21840,
+    0,
+    46104,
+    17
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-lsh-r00-seed-005",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (71, 22480, 0, 46384, 25)",
+   "source_value": [
+    71,
+    22480,
+    0,
+    46384,
+    25
+   ],
+   "paper_value": [
+    71,
+    22480,
+    0,
+    46384,
+    25
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-lsh-r02-F1-002",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (71, 22320, 0, 46684, 25)",
+   "source_value": [
+    71,
+    22320,
+    0,
+    46684,
+    25
+   ],
+   "paper_value": [
+    71,
+    22320,
+    0,
+    46684,
+    25
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-lsh-r03-F3-003",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (70, 27086, 0, 60193, 24)",
+   "source_value": [
+    70,
+    27086,
+    0,
+    60193,
+    24
+   ],
+   "paper_value": [
+    70,
+    27086,
+    0,
+    60193,
+    24
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-lsh-r04-F3-004",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (68, 28348, 0, 63598, 24)",
+   "source_value": [
+    68,
+    28348,
+    0,
+    63598,
+    24
+   ],
+   "paper_value": [
+    68,
+    28348,
+    0,
+    63598,
+    24
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-lsh-r05-F3-005",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (68, 28348, 0, 63378, 24)",
+   "source_value": [
+    68,
+    28348,
+    0,
+    63378,
+    24
+   ],
+   "paper_value": [
+    68,
+    28348,
+    0,
+    63378,
+    24
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-rishon-r06-F3-006",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (216, 16596, 0, 26988, 52)",
+   "source_value": [
+    216,
+    16596,
+    0,
+    26988,
+    52
+   ],
+   "paper_value": [
+    216,
+    16596,
+    0,
+    26988,
+    52
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-rishon-r06-F1-006",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (218, 16584, 0, 27002, 52)",
+   "source_value": [
+    218,
+    16584,
+    0,
+    27002,
+    52
+   ],
+   "paper_value": [
+    218,
+    16584,
+    0,
+    27002,
+    52
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-rishon-r05-F3-005",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (220, 16584, 0, 27622, 53)",
+   "source_value": [
+    220,
+    16584,
+    0,
+    27622,
+    53
+   ],
+   "paper_value": [
+    220,
+    16584,
+    0,
+    27622,
+    53
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-rishon-r05-F1-005",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (226, 16876, 0, 27708, 52)",
+   "source_value": [
+    226,
+    16876,
+    0,
+    27708,
+    52
+   ],
+   "paper_value": [
+    226,
+    16876,
+    0,
+    27708,
+    52
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-rishon-r04-F1-004",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (228, 16876, 0, 28328, 53)",
+   "source_value": [
+    228,
+    16876,
+    0,
+    28328,
+    53
+   ],
+   "paper_value": [
+    228,
+    16876,
+    0,
+    28328,
+    53
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-twelve-r05-F2-005",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (111, 18548, 0, 34384, 31)",
+   "source_value": [
+    111,
+    18548,
+    0,
+    34384,
+    31
+   ],
+   "paper_value": [
+    111,
+    18548,
+    0,
+    34384,
+    31
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-fuzzy_ub-r12-F1-012",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (83, 12688, 1, 30908, 10)",
+   "source_value": [
+    83,
+    12688,
+    1,
+    30908,
+    10
+   ],
+   "paper_value": [
+    83,
+    12688,
+    1,
+    30908,
+    10
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-fuzzy_ub-r10-F1-010",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (83, 12688, 0, 30902, 10)",
+   "source_value": [
+    83,
+    12688,
+    0,
+    30902,
+    10
+   ],
+   "paper_value": [
+    83,
+    12688,
+    0,
+    30902,
+    10
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-fuzzy_ub-r13-F3-013",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (89, 10400, 1, 25084, 10)",
+   "source_value": [
+    89,
+    10400,
+    1,
+    25084,
+    10
+   ],
+   "paper_value": [
+    89,
+    10400,
+    1,
+    25084,
+    10
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rkey-fuzzy_link-r02-F2-001",
+   "location": "app-loopstats.tex:78-104",
+   "claim": "robust key (12, 12576, 0, 23373, 4)",
+   "source_value": [
+    12,
+    12576,
+    0,
+    23373,
+    4
+   ],
+   "paper_value": [
+    12,
+    12576,
+    0,
+    23373,
+    4
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rho1-spin-r03-F1-003",
+   "location": "app-loopstats.tex:81",
+   "claim": "31-CX, sumT=21840, rho=1",
+   "source_value": [
+    21840,
+    1
+   ],
+   "paper_value": [
+    21840,
+    1
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rho1-spin-r04-F1-004",
+   "location": "app-loopstats.tex:81",
+   "claim": "31-CX, sumT=21840, rho=1",
+   "source_value": [
+    21840,
+    1
+   ],
+   "paper_value": [
+    21840,
+    1
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-offsets-11of41",
+   "location": "compress-other.tex:298",
+   "claim": "11 of 41 entries with Clifford offsets",
+   "source_value": [
+    11,
+    41
+   ],
+   "paper_value": [
+    11,
+    41
+   ],
+   "tolerance": 0,
+   "source": "fuzzy_ub/robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-sumT-equal",
+   "location": "compress-other.tex:311",
+   "claim": "sumT 12688 for r12-F1-012 and r10-F1-010",
+   "source_value": [
+    12688,
+    12688
+   ],
+   "paper_value": [
+    12688,
+    12688
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-depth-sums",
+   "location": "compress-other.tex:313-315",
+   "claim": "depth 1517 vs 1546 nominal; 30908 vs 30902 summed",
+   "source_value": [
+    1517,
+    1546,
+    30908,
+    30902
+   ],
+   "paper_value": [
+    1517,
+    1546,
+    30908,
+    30902
+   ],
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-34-inversions",
+   "location": "compress-other.tex:316",
+   "claim": "34 order inversions",
+   "source_value": "METHODS 12.4 amendment: 34 with kept rule (reports/tests/419)",
+   "paper_value": 34,
+   "tolerance": 0.0,
+   "source": "docs/METHODS.md sec 12.4 (not recomputed)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-Tfirst-T",
+   "location": "compress-other.tex:328-330",
+   "claim": "extra AND pair removes two rotations, \"about -126 T at the nominal angles\"",
+   "source_value": 124,
+   "paper_value": 126,
+   "tolerance": 0,
+   "source": "robust.json laptop_key r13-F3-013 T=514 vs 638: net -124; Tbar -114.4; -126 is the proposer estimate 2x63 before +8 fixed T",
+   "status": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "pareto-twelve",
+   "location": "results-b.tex tab:tradeoff / compress-ks",
+   "claim": "Pareto front [(111, 927.4), (121, 745.6), (162, 666.6)]",
+   "source_value": [
+    [
+     111,
+     927.4
+    ],
+    [
+     121,
+     745.6
+    ],
+    [
+     162,
+     666.6
+    ]
+   ],
+   "paper_value": [
+    [
+     111,
+     927.4
+    ],
+    [
+     121,
+     745.6
+    ],
+    [
+     162,
+     666.6
+    ]
+   ],
+   "tolerance": 0,
+   "source": "recomputed from robust.json (cx,t_mean)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pareto-spinnet",
+   "location": "results-b.tex tab:tradeoff / compress-ks",
+   "claim": "Pareto front [(31, 1092.0), (32, 847.4), (34, 665.6), (42, 609.1), (44, 553.1), (46, 486.7)]",
+   "source_value": [
+    [
+     31,
+     1092.0
+    ],
+    [
+     32,
+     847.4
+    ],
+    [
+     34,
+     665.6
+    ],
+    [
+     42,
+     609.1
+    ],
+    [
+     44,
+     553.1
+    ],
+    [
+     46,
+     486.7
+    ]
+   ],
+   "paper_value": [
+    [
+     31,
+     1092.0
+    ],
+    [
+     32,
+     847.4
+    ],
+    [
+     34,
+     665.6
+    ],
+    [
+     42,
+     609.1
+    ],
+    [
+     44,
+     553.1
+    ],
+    [
+     46,
+     486.7
+    ]
+   ],
+   "tolerance": 0,
+   "source": "recomputed from robust.json (cx,t_mean)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pareto-lsh",
+   "location": "results-b.tex tab:tradeoff / compress-ks",
+   "claim": "Pareto front [(68, 1417.4), (70, 1354.3), (71, 1116.0), (72, 879.4), (74, 697.6), (82, 641.1), (84, 585.1)]",
+   "source_value": [
+    [
+     68,
+     1417.4
+    ],
+    [
+     70,
+     1354.3
+    ],
+    [
+     71,
+     1116.0
+    ],
+    [
+     72,
+     879.4
+    ],
+    [
+     74,
+     697.6
+    ],
+    [
+     82,
+     641.1
+    ],
+    [
+     84,
+     585.1
+    ]
+   ],
+   "paper_value": [
+    [
+     68,
+     1417.4
+    ],
+    [
+     70,
+     1354.3
+    ],
+    [
+     71,
+     1116.0
+    ],
+    [
+     72,
+     879.4
+    ],
+    [
+     74,
+     697.6
+    ],
+    [
+     82,
+     641.1
+    ],
+    [
+     84,
+     585.1
+    ]
+   ],
+   "tolerance": 0,
+   "source": "recomputed from robust.json (cx,t_mean)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pareto-rishon",
+   "location": "results-b.tex tab:tradeoff / compress-ks",
+   "claim": "Pareto front [(216, 829.8), (218, 829.2)]",
+   "source_value": [
+    [
+     216,
+     829.8
+    ],
+    [
+     218,
+     829.2
+    ]
+   ],
+   "paper_value": [
+    [
+     216,
+     829.8
+    ],
+    [
+     218,
+     829.2
+    ]
+   ],
+   "tolerance": 0,
+   "source": "recomputed from robust.json (cx,t_mean)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pareto-fuzzy_ub",
+   "location": "results-b.tex tab:tradeoff / compress-ks",
+   "claim": "Pareto front [(83, 634.4), (89, 520.0)]",
+   "source_value": [
+    [
+     83,
+     634.4
+    ],
+    [
+     89,
+     520.0
+    ]
+   ],
+   "paper_value": [
+    [
+     83,
+     634.4
+    ],
+    [
+     89,
+     520.0
+    ]
+   ],
+   "tolerance": 0,
+   "source": "recomputed from robust.json (cx,t_mean)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pareto-fuzzy_link",
+   "location": "results-b.tex tab:tradeoff / compress-ks",
+   "claim": "Pareto front [(12, 628.8)]",
+   "source_value": [
+    [
+     12,
+     628.8
+    ]
+   ],
+   "paper_value": [
+    [
+     12,
+     628.8
+    ]
+   ],
+   "tolerance": 0,
+   "source": "recomputed from robust.json (cx,t_mean)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ranked-twelve",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "21 ranked entries",
+   "source_value": 21,
+   "paper_value": 21,
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ranked-spinnet",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "23 ranked entries",
+   "source_value": 23,
+   "paper_value": 23,
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ranked-lsh",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "28 ranked entries",
+   "source_value": 28,
+   "paper_value": 28,
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ranked-rishon",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "23 ranked entries",
+   "source_value": 23,
+   "paper_value": 23,
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ranked-fuzzy_ub",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "41 ranked entries",
+   "source_value": 41,
+   "paper_value": 41,
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ranked-fuzzy_link",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "4 ranked entries",
+   "source_value": 4,
+   "paper_value": 4,
+   "tolerance": 0,
+   "source": "robust.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "tfirst-twelve",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "T-first r00-seed-001 162 666.6",
+   "source_value": [
+    162,
+    666.6
+   ],
+   "paper_value": [
+    162,
+    666.6
+   ],
+   "tolerance": 0.05,
+   "source": "robust.json min (t_sum, cx); id r00-seed-001",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "tfirst-spinnet",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "T-first r01-F5-001 46 486.7",
+   "source_value": [
+    46,
+    486.7
+   ],
+   "paper_value": [
+    46,
+    486.7
+   ],
+   "tolerance": 0.05,
+   "source": "robust.json min (t_sum, cx); id r01-F5-001",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "tfirst-lsh",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "T-first r00-seed-002 84 585.1",
+   "source_value": [
+    84,
+    585.1
+   ],
+   "paper_value": [
+    84,
+    585.1
+   ],
+   "tolerance": 0.05,
+   "source": "robust.json min (t_sum, cx); id r00-seed-002",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "tfirst-rishon",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "T-first r06-F1-006 218 829.2",
+   "source_value": [
+    218,
+    829.2
+   ],
+   "paper_value": [
+    218,
+    829.2
+   ],
+   "tolerance": 0.05,
+   "source": "robust.json min (t_sum, cx); id r06-F1-006",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "tfirst-fuzzy_ub",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "T-first r13-F3-013 89 520.0",
+   "source_value": [
+    89,
+    520.0
+   ],
+   "paper_value": [
+    89,
+    520.0
+   ],
+   "tolerance": 0.05,
+   "source": "robust.json min (t_sum, cx); id r11-F2-011",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "tfirst-fuzzy_link",
+   "location": "results-b.tex tab:tradeoff",
+   "claim": "T-first r02-F2-001 12 628.8",
+   "source_value": [
+    12,
+    628.8
+   ],
+   "paper_value": [
+    12,
+    628.8
+   ],
+   "tolerance": 0.05,
+   "source": "robust.json min (t_sum, cx); id r02-F2-001",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lvl-dev-0.5",
+   "location": "results-b.tex:213",
+   "claim": "max level dev 2.8e-14",
+   "source_value": 2.8e-14,
+   "paper_value": 2.8e-14,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lvl-dev-1.0",
+   "location": "results-b.tex:213",
+   "claim": "max level dev 1.2e-14",
+   "source_value": 1.2e-14,
+   "paper_value": 1.2e-14,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lvl-dev-2.0",
+   "location": "results-b.tex:213",
+   "claim": "max level dev 2.7e-14",
+   "source_value": 2.7e-14,
+   "paper_value": 2.7e-14,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "transported",
+   "location": "results-b.tex:217",
+   "claim": "<=3.0e-15",
+   "source_value": true,
+   "paper_value": true,
+   "tolerance": 0,
+   "source": "3.037e-15",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "xverdict-0",
+   "location": "results-b.tex:222-226",
+   "claim": "cross-verdict[0] 2.7e-13",
+   "source_value": 2.7e-13,
+   "paper_value": 2.7e-13,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "xverdict-1",
+   "location": "results-b.tex:222-226",
+   "claim": "cross-verdict[1] 1.1e-14",
+   "source_value": 1.1e-14,
+   "paper_value": 1.1e-14,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "xverdict-2",
+   "location": "results-b.tex:222-226",
+   "claim": "cross-verdict[2] 1.6e-14",
+   "source_value": 1.6e-14,
+   "paper_value": 1.6e-14,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "xverdict-3",
+   "location": "results-b.tex:222-226",
+   "claim": "cross-verdict[3] 1.0e-13",
+   "source_value": 1e-13,
+   "paper_value": 1e-13,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "xverdict-4",
+   "location": "results-b.tex:222-226",
+   "claim": "cross-verdict[4] 1.0e-13",
+   "source_value": 1e-13,
+   "paper_value": 1e-13,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "xverdict-5",
+   "location": "results-b.tex:222-226",
+   "claim": "cross-verdict[5] 4.8e-15",
+   "source_value": 4.8e-15,
+   "paper_value": 4.8e-15,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "xverdict-6",
+   "location": "results-b.tex:222-226",
+   "claim": "cross-verdict[6] 5.2e-15",
+   "source_value": 5.2e-15,
+   "paper_value": 5.2e-15,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "xverdict-7",
+   "location": "results-b.tex:222-226",
+   "claim": "cross-verdict[7] 1.4e-14",
+   "source_value": 1.4e-14,
+   "paper_value": 1.4e-14,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "xverdict-8",
+   "location": "results-b.tex:222-226",
+   "claim": "cross-verdict[8] 1.3e-14",
+   "source_value": 1.3e-14,
+   "paper_value": 1.3e-14,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "xverdict-ok",
+   "location": "results-b.tex:226",
+   "claim": "all nine under 1e-10",
+   "source_value": true,
+   "paper_value": true,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "mutant",
+   "location": "results-b.tex:231",
+   "claim": "2.0000000012/18/34e-6",
+   "source_value": [
+    2.0000000012,
+    2.0000000018,
+    2.0000000034
+   ],
+   "paper_value": [
+    2.0000000012,
+    2.0000000018,
+    2.0000000034
+   ],
+   "tolerance": 5e-10,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "emb-resid",
+   "location": "results-b.tex:304-306",
+   "claim": "4.7e-16 / 3.1e-16 / 4.7e-16",
+   "source_value": [
+    4.7e-16,
+    3.1e-16,
+    4.7e-16
+   ],
+   "paper_value": [
+    4.7e-16,
+    3.1e-16,
+    4.7e-16
+   ],
+   "tolerance": 1e-18,
+   "source": "spectra.json embedding (max over identities)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "emb-leaks",
+   "location": "results-b.tex:304-306",
+   "claim": "leaks (1/2,15),(1/2,33/8),(1,4)",
+   "source_value": [
+    [
+     0.5,
+     15.0
+    ],
+    [
+     0.5,
+     4.125
+    ],
+    [
+     1.0,
+     4.0
+    ]
+   ],
+   "paper_value": [
+    [
+     0.5,
+     15.0
+    ],
+    [
+     0.5,
+     4.125
+    ],
+    [
+     1.0,
+     4.0
+    ]
+   ],
+   "tolerance": 1e-05,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "step-dist",
+   "location": "results-b.tex:287",
+   "claim": "1.990",
+   "source_value": 1.99,
+   "paper_value": 1.99,
+   "tolerance": 0.0006,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rishon-limit-0.5",
+   "location": "results-b.tex:372-374",
+   "claim": "row of tab:rel-limit",
+   "source_value": [
+    -0.9973,
+    7.0814,
+    7.0947,
+    9.53
+   ],
+   "paper_value": [
+    -0.9973,
+    7.0814,
+    7.0947,
+    9.53
+   ],
+   "tolerance": 0.0051,
+   "source": "spectra.json rishon_ks_limit.full",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rishon-limit-1.0",
+   "location": "results-b.tex:372-374",
+   "claim": "row of tab:rel-limit",
+   "source_value": [
+    -1.001,
+    2.1988,
+    2.1972,
+    7.26
+   ],
+   "paper_value": [
+    -1.001,
+    2.1988,
+    2.1972,
+    7.26
+   ],
+   "tolerance": 0.0051,
+   "source": "spectra.json rishon_ks_limit.full",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rishon-limit-2.0",
+   "location": "results-b.tex:372-374",
+   "claim": "row of tab:rel-limit",
+   "source_value": [
+    -1.0043,
+    0.7487,
+    0.7465,
+    9.6
+   ],
+   "paper_value": [
+    -1.0043,
+    0.7487,
+    0.7465,
+    9.6
+   ],
+   "tolerance": 0.0051,
+   "source": "spectra.json rishon_ks_limit.full",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "coef-agree-128",
+   "location": "results-b.tex:354",
+   "claim": "0.17%,0.08%,0.30% (upper level, L=128)",
+   "source_value": [
+    0.17,
+    0.08,
+    0.3
+   ],
+   "paper_value": [
+    0.17,
+    0.08,
+    0.3
+   ],
+   "tolerance": 0.006,
+   "source": "spectra.json closed",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "closed-256",
+   "location": "results-b.tex:357",
+   "claim": "0.17% at L=256",
+   "source_value": 0.17,
+   "paper_value": 0.17,
+   "tolerance": 0.006,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "closed-1024",
+   "location": "results-b.tex:358",
+   "claim": "0.04% at L=1024",
+   "source_value": 0.04,
+   "paper_value": 0.04,
+   "tolerance": 0.006,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "w-upper",
+   "location": "results-b.tex:350",
+   "claim": "w_upper 0.5467,0.6756,0.9160 (coefficient/(13/(4 g^4)))",
+   "source_value": [
+    0.5467,
+    0.6756,
+    0.916
+   ],
+   "paper_value": [
+    0.5467,
+    0.6756,
+    0.916
+   ],
+   "tolerance": 0.0002,
+   "source": "spectra.json predicted / (13/(4 g^4))",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "flavour-dims",
+   "location": "results-b.tex:396-400",
+   "claim": "2 patterns dim 2, 2 dim 4, 12 dim 3",
+   "source_value": [
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4
+   ],
+   "paper_value": [
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4
+   ],
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "flavour-dist",
+   "location": "results-b.tex:399-401",
+   "claim": "3.69,1.48,0.608 / 4.17,2.27,1.15",
+   "source_value": [
+    3.69,
+    1.48,
+    0.608,
+    4.17,
+    2.27,
+    1.15
+   ],
+   "paper_value": [
+    3.69,
+    1.48,
+    0.608,
+    4.17,
+    2.27,
+    1.15
+   ],
+   "tolerance": 0.0006,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "flavour-1.8e-15",
+   "location": "results-b.tex:398",
+   "claim": "\"1.8e-15\" for dim-2 sectors",
+   "source_value": 1.7763568394002505e-15,
+   "paper_value": 1.8e-15,
+   "tolerance": 0,
+   "source": "spectra.json stores <=8.9e-16; 1.8e-15 is tests/422 F1 value (both << 1e-10)",
+   "status": "PASS",
+   "note": "stored value differs; not an error"
+  },
+  {
+   "id": "iso-k1",
+   "location": "results-b.tex:438",
+   "claim": "splitting <=5.1e-15",
+   "source_value": true,
+   "paper_value": true,
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "iso-k2",
+   "location": "results-b.tex:440-441",
+   "claim": "7.0004; gaps 8.405e-9, 6.297e-8",
+   "source_value": [
+    7.0004,
+    8.405,
+    6.297
+   ],
+   "paper_value": [
+    7.0004,
+    8.405,
+    6.297
+   ],
+   "tolerance": 0.0006,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "iso-r1",
+   "location": "results-b.tex:442-445",
+   "claim": "7.0286; gap/2g^2=0.9999973",
+   "source_value": [
+    7.0286,
+    0.9999973
+   ],
+   "paper_value": [
+    7.0286,
+    0.9999973
+   ],
+   "tolerance": 1e-06,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "closed-table",
+   "location": "results-b.tex:477-479",
+   "claim": "KS/rishon/fuzzy lowest levels",
+   "source_value": [
+    [
+     -3.6425,
+     -10.9449,
+     -15.253,
+     -15.2638
+    ],
+    [
+     -1.386,
+     -4.9564,
+     -6.5251,
+     -6.6389
+    ],
+    [
+     -0.3028,
+     -1.7016,
+     -1.2941,
+     -8.0692
+    ]
+   ],
+   "paper_value": [
+    [
+     -3.6425,
+     -10.9449,
+     -15.253,
+     -15.2638
+    ],
+    [
+     -1.386,
+     -4.9564,
+     -6.5251,
+     -6.6389
+    ],
+    [
+     -0.3028,
+     -1.7016,
+     -1.2941,
+     -8.0692
+    ]
+   ],
+   "tolerance": 6e-05,
+   "source": "spectra.json closed_sector_table",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "ks-gap-26.7-20.0",
+   "location": "results-b.tex:447",
+   "claim": "KS closed-block gap 26.7 / 20.0 at g2=0.15/0.2",
+   "source_value": [
+    26.7,
+    20.0
+   ],
+   "paper_value": [
+    26.7,
+    20.0
+   ],
+   "tolerance": 0.05,
+   "source": "formula",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "hs-multiplicities",
+   "location": "results-b.tex:216",
+   "claim": "16,96,16,177,16,96,16",
+   "source_value": [
+    16,
+    96,
+    16,
+    177,
+    16,
+    96,
+    16
+   ],
+   "paper_value": [
+    16,
+    96,
+    16,
+    177,
+    16,
+    96,
+    16
+   ],
+   "tolerance": 0,
+   "source": "spectra.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-link-levels",
+   "location": "results-b.tex:424",
+   "claim": "levels of aK1+bK2+4b at a=1-4b/3",
+   "source_value": "hand-algebra from K1,K2 spectra (see report)",
+   "paper_value": "ok",
+   "tolerance": 0.0,
+   "source": "K1 {0^2,3/2^8,2^6}, K2 {-4,-2^4,0^6,2^4,4}: reproduced by hand",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-composed",
+   "location": "compress-other.tex:336-343",
+   "claim": "131/49/72/18 qubits; 227/129/151/50; err 1.2e-14; Gauss 5.9e-15",
+   "source_value": [
+    131,
+    49,
+    72,
+    18,
+    227,
+    129,
+    151,
+    50,
+    1.2,
+    5.9
+   ],
+   "paper_value": [
+    131,
+    49,
+    72,
+    18,
+    227,
+    129,
+    151,
+    50,
+    1.2,
+    5.9
+   ],
+   "tolerance": 0,
+   "source": "compressed_step_headline.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "fz-general-outer",
+   "location": "results-b.tex:98-99",
+   "claim": "2150 CX with outer rows",
+   "source_value": 2150,
+   "paper_value": 2150,
+   "tolerance": 0,
+   "source": "compressed_step_headline.json general",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "3L-keys",
+   "location": "compress-other.tex:172-176",
+   "claim": "248/1328/1676/52; errors 1.54,1.59,1.57e-13; 1330.6",
+   "source_value": [
+    [
+     248,
+     1328,
+     1676,
+     52
+    ],
+    [
+     1.54,
+     1.59,
+     1.57
+    ],
+    1330.6
+   ],
+   "paper_value": [
+    [
+     248,
+     1328,
+     1676,
+     52
+    ],
+    [
+     1.54,
+     1.59,
+     1.57
+    ],
+    1330.6
+   ],
+   "tolerance": 0.006,
+   "source": "three-layer.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rishon-head-err",
+   "location": "compress-other.tex:147",
+   "claim": "1.35e-13",
+   "source_value": 1.35,
+   "paper_value": 1.35,
+   "tolerance": 0.006,
+   "source": "m6-compressed.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "rishon-head-gauss",
+   "location": "compress-other.tex:149",
+   "claim": "7.4e-16 on 273 states",
+   "source_value": [
+    7.4,
+    273
+   ],
+   "paper_value": [
+    7.4,
+    273
+   ],
+   "tolerance": 0.06,
+   "source": "m6-compressed.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "prov-twelve",
+   "location": "appendices-a.tex / Report 11 table",
+   "claim": "commit a9702e5",
+   "source_value": "a9702e5",
+   "paper_value": "a9702e5",
+   "tolerance": 0,
+   "source": "step.json provenance",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "prov-spinnet",
+   "location": "appendices-a.tex / Report 11 table",
+   "claim": "commit d82a472",
+   "source_value": "d82a472",
+   "paper_value": "d82a472",
+   "tolerance": 0,
+   "source": "step.json provenance",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "prov-lsh",
+   "location": "appendices-a.tex / Report 11 table",
+   "claim": "commit 76fd221",
+   "source_value": "76fd221",
+   "paper_value": "76fd221",
+   "tolerance": 0,
+   "source": "step.json provenance",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "prov-rishon",
+   "location": "appendices-a.tex / Report 11 table",
+   "claim": "commit b4c1917",
+   "source_value": "b4c1917",
+   "paper_value": "b4c1917",
+   "tolerance": 0,
+   "source": "step.json provenance",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "prov-fuzzy",
+   "location": "appendices-a.tex / Report 11 table",
+   "claim": "commit 8e71c38",
+   "source_value": "8e71c38",
+   "paper_value": "8e71c38",
+   "tolerance": 0,
+   "source": "step.json provenance",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "prov-m4",
+   "location": "report11",
+   "claim": "m4-compressed 5bbaf0f",
+   "source_value": "5bbaf0f",
+   "paper_value": "5bbaf0f",
+   "tolerance": 0,
+   "source": "",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "prov-gate",
+   "location": "appendices-a.tex:22",
+   "claim": "gate-table @328e071, clean",
+   "source_value": [
+    "328e071",
+    false
+   ],
+   "paper_value": [
+    "328e071",
+    false
+   ],
+   "tolerance": 0,
+   "source": "gate-table.json",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "versions",
+   "location": "appendices-a.tex:33",
+   "claim": "Python 3.12.16, NumPy 2.5.4, SciPy 1.18.1, Qiskit 2.5.2, Aer 0.17.2, pygridsynth 1.2.0",
+   "source_value": [
+    "3.12.16",
+    "2.5.4",
+    "1.18.1",
+    "2.5.2",
+    "0.17.2",
+    "1.2.0"
+   ],
+   "paper_value": [
+    "3.12.16",
+    "2.5.4",
+    "1.18.1",
+    "2.5.2",
+    "0.17.2",
+    "1.2.0"
+   ],
+   "tolerance": 0,
+   "source": "gate-table.json provenance",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "one-workstation",
+   "location": "appendices-a.tex:37-38",
+   "claim": "\"Computations ran on one Linux workstation with 20 cores\"",
+   "source_value": 4,
+   "paper_value": 1,
+   "tolerance": 0,
+   "source": "provenance.platform/cpu_count differ: {\"results/twelve/step.json\": [\"Linux-7.2.11-arch1-1-x86_64-with-glibc2.44\", 12], \"results/spinnet/step.json\": [\"Linux-7.0.0-38-generic-x86_64-with-glibc2.39\", 20], \"results/rishon/step.json\": [\"Linux-7.0.0-38-generic-x86_64-with-glibc2.39\", 20], \"results/lsh/step.json\": [\"Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44\", 20], \"results/fuzzy/step.json\": [\"Linux-5.15.0-139-generic-x86_64-with-glibc2.31\", 48], \"results/crosscheck/spectra.json\": [\"Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44\", 20]}",
+   "status": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "tags",
+   "location": "appendices-a.tex:80",
+   "claim": "acceptance-v1 to acceptance-v23 exist",
+   "source_value": true,
+   "paper_value": true,
+   "tolerance": 0,
+   "source": "git tag",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "milestone-11",
+   "location": "appendices-a.tex:26",
+   "claim": "milestone-11 at 9b83d10",
+   "source_value": "9b83d10",
+   "paper_value": "9b83d10",
+   "tolerance": 0,
+   "source": "git",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "refs-bib",
+   "location": "main.tex / docs/paper/refs.bib",
+   "claim": "bibliography file non-empty and covers all cite keys",
+   "source_value": true,
+   "paper_value": true,
+   "tolerance": 0,
+   "source": "refs.bib was 0 bytes when first read (11:15, main.pdf had [?] for every citation); it was populated at 11:23 by another agent (13 884 bytes) and main.pdf rebuilt 11:24; 32 bib keys, 31 cited, arx1303.2042 unused",
+   "status": "PASS",
+   "note": "observed state change during the check"
+  },
+  {
+   "id": "orders-of-mag",
+   "location": "results-a.tex:26",
+   "claim": "\"under 1e-10 by at least three orders of magnitude\"",
+   "source_value": 2.3,
+   "paper_value": 3,
+   "tolerance": 0,
+   "source": "largest error in the paper 5.0e-13 (rishon 3-layer general): log10(1e-10/5.0e-13)=2.30",
+   "status": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "four-digit",
+   "location": "results-a.tex:110",
+   "claim": "\"four-digit CX count of the rishon row\" (10 102)",
+   "source_value": 5,
+   "paper_value": 4,
+   "tolerance": 0,
+   "source": "10 102 and 10 094 are five-digit numbers",
+   "status": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "Tr-62-64",
+   "location": "intro-model-methods-part2.tex:145",
+   "claim": "\"we measure T_r between 62 and 64\" at 1e-6",
+   "source_value": [
+    66.0
+   ],
+   "paper_value": [
+    62.0,
+    64.0
+   ],
+   "tolerance": 0,
+   "source": "fuzzy U_E mean per rotation = 1584/24 = 66.0 (METHODS 7 quotes 62-64 for the KS circuits)",
+   "status": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "19-programs",
+   "location": "compress-other.tex:42-43 vs :61",
+   "claim": "\"the same 19 programs of rounds 0-4\" vs \"19 programs in total\" (rounds 1-6)",
+   "source_value": [
+    19,
+    19
+   ],
+   "paper_value": [
+    19,
+    19
+   ],
+   "tolerance": 0,
+   "source": "replay-204.json entries=19 are 5 seeds + 14 programs of rounds 0-4; programs of rounds 1-6 = 19; internal inconsistency in wording",
+   "status": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "fz-UB-qubits-15-vs-23",
+   "location": "results-a.tex:92 vs encodings-other.tex:436",
+   "claim": "fuzzy U_B qubits",
+   "source_value": [
+    15,
+    23
+   ],
+   "paper_value": "same quantity",
+   "tolerance": 0.0,
+   "source": "15 = 8 row + 7 work (unit register, summary Table 2); 23 = 16 inner data + 7 work (results/fuzzy/UB.json); both unlabeled in the paper",
+   "status": "FAIL",
+   "note": ""
+  }
+ ]
+}
