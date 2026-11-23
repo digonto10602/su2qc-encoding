@@ -147,8 +147,8 @@ outer row (8 links) & +32 & 288 & 80 & 0 & 5152\\
 the complete $16\times16$ link unitary (errors $4.3\times10^{-16}$ for
 $U_E$ and $1.5\times10^{-15}$ for $U_K$), and $U_B$ with the complete
 $256\times256$ block on the row qubits with work qubits in $\ket{0}$
-(error $3.8\times10^{-14}$, weight outside the row space
-$1.1\times10^{-16}$). The composed step is verified layer by layer and,
+(error $3.8\times10^{-14}$, leaked amplitude 0, span leak
+$\|S\|_2=1.1\times10^{-16}$). The composed step is verified layer by layer and,
 as a whole, by comparison with the exact step on 40 seeded inputs
 (random product states and physical states, seed $20261104$): error
 $1.0\times10^{-14}$ (order 1) and $1.7\times10^{-14}$ (order 2), output
@@ -449,7 +449,7 @@ version.
 \emph{The fuzzy gap.} The fuzzy model is designed so that its gap
 closes at weak coupling~\cite{arx2308.05253}. We checked this on the 50
 Gauss-law states of the four inner links alone, with
-$H=\tfrac{g^2}4\sum_\ell(c_1\mathcal K_1+c_2\mathcal K_2)-\tfrac2{g^2}\square$.
+$H=\tfrac{g^2}4\sum_\ell(\xi_1\mathcal K_1+\xi_2\mathcal K_2)-\tfrac2{g^2}\square$.
 This differs from Eq.~(34) of Ref.~\cite{arx2308.05253} by constant
 factors, which do not change exponents. With $\mathcal K_1$ alone the
 ground level is twofold degenerate at every coupling tried (splitting
@@ -466,7 +466,7 @@ signature of fourth order in that coupling. At strong coupling the gap
 approaches $2g^2$: the ratio $(E_1-E_0)/2g^2$ is $0.9999973$ at $g^2=16$.
 % src: results/crosscheck/spectra.json fuzzy.isolated.{k1_only,k2_only,r1}; reports/tests/422 F2 (16.0029; locked tolerances); docs/METHODS.md Sec. 13.4 (b) (slope 7 and fourth order stated in arXiv:2308.05253 Sec. IV B, Fig. 3; audit 310 N3)
 For comparison, the KS closed-block gap $2\sqrt{\tfrac9{16}g^4+4g^{-4}}$
-is $26.7$ and $20.0$ at the same couplings. It diverges as $4/g^2$ and
+is $26.7$ and $20.0$ at $g^2=0.15$ and $0.2$. It diverges as $4/g^2$ and
 tends to $\tfrac32g^2$ at strong coupling. The fuzzy gap therefore
 behaves oppositely to the KS gap, as the design intends; this is
 consistent with the absence of a KS limit inside the family

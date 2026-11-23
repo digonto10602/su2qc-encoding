@@ -185,11 +185,11 @@ $R_z(\theta)=\mathrm{diag}(e^{-i\theta/2},e^{i\theta/2})$. (ii) Seven
 (bright, vacuum pair, alternating pair, and intermediate ANDs), are
 computed with 14 relative-phase Toffolis~\cite{arx1508.03273}. (iii) A
 \emph{phase walk} $\Omega$ applies four $R_z$ rotations on $q_0$ between
-CX toggles from the flags $g_0$ (bright), $g_1$ (vacuum pair) and $g_2$
+CX toggles from the flags $f_0$ (bright), $f_1$ (vacuum pair) and $f_2$
 (alternating pair), i.e.\ a Walsh series of the diagonal
 phase~\cite{arx1306.3991},
 \begin{equation}
-\theta(y)=\theta_{\rm c}+\theta_0(-1)^{g_0(y)}+\theta_1(-1)^{g_1(y)}+\theta_2(-1)^{g_2(y)} .
+\theta(y)=\theta_{\rm c}+\theta_0(-1)^{f_0(y)}+\theta_1(-1)^{f_1(y)}+\theta_2(-1)^{f_2(y)} .
 \label{eq:sn-walk}
 \end{equation}
 (iv) The flags, the Hadamard and the frame are undone. The four angles
@@ -204,7 +204,7 @@ which gives phase $0$ on dark codes, $2\beta$ on the six ordinary pairs,
 $-4\beta$ on the vacuum pair and $-\beta$ on the alternating pair, with
 least-squares residual $4\times10^{-15}$. The angles are rational
 multiples of $\beta$ and the gate skeleton does not depend on $\beta$.
-% src: docs/METHODS-spinnet.md §4 (frame cx(1,3) cx(0,1) cx(0,2); flags A,B,F,P,Q,G1,G2 [renamed g_0,g_1,g_2 here]; walk; angles (theta_0,theta_F,theta_1,theta_2) [renamed theta_c,theta_0,theta_1,theta_2]; residual 4e-15)
+% src: docs/METHODS-spinnet.md §4 (frame cx(1,3) cx(0,1) cx(0,2); flags A,B,F,P,Q,G1,G2 [renamed f_0,f_1,f_2 here]; walk; angles (theta_0,theta_F,theta_1,theta_2) [renamed theta_c,theta_0,theta_1,theta_2]; residual 4e-15)
 % src: docs/report-3-spinnet-general-circuit.md §2 (14 rccx, angles (-7/2,-1,3,3/2) beta), §3.2 (macro counts 14 rccx, 12 cx)
 
 \paragraph*{Gate counts.}

@@ -55,7 +55,7 @@ directly as a residual per outer pattern, never as a difference of Gram
 matrices, which would bottom out near $6\times10^{-8}$.
 % src: docs/METHODS.md Sec. 6 (decomposition, leak as amplitude prompts/004, span leak prompts/008 Sec. 5, Gram floor 6e-8)
 A circuit is \emph{valid} only if $\delta_{\rm tot}\le\tau$ and the
-Gauss residual $\max_{k,c,a}\|G^a_cU\psi_k\|\le\tau_G$, with
+Gauss residual $\max_{k,c,d}\|G^d_cU\psi_k\|\le\tau_G$, with
 $\tau=\tau_G=10^{-10}$ for circuits with exact rotation angles. For a
 circuit in which each of its $N_{\rm rot}$ rotations is replaced by a
 Clifford$+T$ word of operator-norm accuracy $\varepsilon$, the triangle

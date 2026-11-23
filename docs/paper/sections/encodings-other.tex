@@ -31,12 +31,12 @@ operators are
 \begin{equation}
 \begin{gathered}
 U_{ij}=c_{L,i}\,c^\dagger_{R,j},\\
-L_a=\sum_{ij}(T_a)_{ij}\,c^\dagger_{L,i}c_{L,j},\qquad
-R_a=\sum_{ij}(T_a)_{ij}\,c^\dagger_{R,i}c_{R,j},
+L_d=\sum_{ij}(T_d)_{ij}\,c^\dagger_{L,i}c_{L,j},\qquad
+R_d=\sum_{ij}(T_d)_{ij}\,c^\dagger_{R,i}c_{R,j},
 \end{gathered}
 \label{eq:rishon-link}
 \end{equation}
-with $T_a=\sigma_a/2$ as in Sec.~\ref{sec:model}, and the link determinant is
+with $T_d=\sigma_d/2$ as in Sec.~\ref{sec:model}, and the link determinant is
 $\det U=U_{11}U_{22}-U_{12}U_{21}=2\,c_{L1}c^\dagger_{R1}c_{L2}c^\dagger_{R2}$~\cite{arxhep-th/9704106,arx1211.2242}.
 We call the three ways in which two rishons sit on a link the link types:
 $A$ (both rishons at the start), $B$ (both at the end), and the quartet $Q$ (one
@@ -50,7 +50,7 @@ In the normalisation of Eq.~\eqref{eq:H} the model is
 \begin{equation}
 \begin{gathered}
 H=\frac{g^2}{2}H_E+\frac{1}{g^2}H_B+\lambda_DH_D,\\
-H_E=\sum_{\ell=1}^{12}\tfrac12\sum_a\big(L_a^2+R_a^2\big)_\ell,\\
+H_E=\sum_{\ell=1}^{12}\tfrac12\sum_d\big(L_d^2+R_d^2\big)_\ell,\\
 H_B=-\big(\mathrm{Tr}\,U_P+\mathrm{Tr}\,U_P^\dagger\big),\\
 H_D=\sum_{\ell=1}^{12}\big(\det U_\ell+\det U_\ell^\dagger\big),
 \end{gathered}
@@ -62,14 +62,14 @@ $A$ and $B$, $\tfrac34$ on $Q$), so the electric energy has the same form as in
 KS. Without the last term the dynamics conserves an extra U(1) charge at every
 corner and describes the U(2) rather than the SU(2) QLM~\cite{arx1305.1602}; the
 determinant (det) term $\lambda_DH_D$ breaks that U(1) and keeps the SU(2) Gauss
-law, $[L_a,\det U]=[R_a,\det U]=0$. On one link
+law, $[L_d,\det U]=[R_d,\det U]=0$. On one link
 $H_D=2(\ket{A}\bra{B}+\ket{B}\bra{A})$: it moves both rishons to the other end of
 the link and vanishes on the quartet. It commutes with $H_E$, because $A$ and $B$
 both have spin zero. Only $|\lambda_D|$ matters: the map
 $S=\prod_\ell e^{i\frac\pi4(n_R-n_L)_\ell}$ sends $H_D\to-H_D$ and leaves
 $H_E$ and $H_B$ unchanged (checked numerically to $2\times10^{-16}$).
 We impose only the SU(2) Gauss law, with generators
-$G^a_c=\sum_{e\ \mathrm{at}\ c}\sum_{ij}(T_a)_{ij}c^\dagger_{e,i}c_{e,j}$ summed
+$G^d_c=\sum_{e\ \mathrm{at}\ c}\sum_{ij}(T_d)_{ij}c^\dagger_{e,i}c_{e,j}$ summed
 over the four link ends $e$ at corner $c$, as in Eq.~\eqref{eq:gauss}.
 % src: docs/METHODS-rishon.md R1, R13; docs/report-5-rishon-general-circuit-addendum-det.md §2
 
@@ -95,7 +95,7 @@ choice).
 We use the Jordan--Wigner (JW) map with the four modes of each link on
 consecutive qubits, $(L_1,L_2,R_1,R_2)$: $12\times4=48$ qubits, of which 16 hold
 the inner and 32 the outer links. With this ordering every bilinear of one link
-(hence $U_{ij}$, $L_a$, $R_a$ and $\det U$) is a four-qubit operator on that link
+(hence $U_{ij}$, $L_d$, $R_d$ and $\det U$) is a four-qubit operator on that link
 alone, because the JW strings of the two factors cancel outside the link; all
 link operators are even, so operators of different links commute. A valid link
 code is one of 6 of the 16 bit patterns (written in mode order

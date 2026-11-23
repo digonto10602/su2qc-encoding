@@ -63,12 +63,15 @@ Qiskit 2.5.2, Qiskit Aer 0.17.2 and pygridsynth 1.2.0 (the versions
 recorded in the cross-encoding result files), SymPy 1.14,
 pytest-xdist 3.8, and Lean 4 toolchain v4.35.0 with Mathlib at tag
 v4.35.0. The $T$ counts depend on the pygridsynth version. The final
-cross-check and all compression loops ran on one Linux workstation with
-20 cores and 31~GiB of memory; the general circuits were produced on
-that machine's earlier installation (spin network, rishon), on a
-12-core laptop (twelve) and on a 48-core host (fuzzy); the platform of
-every result file is recorded in its \texttt{provenance}.
-% src: results/crosscheck/gate-table.json provenance.versions @ 328e071 (python 3.12.16, numpy 2.5.4, scipy 1.18.1); CLAUDE.md (sympy 1.14, pytest-xdist 3.8); docs/METHODS.md Sec. 11 (Lean v4.35.0); provenance.platform/cpu_count of results/{twelve,spinnet,lsh,rishon,fuzzy}/step.json (12 cores Linux-7.2.11-arch1; 20 cores Linux-7.0.0-38-generic; 20 cores Linux-7.2.15-1-omarchy; 48 cores Linux-5.15.0-139-generic) and results/crosscheck/spectra.json (reports/tests/452 item 7)
+cross-check, the re-evaluated archives of the final evaluator and the
+LSH loop ran on one Linux workstation with 20 cores and 31~GiB of
+memory. The general circuits and the original rounds of the other loops
+were produced elsewhere: the twelve-qubit circuit and loop on a 12-core
+laptop, the fuzzy circuit and the first rounds of the two fuzzy loops on
+a 48-core host, and the spin-network and rishon unit circuits and their
+first rounds on the earlier installation of the workstation. The
+platform of every result file is recorded in its \texttt{provenance}.
+% src: results/crosscheck/gate-table.json provenance.versions @ 328e071 (python 3.12.16, numpy 2.5.4, scipy 1.18.1); CLAUDE.md (sympy 1.14, pytest-xdist 3.8); docs/METHODS.md Sec. 11 (Lean v4.35.0); provenance.platform/cpu_count of results/{twelve,spinnet,lsh,rishon,fuzzy}/step.json (12 cores Linux-7.2.11-arch1; 20 cores Linux-7.0.0-38-generic; 20 cores Linux-7.2.15-1-omarchy; 48 cores Linux-5.15.0-139-generic) and results/crosscheck/spectra.json (reports/tests/452 item 7); results/compress/{twelve,spinnet,fuzzy_ub,fuzzy_link}/pre-008/round-*.json and results/compress/rishon/pre-204/round-*.json provenance.platform/cpu_count (twelve/pre-008 rounds 0-5: Linux-7.2.11-arch1-1, 12 cores; fuzzy_ub/pre-008 rounds 0-3 and fuzzy_link/pre-008 rounds 0-2: Linux-5.15.0-139-generic, 48 cores; spinnet/pre-008 rounds 0-3 and rishon/pre-204 rounds 0-4: Linux-7.0.0-38-generic, 20 cores); results/compress/<enc>/round-0NN.json and the LSH loop: Linux-7.2.15-1-omarchy, 20 cores; docs/report-2-twelve-qubit-compression.md line 108 (reports/tests/453 required edit 1)
 
 \emph{Seeds.} Tests and the logical transpilation use seed 20261104;
 the Qiskit Clifford$+T$ pass manager uses seed 12345; the 20 angle pairs
@@ -173,7 +176,7 @@ sign convention of the phase gate.
 \emph{Sign of the magnetic angle.} The centre element $-\mathbb 1$ of
 SU(2) acting on one inner link $\ell$ is the diagonal unitary
 $Z_\ell=(-1)^{2j_\ell}$. It anticommutes with $\mathrm{Tr}\,U_P$ and
-commutes with $H_E$ and with every $G^a_c$, so
+commutes with $H_E$ and with every $G^d_c$, so
 $Z_\ell U_B(\beta)Z_\ell=U_B(-\beta)$ in every encoding and at every
 $\jmax$: the sign of $\beta$ is a convention of the basis signs, not a
 physical choice, and the rejection of the target at $-\beta$ by a

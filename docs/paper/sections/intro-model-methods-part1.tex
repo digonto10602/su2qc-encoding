@@ -97,8 +97,9 @@ Our main findings are the following.
 exact on all physical states of its model, with operator-norm errors
 between $3.4\times10^{-15}$ and $4.1\times10^{-13}$ against a tolerance
 of $10^{-10}$. The composed rishon step with the determinant layer
-(error $\le5.0\times10^{-13}$) is verified by composition of verified
-layers, and the composed fuzzy step on 40 seeded inputs.
+is verified directly on all 1296 inner codes (error $\le5.0\times10^{-13}$)
+and Lean-certified by composition of two certificates; the composed fuzzy
+step is verified layer by layer and checked as a whole on 40 seeded inputs.
 % src: docs/report-12-final-project-report.md Sec. 3.1 error column (min: fuzzy link general 3.4e-15; max: rishon unit general 4.1e-13; headlines 5.1e-15..1.4e-13, audit 309 Sec. 4.2; three-layer general 5.0e-13)
 \item For the KS theory the search reduced the $\CX$ count of one
 first-order Trotter step from 294 to 111 (twelve-qubit encoding,
@@ -127,7 +128,7 @@ coupling $L$, with a closed-sector correction
 $L(\lambda_k-\lambda_k^{\KS})\to-13w_k/(4g^4)$; at $r=0$ only 2 of the
 16 flavour sectors of the fuzzy model reproduce the KS closed sector;
 and no KS limit exists inside the fuzzy family
-$c_1\mathcal K_1+c_2\mathcal K_2$. We did not find these four
+$\xi_1\mathcal K_1+\xi_2\mathcal K_2$. We did not find these four
 derivations in the literature we searched; for the rishon link the
 representation content (two singlets and one quartet) is
 known~\cite{arxhep-th/9704106}, and what we add there is the explicit
@@ -232,8 +233,8 @@ is a spectator.
 \subsection{Hamiltonian}
 
 Each link $\ell$ carries an SU(2) group element $U_\ell$, with left and
-right generators $L^a_\ell$ and $R^a_\ell$ ($a=1,2,3$) acting at its
-start and end, $\sum_aL^a_\ell L^a_\ell=\sum_aR^a_\ell R^a_\ell=j_\ell(j_\ell+1)$.
+right generators $L^d_\ell$ and $R^d_\ell$ ($d=1,2,3$) acting at its
+start and end, $\sum_dL^d_\ell L^d_\ell=\sum_dR^d_\ell R^d_\ell=j_\ell(j_\ell+1)$.
 We use the Kogut--Susskind Hamiltonian in the normalisation of
 Ref.~\cite{BedaqueNotes} (lattice spacing 1, equal spatial and
 temporal couplings),
@@ -276,8 +277,7 @@ C^{j'm_L'}_{\frac12 a;\,j m_L}\,C^{j'm_R'}_{\frac12 b;\,j m_R},
 \end{equation}
 with Clebsch--Gordan coefficients $C$ in the Condon--Shortley phase
 convention~\cite{Edmonds1957}. The generators $L^d=-(J^d)^{\mathsf T}$
-act on $m_L$ and $R^d=+J^d$ on $m_R$, so that, with the adjoint index
-written $d$ to keep it apart from the colour indices,
+act on $m_L$ and $R^d=+J^d$ on $m_R$, so that
 $[L^d,U_{ab}]=-(T^dU)_{ab}$ and $[R^d,U_{ab}]=+(UT^d)_{ab}$ with
 $T^d=\sigma^d/2$. At this truncation $j(j+1)\in\{0,\tfrac34\}$, so the
 electric term of a link is a single phase on its $j=\tfrac12$ states.
@@ -288,9 +288,9 @@ electric term of a link is a single phase on its $j=\tfrac12$ states.
 The Gauss-law generator at corner $c$ is
 \begin{equation}
 \begin{gathered}
-G^a_c=\sum_{\ell\ \text{starting at}\ c}L^a_\ell
-     +\sum_{\ell\ \text{ending at}\ c}R^a_\ell ,\\
-G^a_c\ket{\psi}=0\quad(a=1,2,3;\ c=0,\dots,3),
+G^d_c=\sum_{\ell\ \text{starting at}\ c}L^d_\ell
+     +\sum_{\ell\ \text{ending at}\ c}R^d_\ell ,\\
+G^d_c\ket{\psi}=0\quad(d=1,2,3;\ c=0,\dots,3),
 \end{gathered}
 \label{eq:gauss}
 \end{equation}
