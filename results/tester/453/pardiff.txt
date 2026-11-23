@@ -1,0 +1,171 @@
+## abstract.tex sim=0.79 vs abstract.tex
+   NEW: \begin{abstract} We construct, verify and compress the circuits of one first-order Trotter step for a single SU(2) plaquette with eight outer links in five qubi
+   ADDED: {'40': 1} | REMOVED: {}
+## app-details.tex sim=0.66 vs encodings-ks.tex
+   NEW: \emph{Spin-network encoding.} The first-order step has error $1.1\times10^{-14}$ on all 433 states at the nominal angles, zero leaked amplitude and Gauss residu
+   ADDED: {'1.878': 1} | REMOVED: {'10': 2}
+## app-details.tex sim=0.77 vs encodings-other.tex
+   NEW: \begin{table}[tb] \caption{Fuzzy general circuits at $(\alpha,\beta)=(0.37,0.61)$, $r=1$ ($\alpha_2=0.185$), inner links only unless stated. Qubits: 16 inner da
+   ADDED: {'15': 1} | REMOVED: {'10': 1}
+## app-details.tex sim=0.28 vs encodings-ks.tex
+   NEW: \emph{Twelve-qubit.} The 433-state count and the outer-pattern structure are kernel-checked from the corner fusion rule, and the general first-order step carrie
+   ADDED: {'432': 1, '31': 1} | REMOVED: {'16': 1, '2.7': 2, '13': 4, '3.9': 1, '15': 1, '10': 7, '1.2': 1, '2.4': 1, '3.2': 1, '1.0': 1}
+## app-details.tex sim=0.76 vs encodings-ks.tex
+   NEW: \emph{Spin network.} The Lean status of this encoding is the most complete of the five. The counts (47 inner codes, 16 bright, 31 dark, 8 bright pairs, 433 stat
+   ADDED: {'87': 1, '17': 1} | REMOVED: {}
+## app-details.tex sim=0.52 vs encodings-ks.tex
+   NEW: \emph{LSH.} Kernel-checked theorems state that the transcoder $\mathcal T$ is a bijection from the 47 LSH inner codes onto the 47 spin-network codes, that the c
+   ADDED: {'215': 1, '24': 1} | REMOVED: {'1.6': 1, '14': 2, '433': 1, '5.4': 1, '16': 2, '10': 2, '1.0': 1, '0.515': 1, '1.878': 1, '0.990': 1}
+## app-details.tex sim=0.75 vs encodings-other.tex
+   NEW: \emph{Rishon.} Kernel-checked: the counts $38432$ and $4352$ as the weighted fusion formula of Eq. ; the anticommutation relations on four and eight modes, stri
+   ADDED: {'25': 1, '1994': 1} | REMOVED: {}
+## app-details.tex sim=0.67 vs compress-ks.tex
+   NEW: \emph{Twelve-qubit.} Round 0 held five seeds: the general step; the same after the loop's peephole polish (no change); a Qiskit level-3 optimization applied in 
+   ADDED: {'17': 1} | REMOVED: {'162': 1, '26': 1, '20': 1, '12': 1, '11': 2, '660': 1, '912': 2, '111': 1}
+## app-details.tex sim=0.56 vs compress-ks.tex
+   NEW: \emph{Spin network.} Round 0 held seven seeds: the general step, its polished and window-optimized versions (both unchanged at 54 CX), and four designs vendored
+   ADDED: {'20': 2, '0.37': 1, '0.61': 1, '24': 1, '13.2': 1, '0.17': 1} | REMOVED: {'34': 1, '32': 1, '31': 2}
+## app-details.tex sim=0.51 vs compress-ks.tex
+   NEW: \emph{LSH.} Round 0 held ten seeds: the general step, its polished and window-optimized versions (all 94 CX), four earlier designs wrapped by the transcoder (74
+   ADDED: {'71': 1, '76': 1, '48': 1, '40': 1, '24': 1, '70': 1, '22': 1, '68': 2} | REMOVED: {}
+## app-details.tex sim=0.90 vs compress-other.tex
+   NEW: \emph{Rishon: seeds, prune cap and replay.} Round 0 held five seeds: the general circuit with Toffoli ladders ($10102$ CX), the same after the evaluator's exact
+   ADDED: {'14': 1} | REMOVED: {}
+## app-details.tex sim=0.49 vs compress-other.tex
+   NEW: \emph{Rishon: families, rounds and stop.} One ideation session proposed five families (labels of the project and of the proposers): F1, a link-flag frame with a
+   ADDED: {'19': 1, '001': 3, '002': 1, '004': 1, '005': 1, '006': 1, '20': 1, '220': 1, '16': 1, '252': 1, '492': 1, '274': 1, '44': 1, '216': 1} | REMOVED: {}
+## app-details.tex sim=0.68 vs compress-other.tex
+   NEW: \emph{Fuzzy.} One ideation session proposed three families for the magnetic unit; the loop ran 13 rounds with three proposer programs each, 42 candidates in tot
+   ADDED: {'13': 1, '42': 1, '41': 1} | REMOVED: {}
+## app-loopstats.tex sim=0.81 vs app-loopstats.tex
+   NEW: Table summarizes the six compression loops. A \emph{program} is one file written by a proposer session. A \emph{candidate} is one circuit submitted to the evalu
+   ADDED: {'13': 1} | REMOVED: {}
+## app-loopstats.tex sim=0.71 vs app-loopstats.tex
+   NEW: \begin{ruledtabular} \footnotesize \begin{tabular}{llccp{1.3cm}p{6.6cm}l} Encoding & Unit compressed & Rounds & Prog.\ / cand.\ / valid & Sessions & Why the loo
+   ADDED: {'1.3': 1, '6.6': 1} | REMOVED: {'6.4': 1}
+## app-loopstats.tex sim=0.67 vs app-loopstats.tex
+   NEW: \begin{table*}[tb] \caption{Best archive entry after each round at the nominal angles: (CX, $T(10^{-6})$), and for rishon and fuzzy $U_B$ the full key (CX, $T(1
+   ADDED: {'10': 1, '32': 1, '1718': 1, '2822': 1, '4916': 1, '15': 1} | REMOVED: {}
+## app-loopstats.tex sim=0.67 vs app-loopstats.tex
+   NEW: \begin{ruledtabular} \footnotesize \setlength{\tabcolsep}{3pt} \begin{tabular}{cllllll} Round & twelve & spin network & LSH & rishon $U_BU_E$ & fuzzy $U_B$ & fu
+   ADDED: {'31954': 1, '58': 2, '4912': 1, '15': 1, '1714': 1, '9501': 1, '16': 1, '13': 1, '2023': 1, '54': 1, '7206': 1, '14': 1, '12': 2, '2037': 1, '53': 3, '4682': 1, '1417': 1, '4394': 1, '1389': 1, '1530': 1, '1350': 1, '52': 1, '1571': 1, '11': 4, '1562': 1, '1560': 1, '1522': 1, '10': 2, '1521': 1, '1517': 1} | REMOVED: {}
+## appendices-a.tex sim=0.78 vs appendices-a.tex
+   NEW: The package \texttt{su2plaq} contains the exact constructions, the encodings, the general circuits, the evaluator, the metrics, the compression machinery and th
+   ADDED: {'256': 1} | REMOVED: {}
+## appendices-a.tex sim=0.26 vs results-b.tex
+   NEW: \begin{ruledtabular} \footnotesize \begin{tabular}{lllll} Encoding & General circuit & Commit & Compressed headline & Commit\\ \hline twelve & \texttt{twelve/st
+   ADDED: {'702': 1, '328': 2, '71': 2, '72': 1, '76': 1, '21': 1, '22': 1, '917': 1, '072': 1, '36': 1, '086': 1, '68': 1, '941': 1} | REMOVED: {'294': 1, '11': 1, '65': 1, '62.2': 1, '943.2': 1, '27.4': 1, '1.7': 1, '10': 1, '512': 2, '54': 1, '74': 1, '42.6': 1, '560.6': 1, '092.0': 1, '94.8': 1, '12': 4, '768': 2, '94': 1, '38': 1, '27.7': 1, '592.6': 1, '417.4': 1, '139.2': 1, '20': 1, '1280': 1, '10102': 1, '16': 1, '97.9': 1, '20620.2': 1, '29.8': 1, '96.0': 1, '24': 2, '10134': 1, '48': 1, '0.9': 1, '97.6': 1, '21121.0': 1, '330.6': 1, '93.7': 1, '96': 2, '1488': 1, '1862': 1, '31': 1, '4.2': 1, '93.0': 1, '5336.2': 1, '149.6': 1, '41.0': 1, '288': 1, '80': 1, '5152': 1, '2150': 1, '27': 1, '89.4': 1}
+## appendices-a.tex sim=0.49 vs appendices-a.tex
+   NEW: \emph{Software and machines.} Python 3.12.16, NumPy 2.5.4, SciPy 1.18.1, Qiskit 2.5.2, Qiskit Aer 0.17.2 and pygridsynth 1.2.0 (the versions recorded in the cro
+   ADDED: {'12': 1, '48': 1} | REMOVED: {}
+## appendices-a.tex sim=0.59 vs appendices-a.tex
+   NEW: \emph{Verification protocol.} The software, tests and reports were produced in an agent-based workflow under the direction of the human author. Separate Claude 
+   ADDED: {'10': 2} | REMOVED: {}
+## compress-ks.tex sim=0.94 vs compress-ks.tex
+   NEW: \paragraph*{Cost and trade-off.} Against the general step, CX fell from 294 to 111 ($-62.2\%$), the qubit count from 50 to 31 and $T_{\rm fixed}$ from 312 to 10
+   ADDED: {'1.0': 1, '13': 1} | REMOVED: {}
+## compress-ks.tex sim=0.93 vs compress-ks.tex
+   NEW: \paragraph*{Cost and trade-off.} Against the general step, CX fell from 54 to 31 ($-42.6\%$) and qubits from 23 to 17, while $\Tbar$ rose from $560.6\pm1.6$ to 
+   ADDED: {'5.1': 1, '15': 1} | REMOVED: {}
+## compress-ks.tex sim=0.33 vs compress-ks.tex
+   NEW: \paragraph*{What the search found.} The wrapped spin-network headline (71 CX) was the best seed, as expected. The ideation session proposed \emph{transcoding} f
+   ADDED: {'24': 1, '70': 1, '22': 1, '68': 1} | REMOVED: {'94': 1, '74': 1, '84': 1, '19': 1, '29': 1, '20': 1}
+## compress-ks.tex sim=0.89 vs compress-ks.tex
+   NEW: \paragraph*{Cost and trade-off.} The loop removed 3 of the 40 transcoder CX: the LSH headline costs 68 CX against 71 for the wrapped spin-network headline and 3
+   ADDED: {'1.4': 1, '14': 1} | REMOVED: {}
+## compress-other.tex sim=0.66 vs compress-other.tex
+   NEW: \paragraph*{Task and validity.} The loop compressed the two-layer unit $U_B(\beta)U_E(\alpha)$ of Sec. . A candidate was valid if, on all 1296 inner codes and a
+   ADDED: {'10': 2, '11': 1, '12': 1} | REMOVED: {'0.37': 1, '0.61': 1, '0.91': 1, '0.23': 1, '1.70': 1, '1.00': 1}
+## compress-other.tex sim=0.76 vs compress-other.tex
+   NEW: \paragraph*{What the search found.} Every round from 1 to 6 improved the best key (Table ). The decisive step came in round 1. The general circuit performs one 
+   ADDED: {'16': 1} | REMOVED: {}
+## compress-other.tex sim=0.71 vs compress-other.tex
+   NEW: Unlike the compressions of the KS encodings, this is not a trade of CX for $T$: among the 23 valid entries the headline has both the smallest CX count and the s
+   ADDED: {'1.35': 1, '13': 1, '1296': 1} | REMOVED: {}
+## compress-other.tex sim=0.62 vs compress-other.tex
+   NEW: \paragraph*{Magnetic unit: headline and Clifford offsets.} The archive best at the nominal angles, \texttt{r12-F1-012} with key $(83,638,1517,10)$, is not the h
+   ADDED: {'012': 1, '83': 1, '638': 1, '1517': 1, '10': 1, '11': 1, '41': 1} | REMOVED: {}
+## compress-other.tex sim=0.88 vs compress-other.tex
+   NEW: We kept the definition of $\rho$ (a constant term gives $\rho=1$) and quote the robust-key minimum \texttt{r10-F1-010}, robust key $(83,12688,0,30902,10)$. Two 
+   ADDED: {'124': 1, '114.4': 1} | REMOVED: {'126': 1}
+## compress-other.tex sim=0.53 vs compress-other.tex
+   NEW: \paragraph*{Composed step.} From the two headline units (\texttt{r10-F1-010} and four copies of \texttt{r02-F2-001}) the inner step has $83+4\times12=131$ CX, $
+   ADDED: {'28.8': 1, '89': 1, '520.0': 1} | REMOVED: {'20': 1}
+## encodings-ks.tex sim=0.69 vs encodings-ks.tex
+   NEW: An \emph{encoding} is a rule that stores the physical states of Sec. in a register of qubits, together with circuits for the two layers $U_E(\alpha)$ and $U_B(\
+   ADDED: {'38432': 1, '101197218': 1} | REMOVED: {}
+## encodings-ks.tex sim=0.98 vs encodings-ks.tex
+   NEW: \paragraph*{Gate counts.} The first-order step uses 294 CX, ten rotations (four electric, six magnetic) and $T_{\rm fixed}=312$ on $12+22=34$ qubits, or 50 with
+   ADDED: {'2.7': 1, '13': 1} | REMOVED: {}
+## encodings-ks.tex sim=0.98 vs encodings-ks.tex
+   NEW: \paragraph*{Gate counts.} $U_B$ lowers to 54 CX ($14\times3$ from the relative-phase Toffolis plus 12 plain CX), four rotations and $T_{\rm fixed}=56$; the firs
+   ADDED: {'14': 1, '1.1': 1} | REMOVED: {}
+## encodings-ks.tex sim=0.90 vs encodings-ks.tex
+   NEW: \paragraph*{Register.} In the LSH formulation each four-valent corner is split into two three-valent sites joined by a virtual link $v$, and every site carries 
+   ADDED: {'12': 1} | REMOVED: {}
+## encodings-ks.tex sim=0.97 vs encodings-ks.tex
+   NEW: \paragraph*{Gate counts.} $U_B$ lowers to 94 CX, four rotations and $T_{\rm fixed}=88$: the spin-network core contributes 54 CX and 56 T, the transcoder pair $\
+   ADDED: {'1.6': 1, '14': 1} | REMOVED: {}
+## encodings-ks.tex sim=0.62 vs encodings-ks.tex
+   NEW: Within block A the cheapest general circuit we built is the spin-network one, in both CX and T; the LSH circuit adds the transcoder, and the twelve-qubit circui
+   ADDED: {'5.4': 1} | REMOVED: {}
+## encodings-other.tex sim=0.73 vs encodings-other.tex
+   NEW: The general step $U_BU_E$ has $10102$ CX, 166 rotations and $T_{\rm fixed}=10218$ on 26 qubits (Table in App. lists every layer). It is long because each of the
+   ADDED: {'10102': 1, '166': 1, '10218': 1, '26': 1} | REMOVED: {}
+## encodings-other.tex sim=0.63 vs encodings-other.tex
+   NEW: The magnetic layer costs $1718$ CX and $T_{\rm fixed}=7\times246+2\times52=1826$ (246 Toffoli and 52 controlled-Hadamard gates after level-0 lowering); the firs
+   ADDED: {'1862': 1, '56': 1} | REMOVED: {}
+## intro-model-methods-part1.tex sim=0.54 vs intro-model-methods-part1.tex
+   NEW: \item Native Lean 4 certificates (checked by compiled Lean code) establish, relative to exact target data generated in Python and pinned by hash, the exact acti
+   ADDED: {'1296': 1} | REMOVED: {}
+## intro-model-methods-part1.tex sim=0.93 vs intro-model-methods-part1.tex
+   NEW: \begin{figure}[tb] \centering \begin{tikzpicture}[scale=1.6,>=stealth, inner/.style={->,very thick,shorten >=3pt,shorten <=3pt}, outer/.style={->,thick,gray!70!
+   ADDED: {'1.6': 1} | REMOVED: {'2.1': 1}
+## intro-model-methods-part2.tex sim=0.66 vs intro-model-methods-part2.tex
+   NEW: The evaluator takes a Qiskit circuit, an encoding, and the target $V$, the exact time-evolution operator restricted to the physical states of that encoding ($43
+   ADDED: {'433': 1, '33': 1} | REMOVED: {}
+## intro-model-methods-part2.tex sim=0.52 vs intro-model-methods-part2.tex
+   NEW: \end{equation} where $T_r$ is the number of $T$ gates in the word of rotation $r$. Typically $T_r\approx3\log_2(1/\varepsilon)+\order(\log\log(1/\varepsilon))$;
+   ADDED: {'66': 1, '13': 1, '22': 1} | REMOVED: {'64': 1}
+## intro-model-methods-part2.tex sim=0.52 vs intro-model-methods-part2.tex
+   NEW: \end{equation} with $s$ the sample standard deviation of the 20 values. The quoted uncertainty describes the scatter of the $T$ count with the angle; the synthe
+   ADDED: {'20': 1} | REMOVED: {}
+## results-a.tex sim=0.59 vs results-a.tex
+   NEW: This section reports the gate counts of the general (uncompressed) circuits, the course of the compression searches, the compressed circuits that the headline r
+   ADDED: {'10': 2, '200': 1} | REMOVED: {}
+## results-a.tex sim=0.70 vs results-a.tex
+   NEW: Table collects the general circuits of Sec. . The qubit count is the register as the evaluator sees it: data qubits, plus the whole outer-link register (a read-
+   ADDED: {'12': 1, '16': 1, '32': 1} | REMOVED: {}
+## results-b.tex sim=0.69 vs results-b.tex
+   NEW: \begin{table*}[tb] \caption{General circuit (Table ) against headline (Table ). The factor and the percentage are computed within one row and never between bloc
+   ADDED: {'12': 1} | REMOVED: {}
+## results-b.tex sim=0.88 vs results-b.tex
+   NEW: \begin{ruledtabular} \footnotesize \begin{tabular}{lp{3.6cm}p{3.6cm}p{6.2cm}} Encoding & CX: general $\to$ headline & $\Tbar$: general $\to$ headline & Outer-li
+   ADDED: {'3.6': 2, '6.2': 1, '12': 2} | REMOVED: {}
+## results-b.tex sim=0.47 vs results-b.tex
+   NEW: The headline rule ranks CX first, the costly gate on present hardware; on an error-corrected machine the $T$ gate is the costly one. The \emph{$T$-first pick} a
+   ADDED: {'21': 1, '22': 1, '28': 1, '29': 1} | REMOVED: {}
+## results-b.tex sim=0.83 vs results-b.tex
+   NEW: \begin{ruledtabular} \footnotesize \begin{tabular}{lllp{1.9cm}p{6.6cm}} Archive (ranked) & Headline (CX, $\Tbar$) & $T$-first pick: entry, CX, $\Tbar$ & General
+   ADDED: {'1.9': 1, '6.6': 1} | REMOVED: {}
+## results-b.tex sim=0.98 vs results-b.tex
+   NEW: \begin{figure*}[tb] \includegraphics[width=0.92\textwidth]{figures/tradeoff.pdf} \caption{CX count against $\Tbar$ ($\varepsilon=10^{-6}$, mean over 20 angle pa
+   ADDED: {'0.92': 1} | REMOVED: {}
+## results-b.tex sim=0.67 vs results-b.tex
+   NEW: On the 38432 rishon states the projected $H_E$ and $H_B$ equal the KS operators to $1.4\times10^{-13}$ and $1.8\times10^{-15}$, and the two-sided leak is $\|(\m
+   ADDED: {'433': 1, '33': 1} | REMOVED: {}
+## results-b.tex sim=0.84 vs results-b.tex
+   NEW: We tested Eq. on the full 38432-state space, which splits into 305 dynamical blocks of at most 4352 states. No weight is lost when images outside the physical c
+   ADDED: {'17': 1} | REMOVED: {}
+## results-b.tex sim=0.32 vs results-b.tex
+   NEW: \emph{Limits of the search.} No loop reached a proven optimum, and the effort and the stop reasons differ between loops (Table ): from 2 to 13 proposer rounds, 
+   ADDED: {'13': 1, '1.9': 1, '126': 1} | REMOVED: {}
+## results-b.tex sim=0.41 vs results-b.tex
+   NEW: \emph{Cost model and scope of the compression.} All headlines are CX-first picks; under a $T$-first cost four of the six archives give a different circuit, and 
+   ADDED: {'96': 1, '227': 1} | REMOVED: {'1.2': 1}
+## results-b.tex sim=0.56 vs results-b.tex
+   NEW: \emph{Scope of correctness.} Every circuit is exact on the physical subspace only and relies on the Gauss law being satisfied by its input. The twelve and LSH h
+   ADDED: {'25': 1, '23': 1} | REMOVED: {}
+## results-b.tex sim=0.77 vs results-b.tex
+   NEW: We built, verified and compressed the first-order Trotter step of an SU(2) plaquette with eight outer links in five qubit encodings. Every unit circuit is exact
+   ADDED: {'40': 1} | REMOVED: {}

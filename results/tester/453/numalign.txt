@@ -1,0 +1,100 @@
+TOKENS PRESENT IN OLD, ABSENT FROM NEW (significant): ['6.4']
+TOKENS PRESENT IN NEW, ABSENT FROM OLD (significant): ['072', '086', '124', '6.2', '702', '917', '941', '0.92', '114.4']
+## abstract.tex J=0.50 | + ['40'] | - ['12']
+     Every unit circuit is checked exactly against its target on all physical states (operator-norm tolerance $10^{-10}$); the composed fuzzy step is verif
+## abstract.tex J=0.91 | + [] | - ['248']
+     An LLM-guided program search with an exact, deterministic evaluator reduces the CNOT count of the Kogut--Susskind step from 294, 54 and 94 to 111, 31 
+## app-details.tex J=0.86 | + [] | - ['10', '10']
+     {General circuits} \emph{Twelve-qubit encoding.} On all 433 physical states, with the 16 outer qubits present, the first-order step has operator-norm 
+## app-details.tex J=0.78 | + [] | - ['10', '10']
+     \emph{Spin-network encoding.} The first-order step has error $1.1\times10^{-14}$ on all 433 states at the nominal angles, zero leaked amplitude and Ga
+## app-details.tex J=0.75 | + ['1.878'] | - []
+     The target of the other Trotter order and the reversed product $U_EU_B$ are rejected with errors $\ge0.515$ and $\ge0.869$ (minima over the three angl
+## app-details.tex J=0.58 | + [] | - ['0.515', '0.990', '1.878', '10', '10']
+     \emph{LSH encoding.} The first-order step has error $1.6\times10^{-14}$ on all 433 states, zero leak and Gauss residual $5.4\times10^{-16}$; independe
+## app-details.tex J=0.79 | + ['1296'] | - ['10', '10']
+     table} \emph{Rishon encoding.} At the nominal angles the errors on the 1296 inner codes (Eq. ) are $1.1\times10^{-16}$ ($U_E$), $3.4\times10^{-13}$ ($
+## app-details.tex J=0.56 | + ['20', '22', '68', '68'] | - []
+     In round 2 a transcoding program merged the first walk toggle into a collapse CX as a CZ, an exact identity, and kept 71 CX with $T_{\rm fixed}$ lower
+## app-loopstats.tex J=0.50 | + ['32'] | - ['12']
+     {Best archive entry after each round at the nominal angles: (CX, $T(10^{-6})$), and for rishon and fuzzy $U_B$ the full key (CX, $T(10^{-6})$, depth$_
+## app-loopstats.tex J=0.80 | + ['15', '1718', '2822', '4916'] | - []
+     The general circuits have (CX, $T(10^{-6})$) $=(294,952)$, $(54,566)$, $(94,598)$, $(10102,20650)$, $(1718,2822)$ (full key $(1718,2822,4916,15)$) and
+## app-loopstats.tex J=0.75 | + ['15', '31954', '4912', '58'] | - []
+     0 & (162,660) & (34,832) & (71,1118) & (6874,17694,31954,58) & (1596,2682,4912,15)$^{a}$ & (30,644)$^{a}$
+## app-loopstats.tex J=0.71 | + ['16', '1714', '58', '9501'] | - []
+     1 & (126,738) & (32,832) & = & (256,1020,1714,58) & (200,3804,9501,16) & (13,644)
+## app-loopstats.tex J=0.75 | + ['14', '2023', '54', '7206'] | - []
+     2 & (120,912) & (31,1086) & (71,1110) & (252,1120,2023,54) & (172,2904,7206,14) & (12,644)
+## app-loopstats.tex J=0.71 | + ['13', '2037', '4682', '53'] | - []
+     3 & (112,912) & (31,1062)$^{b}$ & (70,1338) & (232,1090,2037,53) & (151,1902,4682,13) & --
+## app-loopstats.tex J=0.71 | + ['12', '1417', '4394', '53'] | - []
+     4 & (111,912) & (31,1062)$^{b}$ & (68,1396) & (228,846,1417,53) & (116,1774,4394,12) & --
+## app-loopstats.tex J=0.67 | + ['12', '1389', '1530', '53'] | - []
+     5 & (111,912) & = & (68,1396) & (220,840,1389,53) & (94,658,1530,12) & --
+## app-loopstats.tex J=0.50 | + ['11', '1350', '1571', '52'] | - []
+     6 & -- & -- & = & (216,832,1350,52) & (87,650,1571,11) & --
+## app-loopstats.tex J=0.50 | + [] | - ['15', '1596', '2682', '4912']
+     7 & -- & -- & -- & -- & (84,646,1562,11) & --
+## app-loopstats.tex J=0.50 | + [] | - ['16', '200', '3804', '9501']
+     8 & -- & -- & -- & -- & (83,646,1560,11) & --
+## app-loopstats.tex J=0.60 | + ['1522'] | - ['10']
+     9 & -- & -- & -- & -- & (83,638,1522,11) & --
+## app-loopstats.tex J=0.67 | + ['10', '1521'] | - []
+     10--11 & -- & -- & -- & -- & (83,638,1521,10) & --
+## app-loopstats.tex J=0.67 | + ['10', '1517'] | - []
+     12--13 & -- & -- & -- & -- & (83,638,1517,10)$^{c}$ & --
+## appendices-a.tex J=0.50 | + ['702'] | - ['11']
+     twelve & \texttt{twelve/step.json} & \texttt{a9702e5} & \texttt{crosscheck/gate-table.json} & \texttt{328e071}
+## appendices-a.tex J=0.50 | + ['941'] | - ['11']
+     all & \multicolumn{4}{l}{cross-checks \texttt{crosscheck/\{gate-table,spectra\}.json} at \texttt{328e071}; summary tables \texttt{summary/} at \texttt
+## appendices-a.tex J=0.50 | + ['10', '10'] | - ['256']
+     The error tolerance $10^{-10}$ was never changed; three verification rules were amended with the author's approval and are reported where they apply (
+## compress-ks.tex J=0.50 | + ['34', '44'] | - ['0.37', '0.61']
+     *{What the search found.} Round 0 held seven seeds, among them four designs from the same earlier study with three ancillas and 34 to 44 CX. The best 
+## compress-other.tex J=0.75 | + ['10'] | - []
+     The prune cap was raised from $10^{-12}$ to $10^{-11}$ after round 4, when exact seeds had been rejected by it, and the archive was replayed under the
+## compress-other.tex J=0.57 | + ['1.35', '1296', '13'] | - []
+     The general circuit pays for 166 rotations and $10218$ fixed $T$ gates; the headline for 10 and 196. The headline is exact to $1.35\times10^{-13}$ on 
+## compress-other.tex J=0.57 | + ['13', '41', '42'] | - []
+     Over 13 rounds (42 candidates, 41 valid) the CX count fell from $1718$ (general) and $1596$ (after clean-up) to $200$ in round 1 and to $83$ in round 
+## compress-other.tex J=0.50 | + ['114.4', '124'] | - ['126']
+     The $T$-first pick is \texttt{r13-F3-013} (89 CX, 7 rotations, $\Tbar=520.0$, with Clifford offsets): one extra AND pair (6 CX, 8 fixed $T$) removes t
+## compress-other.tex J=0.79 | + ['28.8', '3149.6', '634.4'] | - []
+     *{Composed step.} From the two headline units (\texttt{r10-F1-010} and four copies of \texttt{r02-F2-001}) the inner step has $83+4\times12=131$ CX, $
+## encodings-ks.tex J=0.80 | + ['13', '2.7'] | - []
+     *{Gate counts.} The first-order step uses 294 CX, ten rotations (four electric, six magnetic) and $T_{\rm fixed}=312$ on $12+22=34$ qubits, or 50 with
+## encodings-ks.tex J=0.83 | + ['1.1', '14'] | - []
+     *{Gate counts.} $U_B$ lowers to 54 CX ($14\times3$ from the relative-phase Toffolis plus 12 plain CX), four rotations and $T_{\rm fixed}=56$; the firs
+## encodings-ks.tex J=0.87 | + ['1.6', '14'] | - []
+     *{Gate counts.} $U_B$ lowers to 94 CX, four rotations and $T_{\rm fixed}=88$: the spin-network core contributes 54 CX and 56 T, the transcoder pair $\
+## encodings-other.tex J=0.80 | + [] | - ['20650']
+     The general step $U_BU_E$ has $10102$ CX, 166 rotations and $T_{\rm fixed}=10218$ on 26 qubits (Table in App. lists every layer)
+## encodings-other.tex J=0.71 | + ['1862', '56'] | - []
+     The magnetic layer costs $1718$ CX and $T_{\rm fixed}=7\times246+2\times52=1826$ (246 Toffoli and 52 controlled-Hadamard gates after level-0 lowering)
+## encodings-other.tex J=0.50 | + ['16'] | - ['32']
+     The one-link kinetic circuits and $U_B$ are verified exactly as complete $16\times16$ and $256\times256$ blocks
+## intro-model-methods-part1.tex J=0.91 | + ['1.6'] | - ['2.1']
+     tikzpicture}[scale=1.6,>=stealth, inner/.style={->,very thick,shorten >=3pt,shorten <=3pt}, outer/.style={->,thick,gray!70!black,shorten >=3pt,shorten
+## intro-model-methods-part2.tex J=0.67 | + ['66'] | - ['64']
+     Typically $T_r\approx3\log_2(1/\varepsilon)+\order(\log\log(1/\varepsilon))$; at $\varepsilon=10^{-6}$ the mean of $T_r$ per circuit lies between 62 a
+## results-a.tex J=0.50 | + ['200'] | - ['12']
+     Errors are the operator-norm deviation of Eq. on the physical subspace after removing one global phase; every error below lies under the pass toleranc
+## results-a.tex J=0.75 | + ['40'] | - []
+     table*} In the three KS encodings the electric layer $U_E$ is diagonal and costs no CX. All two-qubit gates sit in the magnetic layer $U_B$: 294, 54 a
+## results-b.tex J=0.90 | + ['12'] | - []
+     rishon, $U_BU_E$ & $10102\to216$ ($-97.9\%$) & $20620.2\to829.8$ ($-96.0\%$) & 12-link electric row: 24 CX, 12 rotations, $T=768$
+## results-b.tex J=0.91 | + ['12'] | - []
+     rishon, $U_BU_DU_E$ & $10134\to248$ ($\times40.9$, $-97.6\%$) & $21121.0\to1330.6$ ($-93.7\%$) & 12-link det row: 96 CX, 24 rotations, $T=1488$
+## results-b.tex J=0.67 | + [] | - ['37', '37', '40']
+     table*} Within block A the search cut the CX count by $62\%$ (twelve), $43\%$ (spin network) and $28\%$ (LSH), to 111, 31 and 68 CX. The cheapest KS c
+## results-b.tex J=0.70 | + ['42', '44', '46', '486.7', '553.1', '609.1'] | - []
+     spin network (23) & 31, 1092.0 & \texttt{r01-F5-001}$^{a}$, 46, 486.7 & 54, 560.6 & (31, 1092.0), (32, 847.4), (34, 665.6), (42, 609.1), (44, 553.1), 
+## results-b.tex J=0.73 | + ['585.1', '641.1', '697.6', '74', '82', '84'] | - []
+     LSH (28) & 68, 1417.4 & \texttt{r00-seed-002}, 84, 585.1 & 94, 592.6 & (68, 1417.4), (70, 1354.3), (71, 1116.0), (72, 879.4), (74, 697.6), (82, 641.1)
+## results-b.tex J=0.67 | + ['17', '433'] | - []
+     In all three cases the slowest-converging of the 433 levels is the upper level of the closed block, with $w_{\rm upper}=0.5467$, $0.6756$ and $0.9160$
+## results-b.tex J=0.60 | + ['64', '67'] | - []
+     Lower bounds stated by proposer sessions are search results, not proofs; the one negative result that an independent verification session confirmed (n
+## results-b.tex J=0.80 | + ['40'] | - []
+     Every unit circuit is exact on all physical states of its model, to errors of at most $5.0\times10^{-13}$ against a tolerance of $10^{-10}$; the compo
