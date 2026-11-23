@@ -1,118 +1,68 @@
 % ---------------------------------------------------------------------------
-% Sec. V (part): compression of the rishon and fuzzy circuits.
-% Writer W3. Body only; included from main.tex after sections/compress-ks.tex.
+% Sec. V.B subsubsections: compression of the rishon and fuzzy circuits.
+% Writer W3; revised by the revision editor (round tables merged into
+% tab:loops-rounds; seeds/prune-cap/replay narrative, headline verification
+% and stop details moved to sections/app-details.tex). Body only.
 % Every number carries a "% src:" comment naming the file it was read from.
 % Entry ids (r06-F3-006 etc.) and family labels (F1-F5) are project labels.
 % ---------------------------------------------------------------------------
 
-\subsection{Rishon}
+\subsubsection{Compression of the rishon circuit}
 \label{sec:compress-rishon}
 
 \paragraph*{Task and validity.}
-The loop of Sec.~\ref{sec:loop} compressed the two-layer unit
-$U_B(\beta)U_E(\alpha)$ of Sec.~\ref{sec:enc-rishon} at the nominal pair
-$(0.37,0.61)$, with the same gate skeleton required at $(0.91,0.23)$ and
-$(1.70,1.00)$. A candidate was valid if, on all 1296 inner codes and at all three
-pairs, the bound of Eq.~\eqref{eq:rishon-inner} was at most $10^{-10}$; if the
-simulator's pruning bound $d$ alone was at most $10^{-11}$ (the prune cap, see
-below); if the Gauss residual of the outputs on the 273 sampled physical states
-was at most $10^{-10}$; if no outer qubit was read or written (the inner codes
-contain every link type, so outer reads cannot help); and if all ancillas
-returned to $\ket{0}$. By Eq.~\eqref{eq:rishon-inner} a valid candidate is exact
-on all $38\,432$ physical states. Costs were scored with the key of
-Sec.~\ref{sec:cost}, qubits counted as the 48-qubit register plus ancillas.
-Angle linearity (the parameter $\rho$ of Eq.~\eqref{eq:robustkey}) was tested
-with three angle variables, $(m_\alpha\alpha+m_\beta\beta+m_\gamma\sqrt2\beta)/d$
-with $d\le64$, because the closed bright pair rotates by a multiple of
-$\sqrt2\beta$. The det layer was not part of the search (see below).
-% src: docs/report-6-rishon-compression.md §2 (validity rule, cost key, headline rule); docs/METHODS-rishon.md R10, R12
-
-\paragraph*{Seeds, the prune cap and the replay.}
-Round 0 held five seeds: the general circuit of Table~\ref{tab:rishon-general}
-with Toffoli ladders ($10\,102$ CX), the same after the evaluator's exact clean-up
-passes (unchanged), the same circuit with relative-phase Toffoli
-ladders~\cite{arx1508.03273} ($6\,874$ CX) or with multi-controlled-X ladders
-($7\,360$ CX), and a windowed Qiskit level-3 transpile ($9\,688$ CX). All are exact
-(block errors $\le3.7\times10^{-13}$). Under the original prune cap of $1\%$ of
-the tolerance, $10^{-12}$, the three cheaper seeds were nevertheless rejected,
-because the simulator's certified rounding bound grows with the number of
-branching gates (about $5\times10^{-16}$--$1.1\times10^{-15}$ per gate) and
-reached $2.7$--$3.8\times10^{-12}$. After rounds 0--4 we raised the rishon cap to
-$10\%$ of the tolerance, $10^{-11}$, and added the det term to the model. The cap
-enters the evaluator's hash, so the archive was \emph{replayed}: the same 19
-programs of rounds 0--4 were re-evaluated under the new rule. All 16 previously
-valid entries kept identical keys and none was lost; the relative-phase and
-multi-controlled ladder seeds became valid, and the best entry was unchanged.
-The Qiskit seed exceeded the loop's wall-time limits at an alternate pair (an
-execution verdict); run without a time limit it is exact at all three pairs
-(error $\le4.2\times10^{-12}$). Rounds 5 and 6 ran under the frozen new hash.
-The cap decided none of the proposer programs: their largest pruning bound was
-$1.96\times10^{-13}$, and that of the final headline $1.21\times10^{-13}$, below
-both caps.
-% src: docs/report-6-rishon-compression.md §2, §3.1, §3.3, §3.9; docs/METHODS-rishon.md R11 (correction), R15
-% src: results/compress/rishon/replay-204.json (16 of 16 keys identical; newly valid r00-seed-001, r00-seed-002)
-
-\paragraph*{Search.}
-One ideation session proposed five families (labels of the project and of the
-proposers): F1, a link-flag frame with a single rotation on one ``flip'' qubit;
-F2, an explicit direction qubit with controlled lowering; F3, a controlled
-partner involution; F4, a spectral interpolation or block encoding of the
-plaquette operator; F5, sector-batched Givens rotations. Rounds 1--6 then ran one
-proposer per active family: 19 programs in total, 24 candidates with the seeds,
-23 valid (the invalid one is the Qiskit seed). Table~\ref{tab:rishon-rounds}
-gives the best key of each round; every round from 1 to 6 improved it.
-% src: docs/report-6-rishon-compression.md §2 (Ideation, Rounds 1-6), §3.5; results/compress/rishon/summary.json (n_candidates 24, n_valid 23)
-
-\begin{table}
-\caption{\label{tab:rishon-rounds}Rishon loop, unit $U_BU_E$: best archive key
-$(\mathrm{CX},T(10^{-6}),\mathrm{depth_{CT}},\text{qubits})$ after each round, at
-the nominal pair. Qubits include the 32 untouched outer qubits. Entry ids are
-project labels (round, family, program).}
-\begin{ruledtabular}
-\begin{tabular}{llll}
-round & families & best key & entry\\
-\hline
-0 & seeds & $(6874,17694,31954,58)$ & \texttt{r00-seed-001}\\
-1 & F1 F2 F4 F5 & $(256,1020,1714,58)$ & \texttt{r01-F1-001}\\
-2 & F1 F2 F3 F4 & $(252,1120,2023,54)$ & \texttt{r02-F3-001}\\
-3 & F1 F3 F4 & $(232,1090,2037,53)$ & \texttt{r03-F3-002}\\
-4 & F1 F3 F4 & $(228,846,1417,53)$ & \texttt{r04-F1-004}\\
-5 & F1 F3 F4 & $(220,840,1389,53)$ & \texttt{r05-F3-005}\\
-6 & F1 F3 & $(216,832,1350,52)$ & \texttt{r06-F3-006}\\
-\end{tabular}
-\end{ruledtabular}
-% src: docs/report-6-rishon-compression.md §3.5 (round table); results/compress/rishon/round-000.json ... round-006.json
-\end{table}
+The loop compressed the two-layer unit $U_B(\beta)U_E(\alpha)$ of
+Sec.~\ref{sec:enc-rishon}. A candidate was valid if, on all 1296 inner codes
+and at all three angle pairs, the bound of Eq.~\eqref{eq:rishon-inner} was at
+most $10^{-10}$; if the simulator's pruning bound $d$ alone was at most
+$10^{-11}$ (the prune cap); if the Gauss residual of the outputs on the 273
+sampled physical states was at most $10^{-10}$; if no outer qubit was read or
+written (the inner codes contain every link type, so outer reads cannot help);
+and if all ancillas returned to $\ket{0}$. By Eq.~\eqref{eq:rishon-inner} a
+valid candidate is exact on all $38\,432$ physical states. Qubits were counted
+as the 48-qubit register plus ancillas. Angle linearity (the parameter $\rho$ of
+Eq.~\eqref{eq:robustkey}) was tested with three angle variables,
+$(m_\alpha\alpha+m_\beta\beta+m_\gamma\sqrt2\beta)/d$ with $d\le64$, because the
+closed bright pair rotates by a multiple of $\sqrt2\beta$. The prune cap was
+raised from $10^{-12}$ to $10^{-11}$ after round~4, when exact seeds had been
+rejected by it, and the archive was replayed under the new rule with all keys
+unchanged; the cap decided none of the proposer programs
+(App.~\ref{app:details-search}).
+% src: docs/report-6-rishon-compression.md §2 (validity rule, cost key, headline rule), §3.9; docs/METHODS-rishon.md R10, R11 (correction), R12, R15; results/compress/rishon/replay-204.json
 
 \paragraph*{What the search found.}
+Every round from 1 to 6 improved the best key (Table~\ref{tab:loops-rounds}).
 The decisive step came in round 1. The general circuit performs one
 multi-controlled rotation per bright pair, 81 in all. The F1 proposer found a
-fixed reversible frame of CX and Toffoli gates that maps \emph{every} bright pair
-of Eq.~\eqref{eq:rishon-pairs} to two codes that differ on the same qubit $F$
-(the quartet flag of the bottom link). In that frame the 81 commuting two-level
-rotations become a single rotation on $F$ whose angle is selected by a few flag
-qubits, a uniformly controlled rotation with 8 terms and 8 CX, and the frame is
-undone afterwards. This alone brought the unit from $6\,874$ to $256$ CX.
-% src: docs/report-6-rishon-compression.md §3.5 item 1, §4 (first DISCOVERY); docs/report-12-final-project-report.md §3.1 ("81 pairs reduced to one rotation on one qubit")
+fixed reversible frame of CX and Toffoli gates that maps the bright pairs of
+Eq.~\eqref{eq:rishon-pairs} to two codes that differ on the same pivot qubit
+$q_\star$ (the quartet flag of the bottom link); the closed pair, whose members
+are superpositions of codes, is handled by a separate 16-CX gadget. In that
+frame the 81 commuting two-level rotations become a single rotation on
+$q_\star$ whose angle is selected by a few flag qubits, a uniformly controlled
+rotation with 8 terms and 8 CX, and the frame is undone afterwards. This alone
+brought the unit from $6\,874$ to $256$ CX.
+% src: docs/report-6-rishon-compression.md §3.5 item 1, §4 (first DISCOVERY; closed pair "needs its own 16-CX gadget", line 217); docs/report-12-final-project-report.md §3.1 ("81 pairs reduced to one rotation on one qubit"); qualifier: reports/audits/310 N11
 Later rounds refined this structure. In round 2 the F3 line replaced the frame by
 an involution $\Pi$ that exchanges the two members of each pair, implementing
 $e^{i\theta\Pi}$ as a controlled $\Pi$, a rotation on a test qubit, and the
 controlled $\Pi$ again (a Hadamard-test identity); in round 3 the controlled $\Pi$
-became $WZ_EW$ with $W$ a product of four controlled Hadamards, which needs no
-gate controlled on the test qubit. In round 4 both F1 and F3 found independently
-that the rotation angle of every bright pair depends only on two flags, so that
-the signed angle takes three values ($-2\beta$, $-\beta$ and $4\sqrt2\beta$) and
-the multiplexed rotation needs 6 Walsh terms instead of 10, implemented as a
-6-CX Gray-code walk. Rounds 5 and 6 removed further CX with local rewrites: the
-exact 6-CX controlled Hadamard that undoes a corner operation on the closed loop
-was replaced by skipping that operation on the closed sector (a 2-CX toggle) and
-restoring the lost phase with $T$ and $T^\dagger$; a controlled-$Z$ gauge was merged into a CX
-($CZ\cdot CX=S\cdot CY$); two relative-phase Toffolis were replaced by one
-relative-phase three-control $X$~\cite{arx1508.03273}; and a mark of the closed
-dark codes was merged into the phase restore. These explanations are the proposers' own; the testers
-confirmed that every circuit is exact and every count correct, not the
-explanations.
-% src: docs/report-6-rishon-compression.md §3.5 items 2-6, §4
+became $\mathcal H Z_E\mathcal H$ with $\mathcal H$ a product of four controlled
+Hadamards, which needs no gate controlled on the test qubit. In round 4 both F1
+and F3 found independently that the rotation angle of every bright pair depends
+only on two flags, so that the signed angle takes three values ($-2\beta$,
+$-\beta$ and $4\sqrt2\beta$) and the multiplexed rotation needs 6 Walsh terms
+instead of 10, implemented as a 6-CX Gray-code walk. Rounds 5 and 6 removed
+further CX with local rewrites: the exact 6-CX controlled Hadamard that undoes a
+corner operation on the closed loop was replaced by skipping that operation on
+the closed sector (a 2-CX toggle) and restoring the lost phase with $T$ and
+$T^\dagger$; a controlled-$Z$ gauge was merged into a CX ($CZ\cdot CX=S\cdot CY$);
+two relative-phase Toffolis were replaced by one relative-phase three-control
+$X$~\cite{arx1508.03273}; and a mark of the closed dark codes was merged into the
+phase restore. These explanations are the proposers' own; independent
+verification sessions confirmed that every circuit is exact and every count
+correct, not the explanations.
+% src: docs/report-6-rishon-compression.md §3.5 items 2-6, §4 (W = prod CH, renamed \mathcal H here)
 
 \paragraph*{Headline circuit.}
 The headline (Sec.~\ref{sec:headline}) is entry \texttt{r06-F3-006}: 216 CX,
@@ -121,7 +71,7 @@ $\Tbar=829.8\pm2.2$, $\mathrm{depth_{CT}}=1350$, and 52 register qubits, of
 which it touches 20 (the 16 inner qubits and 4 ancillas).
 % src: docs/report-6-rishon-compression.md §3.1 (headline row), §3.0; docs/report-11-cross-encoding-comparison.md Table 1b (Tbar s.e. 2.2); results/rishon/m6-compressed.json @ 072cdfe
 Four of the rotations are the electric phases $-\tfrac34\alpha$ on the quartet
-flags; six are the Walsh rotations on $F$, with angles $\pm\tfrac12\beta$,
+flags; six are the Walsh rotations on $q_\star$, with angles $\pm\tfrac12\beta$,
 $\pm(\beta-2\sqrt2\beta)$ and $\pm\tfrac12(\beta+4\sqrt2\beta)$. All are
 angle-linear in the three-variable sense ($\rho=0$). The rotation count reached
 the floor of this design (4 electric plus 6 Walsh terms) in round 4; the
@@ -134,41 +84,23 @@ Against the general circuit the CX count falls by a factor $46.8$
 ($20\,620.2\pm58.8\to829.8\pm2.2$); against the cheapest valid seed the CX
 count falls by a factor $31.8$ ($6\,874\to216$).
 % src: docs/report-6-rishon-compression.md §3.0, §3.1 notes; docs/report-11-cross-encoding-comparison.md Table 1a/1b/1c
-Unlike the compressions of the KS encodings
-(Secs.~\ref{sec:compress-twelve}--\ref{sec:compress-lsh}), this is not a trade
+Unlike the compressions of the KS encodings, this is not a trade
 of CX for $T$: among the 23 valid entries the headline has both the smallest CX
 count and the smallest nominal $T$, and the $T$-first pick
 (\texttt{r06-F1-006}, 218 CX, $\Tbar=829.2$) lies $0.6$ below it in $\Tbar$,
 within the standard error (Table~\ref{tab:tradeoff}). The general circuit pays
 for 166 rotations and $10\,218$ fixed $T$ gates; the headline for 10 and 196.
-% src: docs/report-6-rishon-compression.md §3.4; docs/report-11-cross-encoding-comparison.md Table 2
-
-\paragraph*{Verification of the headline.}
-On all 1296 inner codes the headline has error $1.35\times10^{-13}$ at the nominal
-pair and $1.39\times10^{-13}$ and $1.36\times10^{-13}$ at the alternates, zero
-leaked amplitude, Gauss residual $7.4\times10^{-16}$ on the 273 sampled states,
-and global phase $1$. A tester's independent sparse engine gave block errors
-$1.98$--$2.02\times10^{-14}$ at four angle pairs and Qiskit-Aer
-$1.18\times10^{-14}$; all 578 single-gate mutants (deleted gates, $T\leftrightarrow T^\dagger$,
-angle shifts of $10^{-6}$, swapped CX) were detected, an angle shift of
-$10^{-6}$ producing an error of $5.0\times10^{-7}$. After Clifford+T synthesis at $\varepsilon=10^{-6}$ the error
-is $3.03\times10^{-6}$ against the budget $N_{\rm rot}\varepsilon+10^{-9}=1.0001\times10^{-5}$.
-% src: docs/report-6-rishon-compression.md §3.1 (verdicts), §3.7
-The headline is native-certified by the three-angle Lean checker of
-Sec.~\ref{sec:enc-rishon}: the gate list maps each inner code exactly to the
-target column as an identity of Laurent polynomials, hence for all real
-$(\alpha,\beta)$ of its angle-linear gate family. That the program emits this
-family at every angle pair is confirmed numerically at 25 pairs, not proved, and
-the pinned targets are tied to the Hamiltonian numerically, not by a Lean
-theorem. Run on 1994 mutated certificates, the compiled checker accepted no wrong one.
-% src: docs/report-6-rishon-compression.md §3.0, §3.8
+The headline is exact to $1.35\times10^{-13}$ on all 1296 inner codes and
+native-certified by the three-variable Lean checker
+(App.~\ref{app:details-headline}).
+% src: docs/report-6-rishon-compression.md §3.4, §3.1 (1.35e-13), §3.8; docs/report-11-cross-encoding-comparison.md Table 2
 
 \paragraph*{Unit and three-layer step.}
 Because $[U_D,U_E]=0$, the first-order step of Eq.~\eqref{eq:rishon-step} equals
 $[U_BU_E]\,U_D$, so the det layer of Sec.~\ref{sec:enc-rishon} is placed in
 front of the compressed unit. It was not sent through the loop: it consists of
-four copies of a four-qubit gadget already at the per-link rotation minimum, and
-merging it with $U_E$ could save at most 8 CX. The three-layer step then costs
+four copies of a four-qubit gadget already at the per-link rotation minimum,
+and merging it with $U_E$ was not tried. The three-layer step then costs
 $216+32=248$ CX, 18 rotations, $T(10^{-6})=832+496=1328$ and
 $\Tbar=829.8+500.8=1330.6$ (the det-layer mean taken over 20 values of
 $\eta\in[0.05,1.2)$, seed $20261110$), with $\mathrm{depth_{CT}}=1676$ and 52
@@ -181,43 +113,33 @@ is $13\%$ of the CX and $37\%$ of the $T$ count of the three-layer step; it was
 not optimised by hand. Its Lean status is ``certified by composition'': the unit
 and the det layer each carry a certificate, and the composite follows by
 linearity (both circuits map the inner codes into their span with clean
-ancillas), a written argument rather than a single Lean theorem.
-% src: docs/report-6-rishon-compression.md §3.2, §3.8; results/compress/rishon/three-layer.json @ 086c0fd; docs/METHODS-rishon.md R16
-
-\paragraph*{Stop.}
-The loop stopped after round 6 at the limit of 20 proposer sessions
-(1 ideation and 19 program sessions); the other stop rules of
-Sec.~\ref{sec:loop} did not fire, and round 6 still lowered the key
-($220\to216$ CX). The stop is therefore a budget stop, not evidence of
-saturation. Families F2 and F5 rested early (best 252 and 492 CX), and F4
-ended at 274 CX; the F4 proposer's own floor estimate for its design,
-$\ge244$ CX, and the observation that no single symmetric gate deletion of the
-216-CX circuit stays exact, are search results, not lower bounds.
-% src: docs/report-6-rishon-compression.md §2 (Stop), §3.1 (family rows), §4 (floors), §5
+ancillas) and by $[H_D,H_E]=0$, both written arguments rather than a single
+Lean theorem.
+% src: docs/report-6-rishon-compression.md §3.2, §3.8; results/compress/rishon/three-layer.json @ 086c0fd; docs/METHODS-rishon.md R16; audit 310 N7 (commutation in the composition argument), N12 (merge not tried)
 
 % ---------------------------------------------------------------------------
-\subsection{Fuzzy}
+\subsubsection{Compression of the fuzzy circuits}
 \label{sec:compress-fuzzy}
 
 \paragraph*{Two units.}
 The evaluator cannot score a whole fuzzy step, whose physical set has about
 $10^8$ states, but the step factorises exactly:
 $U=\big[\bigotimes_{\rm outer}U_{EK}\big]\,U_B\,\big[\bigotimes_{\rm inner}U_{EK}\big]$ with
-$U_{EK}=U_KU_E=e^{-i(\frac\alpha2\mathcal K_1+\kappa_2\mathcal K_2)}$. The loop
+$U_{EK}=U_KU_E=e^{-i(\frac\alpha2\mathcal K_1+\alpha_2\mathcal K_2)}$. The loop
 therefore ran on two units separately. The \emph{magnetic unit} is $U_B$ on the 8
 row qubits of the inner links, judged as the full $256\times256$ block with up to
 32 work qubits. The \emph{link unit} is the merged one-link kinetic block
 $U_{EK}$ on 4 qubits without ancillas, judged as the full $16\times16$ block; its
-second angle slot carries $\kappa_2$ instead of $\beta$, so its three angle pairs
-are independent points $(\alpha,\kappa_2)$ and a valid program is valid for every
-ratio $r$. Validity follows Sec.~\ref{sec:loop}: exactness to $10^{-10}$ after one
+second angle slot carries $\alpha_2$ instead of $\beta$, so its three angle pairs
+are independent points $(\alpha,\alpha_2)$ and a valid program is valid for every
+ratio $r$. Validity requires exactness to $10^{-10}$ after one
 global phase at the nominal and two alternate pairs with an identical skeleton,
 and clean work qubits. The Gauss law is not re-checked per unit, because every
-unit code is physical and both targets commute with all $\mathcal T^A$, so full
+unit code is physical and both targets commute with all $\mathcal J^A$, so full
 block exactness implies Gauss-law preservation. The step is then composed from
 one magnetic unit and 12 link units (4 inner, 8 outer), order 1, $r=1$, and
 re-verified with the step checker of Sec.~\ref{sec:enc-fuzzy}: every layer block
-certified, the composition sampled on the same 40 seeded inputs.
+verified exactly, the composition sampled on the same 40 seeded inputs.
 % src: docs/report-10-fuzzy-compression.md §1; docs/METHODS-fuzzy.md F9
 
 \paragraph*{Link unit.}
@@ -226,53 +148,26 @@ both kinetic terms of Eq.~\eqref{eq:fuzzy-K} become diagonal, a sum of 10
 commuting $Z$-strings, so $U_{EK}$ is one Clifford frame plus a phase polynomial;
 the ancilla-free construction for diagonal unitaries of Ref.~\cite{arx1306.3991} bounds its CX count by
 $2^4-2=14$. The general seed has 36 CX (30 after the clean-up passes); the loop
-found 13 CX in round 1 and 12 CX in round 2 (\texttt{r02-F2-001}). The rotation
-count, 10, is fixed by the Hamiltonian (one rotation per $Z$-string, with angles
-$\pm\alpha/4$ and $\pm2\kappa_2$), so $T(10^{-6})=644$ and $\Tbar=628.8\pm3.8$ are
+found 13 CX in round 1 and 12 CX in round 2 (\texttt{r02-F2-001}). In a
+CX$+R_z$ phase-polynomial circuit the rotation count, 10, is fixed by the
+Hamiltonian (one rotation per $Z$-string, with angles $\pm\alpha/4$ and
+$\pm2\alpha_2$), so $T(10^{-6})=644$ and $\Tbar=628.8\pm3.8$ are
 unchanged. The proposer's exhaustive search within its model of Clifford cosets
 found no circuit with 10 or 11 CX, which is evidence, not a proof, that 12 is
 optimal; the unit's search stopped there, after two rounds with one proposer
 each (5 candidates, 4 valid). The error of the headline is
 $5.5\times10^{-15}$.
-% src: docs/METHODS-fuzzy.md F9 (Clifford frame, 14-CX bound); docs/report-10-fuzzy-compression.md §3.2;
-%      docs/report-11-cross-encoding-comparison.md Table 1b (628.8 +- 3.8); results/compress/fuzzy_link/summary.json
+% src: docs/METHODS-fuzzy.md F9 (Clifford frame, 14-CX bound; F9 attributes the bound to Amy-Maslov-Mosca parity-network synthesis, arXiv:1303.2042; the paper cites the ancilla-free diagonal-unitary construction of Welch et al., arXiv:1306.3991, for 2^n - 2 CX); docs/report-10-fuzzy-compression.md §3.2;
+%      docs/report-11-cross-encoding-comparison.md Table 1b (628.8 +- 3.8); results/compress/fuzzy_link/summary.json; phase-polynomial qualifier: audit 310 N13
 % src (error): docs/report-12-final-project-report.md §3.1; results/summary/encodings-gate-counts.md; archive entry
 %      compress/archive/fuzzy_link/entries/r02-F2-001.json verdict_nominal.op_norm_error = 5.502e-15 (Report 10 §3.2 prints 5.6e-15)
 
-\paragraph*{Magnetic unit: search.}
-One ideation session proposed three families for the magnetic unit. The loop
-then ran 13 rounds with three proposer programs each, 42 candidates in total
-with the three seeds, of which 41 are valid (the windowed Qiskit seed was
-rejected by the prune cap). Table~\ref{tab:fuzzy-rounds} lists the best key per
-round. The CX count fell from $1718$ (general) and $1596$ (after clean-up) to
-$200$ in round 1 and to $83$ in round 8; from round 9 on neither the CX count nor
-the nominal $T$ count changed.
-% src: docs/report-10-fuzzy-compression.md §2, §3.1; results/compress/fuzzy_ub/summary.json (n_rounds 14 incl. round 0, n_candidates 42, n_valid 41);
-%      results/compress/fuzzy_ub/round-000.json ... round-013.json (best_key per round)
-
-\begin{table}
-\caption{\label{tab:fuzzy-rounds}Fuzzy magnetic unit $U_B$: best archive key
-$(\mathrm{CX},T(10^{-6}),\mathrm{depth_{CT}},\text{qubits})$ after each round at
-$\beta=0.61$. Qubits: 8 row qubits plus work qubits. Round 0 is the general
-circuit after clean-up; the general circuit itself is $(1718,2822,4916,15)$.}
-\begin{ruledtabular}
-\begin{tabular}{rl@{\hspace{2em}}rl}
-round & best key & round & best key\\
-\hline
-0 & $(1596,2682,4912,15)$ & 7 & $(84,646,1562,11)$\\
-1 & $(200,3804,9501,16)$ & 8 & $(83,646,1560,11)$\\
-2 & $(172,2904,7206,14)$ & 9 & $(83,638,1522,11)$\\
-3 & $(151,1902,4682,13)$ & 10 & $(83,638,1521,10)$\\
-4 & $(116,1774,4394,12)$ & 11 & $(83,638,1521,10)$\\
-5 & $(94,658,1530,12)$ & 12 & $(83,638,1517,10)$\\
-6 & $(87,650,1571,11)$ & 13 & $(83,638,1517,10)$\\
-\end{tabular}
-\end{ruledtabular}
-% src: results/compress/fuzzy_ub/round-000.json ... round-013.json, field best_key (read 2026-11-23 at HEAD 1086649);
-%      docs/report-10-fuzzy-compression.md §3.1 (general row, rounds 1-3)
-\end{table}
-
 \paragraph*{Magnetic unit: what the search found.}
+One ideation session proposed three families. Over 13 rounds (42 candidates,
+41 valid) the CX count fell from $1718$ (general) and $1596$ (after clean-up)
+to $200$ in round 1 and to $83$ in round 8; from round 9 on neither the CX count
+nor the nominal $T$ count changed (Table~\ref{tab:loops-rounds}).
+% src: docs/report-10-fuzzy-compression.md §2, §3.1; results/compress/fuzzy_ub/summary.json (n_rounds 14 incl. round 0, n_candidates 42, n_valid 41); results/compress/fuzzy_ub/round-000.json ... round-013.json (best_key per round)
 All three families arrived at the same core facts. After the three-CX parity
 frame of Eq.~\eqref{eq:fuzzy-sectors}, each of the 8 parity sectors becomes
 $\sigma_pX_f$ times projectors onto Bell pairs, under an $f$-controlled permutation
@@ -289,24 +184,17 @@ routing of at most four controlled swaps of the $q_2$ wires brings all 8 sectors
 into normal form at once (12.7 million routings), and relative-phase Toffolis
 inside the controlled swaps never pay, because the leftover phase does not
 commute with the rotations. In rounds 11--13 they argued that $83$ CX and
-$T_{\rm fixed}=72$ are the floor of the data path they used. As for the rishon
-loop, these are search results within a design, not lower bounds.
+$T_{\rm fixed}=72$ are the floor of the data path they used. These are search
+results within a design, not lower bounds.
 % src: docs/report-10-fuzzy-compression.md §4 (negative results); compress/discoveries/fuzzy_ub.md (r11-F1-011, r11-F3-011, r12-F3-012); notes/STATUS.md 2026-11-13 20:50
 
-\paragraph*{Magnetic unit: headline rule and Clifford offsets.}
+\paragraph*{Magnetic unit: headline and Clifford offsets.}
 The archive best at the nominal angles, \texttt{r12-F1-012} with key
 $(83,638,1517,10)$, is not the headline. In 11 of the 41 valid entries, including
-this one, some rotation angles carry a constant offset that is a multiple of
-$\pi/2$; we call such a constant a Clifford offset. For an uncontrolled
-$z$-rotation
-\begin{equation}
-R_z\big(\theta+k\tfrac\pi2\big)=e^{-ik\pi/4}\,R_z(\theta)\,S^k,
-\label{eq:clifford-offset}
-\end{equation}
-so the offset multiplies the rotation by a Clifford gate and a global phase and
-costs no $T$ gate; for controlled rotations only multiples of $\pi$ have this
-property, and every offset found here sits on an uncontrolled $R_z$. The
-synthesised $T$ counts confirm it: at all 20 angle pairs the $T$ counts of
+this one, some rotation angles carry a Clifford offset,
+Eq.~\eqref{eq:clifford-offset}; every offset found here sits on an
+uncontrolled $R_z$. The synthesised $T$ counts confirm that the offsets cost
+no $T$: at all 20 angle pairs the $T$ counts of
 \texttt{r12-F1-012} and of the offset-free entry \texttt{r10-F1-010} coincide,
 $\sum_iT_i=12\,688$ for both (a measurement with the synthesiser used here, not a
 proof for every angle). The offsets were chosen in rounds 9--13 to shorten the
@@ -315,54 +203,39 @@ the 20 pairs, however, the depth of \texttt{r12-F1-012} is $30\,908$ against
 $30\,902$. The nominal key and the robust key of Eq.~\eqref{eq:robustkey}
 therefore rank 34 pairs of entries in opposite order.
 % src: docs/report-10-fuzzy-compression.md §3.1, Table 3.1b, §3.5; results/compress/fuzzy_ub/robust.json
-We kept the definition of $\rho$ (a constant term gives $\rho=1$), recorded the
-offset class only as information, and quote the robust-key minimum
-\texttt{r10-F1-010}, robust key $(83,12\,688,0,30\,902,10)$. Two other entries share
-both this robust key and its nominal key $(83,638,1546,10)$; the entry id breaks
-the tie. Had the offsets been
-counted as angle-linear, the headline and every quoted number would be the same.
-The headline has 83 CX, $T_{\rm fixed}=72$, 9 rotations, $T(10^{-6})=638$,
-$\Tbar=634.4\pm3.2$, 10 qubits and error $5.4\times10^{-14}$; against the general
-circuit the CX count falls by $95.2\%$ ($1718\to83$) and the nominal $T$ count by
-$77.4\%$ ($2822\to638$). The $T$-first pick is \texttt{r13-F3-013} (89 CX,
-7 rotations, $\Tbar=520.0$, with Clifford offsets): one extra AND pair (6 CX,
-8 fixed $T$) removes two rotations, about $-126$ $T$ gates at the nominal angles
-(Table~\ref{tab:tradeoff}).
+We kept the definition of $\rho$ (a constant term gives $\rho=1$) and quote the
+robust-key minimum \texttt{r10-F1-010}, robust key $(83,12\,688,0,30\,902,10)$. Two
+other entries share both this robust key and its nominal key $(83,638,1546,10)$;
+the entry id breaks the tie. Had the offsets been counted as angle-linear, the
+headline and every quoted number would be the same. The headline has 83 CX,
+$T_{\rm fixed}=72$, 9 rotations, $T(10^{-6})=638$, $\Tbar=634.4\pm3.2$, 10 qubits
+and error $5.4\times10^{-14}$; against the general circuit the CX count falls by
+$95.2\%$ ($1718\to83$) and the nominal $T$ count by $77.4\%$ ($2822\to638$). The
+$T$-first pick is \texttt{r13-F3-013} (89 CX, 7 rotations, $\Tbar=520.0$, with
+Clifford offsets): one extra AND pair (6 CX, 8 fixed $T$) removes two rotations,
+a net $-124$ $T$ gates at the nominal angles ($-114.4$ in $\Tbar$;
+Table~\ref{tab:tradeoff}).
 % src: docs/report-10-fuzzy-compression.md §3.1, Table 3.1b, §3.5; docs/report-11-cross-encoding-comparison.md Table 1b, Table 2;
-%      compress/discoveries/fuzzy_ub.md r11-F2-011 (9 -> 7 rotations, about -126 T)
+%      results/compress/fuzzy_ub/robust.json (laptop_key of r13-F3-013: nominal T 514 vs 638, net -124; Tbar 520.0 vs 634.4, -114.4; reports/tests/452 item 5); compress/discoveries/fuzzy_ub.md r11-F2-011 (9 -> 7 rotations; proposer estimate -126 before the +8 fixed T)
 
 \paragraph*{Composed step.}
 From the two headline units (\texttt{r10-F1-010} and four copies of
 \texttt{r02-F2-001}) the inner step has $83+4\times12=131$ CX, $9+4\times10=49$
-rotations, $T_{\rm fixed}=72$, $T(10^{-6})=638+4\times644=3214$ and 18 qubits. Its
-$\Tbar=634.4+4\times628.8=3149.6\pm16$ is a sum of per-unit means, each over that
-unit's own 20 angle pairs (the link unit over independent $(\alpha,\kappa_2)$,
-the composed step at $\kappa_2=\alpha/2$), not the mean of the composed circuit
-over one common set; the uncertainty assumes independent scatter of the units.
-With the outer links the step has 227 CX, 129 rotations, logical depth 151 and 50
-qubits. On the 40 seeded inputs its error is $1.2\times10^{-14}$ and the Gauss
-residual $5.9\times10^{-15}$; the step is sampled, not certified, exactly as the
-general one. Against the general step the CX count falls from $1862$ to $131$
-($-93.0\%$) on the inner links and from $2150$ to $227$ ($-89.4\%$) with the outer
-links, and $\Tbar$ falls by $41.0\%$ ($5336.2\pm17\to3149.6\pm16$). After
-compression the 12 link blocks carry 144 of the 227 CX, and the rotations, not
-the fixed $T$ gates, dominate the $T$ count. With the $T$-first magnetic unit
-instead, the inner step would have 137 CX and $\Tbar=3035.2$.
-% src: docs/report-10-fuzzy-compression.md §3.3, §4; results/fuzzy/compressed_step_headline.json @ cd468e2 (clean);
-%      docs/report-11-cross-encoding-comparison.md Table 1a/1b/1c, §3.6; T-first step: reports/research/007 §3 prototype (not a committed result file)
-No Lean certificate exists for any compressed fuzzy circuit, for the reason given
-in Sec.~\ref{sec:enc-fuzzy}; both headline units are angle-linear and would be
-certifiable for all angles by a checker of the kind used for the rishon circuits.
-% src: docs/report-10-fuzzy-compression.md §3.4
-
-\paragraph*{Stop.}
-The link unit stopped after two rounds, when no 11-CX circuit was found. The
-magnetic unit was first run for three rounds under a session cap, while it was
-still improving ($172\to151$ CX in round 3), and was later resumed. We closed it
-after round 13 by decision, not by a stop rule, because neither the CX count nor
-the nominal $T$ count had changed since round 9. No fuzzy unit is at a proven
-optimum. Some programs re-synthesised their angle-free segments with Qiskit's
-level-3 transpiler at emission time (fixed seeds); this is allowed by the
-validity rule, but makes the emitted circuits depend on the Qiskit version.
-% src: docs/report-10-fuzzy-compression.md §5; docs/report-12-final-project-report.md §2.3 (fuzzy U_B closed 2026-11-14, CX and T unchanged since round 9);
-%      notes/STATUS.md Decisions 2026-11-14
+rotations, $T_{\rm fixed}=72$, $T(10^{-6})=638+4\times644=3214$, 18 qubits and
+$\Tbar=634.4+4\times628.8=3149.6\pm16$, a sum of per-unit means
+(Sec.~\ref{sec:compare}). With the outer links the step has 227 CX, 129
+rotations, logical depth 151 and 50 qubits. On the 40 seeded inputs its error is
+$1.2\times10^{-14}$ and the Gauss residual $5.9\times10^{-15}$; the step is
+sampled, not verified exactly, as the general one. Against the general step the
+CX count falls from $1862$ to $131$ ($-93.0\%$) on the inner links and from
+$2150$ to $227$ ($-89.4\%$) with the outer links, and $\Tbar$ falls by $41.0\%$
+($5336.2\pm17\to3149.6\pm16$). After compression the 12 link blocks carry 144 of
+the 227 CX, and the rotations, not the fixed $T$ gates, dominate the $T$ count.
+The same sum rule applied to the $T$-first magnetic unit gives an inner step
+with $89+4\times12=137$ CX and $\Tbar=520.0+4\times628.8=3035.2$; this composed
+step was built only as an uncommitted prototype and was not verified as a step.
+Both headline units are angle-linear and would be certifiable for all angles by
+a checker of the kind used for the rishon circuits, but no Lean exporter exists
+for the fuzzy register.
+% src: docs/report-10-fuzzy-compression.md §3.3, §3.4, §4; results/fuzzy/compressed_step_headline.json @ cd468e2 (clean);
+%      docs/report-11-cross-encoding-comparison.md Table 1a/1b/1c, §3.6; T-first step: reports/research/007 §3 prototype (not a committed result file; audit 310 N29(d)); numbers = committed unit values r13-F3-013 (89, 520.0) and r02-F2-001 (12, 628.8) summed

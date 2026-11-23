@@ -1,9 +1,10 @@
 % ======================================================================
-% results-b.tex  (W4): Sec. V.C sec:compare, Sec. V.D sec:tradeoff, Sec. VI sec:relations,
-% Sec. VII sec:discussion, Sec. VIII sec:conclusion.
+% results-b.tex  (W4; revised by the revision editor): Sec. V.C sec:compare, Sec. V.D sec:tradeoff,
+% Sec. VI sec:relations, Sec. VII sec:discussion, Sec. VIII sec:conclusion.
 % Authority: docs/report-11-cross-encoding-comparison.md (FINAL; numbers committed at 328e071),
 % docs/report-12-final-project-report.md; docs/METHODS.md Sec. 13; reports/research/006;
-% reports/tests/421, 422; reports/audits/305, 309.
+% reports/tests/421, 422; reports/audits/305, 309, 310.
+% The fuzzy-gap paragraph and the closed-sector table were moved to sections/app-details.tex.
 % ======================================================================
 
 % ----------------------------------------------------------------------
@@ -13,24 +14,24 @@
 Table~\ref{tab:headline} lists the headline of every archive and Table~\ref{tab:compare} sets it
 against the general circuit of Table~\ref{tab:general}. Every archive entry in
 Table~\ref{tab:headline} is exact on all physical states of its encoding, with errors between
-$5.1\times10^{-15}$ and $1.4\times10^{-13}$. Two composed rows are checked differently. The rishon
-three-layer step is certified by composing two certified parts. The composed fuzzy inner step is
-checked on 40 seeded inputs, where its error is $1.2\times10^{-14}$ and its Gauss-law residual
-$5.9\times10^{-15}$.
+$5.1\times10^{-15}$ and $1.4\times10^{-13}$. Two composed rows are checked differently: the rishon
+three-layer step is certified by composing two certified parts, and the composed fuzzy inner step is
+checked on 40 seeded inputs.
 % src: docs/report-11-cross-encoding-comparison.md Table 1b and the sentence above it; audit 309 Sec. 4.2 / N8
 % src: docs/report-12-final-project-report.md Sec. 3.1 (errors)
 
-\begin{table*}
+\begin{table*}[tb]
 \caption{\label{tab:headline}Compressed headline circuits: the valid archive entry with the smallest
 robust key, Eq.~\eqref{eq:robustkey}, with CX compared first. The unit and columns are as in
 Table~\ref{tab:general}. ``Lin.'': every rotation angle is a linear function of the step angles with
-no constant term (angle-linear, $\rho=0$). The Lean certificates hold for all angles of the
-angle-linear gate family.
+no constant term (angle-linear, $\rho=0$). Lean: N native-certified, C by composition, -- none
+(Table~\ref{tab:lean}); certificates hold for all angles of the angle-linear gate family.
 $^{a}$Ties four other entries on (CX, $\sum_iT_i$, $\rho$). It is chosen by the summed depth, 34\,384
 against 34\,404, and the order is the same when $X$ is counted as one gate (34\,099 against 34\,119).
 $^{b}$Ties \texttt{r04-F3-004} and \texttt{r05-F5-005} on CX, $\sum_iT_i$, $\rho$ and qubits; it is
 chosen by the summed depth.
-$^{c}$Checker run at three angle pairs.
+$^{c}$Certified with the three-variable checker (angles $\alpha$, $\beta$, $\sqrt2\beta$;
+App.~\ref{app:details-lean}).
 $^{d}$The unit headline followed by the det layer, which on its own costs 32 CX and 496 $T$ at the
 nominal angles. $\Tbar=829.8+500.8$. Error at the nominal triple $(\alpha,\beta,\eta)$.
 $^{e}${}$U_B$ unit $+\,4\times$ link unit. $\Tbar$ is a sum of per-unit means; error on 40 seeded inputs.
@@ -38,123 +39,105 @@ $^{f}$Ties \texttt{r10-F3-010} and \texttt{r11-F3-011} on the full robust key an
 key; the entry id breaks the tie.}
 % src: docs/report-11-cross-encoding-comparison.md Table 1b and "Two notes on the block-A headlines"; results/crosscheck/gate-table.json @ 328e071
 % src (errors): results/summary/encodings-gate-counts.md Table 2 @ 941e2f0; rishon 1.35e-13 Report 6 Sec. 3.7; three-layer 1.54e-13 Report 6 Sec. 3.2 (via Report 12 Sec. 3.1)
-% src (twelve depth tie): reports/audits/309 Sec. 4.4, N9; (fuzzy tie) docs/report-10-fuzzy-compression.md Sec. 3.1 Table 3.1b
+% src (twelve depth tie): reports/audits/309 Sec. 4.4, N9; (fuzzy tie) docs/report-10-fuzzy-compression.md Sec. 3.1 Table 3.1b; footnote c: docs/report-6-rishon-compression.md §3.8, METHODS-rishon R12
 \begin{ruledtabular}
-\begin{tabular}{lllrrrrrrccl}
+\footnotesize
+\begin{tabular}{lllrrrrrrccc}
 Encoding & Unit & Entry & Qubits & CX & $N_{\rm rot}$ & $T_{\rm fixed}$ & $T(10^{-6})$ & $\Tbar$ & Error & Lin. & Lean\\
 \hline
 \multicolumn{12}{l}{\emph{Block A: Kogut--Susskind, $\jmax=\tfrac12$}}\\
-twelve & step & \texttt{r05-F2-005}$^{a}$ & 31 (12+16+3) & 111 & 13 & 104 & 912 & $927.4\pm2.7$ & $1.0\times10^{-13}$ & yes & native-certified\\
-spin network & step & \texttt{r02-F1-002} & 17 (8+8+1) & 31 & 17 & 16 & 1086 & $1092.0\pm3.1$ & $5.1\times10^{-15}$ & yes & native-certified\\
-LSH & step & \texttt{r05-F3-005}$^{b}$ & 24 (12+12+0) & 68 & 22 & 24 & 1396 & $1417.4\pm8.0$ & $1.4\times10^{-14}$ & yes & native-certified\\
+twelve & step & \texttt{r05-F2-005}$^{a}$ & 31 (12+16+3) & 111 & 13 & 104 & 912 & $927.4\pm2.7$ & $1.0\times10^{-13}$ & yes & N\\
+spin network & step & \texttt{r02-F1-002} & 17 (8+8+1) & 31 & 17 & 16 & 1086 & $1092.0\pm3.1$ & $5.1\times10^{-15}$ & yes & N\\
+LSH & step & \texttt{r05-F3-005}$^{b}$ & 24 (12+12+0) & 68 & 22 & 24 & 1396 & $1417.4\pm8.0$ & $1.4\times10^{-14}$ & yes & N\\
 \hline
 \multicolumn{12}{l}{\emph{Block B: quantum link model with det term (different model)}}\\
-rishon & $U_BU_E$ & \texttt{r06-F3-006} & 52 (16+32+4) & 216 & 10 & 196 & 832 & $829.8\pm2.2$ & $1.35\times10^{-13}$ & yes & native-certified$^{c}$\\
-rishon & $U_BU_EU_D$ & \texttt{r06-F3-006}$\,+\,U_D$\,$^{d}$ & 52 & 248 & 18 & 196 & 1328 & $1330.6$ & $1.54\times10^{-13}$ & yes & by composition\\
+rishon & $U_BU_E$ & \texttt{r06-F3-006} & 52 (16+32+4) & 216 & 10 & 196 & 832 & $829.8\pm2.2$ & $1.35\times10^{-13}$ & yes & N$^{c}$\\
+rishon & $U_BU_DU_E$ & \texttt{r06-F3-006}$\,+\,U_D$\,$^{d}$ & 52 & 248 & 18 & 196 & 1328 & $1330.6$ & $1.54\times10^{-13}$ & yes & C\\
 \hline
 \multicolumn{12}{l}{\emph{Block C: fuzzy gauge theory, $r=1$ (different model)}}\\
-fuzzy & inner step$^{e}$ & composed & 18 (16+0+2) & 131 & 49 & 72 & 3214 & $3149.6\pm16$ & $1.2\times10^{-14}$ & yes & n/a\\
-fuzzy & $U_B$ unit & \texttt{r10-F1-010}$^{f}$ & 10 & 83 & 9 & 72 & 638 & $634.4\pm3.2$ & $5.4\times10^{-14}$ & yes & n/a\\
-fuzzy & link unit & \texttt{r02-F2-001} & 4 & 12 & 10 & 0 & 644 & $628.8\pm3.8$ & $5.5\times10^{-15}$ & yes & n/a\\
+fuzzy & inner step$^{e}$ & composed & 18 (16+0+2) & 131 & 49 & 72 & 3214 & $3149.6\pm16$ & $1.2\times10^{-14}$ & yes & --\\
+fuzzy & $U_B$ unit & \texttt{r10-F1-010}$^{f}$ & 10 & 83 & 9 & 72 & 638 & $634.4\pm3.2$ & $5.4\times10^{-14}$ & yes & --\\
+fuzzy & link unit & \texttt{r02-F2-001} & 4 & 12 & 10 & 0 & 644 & $628.8\pm3.8$ & $5.5\times10^{-15}$ & yes & --\\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
 
-The fuzzy composition can be checked by addition. The inner step has $83+4\times12=131$ CX,
-$9+4\times10=49$ rotations, 72 fixed $T$, $638+4\times644=3214$ $T$ at the nominal angles, and
-$\Tbar=634.4+4\times628.8=3149.6$.
-% src: docs/report-11-cross-encoding-comparison.md "Check of the fuzzy composition"
-This $\Tbar$ of the composed step is a sum of per-unit means. The link unit is averaged over
-independent pairs $(\alpha,\kappa_2)$ and the $U_B$ unit over $\beta$ alone, whereas the composed step
-uses $\kappa_2=\alpha/2$. The sum is therefore not the mean of the composed circuit over one common
-angle set. Because the $T$ count per rotation varies by only a few units between angle pairs, the
-difference is small. The same rule gives $5336.2$ for the general fuzzy step.
-% src: docs/report-11-cross-encoding-comparison.md Sec. 3.6 (audit 305 N8)
-With the outer links included, the composed fuzzy step has 227 CX, 129 rotations and depth 151 on
-50 qubits. The 8 outer links reuse the compressed link unit.
-% src: docs/report-11-cross-encoding-comparison.md "Check of the fuzzy composition"; Report 10 Sec. 3.3
+The fuzzy $\Tbar$ of a composed step is a sum of per-unit means. The link unit is averaged over
+independent pairs $(\alpha,\alpha_2)$ and the $U_B$ unit over $\beta$ alone, whereas the composed step
+uses $\alpha_2=\alpha/2$. The sum is therefore not the mean of the composed circuit over one common
+angle set, and its error bar assumes independent scatter of the units. Because the $T$ count per
+rotation varies by only a few units between angle pairs, the difference is small. The same rule
+gives $5336.2$ for the general fuzzy step.
+% src: docs/report-11-cross-encoding-comparison.md Sec. 3.6 (audit 305 N8); "Check of the fuzzy composition"
 
-Two of the block-A headlines read outer-link qubits as controls: twelve reads 4 and LSH reads 2. Like
-every circuit in this work, they are exact on the physical (Gauss-law) subspace only. On non-physical
-inputs the LSH headline differs from the exact step by up to 2.0 in operator norm. The headlines are
-therefore valid only on inputs that satisfy the Gauss law, Eq.~\eqref{eq:gauss}.
-% src: docs/report-11-cross-encoding-comparison.md "Two notes on the block-A headlines" (i); audit 308, audit 309 N4
-
-\begin{table*}
+\begin{table*}[tb]
 \caption{\label{tab:compare}General circuit (Table~\ref{tab:general}) against headline
 (Table~\ref{tab:headline}). The factor and the percentage are computed within one row and never
-between blocks. The last column gives the electric rows of the outer links, which are not part of the
-evaluated unit and are identical for every circuit of an encoding.}
-% src: docs/report-11-cross-encoding-comparison.md Table 1c; docs/report-12-final-project-report.md Sec. 3.1
+between blocks. The last column gives the outer-link rows, which are not part of the evaluated unit
+and are identical for every circuit of an encoding: electric rows; for rishon also the det row, for
+fuzzy the kinetic row. Twelve is quoted for the 8 outer links, spin network, LSH and rishon for all
+12 links (outer part in parentheses where recorded).}
+% src: docs/report-11-cross-encoding-comparison.md Table 1c; docs/report-12-final-project-report.md Sec. 3.1; caption per reports/tests/452 item 11 and audit 310 N18; rishon rows: docs/report-6-rishon-compression.md §3.2
 \begin{ruledtabular}
-\begin{tabular}{llll}
+\footnotesize
+\begin{tabular}{lp{3.6cm}p{3.6cm}p{6.2cm}}
 Encoding & CX: general $\to$ headline & $\Tbar$: general $\to$ headline & Outer-link rows (not compressed unless stated)\\
 \hline
 twelve & $294\to111$ ($\times2.65$, $-62.2\%$) & $943.2\to927.4$ ($-1.7\%$) & 8 phase rotations, 0 CX, $T(10^{-6})=512$\\
 spin network & $54\to31$ ($\times1.74$, $-42.6\%$) & $560.6\to1092.0$ ($+94.8\%$) & 12-link electric row: 12 rotations, 0 CX, $T=768$ (outer part 512)\\
 LSH & $94\to68$ ($\times1.38$, $-27.7\%$) & $592.6\to1417.4$ ($+139.2\%$) & 12-link electric row: 20 rotations, 0 CX, $T=1280$\\
-rishon, $U_BU_E$ & $10\,102\to216$ ($-97.9\%$) & $20\,620.2\to829.8$ ($-96.0\%$) & electric: 24 CX, 12 rotations, $T=768$\\
-rishon, $U_BU_EU_D$ & $10\,134\to248$ ($\times40.9$, $-97.6\%$) & $21\,121.0\to1330.6$ ($-93.7\%$) & det: 96 CX, 24 rotations, $T=1488$\\
-fuzzy, inner step & $1862\to131$ ($\times14.2$, $-93.0\%$) & $5336.2\to3149.6$ ($-41.0\%$) & general: 288 CX, 80 rotations, $T=5152$; compressed: $8\times12=96$ CX\\
+rishon, $U_BU_E$ & $10\,102\to216$ ($-97.9\%$) & $20\,620.2\to829.8$ ($-96.0\%$) & 12-link electric row: 24 CX, 12 rotations, $T=768$\\
+rishon, $U_BU_DU_E$ & $10\,134\to248$ ($\times40.9$, $-97.6\%$) & $21\,121.0\to1330.6$ ($-93.7\%$) & 12-link det row: 96 CX, 24 rotations, $T=1488$\\
+fuzzy, inner step & $1862\to131$ ($\times14.2$, $-93.0\%$) & $5336.2\to3149.6$ ($-41.0\%$) & 8-link kinetic row: general 288 CX, 80 rotations, $T=5152$; compressed $8\times12=96$ CX\\
 fuzzy, all links & $2150\to227$ ($-89.4\%$) & -- & --\\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
 
 Within block~A the search cut the CX count by $62\%$ (twelve), $43\%$ (spin network) and $28\%$ (LSH),
-to 111, 31 and 68 CX. The spin network has the cheapest KS circuit in CX. The LSH headline costs 37
-CX more than the spin-network headline because 37 of the 40 CX of the transcoder survive the search.
+to 111, 31 and 68 CX. The cheapest KS circuit we found is in the spin network. The LSH headline
+costs 37 CX more than the spin-network headline because 37 of the 40 CX of the transcoder survive
+the search.
 % src: docs/report-11-cross-encoding-comparison.md "Reading Table 1"; Report 8 Sec. 3.2
 In two of the three KS encodings the lower CX count was bought with $T$ gates. The spin-network and
 LSH searches raised $\Tbar$ by factors 1.95 and 2.39, while twelve kept it roughly constant
 ($-1.7\%$). This follows from the cost order (CX first), not from the physics.
-Section~\ref{sec:tradeoff} quantifies it.
 % src: docs/report-12-final-project-report.md Sec. 3.1 "Reading the table" (factors 1.95, 2.39: trivial arithmetic)
 The rishon and fuzzy circuits shrank most ($-97.9\%$ and $-93.0\%$ in CX), because their general
-circuits had been built block by block. The searches found the structure that this construction
-left unused. In the rishon unit the 81 two-level rotations reduce to one rotation on one qubit, and
-in the fuzzy $U_B$ unit the 8 parity sectors share their frames (Secs.~\ref{sec:compress-rishon}
-and~\ref{sec:compress-fuzzy}).
+circuits had been built pair by pair and sector by sector. The searches found the structure that
+this construction left unused: in the rishon unit the 81 two-level rotations reduce to one rotation
+on one qubit, and in the fuzzy $U_B$ unit the 8 parity sectors share their frames.
 % src: docs/report-12-final-project-report.md Sec. 3.1 (Report 6 Sec. 3.5; Report 10 Sec. 4)
-Gate counts of rishon and fuzzy circuits must not be set against block~A. A rishon step acts on
-38\,432 states and a fuzzy step on 101\,197\,218 states, against 433 for a KS step. The rishon step
-needs 216 to 248 CX where the KS steps need 31 to 111, and the fuzzy step needs 131, but these
-numbers say nothing about which encoding is ``better''.
-% src: docs/report-11-cross-encoding-comparison.md Sec. 3.5 table, row "gate counts of rishon and fuzzy against block A"
 
 % ----------------------------------------------------------------------
 \subsection{CX first against \texorpdfstring{$T$}{T} first}
 \label{sec:tradeoff}
 
-The headline rule ranks CX first, because the two-qubit gate is the costly gate on present hardware.
-On an error-corrected machine the $T$ gate is the costly one. We therefore also report the
-\emph{$T$-first pick}, which exchanges the first two components of the robust key: it is the entry
-with the smallest $\sum_iT_i$, and among those the smallest CX. We also report the CX--$\Tbar$
-\emph{Pareto front}, the set of entries that no other entry beats in both CX and $\Tbar$. When several
-entries share a point, the point is labeled by the tied entry with the smallest robust key.
+The headline rule ranks CX first, the costly gate on present hardware; on an error-corrected machine
+the $T$ gate is the costly one. The \emph{$T$-first pick} and the CX--$\Tbar$ \emph{Pareto front}
+(Sec.~\ref{sec:headline}) show what changes. When several entries share a point, the point is
+labeled by the tied entry with the smallest robust key. Only entries with a robust key are ranked;
+twelve and LSH each have one more valid entry, a Qiskit-transpiled seed with no robust key, so 21 of
+22 and 28 of 29 valid entries are ranked. Table~\ref{tab:tradeoff} and Fig.~\ref{fig:tradeoff} show
+the result.
 % src: docs/report-11-cross-encoding-comparison.md Sec. 3.3 (Pareto label rule per audit 309 Sec. 4.3)
-Only entries with a robust key are ranked. Twelve and LSH each have one more valid entry, a
-Qiskit-transpiled seed with no robust key, so 21 of 22 and 28 of 29 valid entries are ranked.
-Table~\ref{tab:tradeoff} and Fig.~\ref{fig:tradeoff} show the result.
 
-\begin{table*}
+\begin{table*}[tb]
 \caption{\label{tab:tradeoff}CX-first headline against $T$-first pick, with the CX--$\Tbar$ Pareto
 front of each archive (points as (CX, $\Tbar$), labeled by the tied entry with the smallest robust
 key). $\Tbar$ at $\varepsilon=10^{-6}$ over the 20 angle pairs. Round-0 seed programs carry ids
 \texttt{r00-seed-NNN}.
 $^{a}$Not angle-linear ($\rho=1$).
-$^{b}$Not angle-linear because of Clifford offsets (constant multiples of $\pi/2$ added to rotation
-angles, which cost no $T$ gate).}
+$^{b}$Not angle-linear because of Clifford offsets, Eq.~\eqref{eq:clifford-offset}.}
 % src: docs/report-11-cross-encoding-comparison.md Table 2; results/crosscheck/gate-table.json @ 328e071 (rows[*].pareto, fuzzy units_pareto)
 \begin{ruledtabular}
-\begin{tabular}{lllll}
-Archive (ranked entries) & Headline (CX, $\Tbar$) & $T$-first pick: entry, CX, $\Tbar$ & General (CX, $\Tbar$) & Pareto front\\
+\footnotesize
+\begin{tabular}{lllp{1.9cm}p{6.6cm}}
+Archive (ranked) & Headline (CX, $\Tbar$) & $T$-first pick: entry, CX, $\Tbar$ & General (CX, $\Tbar$) & Pareto front\\
 \hline
 twelve (21) & 111, 927.4 & \texttt{r00-seed-001}, 162, 666.6 & 294, 943.2 & (111, 927.4), (121, 745.6), (162, 666.6)\\
-spin network (23) & 31, 1092.0 & \texttt{r01-F5-001}$^{a}$, 46, 486.7 & 54, 560.6 & (31, 1092.0), (32, 847.4), (34, 665.6),\\
- & & & & (42, 609.1), (44, 553.1), (46, 486.7)\\
-LSH (28) & 68, 1417.4 & \texttt{r00-seed-002}, 84, 585.1 & 94, 592.6 & (68, 1417.4), (70, 1354.3), (71, 1116.0), (72, 879.4),\\
- & & & & (74, 697.6), (82, 641.1), (84, 585.1)\\
+spin network (23) & 31, 1092.0 & \texttt{r01-F5-001}$^{a}$, 46, 486.7 & 54, 560.6 & (31, 1092.0), (32, 847.4), (34, 665.6), (42, 609.1), (44, 553.1), (46, 486.7)\\
+LSH (28) & 68, 1417.4 & \texttt{r00-seed-002}, 84, 585.1 & 94, 592.6 & (68, 1417.4), (70, 1354.3), (71, 1116.0), (72, 879.4), (74, 697.6), (82, 641.1), (84, 585.1)\\
 rishon $U_BU_E$ (23) & 216, 829.8 & \texttt{r06-F1-006}, 218, 829.2 & 10\,102, 20\,620.2 & (216, 829.8), (218, 829.2)\\
 fuzzy $U_B$ (41) & 83, 634.4 & \texttt{r13-F3-013}$^{b}$, 89, 520.0 & 1718, 2821.0 & (83, 634.4), (89, 520.0)\\
 fuzzy link (4) & 12, 628.8 & \texttt{r02-F2-001} (same), 12, 628.8 & 36, 628.8 & (12, 628.8)\\
@@ -162,8 +145,8 @@ fuzzy link (4) & 12, 628.8 & \texttt{r02-F2-001} (same), 12, 628.8 & 36, 628.8 &
 \end{ruledtabular}
 \end{table*}
 
-\begin{figure*}
-\includegraphics[width=\textwidth]{figures/tradeoff.pdf}
+\begin{figure*}[tb]
+\includegraphics[width=0.92\textwidth]{figures/tradeoff.pdf}
 \caption{\label{fig:tradeoff}CX count against $\Tbar$ ($\varepsilon=10^{-6}$, mean over 20 angle
 pairs) for all ranked entries of the six archives. Line: CX--$\Tbar$ Pareto front. Star: CX-first
 headline. Diamond: $T$-first pick. The rightmost point of each panel is the general circuit. Panels of
@@ -179,10 +162,11 @@ costs 16 CX more and $832.3$ fewer $T$ on average. In twelve the $T$-first pick 
 which costs 51 more CX and $260.8$ fewer $T$.
 % src: docs/report-11-cross-encoding-comparison.md Table 2 last column
 The rishon archive has practically one point: the two picks differ by 2 CX and by $0.6$ in $\Tbar$,
-which is within the standard error. For fuzzy, the $T$-first $U_B$ unit lowers the composed inner step
-to 137 CX and $\Tbar=3035.2$, against 131 and $3149.6$ for the headline. In the fuzzy link archive
-the two picks coincide.
-% src: docs/report-11-cross-encoding-comparison.md Table 2; reports/research/007 Sec. 3
+which is within the standard error. For fuzzy, the $T$-first $U_B$ unit would lower the composed
+inner step to 137 CX and $\Tbar=3035.2$ by the sum rule, against 131 and $3149.6$ for the headline
+(an unverified prototype composition, Sec.~\ref{sec:compress-fuzzy}). In the fuzzy link archive the
+two picks coincide.
+% src: docs/report-11-cross-encoding-comparison.md Table 2; reports/research/007 Sec. 3 (uncommitted prototype; 137 = 89+4x12, 3035.2 = 520.0+4x628.8 from committed unit values)
 The $T$-first picks are selected from archives that a CX-first search produced. A search that ranks
 $T$ first could find circuits with lower $T$ counts.
 
@@ -196,10 +180,11 @@ KS theory? All numbers in this section come from one regeneration of the cross-c
 clean tree. The couplings are $g^2\in\{0.5,1,2\}$ unless stated otherwise. Levels are eigenvalues of
 the dimensionless lattice Hamiltonian.
 % src: results/crosscheck/spectra.json @ 328e071 (clean); docs/report-11-cross-encoding-comparison.md Sec. 3.4
-Four of the results below are new derivations of this work, verified numerically: the link
-embedding, the rishon limit, and the two statements A and B on the fuzzy model. We found none of them in the
-literature we searched.
-% src: docs/report-11-cross-encoding-comparison.md Sec. 4 "Attribution"; reports/research/006 Sec. 1
+Four of the results below are derivations of this work, verified numerically: the explicit isometric
+embedding of the KS link (with its exact identities and leaks), the rishon limit, and the two
+statements A and B on the fuzzy model. We found none of these derivations in the literature we
+searched; the representation content of the rishon link is given in Ref.~\cite{arxhep-th/9704106}.
+% src: docs/report-11-cross-encoding-comparison.md Sec. 4 "Attribution"; reports/research/006 Sec. 1; narrowed per reports/audits/310 N4
 
 \subsection{Same model: spectra and cross-verdicts in block A}
 \label{sec:rel-same}
@@ -230,28 +215,17 @@ The check is not blind. As a negative control we shifted the foreign target to $
 $\delta=10^{-6}$. All three general circuits are then rejected, with block errors
 $2.0000000012$, $2.0000000018$ and $2.0000000034\times10^{-6}$. The expected value is
 $\|e^{-i(\beta+\delta)H_B}-e^{-i\beta H_B}\|_2=2\sin(\|H_B\|\delta/2)\simeq\|H_B\|\delta=2\times10^{-6}$
-(acceptance window $[1.9,2.1]\times10^{-6}$).
+(pre-registered acceptance window $[1.9,2.1]\times10^{-6}$).
 % src: results/crosscheck/spectra.json ks.cross_verdicts[*].mutant; reports/research/006 Sec. 2 (formula)
 Sign transport is the identity between the spin network and LSH, whose sign vectors coincide. It is
 non-trivial for the pairs involving twelve, where the untransported targets differ by $1.15$.
 The triangle inequality gives
 $\|A-e^{i\varphi}T_{s\to d}\|\le\|A-e^{i\varphi}V_d\|+\|V_d-T_{s\to d}\|$, so a cross-verdict follows
 from the circuit's own verdict together with the agreement of the transported targets. It is a
-consistency check of the delivered circuits rather than independent evidence.
-% src: reports/audits/309 N5; docs/report-11-cross-encoding-comparison.md Sec. 3.4 3a "What it means"
-
-A passing verdict also fixes the spectrum of the circuit. Let $A$ be the physical block of the
-circuit unitary and $e^{i\varphi}V$ the target with the global phase chosen by the evaluator. The
-target is normal, so by the Bauer--Fike theorem~\cite{Bauer1960} every eigenvalue $\mu$ of $A$
-satisfies
-\begin{equation}
-\min_{\lambda\in\mathrm{spec}(e^{i\varphi}V)}|\mu-\lambda|\le\|A-e^{i\varphi}V\|_2\le\epsilon_{\rm tot},
-\label{eq:rel-bauerfike}
-\end{equation}
-with $\epsilon_{\rm tot}$ the error of Eq.~\eqref{eq:error}. The eigenphases of every verified step
-circuit therefore agree with those of $e^{-i\beta H_B}e^{-i\alpha H_E}$ to within the quoted error,
-up to the one common global phase. We do not extract eigenvalues from the circuits separately.
-% src: docs/METHODS.md Sec. 13.1; docs/report-11-cross-encoding-comparison.md Sec. 3.4 3a (audit 305 N9 "up to the common global phase")
+consistency check of the delivered circuits rather than independent evidence. By
+Eq.~\eqref{eq:bauerfike}, every eigenvalue of each verified step circuit lies within its quoted error
+of an eigenvalue of $e^{-i\beta H_B}e^{-i\alpha H_E}$, up to the one common global phase.
+% src: reports/audits/309 N5; docs/report-11-cross-encoding-comparison.md Sec. 3.4 3a "What it means" (audit 305 N9 "up to the common global phase"); one-sided per audit 310 N1
 
 \subsection{The KS link as an exact compression of the rishon and fuzzy links}
 \label{sec:rel-embed}
@@ -260,46 +234,54 @@ Let $U^{\KS}_{ab}$, $L^{\KS}_a$ and $R^{\KS}_a$ be the $5\times5$ link operators
 $\jmax=\tfrac12$. Let $U_{ab}$, $L_a$, $R_a$ and $H_E^{\rm link}$ be the $16\times16$ operators of the
 rishon or fuzzy link. For the rishon link $H_E^{\rm link}=\tfrac12(L^2+R^2)$ and for the fuzzy link
 $H_E^{\rm link}=\tfrac12\mathcal K_1$. Choose a normalized gauge-invariant link state $s$ and a unit
-phase $c$, and define the $16\times5$ matrix $V$ by
-$V\ket{0}=s$ and $V\sqrt2\,U^{\KS}_{ab}\ket{0}=\sqrt2\,U_{ab}s/c$. Then
+phase $c$, and define the $16\times5$ isometry $\iota$ by
+$\iota\ket{0}=s$ and $\iota\sqrt2\,U^{\KS}_{ab}\ket{0}=\sqrt2\,U_{ab}s/c$. Then
 \begin{gather}
-V^\dagger V=\mathbb 1,\quad V^\dagger U_{ab}V=c\,U^{\KS}_{ab},\quad V^\dagger L_aV=L^{\KS}_a,\quad
-V^\dagger R_aV=R^{\KS}_a,\nonumber\\
-V^\dagger H_E^{\rm link}V=j(j+1),\qquad [VV^\dagger,L_a]=[VV^\dagger,R_a]=0 .
+\iota^\dagger\iota=\mathbb 1,\quad \iota^\dagger U_{ab}\iota=c\,U^{\KS}_{ab},\quad
+\iota^\dagger L_a\iota=L^{\KS}_a,\nonumber\\
+\iota^\dagger R_a\iota=R^{\KS}_a,\qquad \iota^\dagger H_E^{\rm link}\iota=j(j+1),\nonumber\\
+[\iota\iota^\dagger,L_a]=[\iota\iota^\dagger,R_a]=0 .
 \label{eq:rel-embed}
 \end{gather}
 Each link carries exactly one factor of the plaquette operator
 $W=\mathrm{Tr}(U_bU_rU_t^\dagger U_l^\dagger)$, and the phases $c\,c\,\bar c\,\bar c$ cancel, so
-$(V^{\otimes4})^\dagger W V^{\otimes4}=W^{\KS}$. Restricted to the 433 embedded states, both models
-therefore have exactly the KS $H_E$ and $H_B$.
-% src: docs/METHODS.md Sec. 13.2; docs/report-11-cross-encoding-comparison.md Sec. 3.4 3b
-The models differ from KS through the \emph{leak} $(\mathbb 1-VV^\dagger)XV$, the part of $XV$
-that leaves the embedded space. Table~\ref{tab:rel-embed} lists six embeddings, two for the rishon
-link and four for the fuzzy link. In all six the identities~\eqref{eq:rel-embed} and the plaquette
-identity hold to $\le4.7\times10^{-16}$ (tolerance $10^{-12}$), and the leaks are of order one. An
-independent check rebuilt each $V$ along a different route. It solved the intertwiner equations
-$L_aW=WL_a^{\KS}$ and $R_aW=WR_a^{\KS}$ as a null-space problem, and it reproduced the module's $V$ to
-$\le1.9\times10^{-14}$ and the exact leaks to $\le2.7\times10^{-14}$.
+$(\iota^{\otimes4})^\dagger W \iota^{\otimes4}=W^{\KS}$. Restricted to the 433 embedded states, the
+operators $H_E^{\rm link}$ and $H_B$ of both models therefore equal the KS $H_E$ and $H_B$. The full
+model Hamiltonians do not reduce to KS: the rishon det term adds $2\lambda_D$ per singlet link, and the
+fuzzy $\mathcal K_2$ term adds $8j(j+1)-4$ on the $\tfrac12\mathbb 1$ copy and $4-8j(j+1)$ on the
+$\tfrac12\Gamma_5$ copy (Sec.~\ref{sec:rel-fuzzy}).
+% src: docs/METHODS.md Sec. 13.2; docs/report-11-cross-encoding-comparison.md Sec. 3.4 3b; replacement text: reports/audits/310 B3
+The models differ from KS also through the \emph{leak} $(\mathbb 1-\iota\iota^\dagger)O\iota$, the part
+of $O\iota$ that leaves the embedded space for an operator $O$. Table~\ref{tab:rel-embed} lists six
+embeddings, two for the rishon link and four for the fuzzy link. In all six the
+identities~\eqref{eq:rel-embed} and the plaquette identity hold to $\le4.7\times10^{-16}$ (tolerance
+$10^{-12}$), and the leaks are of order one. An independent check rebuilt each $\iota$ along a
+different route, solving the intertwiner equations $L_a\iota=\iota L_a^{\KS}$ and
+$R_a\iota=\iota R_a^{\KS}$ as a null-space problem; it reproduced $\iota$ to $\le1.9\times10^{-14}$ and
+the exact leaks to $\le2.7\times10^{-14}$.
 % src: reports/tests/421 Sec. 11.3 (independent route; max |V_mine - V_module| 1.9e-14; largest leak deviation 2.7e-14)
 On the 38\,432 rishon states the projected $H_E$ and $H_B$ equal the KS operators to
 $1.4\times10^{-13}$ and $1.8\times10^{-15}$, and the two-sided leak is
-$\|(\mathbb 1-P)H_BP\|_2=\sqrt{28}\simeq5.29$. At the nominal angles the rishon one-step unitary lies
-at operator-norm distance $1.990$ from the KS step. The rishon and KS theories thus share the link
-algebra after compression but have different dynamics.
-% src: results/rishon/ks_projection.json via docs/report-11-cross-encoding-comparison.md Sec. 3.4 3b; spectra.json not_comparable
+$\|(\mathbb 1-P)H_BP\|_2=\sqrt{28}\simeq5.29$, $P=(\iota\iota^\dagger)^{\otimes12}$ restricted to the
+physical states. At the nominal angles the $433\times433$ block of the rishon one-step unitary on the
+embedded KS states differs from the KS step, in the same sign convention, by $1.990$ in operator
+norm. The rishon and KS theories thus share the link algebra after compression but have different
+dynamics.
+% src: results/rishon/ks_projection.json (variants.plus.check3_step.circuit_rishon.vs_KS_exact_nominal.op_norm_after_gauge = 1.9904; W = 433x433 compressed block of the rishon step circuit, scripts/m5_ks_projection.py L460-481) via docs/report-11-cross-encoding-comparison.md Sec. 3.4 3b; spectra.json not_comparable
 
-\begin{table}
+\begin{table}[tb]
 \caption{\label{tab:rel-embed}Embeddings of the KS link into the 16-dimensional model links. $s$:
 image of the KS vacuum. $A$ and $B$ are the two rishon singlets, and $\Gamma_5$ is the fuzzy
 chirality matrix. The residual is the largest deviation from the identities~\eqref{eq:rel-embed} and
 the plaquette identity. The last two columns give the squared leaks
-$\max_{ab}\|(\mathbb 1-VV^\dagger)U_{ab}V\|_2^2$ and
-$\|(\mathbb 1-P^{\otimes4})WV^{\otimes4}\|_2^2$, $P=VV^\dagger$, whose exact values are checked to
-$10^{-6}$.}
+$\max_{ab}\|(\mathbb 1-\iota\iota^\dagger)U_{ab}\iota\|_2^2$ and
+$\|(\mathbb 1-P^{\otimes4})W\iota^{\otimes4}\|_2^2$, $P=\iota\iota^\dagger$, whose exact values are
+checked to $10^{-6}$.}
 % src: results/crosscheck/spectra.json embedding @ 328e071; docs/METHODS.md Sec. 13.2 table; Report 11 Sec. 3.4 3b table
 \begin{ruledtabular}
+\footnotesize
 \begin{tabular}{lcccc}
-Embedding, $s$ & $c$ & Residual & Link leak & Plaquette leak\\
+Embedding, $s$ & $c$ & Residual & Link leak & Plaq.\ leak\\
 \hline
 rishon, $(A\pm B)/\sqrt2$ & $1$, $i$ & $4.7\times10^{-16}$ & $\tfrac12$ & 15\\
 fuzzy, $\tfrac12\mathbb 1$ or $\tfrac12\Gamma_5$ & 1 & $3.1\times10^{-16}$ & $\tfrac12$ & $\tfrac{33}{8}$\\
@@ -330,8 +312,7 @@ The second-order Schrieffer--Wolff term~\cite{arx1105.0675},
 $-g^{-4}\,PH_BQ(H_0-E)^{-1}QH_BP$, is of order $1/L$. The 433 lowest levels of $H+24L$ therefore tend to
 the 433 KS levels with an error proportional to $1/L$. In the closed sector (no flux on the outer
 links) the explicit form of the correction follows from the couplings of the loop state. The KS
-closed block, in the basis (vacuum, loop), is
-$\left[\begin{smallmatrix}0&-2/g^2\\-2/g^2&3g^2/2\end{smallmatrix}\right]$. The rishon loop state
+closed block is Eq.~\eqref{eq:Hclosed} in the basis (vacuum, loop). The rishon loop state
 couples with amplitude $2c_B$ to six vacuum combinations at energy $8L$ and to one at $16L$, which gives
 \begin{equation}
 L\big(\lambda_k(L)-\lambda_k^{\KS}\big)\;\longrightarrow\;-(2c_B)^2\Big(\frac{6}{8}+\frac1{16}\Big)w_k
@@ -340,16 +321,16 @@ L\big(\lambda_k(L)-\lambda_k^{\KS}\big)\;\longrightarrow\;-(2c_B)^2\Big(\frac{6}
 \end{equation}
 with $w_k=|\langle\mathrm{loop}|\lambda_k^{\KS}\rangle|^2$ the weight of the loop state on the $k$-th
 level of the KS closed block.
-% src: docs/METHODS.md Sec. 13.3 ("couples with 2c_B to six vacuum combinations at 8L and one at 16L"); coefficient re-derived by hand in audit 305
+% src: docs/METHODS.md Sec. 13.3 ("couples with 2c_B to six vacuum combinations at 8L and one at 16L"); coefficient re-derived by hand in audit 305 and audit 310
 The limit with $\lambda_D\to+\infty$ selects $P_-$ instead and gives the same spectrum.
 
 We tested Eq.~\eqref{eq:rel-coef} on the full 38\,432-state space, which splits into 305 dynamical
 blocks of at most 4352 states. No weight is lost when images outside the physical codes are dropped.
 Table~\ref{tab:rel-limit} lists the results. In all three cases the slowest-converging of the 433
-levels is the upper level of the closed block. At $L=128$ the full-space deviation equals the
-closed-sector prediction for that level to all digits shown, with $w_{\rm upper}=0.5467$, $0.6756$
-and $0.9160$.
-% src: results/crosscheck/spectra.json rishon_ks_limit.full; reports/tests/422 (w_upper; 305 blocks, largest 4352; leaving weight 1.6e-25)
+levels is the upper level of the closed block, with $w_{\rm upper}=0.5467$, $0.6756$ and $0.9160$; at
+$L=128$ its full-space deviation equals the deviation computed in the 17-dimensional closed sector
+alone at the same $L$, to all digits shown.
+% src: results/crosscheck/spectra.json rishon_ks_limit.full; reports/tests/422 (w_upper; 305 blocks, largest 4352; leaving weight 1.6e-25); wording per audit 310 N15
 The measured slopes of $\ln(\mathrm{dev})$ against $\ln L$ lie within $0.005$ of $-1$ (tolerance
 $0.02$). The coefficients agree with $\tfrac{13}{4g^4}w_{\rm upper}$ to $0.17\%$, $0.08\%$ and $0.30\%$
 (tolerance $1\%$). The next band starts at $4L-7.3$ to $4L-9.6$ (window $[4L-12,4L]$). An independent
@@ -358,7 +339,7 @@ $5.3\times10^{-4}$ or better in relative terms. In the $17\times17$ closed secto
 holds to $0.17\%$ at $L=256$ and to $0.04\%$ at $L=1024$.
 % src: reports/tests/422 (independent fit: rel. diff 5.3e-4, 1.4e-4, 1.8e-5; closed sector 1.7e-3, 1.4e-3, 1.5e-3 at L=256); docs/METHODS.md Sec. 13.3 (0.04 % at L=1024)
 
-\begin{table}
+\begin{table}[tb]
 \caption{\label{tab:rel-limit}Rishon to KS limit, Eq.~\eqref{eq:rel-limit}. The deviation is the
 largest difference between the 433 lowest levels of $H+24L$ and the 433 KS levels. ``Slope'' is
 that of $\ln(\mathrm{dev})$ against $\ln L$ between $L=64$ and 128. ``Pred.'' is the coefficient
@@ -366,8 +347,9 @@ $\tfrac{13}{4g^4}w_{\rm upper}$ of Eq.~\eqref{eq:rel-coef}. ``Gap'' is the dista
 to level 434 at $L=128$.}
 % src: results/crosscheck/spectra.json rishon_ks_limit.full @ 328e071; Report 11 Sec. 3.4 3c table; reports/research/006 Sec. 3.2
 \begin{ruledtabular}
+\footnotesize
 \begin{tabular}{cccccc}
-$g^2$ & $L\cdot$dev, $L=64$ & $L\cdot$dev, $L=128$ & Slope & Pred. & Gap\\
+$g^2$ & $L\cdot$dev, 64 & $L\cdot$dev, 128 & Slope & Pred. & Gap\\
 \hline
 0.5 & 7.0814 & 7.0947 & $-0.9973$ & 7.1067 & $4L-9.53$\\
 1.0 & 2.1988 & 2.1972 & $-1.0010$ & 2.1956 & $4L-7.26$\\
@@ -388,197 +370,149 @@ fixed lattice.
 \subsection{Fuzzy gauge theory against KS}
 \label{sec:rel-fuzzy}
 
-\emph{Statement A: only 2 of the 16 flavor sectors match KS.} The flavor $F_\ell=\pm1$ of a fuzzy
-link is the sign of the map $\Psi\mapsto\Psi\Gamma_5$ on its $4\times4$ link wave function. With the
-$\mathcal K_1$ term alone ($r=0$) flavor is conserved on every link, so the plaquette splits into
-$2^4=16$ flavor patterns $(F_b,F_r,F_t,F_l)$. The closed sector of a pattern is the cyclic subspace
-generated from its flavor vacuum $\bigotimes_\ell(\mathbb 1+F_\ell\Gamma_5)/(2\sqrt2)$ by
-$\sum_\ell\mathcal K_1$ and the plaquette operator $\square$. Two patterns, $(+,+,-,-)$ and
-$(-,-,+,+)$, give closed sectors of dimension~2. Their spectrum equals the KS closed block to
-$1.8\times10^{-15}$ at all three couplings (tolerance $10^{-10}$). The patterns $(+,-,-,+)$ and
-$(-,+,+,-)$ give dimension~4, with the nearest KS level at distances $3.69$, $1.48$ and $0.608$
-($g^2=0.5,1,2$). The remaining twelve give dimension~3, with distances $4.17$, $2.27$ and $1.15$. The
-smallest distance, $0.608$, clears the locked bound of $0.5$.
+\emph{Statement A: at $r=0$ only 2 of the 16 flavor sectors match KS.} The flavor $F_\ell=\pm1$ of a
+fuzzy link is the sign of the map $\Psi\mapsto\Psi\Gamma_5$ on its $4\times4$ link wave function. With
+the $\mathcal K_1$ term alone ($r=0$) flavor is conserved on every link, so the plaquette splits into
+$2^4=16$ flavor patterns $(F_b,F_r,F_t,F_l)$. For this statement we define the closed sector of a
+pattern as the cyclic subspace generated from its flavor vacuum
+$\bigotimes_\ell(\mathbb 1+F_\ell\Gamma_5)/(2\sqrt2)$ by $\sum_\ell\mathcal K_1$ and the plaquette
+operator $\square$. Two patterns, $(+,+,-,-)$ and $(-,-,+,+)$, give closed sectors of dimension~2.
+Their spectrum equals the KS closed block to $1.8\times10^{-15}$ at all three couplings (tolerance
+$10^{-10}$). The patterns $(+,-,-,+)$ and $(-,+,+,-)$ give dimension~4, with the nearest KS level at
+distances $3.69$, $1.48$ and $0.608$ ($g^2=0.5,1,2$). The remaining twelve give dimension~3, with
+distances $4.17$, $2.27$ and $1.15$. The smallest distance, $0.608$, clears the pre-registered bound
+of $0.5$.
 % src: results/crosscheck/spectra.json fuzzy.flavour_blocks @ 328e071; reports/tests/422 F1 (1.8e-15; independent 65536-dim construction agrees to 7.1e-15)
 An independent construction of all 16 sectors, with its own sparse $65\,536\times65\,536$ operators,
 reproduces these eigenvalues to $7.1\times10^{-15}$. The reason lies in the corners. An $F=+$ link has
 its spin-1 states at the $R$ end and an $F=-$ link at the $L$ end. In the two aligned patterns no
-corner can pair them, so the closed sector stays two-dimensional. This also explains an earlier observation: the $r=0$ closed spectrum grown
-from the uniform start state $\bigotimes_\ell\tfrac12\mathbb 1$, which is a superposition of all 16
-patterns, contains both KS levels.
+corner can pair them, so the closed sector stays two-dimensional. This also explains the fact that
+the $r=0$ closed spectrum grown from the uniform start state $\bigotimes_\ell\tfrac12\mathbb 1$,
+which is a superposition of all 16 patterns, contains both KS levels.
 % src: docs/METHODS.md Sec. 13.4 (a)
 
-\emph{Statement B: no fuzzy-to-KS limit exists inside $a\mathcal K_1+b\mathcal K_2$.} In the
-embeddings of Table~\ref{tab:rel-embed}, $\mathcal K_2$ takes the values $-4,2,2,2,2$ on $\tfrac12\mathbb
-1$ and its four flux copies $\mathcal U_{ab}\tfrac12\mathbb 1$. On $\tfrac12\Gamma_5$ and its flux
-copies it takes $+4,-2,-2,-2,-2$. The plaquette has no matrix element between the two copies.
+\emph{Statement B: no fuzzy-to-KS limit exists inside $c_1\mathcal K_1+c_2\mathcal K_2$.} In the
+embeddings of Table~\ref{tab:rel-embed}, $\mathcal K_2$ takes the values $-4,2,2,2,2$ on
+$\tfrac12\mathbb 1$ and its four flux copies $\mathcal U_{ab}\tfrac12\mathbb 1$. On $\tfrac12\Gamma_5$
+and its flux copies it takes $+4,-2,-2,-2,-2$. The plaquette has no matrix element between the two
+copies.
 % src: results/crosscheck/spectra.json fuzzy.k2_on_embeddings (exact to 1e-12); reports/research/006 Sec. 4.3
 On the $\tfrac12\mathbb 1$ copy alone, $\mathcal K_2=8\,j(j+1)-4$ is an affine function of the
-Casimir, so that copy by itself is KS-like for any $(a,b)$. What fails is that no $(a,b)$ makes one
-copy the isolated low-energy band with a finite electric coupling. For $b\neq0$ the lower singlet and
-the lower flux quartet belong to different copies. At $b=0$ the spin-1 states sit at a fixed ratio
-$2:\tfrac32$ above the flux states. Unlike the rishon link, the fuzzy link has no free invariant that
-could push the extra states up.
-% src: docs/report-11-cross-encoding-comparison.md Sec. 3.4 3c statement B (wording per audit 309 Sec. 4.4 / N11); docs/METHODS.md Sec. 13.4 (c)
-Explicitly, with $a=1-\tfrac43b$ the link levels of $a\mathcal K_1+b\mathcal K_2+4b$ are
-$\{0,(\tfrac32)^{\times4},(2+\tfrac43b)^{\times6},(\tfrac32+4b)^{\times4},8b\}$. The four states at
-$\tfrac32$ form the $\Gamma_5$ flux copy, which the plaquette cannot reach from the singlet at~0, and
-the reachable flux copy moves up with $b$. At $g^2=1$ and $b=32$ the lowest closed-sector levels are
-$-0.031$ and $1.299$, against the KS values $-1.386$ and $2.886$: the trivial limit. The choice
-$a=1-4b$ places the $\mathbb 1$ flux copy at the KS energy, but then the levels run to $-\infty$.
-% src: reports/research/006 Sec. 4.3 (scan)
-The kinetic term $\mathcal K_3$ of Ref.~\cite{arx2308.05253}, which uses $\Gamma_5$, is not part of
-the model studied here and was not examined.
-
-\emph{The fuzzy gap on one plaquette.} The fuzzy model is designed so that its gap closes at weak
-coupling~\cite{arx2308.05253}. We checked this design aim on the 50 Gauss-law states of the four inner
-links alone, with
-$H=\tfrac{g^2}4\sum_\ell(a\mathcal K_1+b\mathcal K_2)-\tfrac2{g^2}\square$. This differs from Eq.~(34)
-of Ref.~\cite{arx2308.05253} by constant factors, which do not change exponents. With $\mathcal K_1$
-alone the ground level is twofold degenerate at every coupling tried (splitting
-$\le5.1\times10^{-15}$), as Ref.~\cite{arx2308.05253} states. With $\mathcal K_2$ alone the gap
-$E_1-E_0$ closes as $(g^2)^7$. The measured exponent $d\ln(E_1-E_0)/d\ln g^2$ is $7.0004$ between
-$g^2=0.15$ and $0.2$, where the gap is $8.405\times10^{-9}$ and $6.297\times10^{-8}$. For the project's
-$\mathcal K_1+\mathcal K_2$ the exponent is $7.0286$ (tolerance $7\pm0.06$). Doubling the
-$\mathcal K_2$ coefficient multiplies the gap by $16.003$ (tolerance $16\pm0.32$), the signature of
-fourth order in that coupling. At strong coupling the gap approaches $2g^2$: the ratio
-$(E_1-E_0)/2g^2$ is $0.9999973$ at $g^2=16$.
-% src: results/crosscheck/spectra.json fuzzy.isolated.{k1_only,k2_only,r1}; reports/tests/422 F2 (16.0029; locked tolerances)
-For comparison, the KS closed-block gap $2\sqrt{\tfrac9{16}g^4+4g^{-4}}$ is $26.7$ and $20.0$ at the
-same couplings. It diverges as $4/g^2$ and tends to $\tfrac32g^2$ at strong coupling. The fuzzy gap
-therefore behaves oppositely to the KS gap, as the design intends, and this is why no KS limit
-exists inside the family. Like the rishon result, this is a statement about one isolated plaquette and
-not about a continuum limit. For the fuzzy model the correct continuum limit is a conjecture that its
-authors describe as difficult to settle~\cite{arx2308.05253}.
-% src: docs/METHODS.md Sec. 13.4 (b), (d); docs/report-11-cross-encoding-comparison.md Sec. 3.4 "Fuzzy gap on one plaquette"
+Casimir, so that copy by itself is KS-like for any $(c_1,c_2)$. What fails is that no $(c_1,c_2)$
+makes one copy the isolated low-energy band with a finite electric coupling. For $c_2\neq0$ the
+lower singlet and the lower flux quartet belong to different copies. At $c_2=0$ the spin-1 states sit
+at a fixed ratio $2:\tfrac32$ above the flux states. Unlike the rishon link, the fuzzy link has no
+free invariant that could push the extra states up.
+% src: docs/report-11-cross-encoding-comparison.md Sec. 3.4 3c statement B (wording per audit 309 Sec. 4.4 / N11); docs/METHODS.md Sec. 13.4 (c) (coefficients a,b renamed c_1,c_2)
+Explicitly, with $c_1=1-\tfrac43c_2$ the link levels of $c_1\mathcal K_1+c_2\mathcal K_2+4c_2$ are
+$\{0,(\tfrac32)^{\times4},(2+\tfrac43c_2)^{\times6},(\tfrac32+4c_2)^{\times4},8c_2\}$. The four states
+at $\tfrac32$ form the $\Gamma_5$ flux copy, which the plaquette cannot reach from the singlet at~0,
+and the reachable flux copy moves up with $c_2$. At $g^2=1$ and $c_2=32$ the lowest closed-sector
+levels are $-0.031$ and $1.299$, against the KS values $-1.386$ and $2.886$: the trivial limit. The
+choice $c_1=1-4c_2$ places the $\mathbb 1$ flux copy at the KS energy, but then the levels run to
+$-\infty$. The kinetic term $\mathcal K_3$ of Ref.~\cite{arx2308.05253}, which uses $\Gamma_5$, is not
+part of the model studied here and was not examined. On one plaquette the fuzzy gap closes at weak
+coupling as $(g^2)^7$, in agreement with the slope of 7 and the fourth-order dependence on
+$\mathcal K_2$ reported in Ref.~\cite{arx2308.05253}; this is consistent with the absence of a KS
+limit inside the family (App.~\ref{app:details-models}).
+% src: reports/research/006 Sec. 4.3 (scan); docs/METHODS.md Sec. 13.4 (b) (slope 7 and fourth order stated in arXiv:2308.05253 Sec. IV B, Fig. 3); wording per audit 310 N2, N3
 
 \subsection{What is not comparable}
 \label{sec:rel-notcomparable}
 
 The relations above are the only exact links between the three models. Everything else differs
-because the physics differs, not because of a defect of an encoding. This applies to the numbers of
-physical states (433; 38\,432; 101\,197\,218), to the spectra at equal $g^2$ outside the relations of
-Secs.~\ref{sec:rel-embed}--\ref{sec:rel-fuzzy}, and to the one-step unitaries at equal angles (the
-rishon step lies at distance $1.990$ from the KS step). The same holds for observables shared after
-one step, which differ at order one at the nominal angles, for gate counts across blocks, and for any
-continuum-limit claim. To illustrate, Table~\ref{tab:rel-closed} lists the lowest closed-sector level
-of each model. The values are not expected to agree.
+because the physics differs, not because of a defect of an encoding: the numbers of physical states
+(433; 38\,432; 101\,197\,218), the spectra at equal $g^2$ outside the relations of
+Secs.~\ref{sec:rel-embed}--\ref{sec:rel-fuzzy} (Table~\ref{tab:rel-closed} in
+App.~\ref{app:details-models}), the one-step unitaries at equal angles (the rishon step lies at
+distance $1.990$ from the KS step), observables shared after one step, which differ at order one at
+the nominal angles, gate counts across blocks, and any continuum-limit claim.
 % src: docs/report-11-cross-encoding-comparison.md Sec. 3.4 3d, 3e, Sec. 3.5; docs/METHODS.md Sec. 13.5
-
-\begin{table}
-\caption{\label{tab:rel-closed}Lowest closed-sector level at equal $g^2$. These are \emph{different
-models}, and the values are not expected to agree. Closed-sector dimensions: KS 2, rishon
-($\lambda_D=0$) 17, fuzzy 9 ($r=0$) or 12 ($r=1$).}
-% src: results/crosscheck/spectra.json closed_sector_table @ 328e071; results/crosscheck/tables.md 3d
-\begin{ruledtabular}
-\begin{tabular}{ccccc}
-$g^2$ & KS & rishon & fuzzy, $r=0$ & fuzzy, $r=1$\\
-\hline
-0.5 & $-3.6425$ & $-10.9449$ & $-15.2530$ & $-15.2638$\\
-1.0 & $-1.3860$ & $-4.9564$ & $-6.5251$ & $-6.6389$\\
-2.0 & $-0.3028$ & $-1.7016$ & $-1.2941$ & $-8.0692$\\
-\end{tabular}
-\end{ruledtabular}
-\end{table}
 
 % ======================================================================
 \section{Discussion and limitations}
 \label{sec:discussion}
 
-\emph{What the encodings show.} Within block~A the encoding fixes the cost, before and after
-compression. The spin network, in which the plaquette acts as a single bit flip followed by a short
-phase walk, gives the cheapest step in CX both before (54) and after (31) the search. LSH reaches its
-68 CX by running the spin-network walk inside a transcoder that the search could only partly remove.
-Twelve keeps three qubits per link and ends at 111 CX.
-% src: docs/report-12-final-project-report.md Sec. 3.1
-The large reductions for rishon and fuzzy reflect how their general circuits were built, not their
-physics. Their uncompressed counts are therefore not a measure of the intrinsic cost of the two models
-either.
+\emph{What the encodings show.} Within block~A the ranking of the encodings was the same before and
+after compression: the cheapest circuits we found are in the spin-network encoding, where the
+plaquette acts as a single bit flip followed by a short phase walk (54 CX before and 31 after the
+search); LSH runs the same walk inside a transcoder that the search could only partly remove (68 CX),
+and twelve keeps three qubits per link (111 CX). These statements rest on one search per encoding.
+The large reductions for rishon and fuzzy reflect how their general circuits were built, so their
+uncompressed counts do not measure the intrinsic cost of the two models.
+% src: docs/report-12-final-project-report.md Sec. 3.1; wording per audit 310 N5
 
-\emph{The search did not reach a proven optimum.} No loop ended at a certified minimum. Twelve stopped
-by the coordinator's judgement after three families converged on 111 CX, and fuzzy $U_B$ by the
-project lead's decision, with CX and $T$ unchanged since round~9. Spin network stopped after three
-rounds without a better robust key. Rishon and LSH stopped at the limit of 20 proposer sessions, and
-rishon was still improving in its last round.
-% src: docs/report-12-final-project-report.md Sec. 4 "Search limits"; Sec. 2.3
-Lower bounds stated by proposer sessions are search results, not proofs. The one negative result that
-an independent tester confirmed is that no 67-CX LSH circuit exists, and it covers a single 64-point
-space of phase walks. For the fuzzy link unit an exhaustive search within the proposer's model of
-Clifford cosets found no circuit with 10 or 11 CX. This is evidence, not proof, that 12 CX is optimal.
-% src: docs/report-12-final-project-report.md Sec. 4 (Report 8 Sec. 4 item 6); docs/report-10-fuzzy-compression.md Sec. 3.2
-Proposer wall time and token cost were not recorded, so we cannot state the computational cost of
-the search. Where the evaluator wall time per round was recorded (spin network, LSH, and rishon after
-its seed round) it was $1.9$ to $126$~s. A benchmark of the spin-network loop found it limited by the proposer
-sessions, not by the evaluator.
-% src: docs/report-12-final-project-report.md Sec. 4 "Other limits"; benchmark 301 Sec. 3 quoted in Report 4 Sec. 3.5; evaluator walls: Report 8 Sec. 3.4 (1.9-15.2 s), Report 6 Sec. 3.5 (71.7-126.1 s after round 0), Report 4 (3.8-13.1 s)
+\emph{Limits of the search.} No loop reached a proven optimum, and the effort and the stop reasons
+differ between loops (Table~\ref{tab:loops}): from 2 to 13 proposer rounds, two loops closed by
+decision, one by the no-gain rule, two at the session limit (rishon still improving), and one after
+an exhaustive search within the proposer's design. Lower bounds stated by proposer sessions are search
+results, not proofs; the one negative result that an independent verification session confirmed (no
+67-CX LSH circuit) covers a single 64-point space of phase walks, and for the fuzzy link unit the
+absence of 10- or 11-CX circuits within the proposer's coset model is evidence, not proof, that 12 CX
+is optimal. Proposer wall time and token cost were not recorded; where the evaluator wall time per
+round was recorded (spin network, LSH, and rishon after its seed round) it was $1.9$ to $126$~s, and a
+benchmark of the spin-network loop found it limited by the proposer sessions. The LLM proposals
+themselves cannot be replayed (sampling and model version); every archived program, verdict and
+brief can.
+% src: docs/report-12-final-project-report.md Sec. 4 "Search limits", "Other limits"; Sec. 2.3; Report 8 Sec. 4 item 6; docs/report-10-fuzzy-compression.md Sec. 3.2; audit 310 N32 (2 to 13 rounds); benchmark 301 Sec. 3 quoted in Report 4 Sec. 3.5; evaluator walls: Report 8 Sec. 3.4 (1.9-15.2 s), Report 6 Sec. 3.5 (71.7-126.1 s after round 0), Report 4 (3.8-13.1 s); replay statement: audit 310 N29(e)
 
-\emph{The cost model matters.} All headlines are CX-first picks. Under a $T$-first cost, four of the
-six archives give a different circuit (Sec.~\ref{sec:tradeoff}). Only archive entries were compared,
-so a search that ranks $T$ first could do better. The $T$ counts depend on the synthesis tool,
-pygridsynth~1.2.0 at $\varepsilon=10^{-6}$ per rotation~\cite{arx1403.2975}. In our checks a
-Qiskit Clifford+$T$ pass agrees to within $\pm6$ $T$ per rotation. A different draw of the 20 angle
-pairs would move $\Tbar$ by about its standard error. The fuzzy composed $\Tbar$ is a sum of per-unit
-means and its error bars assume independent unit scatter.
-% src: docs/report-11-cross-encoding-comparison.md Sec. 4 "Assumptions in the numbers"; Sec. 3.6
+\emph{Cost model and scope of the compression.} All headlines are CX-first picks; under a $T$-first
+cost four of the six archives give a different circuit, and only archive entries were compared. The
+$T$ counts depend on the synthesis tool and on the fixed $\varepsilon=10^{-6}$ per rotation
+(Sec.~\ref{sec:cost}); a different draw of the 20 angle pairs would move $\Tbar$ by about its standard
+error. Only the first-order step was compressed, at the nominal angles with the skeleton checked at
+three angle pairs; second-order steps and the outer-link rows of the KS and rishon encodings were not
+compressed, while the fuzzy outer links reuse the compressed link unit (96 of the 227 CX of the full
+fuzzy step).
+% src: docs/report-11-cross-encoding-comparison.md Sec. 4 "Assumptions in the numbers"; Sec. 3.6; docs/report-12-final-project-report.md Sec. 4 "Only the first-order step was compressed"
 
-\emph{Scope of the compression.} Only the first-order step was compressed, at the nominal angles,
-with the gate skeleton checked at three angle pairs. Second-order steps were not compressed. Neither
-were the outer-link rows of the KS and rishon encodings. The fuzzy outer links reuse the compressed
-link unit, which accounts for 96 of the 227 CX of the full fuzzy step.
-% src: docs/report-12-final-project-report.md Sec. 4 "Only the first-order step was compressed"
-The fuzzy units have no Lean certificate, so their validity at other angles rests on the evaluator's
-checks at three angle pairs, together with the requirement that the gate skeleton be the same at all
-of them.
-% src: docs/report-12-final-project-report.md Sec. 4 (audit 301 A2, validity at 3 angle points)
-
-\emph{Scope of correctness.} Every circuit is exact on the physical subspace only, so it relies on the
+\emph{Scope of correctness.} Every circuit is exact on the physical subspace only and relies on the
 Gauss law being satisfied by its input. The twelve and LSH headlines read outer-link qubits as
-controls, and on non-physical inputs the LSH headline deviates from the step by up to 2.0. The
-composed fuzzy step, both general and compressed, is exact layer by layer but was checked as a whole
-on 40 seeded inputs. No Lean certificate exists for a fuzzy circuit. The rishon three-layer step is
-certified by composing the unit and det-layer certificates, and no single Lean theorem states the
-composite. Gauss-law checks of rishon outputs used 273 sampled states, and coverage of all 38\,432
-states rests on a proved inequality over the inner blocks.
-% src: docs/report-12-final-project-report.md Sec. 4 "Scope of correctness"
-The Lean certificates hold for the angle-linear gate family that is read off each circuit. That the
-program emits this family at every angle is confirmed numerically at a finite set of angle pairs (25
-and 23 in the rishon checks), not proved. The targets that the certificates refer to are tied to the
-Hamiltonians numerically, not by a Lean theorem.
-% src: docs/report-12-final-project-report.md Sec. 4 "Lean trust limits"
+controls, and on non-physical inputs the LSH headline differs from the exact step by up to
+2.0 in operator norm. The composed fuzzy step, general and compressed, is exact layer by layer but was
+checked as a whole on 40 seeded inputs, and without a Lean certificate the validity of the fuzzy units
+at other angles rests on the checks at three angle pairs with one skeleton. The rishon three-layer
+step is certified only by composition; Gauss-law checks of rishon outputs used 273 sampled states, and
+coverage of all 38\,432 states rests on the proved inequality~\eqref{eq:rishon-inner}. That a program
+emits its certified angle-linear gate family at every angle is confirmed numerically at a finite set
+of angle pairs (25 and 23 in the rishon checks), not proved, and the certified targets are tied to
+the Hamiltonians numerically, not by a Lean theorem.
+% src: docs/report-12-final-project-report.md Sec. 4 "Scope of correctness", "Lean trust limits" (audit 301 A2, validity at 3 angle points); docs/report-11-cross-encoding-comparison.md "Two notes on the block-A headlines" (i); audit 308, audit 309 N4
 
-\emph{Different models.} The rishon and fuzzy rows describe other theories. The nominal det coupling
-$\lambda_D=0.43$ ($\eta=0.29$) is a generic test value, not a physical coupling. The exact relations
-of Sec.~\ref{sec:relations} hold for the three-coupling rishon family and for the $r=0$ fuzzy
-flavor sectors, not at the nominal points used for the circuits. A single plaquette cannot test
-continuum-limit questions for either model.
-% src: docs/report-12-final-project-report.md Sec. 4 (Report 5 addendum Sec. 5); docs/report-11-cross-encoding-comparison.md Sec. 3.5
-Fuzzy model conventions follow the stated defaults, including $r=\kappa_2/\kappa_1=1$, the plaquette
-term $H_B^{\rm fz}=-2\square$ and the Gauss-law orientation of Ref.~\cite{arx2308.05253}.
-% src: docs/report-12-final-project-report.md Sec. 4 "Defaults, now accepted" (fuzzy F3)
+\emph{Different models.} The nominal det coupling $\lambda_D=0.43$ ($\eta=0.29$) is a generic test
+value, not a physical coupling, and the fuzzy conventions ($r=1$, $H_B^{\rm fz}=-2\square$, the
+Gauss-law orientation of Ref.~\cite{arx2308.05253}) are our stated defaults. The exact relations of
+Sec.~\ref{sec:relations} hold for the three-coupling rishon family and the $r=0$ fuzzy flavor sectors,
+not at the nominal points of the circuits, and one plaquette cannot test continuum-limit questions for
+either model.
+% src: docs/report-12-final-project-report.md Sec. 4 (Report 5 addendum Sec. 5), "Defaults, now accepted" (fuzzy F3); docs/report-11-cross-encoding-comparison.md Sec. 3.5
 
 % ======================================================================
 \section{Conclusions}
 \label{sec:conclusion}
 
 We built, verified and compressed the first-order Trotter step of an SU(2) plaquette with eight outer
-links in five qubit encodings. Every circuit is exact on the physical subspace of its model, to errors
-of at most $5.0\times10^{-13}$ against a tolerance of $10^{-10}$. All step circuits except the fuzzy
-ones carry Lean certificates, native or by composition.
-% src: docs/report-11-cross-encoding-comparison.md Tables 1a/1b
+links in five qubit encodings. Every unit circuit is exact on all physical states of its model, to
+errors of at most $5.0\times10^{-13}$ against a tolerance of $10^{-10}$; the composed fuzzy step is
+verified layer by layer and checked as a whole on 40 seeded inputs. All step circuits except the
+fuzzy ones carry Lean certificates, native or by composition.
+% src: docs/report-11-cross-encoding-comparison.md Tables 1a/1b; results/compress/rishon/three-layer.json (5.0e-13 general three-layer, results/rishon/step3.json); results/fuzzy/step.json, results/fuzzy/compressed_step_headline.json (40 inputs); reports/tests/452 item 3
 An LLM-guided program search with an exact evaluator, after Gu \emph{et al.}~\cite{arx2610.22367},
-lowered the CX count of the three Kogut--Susskind encodings from 294, 54 and 94 to 111, 31 and 68. It
-lowered the rishon unit from 10\,102 to 216 CX (248 with the det layer) and the fuzzy inner step from
-1862 to 131 CX. In CX, the spin-network encoding is the cheapest Kogut--Susskind encoding both before and after compression.
-Fewer CX gates often cost more $T$ gates: the CX-first and $T$-first choices differ in four of six
-archives, and the spin-network front spans $(31,1092.0)$ to $(46,486.7)$ in (CX, $\Tbar$).
+lowered the CX count of the three Kogut--Susskind encodings from 294, 54 and 94 to 111, 31 and 68,
+of the rishon unit from 10\,102 to 216 (248 with the det layer) and of the fuzzy inner step from 1862
+to 131. The cheapest Kogut--Susskind circuits we found, before and after compression, are in the
+spin-network encoding. Fewer CX gates often cost more $T$ gates: the CX-first and $T$-first choices
+differ in four of six archives, and the spin-network front spans $(31,1092.0)$ to $(46,486.7)$ in
+(CX, $\Tbar$).
+% src: docs/report-11-cross-encoding-comparison.md Tables 1a-1c, Table 2; results/crosscheck/gate-table.json @ 328e071
 
-On the physics side, the three Kogut--Susskind encodings agree to rounding, and their circuits pass
-against each other's targets. We derived and verified four exact relations to the other two models.
-The KS link is a compression of the rishon and of the fuzzy link. The quantum link model reaches
-Kogut--Susskind in a large-determinant limit with level shifts $-13w_k/(4g^4L)$. Only 2 of the 16
-fuzzy flavor sectors reproduce the Kogut--Susskind closed block. No Kogut--Susskind limit exists
-inside $a\mathcal K_1+b\mathcal K_2$. These relations define what can be compared across the models.
-Gate counts of different models cannot be compared, so the tables report them in separate blocks.
-Open directions are a search that ranks $T$ first and the compression of the second-order step and of
-the outer rows. The continuum questions about the two alternative models need lattices larger than
-one plaquette.
+The three Kogut--Susskind encodings agree to rounding, and their circuits pass against each other's
+targets. The KS link is a compression of the rishon and of the fuzzy link. In a three-coupling family
+the quantum link model reaches Kogut--Susskind in a large-determinant limit with level shifts
+$-13w_k/(4g^4L)$. With only the $\mathcal K_1$ term ($r=0$), 2 of the 16 fuzzy flavor sectors
+reproduce the Kogut--Susskind closed block, and no Kogut--Susskind limit exists inside
+$c_1\mathcal K_1+c_2\mathcal K_2$. These relations define what can be compared across the models;
+gate counts of different models cannot be. Open directions are a search that ranks $T$ first, the
+compression of the second-order step and of the outer rows, and lattices larger than one plaquette
+for the continuum questions about the two alternative models.
+% src: results/crosscheck/spectra.json @ 328e071 (ks.cross_verdicts; embedding; rishon_ks_limit; fuzzy.flavour_blocks); docs/report-11-cross-encoding-comparison.md Sec. 3.4; replacement text: audit 310 B2

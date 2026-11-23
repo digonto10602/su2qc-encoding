@@ -1,0 +1,504 @@
+% ======================================================================
+% app-details.tex  (revision editor): Appendix C. Material moved from the
+% encoding and compression sections (verification numbers, Lean details,
+% search narratives) and from Sec. VI (fuzzy gap, closed-sector table).
+% Text and numbers are those of the original writers W1-W4 with their
+% % src: comments; edits are marked in the comments.
+% ======================================================================
+
+\section{Verification, Lean and search details}
+\label{app:details}
+
+\subsection{General circuits}
+\label{app:details-general}
+
+\emph{Twelve-qubit encoding.} On all 433 physical states, with the 16
+outer qubits present, the first-order step has operator-norm error
+$2.7\times10^{-13}$, zero leaked amplitude and Gauss residual
+$3.9\times10^{-15}$ at the nominal angles; $U_E$, $U_B$ and the
+second-order step have errors of $1.2\times10^{-13}$, $2.4\times10^{-13}$
+and $2.7\times10^{-13}$. Wrong targets are rejected with errors of order
+one: the opposite sign of $\alpha$ or $\beta$, the swapped product
+$U_EU_B$, and the second-order target applied to the first-order
+circuit. Every Clifford+T version obtained by synthesizing each rotation
+to $\varepsilon\in\{10^{-4},\dots,10^{-10}\}$ was re-verified within its
+budget $N_{\rm rot}\varepsilon+10^{-9}$; at $\varepsilon=10^{-6}$ the
+step has error $3.2\times10^{-6}$ against a budget of $1.0\times10^{-5}$.
+% src: docs/report-1-twelve-qubit-general-circuit.md §3.1 (errors, Gauss), §3.1 negative controls, §3.3 (3.2e-6 vs 1.0e-5)
+
+\emph{Spin-network encoding.} The first-order step has error
+$1.1\times10^{-14}$ on all 433 states at the nominal angles, zero leaked
+amplitude and Gauss residual $5.5\times10^{-16}$; $U_B$ alone has
+$1.08\times10^{-14}$. An independent Qiskit-Aer statevector check gives
+errors at or below $4.0\times10^{-15}$. The target of the other Trotter
+order and the reversed product $U_EU_B$ are rejected with errors
+$\ge0.515$ and $\ge0.869$ (minima over the three angle pairs), and the
+target at $-\beta$ with $1.878$ at the nominal pair ($\ge0.888$ over the
+three pairs); the last control fixes the sign convention of the code
+basis rather than the physical sign of the coupling
+(App.~\ref{app:conventions}). The distance of one product-formula step
+from $e^{-i(\alpha H_E+\beta H_B)}$ at $(\alpha,\beta)=s\,(0.37,0.61)$,
+fitted over $s\in\{\tfrac12,\tfrac14,\tfrac18,\tfrac1{16}\}$, has
+log--log slopes $1.977$ (first order) and $2.980$ (second order), as
+expected for local errors $\order(s^2)$ and $\order(s^3)$; the circuits
+match their own product-formula targets to $\le4\times10^{-15}$ at every
+$s$, so the slopes measure the formulas, not the circuits.
+% src: docs/report-3-spinnet-general-circuit.md §3.1 (1.15e-14 step [Report 11/12 quote 1.1e-14], U_B 1.08e-14, Gauss 5.5e-16; rejections "swapped Trotter order >= 0.515, reversed product U_EU_B >= 0.869, target at -beta >= 0.888 (at beta=0.61: 1.878)", reports/tests/102 §2b-c; Aer <= 4.0e-15), §4 (centre symmetry), §3.6 (slopes 1.977, 2.980); naming per audit 310 N19
+
+\emph{LSH encoding.} The first-order step has error $1.6\times10^{-14}$
+on all 433 states, zero leak and Gauss residual $5.4\times10^{-16}$;
+independent checks with an own gate-walk simulator and with Qiskit
+statevectors against $e^{-i\beta K_{6j}}$ give at most $1.0\times10^{-14}$.
+At the nominal pair the target of the other Trotter order, the target at
+$-\beta$ and $U_EU_B$ are rejected with errors $0.515$, $1.878$ and
+$0.990$. In the synthesized Clifford+T circuits the Gauss residual stays
+$\le6.0\times10^{-16}$, because every rotation acts on a qubit that is
+constrained inside the code space.
+% src: docs/report-7-lsh-general-circuit.md §3.1 (1.59e-14, Gauss 5.4e-16, independent <= 1.0e-14, rejections "the other Trotter order 0.515, the target at -beta 1.878, the layer-swapped product U_EU_B 0.990 (at the nominal angles)"), §3.3 (Gauss <= 6.0e-16)
+
+\begin{table}[tb]
+\caption{\label{tab:ks-teps}T count of the general first-order step of
+the three KS encodings at four synthesis accuracies $\varepsilon$ per
+rotation, at $(\alpha,\beta)=(0.37,0.61)$, from pygridsynth. Each
+rotation costs about $3\log_2(1/\varepsilon)$ T gates plus a few;
+$N_{\rm rot}$ and $T_{\rm fixed}$ do not depend on $\varepsilon$.}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & twelve & spin network & LSH \\
+\hline
+$N_{\rm rot}$ & 10 & 8 & 8 \\
+$T_{\rm fixed}$ & 312 & 56 & 88 \\
+$T(10^{-4})$ & 736 & 406 & 438 \\
+$T(10^{-6})$ & 952 & 566 & 598 \\
+$T(10^{-8})$ & 1148 & 724 & 756 \\
+$T(10^{-10})$ & 1352 & 884 & 916 \\
+\end{tabular}
+\end{ruledtabular}
+% src: docs/report-1-twelve-qubit-general-circuit.md §3.3 (step order 1: 736/952/1148/1352), §3.2 (10 rot, 312 fixed T)
+% src: docs/report-3-spinnet-general-circuit.md §3.3 (step order 1: 406/566/724/884), §3.2 (8 rot, 56 fixed T)
+% src: docs/report-7-lsh-general-circuit.md §3.3 (step order 1: 438/598/756/916), §3.2 (8 rot, 88 fixed T)
+\end{table}
+
+\begin{table}[tb]
+\caption{\label{tab:rishon-general}Rishon general circuits at the nominal angles
+$(\alpha,\beta,\eta)=(0.37,0.61,0.29)$, inner links only. Qubits: data qubits
+touched plus ancillas. $T(10^{-6})$: Eq.~\eqref{eq:Tcount} with
+$\varepsilon=10^{-6}$ per rotation.}
+\begin{ruledtabular}
+\footnotesize
+\begin{tabular}{lrrrrr}
+circuit & qubits & CX & $N_{\rm rot}$ & $T_{\rm fixed}$ & $T(10^{-6})$\\
+\hline
+$U_E$ & 16 & 8 & 4 & 0 & 256\\
+$U_B$ & 26 & 10\,094 & 162 & 10\,218 & 20\,394\\
+$U_D$ & 16 & 32 & 8 & 0 & 496\\
+$U_BU_E$, order 1 & 26 & 10\,102 & 166 & 10\,218 & 20\,650\\
+$U_BU_DU_E$, order 1 & 26 & 10\,134 & 174 & 10\,218 & 21\,146\\
+$U_2$, Eq.~\eqref{eq:rishon-step} & 26 & 10\,174 & 186 & 10\,218 & 21\,946\\
+\end{tabular}
+\end{ruledtabular}
+% src: docs/report-5-rishon-general-circuit.md §3.2, §3.3 (U_E, U_B, step order 1);
+%      docs/report-5-rishon-general-circuit-addendum-det.md §3.2, §3.3 (U_D, three-layer orders 1 and 2);
+%      results/rishon/{UE,UB,step}.json @ b4c1917, results/rishon/{UD,step3,step3_order2}.json @ 6fea036
+\end{table}
+
+\emph{Rishon encoding.} At the nominal angles the errors on the 1296
+inner codes (Eq.~\eqref{eq:rishon-inner}) are $1.1\times10^{-16}$
+($U_E$), $3.4\times10^{-13}$ ($U_B$), $2.8\times10^{-15}$ ($U_D$),
+$4.1\times10^{-13}$ (two-layer step) and $5.0\times10^{-13}$ (three-layer
+step, order 1), with zero leaked amplitude, sampled Gauss residuals
+$\le3.6\times10^{-15}$ and clean ancillas.
+% src: docs/report-5-rishon-general-circuit.md §3.1; docs/report-5-rishon-general-circuit-addendum-det.md §3.1
+Independent verification sessions rebuilt the targets from their own JW
+matrices (deviation $\le1.7\times10^{-14}$; the wrong layer order is off
+by $0.71$--$1.75$) and ran 36 adversarial circuits through the checker
+with no false accept. The outer rows are verified separately, link by
+link, with error bounds $0$ (electric) and $4.0\times10^{-15}$ (det).
+% src: docs/report-5-rishon-general-circuit.md §3.1, §3.7; docs/report-5-rishon-general-circuit-addendum-det.md §3.1
+After Clifford+T synthesis every inner circuit was re-verified against the
+budget $N_{\rm rot}\varepsilon+10^{-9}$; all rows at $\varepsilon\le10^{-6}$ pass.
+The two three-layer rows at $\varepsilon=10^{-4}$ fail (the fallback
+simulator bounds the leak only in Frobenius norm) and are not used.
+% src: docs/report-5-rishon-general-circuit-addendum-det.md §3.3 (10 of 12 rows pass; eps=1e-4 three-layer rows leak 1.93e-2 vs budget 1.74e-2)
+
+\begin{table}[tb]
+\caption{\label{tab:fuzzy-general}Fuzzy general circuits at $(\alpha,\beta)=(0.37,0.61)$,
+$r=1$ ($\alpha_2=0.185$), inner links only unless stated. Qubits: 16 inner data
+qubits plus work qubits. $U_B$ as a stand-alone unit uses 8 row qubits and 7
+work qubits (15, Table~\ref{tab:general}).}
+\begin{ruledtabular}
+\footnotesize
+\begin{tabular}{lrrrrr}
+circuit & qubits & CX & $N_{\rm rot}$ & $T_{\rm fixed}$ & $T(10^{-6})$\\
+\hline
+$U_E$ & 16 & 72 & 24 & 0 & 1584\\
+$U_K$ & 16 & 72 & 16 & 0 & 992\\
+$U_B$ & 23 & 1718 & 16 & 1826 & 2822\\
+step, order 1 & 23 & 1862 & 56 & 1826 & 5398\\
+step, order 2 & 23 & 2006 & 96 & 1826 & 7782\\
+outer row (8 links) & +32 & 288 & 80 & 0 & 5152\\
+\end{tabular}
+\end{ruledtabular}
+% src: docs/report-9-fuzzy-general-circuit.md §3.2, §3.3; results/fuzzy/{UE,UK,UB,step,outer_row}.json
+%      (provenance git_commit 8e71c38, dirty tree; all fields reproduced at 5669592 by reports/tests/301); caption addition: reports/tests/452 item 9
+\end{table}
+
+\emph{Fuzzy encoding.} The one-link kinetic circuits are compared with
+the complete $16\times16$ link unitary (errors $4.3\times10^{-16}$ for
+$U_E$ and $1.5\times10^{-15}$ for $U_K$), and $U_B$ with the complete
+$256\times256$ block on the row qubits with work qubits in $\ket{0}$
+(error $3.8\times10^{-14}$, weight outside the row space
+$1.1\times10^{-16}$). The composed step is verified layer by layer and,
+as a whole, by comparison with the exact step on 40 seeded inputs
+(random product states and physical states, seed $20261104$): error
+$1.0\times10^{-14}$ (order 1) and $1.7\times10^{-14}$ (order 2), output
+Gauss residual $5.2\times10^{-15}$. An independent statevector
+simulation of the order-2 step as one circuit, with the layer metadata
+removed, gave $1.2\times10^{-14}$. Every synthesised circuit was
+re-verified at four values of $\varepsilon$ and used between $0.017$ and
+$0.36$ of its budget $N_{\rm rot}\varepsilon$.
+% src: docs/report-9-fuzzy-general-circuit.md §2, §3.1, §3.3
+% note: Report 10 §3.3 quotes 1.1e-14 for the general step with all 12 links (results/fuzzy/step.json); 1.0e-14 is the inner order-1 value of Report 9 §3.1 and Report 12 §2.2.
+
+\subsection{Compressed headlines}
+\label{app:details-headline}
+
+\emph{Twelve-qubit.} The headline has error $1.0\times10^{-13}$ on the
+433 states at the nominal pair and $9.6\times10^{-14}$,
+$1.1\times10^{-13}$ at the two alternate pairs, with zero leak. Two
+independent engines, an own sparse simulator and a Qiskit-Aer
+statevector, reproduce every entry of rounds 3--5 to
+$\le1.5\times10^{-14}$ and leave the outer register unchanged; deleting
+one T gate, dropping one ancilla CX or changing an angle gives errors of
+$0.39$, $1.0$ and $1.18$. With every rotation synthesized at
+$\varepsilon=10^{-6}$ the error is $3.7\times10^{-6}$ against the budget
+$1.3\times10^{-5}$.
+% src: docs/report-2-twelve-qubit-compression.md §3.1 (1.00e-13; alt 9.57e-14, 1.10e-13), §6 (engines 1.48e-14 own / 8.19e-15 Aer; mutants 0.39, 1.0, 1.18; synth 3.73e-6 vs 1.3e-5)
+
+\emph{Spin network.} The headline has error $5.1\times10^{-15}$ on the
+433 states and Gauss residual $5.3\times10^{-16}$; independent engines
+and Aer, at up to 11 angle pairs per round, give block errors
+$\le5.0\times10^{-15}$. With rotations synthesized at
+$\varepsilon=10^{-6}$ the error is $4.9\times10^{-6}$ against the budget
+$1.70\times10^{-5}$.
+% src: docs/report-4-spinnet-compression.md §3.2 (5.13e-15, Gauss 5.34e-16; synth 4.89e-6 vs 1.70e-5), §3.7 (second engine max 5.0e-15; 3 or 11 pairs)
+
+\emph{LSH.} The headline has total error $1.44\times10^{-14}$ on the 433
+states at the nominal pair and $1.30\times10^{-14}$, $1.50\times10^{-14}$
+at the alternates, with zero leak. Because it reads outer qubits, the
+pre-registered Aer check was extended to all 433 physical codes on the
+data, ancilla and read outer qubits, with errors $\le3.1\times10^{-15}$
+at the three pairs and no change of the outer-pattern probabilities
+beyond $8.0\times10^{-17}$. An independent full-register simulator of
+the physics review, at 29 angle pairs, found errors
+$\le7.4\times10^{-15}$. The headline relies on Gauss's law: on
+non-physical inputs it differs from the general LSH step by up to $2.0$,
+which the specification allows. With rotations synthesized at
+$\varepsilon=10^{-6}$ the error is $8.1\times10^{-6}$ against the budget
+$2.2\times10^{-5}$.
+% src: docs/report-8-lsh-compression.md §3.6 (1.44e-14; alt 1.30e-14, 1.50e-14; leak 0; Gauss reliance up to 2.0; audit 29 pairs <= 7.4e-15), §5 amended M8-G2 table (<= 3.10e-15; outer probability change <= 8.0e-17), §3.5 synth table (8.10e-6 vs 2.2001e-5)
+
+\emph{Rishon.} On all 1296 inner codes the headline has error
+$1.35\times10^{-13}$ at the nominal pair and $1.39\times10^{-13}$ and
+$1.36\times10^{-13}$ at the alternates, zero leaked amplitude, Gauss
+residual $7.4\times10^{-16}$ on the 273 sampled states, and global phase
+$1$. An independent sparse engine gave block errors
+$1.98$--$2.02\times10^{-14}$ at four angle pairs and Qiskit-Aer
+$1.18\times10^{-14}$; all 578 single-gate mutants (deleted gates,
+$T\leftrightarrow T^\dagger$, angle shifts of $10^{-6}$, swapped CX) were
+detected, an angle shift of $10^{-6}$ producing an error of
+$5.0\times10^{-7}$. After Clifford+T synthesis at $\varepsilon=10^{-6}$
+the error is $3.03\times10^{-6}$ against the budget
+$N_{\rm rot}\varepsilon+10^{-9}=1.0001\times10^{-5}$.
+% src: docs/report-6-rishon-compression.md §3.1 (verdicts), §3.7
+
+\subsection{Lean details}
+\label{app:details-lean}
+
+\emph{Twelve-qubit.} The 433-state count and the outer-pattern
+structure are kernel-checked from the corner fusion rule, and the
+general first-order step carries a native certificate. For the
+headline, a certificate states that the 432-gate list on 31 qubits maps
+each of the 433 states exactly to its target for every real
+$(\alpha,\beta)$ of its angle-linear gate family.
+% src: docs/METHODS.md §11.3(a) (433 kernel-checked from corner fusion rule); docs/report-11-cross-encoding-comparison.md Table 1a (twelve general: native-certified; results/lean/general_step_certificate.json); docs/report-2-twelve-qubit-compression.md §6 (Lean 31-qubit 432-gate certificate)
+
+\emph{Spin network.} The Lean status of this encoding is the most
+complete of the five. The counts (47 inner codes, 16 bright, 31 dark, 8
+bright pairs, 433 states) are kernel-checked; Lean computes $K$ from
+Racah's $6j$ formula in exact arithmetic and proves that it equals the
+table used by the circuit; and the theorem \texttt{ub\_exact\_all\_codes}
+states, as a Laurent-polynomial identity in $z=e^{i\beta/4}$ and hence
+for every real $\beta$, that the 48-gate $U_B$ list maps each valid inner
+code with clean ancillas exactly to $e^{-i\beta K}$ applied to it. For
+the $H_B$ spectrum, with eigenvalues $-2,-1,-\tfrac12,0,\tfrac12,1,2$ and
+multiplicities $16,96,16,177,16,96,16$, Lean checks the eigen-equations
+of 433 explicit eigenvectors with these multiplicities; that 433
+orthogonal eigenvectors fix the whole spectrum is standard linear
+algebra and is not re-proved. The first-order step additionally carries
+a native certificate. What stays numerical is the agreement of the
+recoupling and electric-basis constructions and the correspondence
+between Lean's gate matrices and Qiskit's. The headline is
+native-certified (87 gates, 17 qubits, base angles $\alpha/4$ and
+$\beta/8$) for all angles of its angle-linear family; ten deliberately
+tampered certificates were rejected. Its target is pinned by hash; the
+link to the kernel-checked $6j$ matrix $K$ is numerical.
+% src: docs/report-3-spinnet-general-circuit.md §3.5 table and Addendum items 1–3, remaining caveats (i)–(viii)
+% src: docs/report-11-cross-encoding-comparison.md Table 1a (spin network general: certified (compiled checker) = native-certified, audit 310 N21)
+% src: docs/report-4-spinnet-compression.md §3.8 (87 gates, 17 qubits, base (4,8), 10 of 10 tampered rejected, trust limit (i))
+
+\emph{LSH.} Kernel-checked theorems state that the transcoder
+$\mathcal T$ is a bijection from the 47 LSH inner codes onto the 47
+spin-network codes, that the coupling tables agree under it, that
+transcoder and frame map the plaquette move to $X$ on wire 0, and that
+the ancillas return to $\ket0$. The general first-order step (31 qubits
+including the outer register, 252 gates) is native-certified for all
+angles of its angle-linear gate family; the derivation of the couplings
+from the vertex factors remains numerical. The headline is
+native-certified (215 gates, 24 qubits), with the certificate bound to
+the archived program.
+% src: docs/report-7-lsh-general-circuit.md §3.6 (theorems; native certificate 31 qubits, 252 gates; couplings numerical); docs/report-8-lsh-compression.md §3.7 (215 gates, 24 qubits, binding)
+
+\emph{Rishon.} Kernel-checked: the counts $38\,432$ and $4352$ as the
+weighted fusion formula of Eq.~\eqref{eq:rishon-count}; the
+anticommutation relations on four and eight modes, string-freeness of
+the link bilinears, the six-state sector, $U$ as the ladder
+$A\to Q\to B$, and the operator identity $\det U=2U_{11}U_{22}$; for all
+81 corner end configurations, the dimension of the joint kernel of the
+JW Gauss generators equals the SU(2) singlet count; and the exact action
+of the generated $U_E$ gate list on all 1296 inner codes for all
+$\alpha$, as a Laurent-polynomial identity. The factorisation of the
+Gauss kernel over corners that links these statements to
+Eq.~\eqref{eq:rishon-count} is a written argument, not a Lean theorem.
+Native-certified: the bright-pair decomposition~\eqref{eq:rishon-pairs}
+(162 orthonormal vectors over $\mathbb Z[\sqrt2]$, the $\kappa_p$ multiset and
+the 990 dark codes). Per circuit, a project-built checker with three
+formal angle variables $z_\alpha=e^{i\alpha/d_\alpha}$,
+$z_\beta=e^{i\beta/d_\beta}$ and $z_\gamma=e^{i\sqrt2\beta/d_\gamma}$ over
+$\mathbb K$ (the third variable is needed for the angle $8\sqrt2\beta$)
+native-certifies the general two-layer step and the det layer for all
+angles of their angle-linear gate families; the three-layer step is
+certified only by composition of these two certificates. A Lean model
+of the $U_B$ gate list in the kernel was not attempted (estimated
+$3\times10^4$~s of kernel time). The headline is native-certified by
+the same checker: the gate list maps each inner code exactly to the
+target column as an identity of Laurent polynomials. That the program
+emits this family at every angle pair is confirmed numerically at 25
+pairs, not proved, and the pinned targets are tied to the Hamiltonian
+numerically. Run on 1994 mutated certificates, the compiled checker
+accepted no wrong one.
+% src: docs/report-5-rishon-general-circuit.md §3.6, §3.7; docs/report-6-rishon-compression.md §3.0, §3.8; docs/METHODS-rishon.md R8, R9, R12, R16
+
+\emph{Fuzzy.} Eighteen theorems, kernel-checked over exact
+Gaussian-integer matrices, establish the link algebra: the Clifford and
+$\Gamma_5$ relations, the su(2) relations of the generators, the
+transformation law $[\mathcal J,\mathcal U]$, pseudo-reality, the Pauli
+forms of $\mathcal U$, $\mathcal J$, $\mathcal K_1$ and $\mathcal K_2$,
+Hermiticity, $[\mathcal K_1,\mathcal K_2]=0$, the spectra (as minimal
+polynomials plus traces) and the flavour and centre relations. Five
+further kernel-checked theorems evaluate the corner-rule counts $50$,
+$12\,800$, $101\,197\,218$ and $6\,767\,266\,914$; that the corner rule
+equals the dimension of the Gauss kernel is a Clebsch--Gordan argument
+checked numerically by two routes, not in Lean. No per-circuit
+certificate exists for any fuzzy circuit: the certificate exporters of
+Sec.~\ref{sec:lean} were not ported to this encoding.
+% src: docs/report-9-fuzzy-general-circuit.md §3.7; docs/report-10-fuzzy-compression.md §3.4
+
+\subsection{Course of the searches}
+\label{app:details-search}
+
+\emph{Twelve-qubit.} Round~0 held five seeds: the general step; the
+same after the loop's peephole polish (no change); a Qiskit level-3
+optimization applied in windows of 32 gates (290~CX), because the
+whole-circuit pass spreads one input over more than $10^6$ amplitudes and
+cannot be checked exactly; and two plaquette circuits imported from an
+earlier, unpublished design study, with 162 and 210~CX. These two apply
+the electric layer after the plaquette, so only their plaquette part was
+used, behind our $U_E$. One ideation session, which read only the task
+specification, proposed four datapath designs (F1--F4). Rounds 1--5 ran
+one proposer session per family, 17 programs in total (4, 4, 3, 3 and 3
+per round); with the seeds, all 22 candidates were valid. A five-CX
+``clean'' corner frame found in F3 in round~3 was combined in round~4
+with an AND computed inside the phase walk, found in F2 and F4. Round~5
+only removed a copy ancilla by reading outer-link qubits directly. The
+headline ties four other entries on $(\CX,\sum_iT_i,\rho)$ and is
+selected by the summed depth (Table~\ref{tab:headline}). The loop was
+closed after round~5 by our decision, approved by the author, before
+the stop rules of Sec.~\ref{sec:loop} had fired (17 sessions, round~5
+still reduced depth and qubits): three families had converged on the
+same $(\CX,T)$ and each round-5 proposer reported a floor for its
+design.
+% src: docs/report-2-twelve-qubit-compression.md §2 (seeds, ideation, 17 programs 4+4+3+3+3, 22/22 valid), §3.1 notes (windowed L3, lean22 imports), §4.1 (round table), §4.2 (cross-family ideas), §5 item 5 (round 5 outer reads), §4.3 (stop by coordinator judgement; accepted 2026-11-10)
+% src: docs/report-11-cross-encoding-comparison.md §3.2 note (ii) (tie, depth sums 34 384 vs 34 404; X-as-one 34 099 vs 34 119)
+
+\emph{Spin network.} Round~0 held seven seeds: the general step, its
+polished and window-optimized versions (both unchanged at 54~CX), and
+four designs vendored from the same earlier study, which use three
+ancillas and 34, 36, 42 and 44~CX. The ideation session proposed five
+families: F1, a three-CX frame (``dimer frame'') with two flags and a
+six-term phase polynomial on one pivot qubit; F2, a single flag with the
+corners entering as raw parities; F3, numerical synthesis exploiting the
+don't-care codes; F4, an in-place re-encoding of dark codes, which could
+gain only qubits and was never run; and F5, T-lean phasing on top of F1.
+As run, the F3 programs were flag-and-walk designs as well. Rounds 1--5
+produced 16 programs; all 23 candidates were valid, and 18 of the 20
+allowed sessions were used. In round~3 two programs lowered the
+nominal-pair $T$ by writing rotations as $R_z(\theta\pm\pi/4)\,T^{\mp}$
+with offsets tuned at $(\alpha,\beta)=(0.37,0.61)$. The saving, 24~T at
+that pair, disappears over the 20 angle pairs, where the rewrite costs
+$+13.2\pm2.3$~T on average. By the robust key, rounds 3, 4 and 5
+brought no improvement, and the loop stopped by rule after round~5
+(three rounds without gain). A round-5 rebuild in another family reached
+exactly the headline's $T$ at all 20 pairs and lost only on summed depth
+($+0.17\%$), a tie within synthesis noise.
+% src: docs/report-4-spinnet-compression.md §2 (seeds, ideation F1–F5, F4 never run, F3 as run, 16 programs, 23/23 valid, 18 of 20 sessions), §3.1 (seed CX 34/44/42/36), §3.5; §2 headline rule (erratum E3; 24 T; +13.2±2.3 T over 20 pairs), §2 Stop, §3.5 (no robust gain rounds 3–5; r05-F2-005 tie, 46104 vs 46024, +0.17%)
+
+\emph{LSH.} Round~0 held ten seeds: the general step, its polished and
+window-optimized versions (all 94~CX), four earlier designs wrapped by
+the transcoder (74 to 84~CX), and three programs of the spin-network
+loop wrapped likewise, including its headline (71~CX). The transcoding
+families were F1 (recode--gate fusion) and F5 (a multiplexer over dead
+syndromes); the native families were F2 (a swap-diagonal frame), F3
+(minimal-AND synthesis) and F4 (three-product cleaning). From round~3
+on only the three best families continued. Rounds 1--6 produced 19
+programs; all 29 candidates were valid. Round~1 gave no gain; its F3
+program was the first native frame (76~CX). In round~2 a transcoding
+program merged the first walk toggle into a collapse CX as a CZ, an
+exact identity, and kept 71~CX with $T_{\rm fixed}$ lowered from 48 to
+40. In round~3 the native frame of round~1 was combined with the
+Held--Karp tour of 24 toggles that uses the two outer qubits of site~0
+as walk generators (70~CX); in round~4 the simulated-annealing walk of
+22 toggles reached 68~CX. Round~5 only moved the electric phases earlier
+across commuting gates, which lowers the synthesized depth; round~6
+produced a valid 68-CX variant that carried the exhaustive search of
+Sec.~\ref{sec:compress-lsh}. The loop stopped after round~6 at the limit
+of 20 proposer sessions, with two of three rounds without improvement,
+so the stop does not indicate convergence.
+% src: docs/report-8-lsh-compression.md §2 (seeds, ideation families and kinds, rounds, 19 programs 5+5+2+3+3+1, 29/29 valid, 20 of 20 sessions, stop max_sessions, streak 2), §3.4 round-by-round (r01-F3-001 76 CX; r02-F1-002 CZ·CX, 48->40; r03-F3-003 Held–Karp 24 toggles, 70 CX; r04-F3-004 SA 22 toggles, 68 CX; r05 depth-only; r06 negative-result carrier)
+
+\emph{Rishon: seeds, prune cap and replay.} Round 0 held five seeds:
+the general circuit with Toffoli ladders ($10\,102$ CX), the same after
+the evaluator's exact clean-up passes (unchanged), the same circuit
+with relative-phase Toffoli ladders~\cite{arx1508.03273} ($6\,874$ CX)
+or with multi-controlled-X ladders ($7\,360$ CX), and a windowed Qiskit
+level-3 transpile ($9\,688$ CX). All are exact (block errors
+$\le3.7\times10^{-13}$). Under the original prune cap of $1\%$ of the
+tolerance, $10^{-12}$, the three cheaper seeds were nevertheless
+rejected, because the simulator's rigorous pruning bound grows with the
+number of branching gates (about $5\times10^{-16}$--$1.1\times10^{-15}$
+per gate) and reached $2.7$--$3.8\times10^{-12}$. After rounds 0--4 we
+raised the rishon cap to $10\%$ of the tolerance, $10^{-11}$ (with the
+author's approval), and added the det term to the model. The cap enters
+the evaluator's hash, so the archive was \emph{replayed}: the same 19
+candidates (5 seeds and 14 proposer programs) of rounds 0--4 were
+re-evaluated under the new rule. All 16 previously valid entries kept
+identical keys and none was lost; the relative-phase and
+multi-controlled ladder seeds became valid, and the best entry was
+unchanged. The Qiskit seed exceeded the loop's wall-time limits at an
+alternate pair (an execution verdict); run without a time limit it is
+exact at all three pairs (error $\le4.2\times10^{-12}$). Rounds 5 and 6
+ran under the frozen new hash. The cap decided none of the proposer
+programs: their largest pruning bound was $1.96\times10^{-13}$, and that
+of the final headline $1.21\times10^{-13}$, below both caps.
+% src: docs/report-6-rishon-compression.md §2, §3.1, §3.3, §3.9; docs/METHODS-rishon.md R11 (correction), R15
+% src: results/compress/rishon/replay-204.json (entries: 19; 16 of 16 keys identical; newly valid r00-seed-001, r00-seed-002); 19 candidates = 5 seeds + 14 programs of rounds 1-4 (4+4+3+3), reports/tests/452 item 4
+
+\emph{Rishon: families, rounds and stop.} One ideation session proposed
+five families (labels of the project and of the proposers): F1, a
+link-flag frame with a single rotation on one ``flip'' qubit; F2, an
+explicit direction qubit with controlled lowering; F3, a controlled
+partner involution; F4, a spectral interpolation or block encoding of
+the plaquette operator; F5, sector-batched Givens rotations. Rounds 1--6
+then ran one proposer per active family: 19 programs in total, 24
+candidates with the seeds, 23 valid (the invalid one is the Qiskit
+seed). The active families and the best entry per round were: round 1,
+F1 F2 F4 F5, \texttt{r01-F1-001}; round 2, F1 F2 F3 F4,
+\texttt{r02-F3-001}; round 3, F1 F3 F4, \texttt{r03-F3-002}; round 4,
+F1 F3 F4, \texttt{r04-F1-004}; round 5, F1 F3 F4, \texttt{r05-F3-005};
+round 6, F1 F3, \texttt{r06-F3-006} (round 0: \texttt{r00-seed-001});
+the full keys are in Table~\ref{tab:loops-rounds}. The loop stopped
+after round 6 at the limit of 20 proposer sessions (1 ideation and 19
+program sessions); the other stop rules did not fire, and round 6 still
+lowered the key ($220\to216$ CX), so the stop is a budget stop, not
+evidence of saturation. Families F2 and F5 rested early (best 252 and
+492 CX), and F4 ended at 274 CX; the F4 proposer's own floor estimate
+for its design, $\ge244$ CX, and the observation that no single
+symmetric gate deletion of the 216-CX circuit stays exact, are search
+results, not lower bounds.
+% src: docs/report-6-rishon-compression.md §2 (Ideation, Rounds 1-6, Stop), §3.1 (family rows), §3.5 (round table: families and entries per round), §4 (floors), §5; results/compress/rishon/summary.json (n_candidates 24, n_valid 23); results/compress/rishon/round-000.json ... round-006.json
+
+\emph{Fuzzy.} One ideation session proposed three families for the
+magnetic unit; the loop ran 13 rounds with three proposer programs
+each, 42 candidates in total with the three seeds, of which 41 are
+valid (the windowed Qiskit seed was rejected by the prune cap). The
+magnetic unit was first run for three rounds under a session cap, while
+it was still improving ($172\to151$ CX in round 3), and was later
+resumed past the round and session caps. We closed it after round 13
+by decision, not by a stop rule, because neither the CX count nor the
+nominal $T$ count had changed since round 9. The link unit stopped
+after two rounds, when no 11-CX circuit was found. Some programs
+re-synthesised their angle-free segments with Qiskit's level-3
+transpiler at emission time (fixed seeds); this is allowed by the
+validity rule, but makes the emitted circuits depend on the Qiskit
+version.
+% src: docs/report-10-fuzzy-compression.md §2, §3.1, §5; results/compress/fuzzy_ub/summary.json (n_rounds 14 incl. round 0, n_candidates 42, n_valid 41); docs/report-12-final-project-report.md §2.3 (fuzzy U_B closed 2026-11-14, CX and T unchanged since round 9); notes/STATUS.md Decisions 2026-11-14
+
+\subsection{Further comparisons of the models on one plaquette}
+\label{app:details-models}
+
+\emph{The fuzzy gap.} The fuzzy model is designed so that its gap
+closes at weak coupling~\cite{arx2308.05253}. We checked this on the 50
+Gauss-law states of the four inner links alone, with
+$H=\tfrac{g^2}4\sum_\ell(c_1\mathcal K_1+c_2\mathcal K_2)-\tfrac2{g^2}\square$.
+This differs from Eq.~(34) of Ref.~\cite{arx2308.05253} by constant
+factors, which do not change exponents. With $\mathcal K_1$ alone the
+ground level is twofold degenerate at every coupling tried (splitting
+$\le5.1\times10^{-15}$), as Ref.~\cite{arx2308.05253} states. With
+$\mathcal K_2$ alone the gap $E_1-E_0$ closes as $(g^2)^7$, in agreement
+with the slope of 7 and the fourth-order dependence on $\mathcal K_2$
+reported in Ref.~\cite{arx2308.05253}: the measured exponent
+$d\ln(E_1-E_0)/d\ln g^2$ is $7.0004$ between $g^2=0.15$ and $0.2$, where
+the gap is $8.405\times10^{-9}$ and $6.297\times10^{-8}$. For the
+project's $\mathcal K_1+\mathcal K_2$ the exponent is $7.0286$
+(pre-registered tolerance $7\pm0.06$). Doubling the $\mathcal K_2$
+coefficient multiplies the gap by $16.003$ (tolerance $16\pm0.32$), the
+signature of fourth order in that coupling. At strong coupling the gap
+approaches $2g^2$: the ratio $(E_1-E_0)/2g^2$ is $0.9999973$ at $g^2=16$.
+% src: results/crosscheck/spectra.json fuzzy.isolated.{k1_only,k2_only,r1}; reports/tests/422 F2 (16.0029; locked tolerances); docs/METHODS.md Sec. 13.4 (b) (slope 7 and fourth order stated in arXiv:2308.05253 Sec. IV B, Fig. 3; audit 310 N3)
+For comparison, the KS closed-block gap $2\sqrt{\tfrac9{16}g^4+4g^{-4}}$
+is $26.7$ and $20.0$ at the same couplings. It diverges as $4/g^2$ and
+tends to $\tfrac32g^2$ at strong coupling. The fuzzy gap therefore
+behaves oppositely to the KS gap, as the design intends; this is
+consistent with the absence of a KS limit inside the family
+(Sec.~\ref{sec:rel-fuzzy}), which follows from the link levels alone.
+Like the rishon result, this is a statement about one isolated
+plaquette and not about a continuum limit.
+% src: docs/METHODS.md Sec. 13.4 (b), (d); docs/report-11-cross-encoding-comparison.md Sec. 3.4 "Fuzzy gap on one plaquette"; wording per audit 310 N2
+
+\emph{Closed-sector levels.} To illustrate that the three models differ
+outside the exact relations of Sec.~\ref{sec:relations},
+Table~\ref{tab:rel-closed} lists the lowest closed-sector level of each
+model at equal $g^2$. The values are not expected to agree.
+% src: docs/report-11-cross-encoding-comparison.md Sec. 3.4 3d, 3e, Sec. 3.5; docs/METHODS.md Sec. 13.5
+
+\begin{table}[tb]
+\caption{\label{tab:rel-closed}Lowest closed-sector level at equal $g^2$
+(\emph{different models}; not expected to agree). Closed sector: for KS
+and rishon ($\lambda_D=0$) the states with all outer links in a singlet,
+dimension 2 (KS) and 17 (rishon, for each choice of outer singlet
+types); for fuzzy the cyclic subspace generated by $H$ from
+$\bigotimes_\ell\tfrac12\mathbb 1$, dimension 9 ($r=0$) or 12 ($r=1$).
+This differs from the per-pattern closed sectors of statement A
+(Sec.~\ref{sec:rel-fuzzy}).}
+% src: results/crosscheck/spectra.json closed_sector_table @ 328e071; results/crosscheck/tables.md 3d; docs/METHODS-fuzzy.md F7 item 2 (cyclic subspace from Omega = tensor 1/2 identity); docs/METHODS-rishon.md R2, R3 (4352 = 2^8 x 17); audit 310 N17
+\begin{ruledtabular}
+\footnotesize
+\begin{tabular}{ccccc}
+$g^2$ & KS & rishon & fuzzy, $r=0$ & fuzzy, $r=1$\\
+\hline
+0.5 & $-3.6425$ & $-10.9449$ & $-15.2530$ & $-15.2638$\\
+1.0 & $-1.3860$ & $-4.9564$ & $-6.5251$ & $-6.6389$\\
+2.0 & $-0.3028$ & $-1.7016$ & $-1.2941$ & $-8.0692$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

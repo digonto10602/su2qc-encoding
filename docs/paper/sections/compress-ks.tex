@@ -1,102 +1,61 @@
 % ======================================================================
-% Sec. V subsections: compression of the three KS encodings
+% Sec. V.B subsubsections: compression of the three KS encodings
 % (sec:compress-twelve, sec:compress-spinnet, sec:compress-lsh)
-% Writer W2. Body only; starts directly with \subsection.
+% Writer W2; revised by the revision editor (round table merged into
+% tab:loops-rounds; search narratives and headline verification moved to
+% sections/app-details.tex). Body only.
 % ======================================================================
-\subsection{Twelve-qubit encoding}
+\subsubsection{Compression of the twelve-qubit circuit}
 \label{sec:compress-twelve}
 
-\begin{table}[t]
-\caption{\label{tab:ks-rounds}Best entry of the archive after each round
-of the three KS loops, by the archive key at the nominal angles: CX and
-$T(10^{-6})$ at $(\alpha,\beta)=(0.37,0.61)$. Row ``gen.'' is the general
-step; round~0 contains the seeds. In the spin-network loop the entries
-marked $^{*}$ use rotation offsets tuned at the nominal pair and are not
-angle-linear; by the robust key the round-2 circuit remains the headline.
-A dash means that the loop had stopped.}
-\begin{ruledtabular}
-\begin{tabular}{lcccccc}
- & \multicolumn{2}{c}{twelve} & \multicolumn{2}{c}{spin network} & \multicolumn{2}{c}{LSH} \\
-round & CX & $T$ & CX & $T$ & CX & $T$ \\
-\hline
-gen. & 294 & 952 & 54 & 566 & 94 & 598 \\
-0 & 162 & 660 & 34 & 832 & 71 & 1118 \\
-1 & 126 & 738 & 32 & 832 & 71 & 1118 \\
-2 & 120 & 912 & 31 & 1086 & 71 & 1110 \\
-3 & 112 & 912 & 31 & $1062^{*}$ & 70 & 1338 \\
-4 & 111 & 912 & 31 & $1062^{*}$ & 68 & 1396 \\
-5 & 111 & 912 & 31 & $1062^{*}$ & 68 & 1396 \\
-6 & -- & -- & -- & -- & 68 & 1396 \\
-\end{tabular}
-\end{ruledtabular}
-% src: docs/report-2-twelve-qubit-compression.md §4.1 (round best keys: (162,660),(126,738),(120,912),(112,912),(111,912),(111,912)); general §3.1
-% src: docs/report-4-spinnet-compression.md §3.5 (laptop keys (34,832),(32,832),(31,1086),(31,1062),(31,1062),(31,1062); rho=1 for r03/r04-F1; robust headline r02-F1-002)
-% src: docs/report-8-lsh-compression.md §3.4 (best archive keys (71,1118),unchanged,(71,1110),(70,1338),(68,1396),(68,1396),unchanged)
-\end{table}
-
-The three KS loops share the evaluator of Sec.~\ref{sec:evaluator}, the
-archive key $(\CX,T_{10^{-6}},\mathrm{depth}_{\rm CT},\text{qubits})$ at
-the nominal angles and the headline rule of Sec.~\ref{sec:headline}.
-Table~\ref{tab:ks-rounds} shows how the best entry evolved; the families
-named below are design lines that the ideation session proposed and
-that we label F1--F5.
-
-\paragraph*{Search.}
-Round~0 held five seeds: the general step of Sec.~\ref{sec:enc-twelve};
-the same after the loop's peephole polish (no change); a Qiskit level-3
-optimization applied in windows of 32 gates (290~CX), because the
-whole-circuit pass spreads one input over more than $10^6$ amplitudes and
-cannot be checked exactly; and two plaquette circuits imported from an
-earlier, unpublished design study, with 162 and 210~CX. These two apply
-the electric layer after the plaquette, so only their plaquette part was
-used, behind our $U_E$. One ideation session, which read only the task
-specification, proposed four datapath designs (F1--F4). Rounds 1--5 ran
-one proposer session per family, 17 programs in total (4, 4, 3, 3 and 3
-per round); with the seeds, all 22 candidates were valid. The best CX
-count fell $162\to126\to120\to112\to111\to111$, while the nominal $T$
-rose from 660 to 912 in round~2 and then stayed there. Ideas crossed
-families: a five-CX ``clean'' corner frame found in F3 in round~3 was
-combined in round~4 with an AND computed inside the phase walk, found in
-F2 and F4. Three families then converged independently on
-$(\CX,T)=(111,912)$, and round~5 only removed a copy ancilla by reading
-outer-link qubits directly.
-% src: docs/report-2-twelve-qubit-compression.md §2 (seeds, ideation, 17 programs 4+4+3+3+3, 22/22 valid), §3.1 notes (windowed L3, lean22 imports), §4.1 (round table), §4.2 (cross-family ideas), §5 item 5 (round 5 outer reads)
+\paragraph*{What the search found.}
+Round~0 held five seeds, the best being a plaquette circuit with 162~CX
+imported from an earlier, unpublished design study; the ideation session
+proposed four datapath designs (F1--F4). The best CX count fell
+$162\to126\to120\to112\to111\to111$ over rounds 0--5, while the nominal
+$T$ rose from 660 to 912 in round~2 and then stayed there. Ideas crossed
+families: a five-CX corner frame found in F3 was combined with an AND
+computed inside the phase walk, found in F2 and F4, and three families
+then converged independently on $(\CX,T)=(111,912)$.
+% src: docs/report-2-twelve-qubit-compression.md §2 (seeds, ideation), §4.1 (round table), §4.2 (cross-family ideas)
 
 \paragraph*{Headline circuit.}
 The headline has 111~CX, 13 rotations, $T_{\rm fixed}=104$ and 31 qubits
 (12 data, 16 outer, 3 ancillas). Its structure, as reported by the
-proposers and checked at the level of the argument in the physics audit,
-rests on four observations. (i) The 433 physical states split into 128
-\emph{bright pairs}, on which $H_B$ acts as a $2\times2$ block between a
-state and its partner with all four inner $j$ labels flipped, and 177
-\emph{dark} states with $H_B=0$; indeed $2\cdot128+177=433$. (ii) Call a
-corner a ``diff'' corner if its two inner links carry different $j$, and
-let $t_c=j_A\oplus j_B$ be this bit for corner $c$ with inner links
-$A,B$. Gauss's law gives
+proposers and checked at the level of the argument by an independent
+physics review (App.~\ref{app:repro}), rests on four observations.
+(i) The 433 physical states split into 128 \emph{bright pairs}, on which
+$H_B$ acts as a $2\times2$ block between a state and its partner with all
+four inner $j$ labels flipped, and 177 \emph{dark} states with $H_B=0$;
+indeed $2\cdot128+177=433$. (ii) Call a corner a ``diff'' corner if its
+two inner links $\ell,\ell'$ carry different $j$, and let
+$t_c=j_\ell\oplus j_{\ell'}$. Gauss's law gives
 \begin{equation}
-t_c=j_A\oplus j_B=j_{o_A}\oplus j_{o_B},
+t_c=j_\ell\oplus j_{\ell'}=j_{o}\oplus j_{o'},
 \label{eq:twelve-tc}
 \end{equation}
-so $t_c$ can be read from the two outer links $o_A,o_B$ of the corner, the
+so $t_c$ can be read from the two outer links $o,o'$ of the corner, the
 number $n_1$ of diff corners is even, and the bright coupling has modulus
 $|\kappa|=2\cdot2^{-n_1/2}\in\{2,1,\tfrac12\}$ for $n_1\in\{0,2,4\}$.
 (iii) A five-CX gadget at each corner rotates the leg pair so that the
-flip of the four inner $j$ bits flips a single qubit $F$, and the bright
-block becomes $\kappa\,X_F$. (iv) The rotation $e^{-i\beta\kappa X_F}$, with
-$\kappa$ a function of four bits, is a sum of nine parity terms, which a
-Gray-code walk of 15~CX applies as nine $R_z$ rotations on $F$. Together with the four electric phases this gives
-$N_{\rm rot}=13$, all of the form $c_\alpha\alpha+c_\beta\beta$ with
+flip of the four inner $j$ bits flips a single pivot qubit $q_\star$, and
+the bright block becomes $\kappa\,X_{q_\star}$. (iv) The rotation
+$e^{-i\beta\kappa X_{q_\star}}$, with $\kappa$ a function of four bits, is a
+sum of nine parity terms, which a Gray-code walk of 15~CX applies as nine
+$R_z$ rotations on $q_\star$. Together with the four electric phases this
+gives $N_{\rm rot}=13$, all of the form $c_\alpha\alpha+c_\beta\beta$ with
 $c_\beta\in\{\pm\tfrac14,\pm\tfrac12,\pm\tfrac34\}$ for the walk and
 $c_\alpha=-\tfrac34$ for the electric layer. The CX count is
 $2\times48+15=111$. The circuit reads four outer qubits as controls,
 through Eq.~\eqref{eq:twelve-tc}, and never writes them.
-% src: docs/report-2-twelve-qubit-compression.md §5 items 1–6 (bright pairs 128, dark 177, t_c Gauss relation, |kappa| = 2*2^{-n1/2}, 5-CX gadget, F = q5, 9 parity terms, 15-CX walk, N_rot 13, angles, 48 per side + 15 = 111, 4 outer bits read), §3.1 (31 = 12+16+3)
+% src: docs/report-2-twelve-qubit-compression.md §5 items 1–6 (bright pairs 128, dark 177, t_c Gauss relation, |kappa| = 2*2^{-n1/2}, 5-CX gadget, F = q5 [called q_star here], 9 parity terms, 15-CX walk, N_rot 13, angles, 4 outer bits read), §3.1 (31 = 12+16+3)
+% src: compress/discoveries/twelve.md (r04-F4-004: "48 forward CX per side, total 111"; r03-F2-003: 15-CX walk) for 2 x 48 + 15 = 111 (reports/tests/452 minor note)
 
 \paragraph*{Cost and trade-off.}
 Against the general step, CX fell from 294 to 111 ($-62.2\%$), the qubit
 count from 50 to 31 and $T_{\rm fixed}$ from 312 to 104, while
 $T(10^{-6})$ fell only from 952 to 912 and the angle-averaged count
-$\Tbar$ (Eq.~\eqref{eq:Tbar}) from $943.2\pm2.3$ to $927.4\pm2.7$
+$\Tbar$ from $943.2\pm2.3$ to $927.4\pm2.7$
 ($-1.7\%$). The reason is the rotation count: the compression replaced
 multi-controlled operations, which cost many fixed T gates and CX, by the
 nine-term walk, whose terms are separate rotations of about 60~T each at
@@ -110,63 +69,24 @@ statements, namely that over the relevant bits no Walsh support smaller
 than nine terms exists without extra Toffoli-type gates, that the
 electric layer cannot merge with the walk, and that phase folding finds
 no further T reduction, are search results for this datapath, not proofs.
+The headline is exact to $1.0\times10^{-13}$ and native-certified
+(App.~\ref{app:details-headline}).
 % src: docs/report-11-cross-encoding-comparison.md Table 1a/1b/1c (294->111, -62.2%, 50->31, 952->912, Tbar 943.2±2.3 -> 927.4±2.7, -1.7%), Table 2 (T-first r00-seed-001 162, 666.6, -260.8; Pareto (121,745.6))
-% src: docs/report-2-twelve-qubit-compression.md §3.1 (T_fixed 312->104, T(1e-10) 1352->1456 +7.7%), §5 "Why T dropped only" (640->808, -208, floors)
-
-\paragraph*{Verification and stop.}
-The headline has error $1.0\times10^{-13}$ on the 433 states at the
-nominal pair and $9.6\times10^{-14}$, $1.1\times10^{-13}$ at the two
-alternate pairs, with zero leak. Two independent engines, the testers'
-own sparse simulator and a Qiskit-Aer statevector, reproduce every entry
-of rounds 3--5 to $\le1.5\times10^{-14}$ and leave the outer register
-unchanged; deleting one T gate, dropping one ancilla CX or changing an
-angle gives errors of $0.39$, $1.0$ and $1.18$. With every rotation
-synthesized at $\varepsilon=10^{-6}$ the error is $3.7\times10^{-6}$
-against the budget $1.3\times10^{-5}$. A Lean certificate states that
-the 432-gate list on 31 qubits maps each of the 433 states exactly to its
-target for every real $(\alpha,\beta)$ of its angle-linear gate family.
-The headline ties four other entries on $(\CX,\sum_iT_i,\rho)$ and is
-selected by the summed depth (34\,384 against 34\,404); the order is the
-same if a Pauli $X$ is counted as one gate. The loop was stopped after
-round~5 by decision rather than by rule: the stop rules of
-Sec.~\ref{sec:loop} had not fired (17 sessions, round~5 still reduced
-depth and qubits), but three families had converged on the same
-$(\CX,T)$ and each round-5 proposer reported a floor for its design.
-% src: docs/report-2-twelve-qubit-compression.md §3.1 (1.00e-13; alt 9.57e-14, 1.10e-13), §6 (engines 1.48e-14 own / 8.19e-15 Aer; mutants 0.39, 1.0, 1.18; synth 3.73e-6 vs 1.3e-5; Lean 31-qubit 432-gate certificate), §4.3 (stop by coordinator judgement; accepted 2026-11-10)
-% src: docs/report-11-cross-encoding-comparison.md §3.2 note (ii) (tie, depth sums 34 384 vs 34 404; X-as-one 34 099 vs 34 119)
+% src: docs/report-2-twelve-qubit-compression.md §3.1 (T_fixed 312->104, T(1e-10) 1352->1456 +7.7%; error 1.00e-13), §5 "Why T dropped only" (640->808, -208, floors)
 
 % ----------------------------------------------------------------------
-\subsection{Spin-network encoding}
+\subsubsection{Compression of the spin-network circuit}
 \label{sec:compress-spinnet}
 
-\paragraph*{Search.}
-Round~0 held seven seeds: the general step, its polished and
-window-optimized versions (both unchanged at 54~CX), and four designs
-vendored from the same earlier study, which use three ancillas and
-34, 36, 42 and 44~CX. The ideation session proposed five families: F1, a
-three-CX frame (``dimer frame'') with two flags and a six-term phase
-polynomial on one pivot qubit; F2, a single flag with the corners
-entering as raw parities; F3, numerical synthesis exploiting the
-don't-care codes; F4, an in-place re-encoding of dark codes, which could
-gain only qubits and was never run; and F5, T-lean phasing on top of F1.
-As run, the F3 programs were flag-and-walk designs as well. Rounds 1--5
-produced 16 programs; all 23 candidates were valid, and 18 of the 20
-allowed sessions were used. The best seed (34~CX) was beaten in round~1
-(32~CX) and round~2 (31~CX); no later program went below 31~CX.
-% src: docs/report-4-spinnet-compression.md §2 (seeds, ideation F1–F5, F4 never run, F3 as run, 16 programs, 23/23 valid, 18 of 20 sessions), §3.1 (seed CX 34/44/42/36), §3.5
-
-In round~3 two programs lowered the nominal-pair $T$ by writing rotations
-as $R_z(\theta\pm\pi/4)\,T^{\mp}$ with offsets tuned at
-$(\alpha,\beta)=(0.37,0.61)$. The saving, 24~T at that pair, disappears
-over 20 random angle pairs, where the rewrite costs
-$+13.2\pm2.3$~T on average. This episode motivated the robust key of
-Eq.~\eqref{eq:robustkey}, which ranks by the T count summed over the 20
-pairs and prefers angle-linear circuits. By that key, rounds 3, 4 and 5
-brought no improvement, and the loop stopped by rule after round~5
-(three rounds without gain). A round-5 rebuild in another family reached
-exactly the headline's $T$ at all 20 pairs and lost only on summed depth
-($+0.17\%$), a tie within synthesis noise.
-% src: docs/report-4-spinnet-compression.md §2 headline rule (erratum E3; 24 T; +13.2±2.3 T over 20 pairs), §2 Stop, §3.5 (no robust gain rounds 3–5; r05-F2-005 tie, 46104 vs 46024, +0.17%)
+\paragraph*{What the search found.}
+Round~0 held seven seeds, among them four designs from the same earlier
+study with three ancillas and 34 to 44~CX. The best seed (34~CX) was beaten
+in round~1 (32~CX) and round~2 (31~CX); no later program went below
+31~CX. In round~3 two programs lowered the nominal-pair $T$ by Clifford+$T$
+rewrites tuned at the nominal pair that do not survive the average over
+angle pairs; this episode motivated the robust key of
+Eq.~\eqref{eq:robustkey}, by which rounds 3--5 brought no improvement.
+% src: docs/report-4-spinnet-compression.md §2 (seeds, ideation F1–F5), §3.1 (seed CX 34/44/42/36), §3.5; §2 headline rule (erratum E3)
 
 \paragraph*{Headline circuit.}
 The headline has 31~CX, 17 rotations, $T_{\rm fixed}=16$ and 17 qubits
@@ -176,12 +96,12 @@ $e=y_b\oplus y_r$, $u=y_b\oplus y_t$ and $v=y_r\oplus y_l$ on the other
 link qubits. In this frame the bright coupling of
 Eq.~\eqref{eq:sn-couplings} is
 \begin{equation}
-\kappa=1-A\left(\tfrac94+\tfrac34Z_e\right),\qquad A=[u=0]\,[v=0],
+\kappa=1-\chi\left(\tfrac94+\tfrac34Z_e\right),\qquad \chi=[u=0]\,[v=0],
 \label{eq:sn-kappa}
 \end{equation}
-which gives $\kappa=1$ for $A=0$, $\kappa=-2$ for the vacuum pair ($A=1$,
-$e=0$) and $\kappa=-\tfrac12$ for the alternating pair ($A=1$, $e=1$). One
-clean ancilla holds $[c_0=0][c_2=0]$, and $A$ is added in place onto the
+which gives $\kappa=1$ for $\chi=0$, $\kappa=-2$ for the vacuum pair ($\chi=1$,
+$e=0$) and $\kappa=-\tfrac12$ for the alternating pair ($\chi=1$, $e=1$). One
+clean ancilla holds $[c_0=0][c_2=0]$, and $\chi$ is added in place onto the
 corner qubit $c_0$ by a relative-phase Toffoli on a non-clean target,
 whose phase cancels against the mirrored uncompute; this removes the
 third flag and its ancilla of the round-1 design. After a Hadamard on
@@ -191,7 +111,7 @@ a Walsh series over the toggled parities; the four electric phases
 complete the 17 rotations. The CX count is $3+6+13+1+6+2=31$ (ladder,
 two relative-phase Toffolis, walk, one tail CX, uncompute, inverse
 ladder), and the four relative-phase Toffolis give $T_{\rm fixed}=16$.
-% src: docs/report-4-spinnet-compression.md §3.6 items 1–5 (frame, kappa formula, A, a1, in-place rccx, 13 toggles, angles, 3+6+13+1+6+2=31, 16 T), §3.1 (17 = 8+8+1), §3.2 (no outer bit read)
+% src: docs/report-4-spinnet-compression.md §3.6 items 1–5 (frame, kappa formula, A [called chi here], a1, in-place rccx, 13 toggles, angles, 3+6+13+1+6+2=31, 16 T), §3.1 (17 = 8+8+1), §3.2 (no outer bit read)
 
 \paragraph*{Cost and trade-off.}
 Against the general step, CX fell from 54 to 31 ($-42.6\%$) and qubits
@@ -210,25 +130,13 @@ $\Tbar=553.1$, and the T-first choice, at 46~CX, is not angle-linear.
 The proposers report that no 30-CX walk exists in the two-AND design
 space they enumerated and that no 31-CX design with fewer than 13 walk
 rotations was found; these statements are limited to the spaces
-searched.
+searched. The headline is exact to $5.1\times10^{-15}$ and
+native-certified (App.~\ref{app:details-headline}).
 % src: docs/report-11-cross-encoding-comparison.md Table 1a/1b/1c (54->31 -42.6%, 23->17, Tbar 560.6±1.6 -> 1092.0±3.1 +94.8%), Table 2 (Pareto points; T-first r01-F5-001 not angle-linear)
-% src: docs/report-4-spinnet-compression.md §3.1 (T(1e-10) 884->1784; per rotation 62.9 vs 63.8), §3.4 (22.4% lower Tbar; general dominated by flags4), §3.6 (Why T rose: -40 / +560; floors)
-
-\paragraph*{Verification.}
-The headline has error $5.1\times10^{-15}$ on the 433 states and Gauss
-residual $5.3\times10^{-16}$; the testers' own engine and Aer, at up to
-11 angle pairs per round, give block errors $\le5.0\times10^{-15}$. With
-rotations synthesized at $\varepsilon=10^{-6}$ the error is
-$4.9\times10^{-6}$ against the budget $1.70\times10^{-5}$. The headline
-is native-certified (87 gates, 17 qubits, base angles $\alpha/4$ and
-$\beta/8$) for all angles of its angle-linear family; ten deliberately
-tampered certificates were rejected. The target used by the certificate
-is pinned by hash; its link to the kernel-checked $6j$ matrix $K$ of
-Sec.~\ref{sec:enc-spinnet} is numerical.
-% src: docs/report-4-spinnet-compression.md §3.2 (5.13e-15, Gauss 5.34e-16; synth 4.89e-6 vs 1.70e-5), §3.7 (second engine max 5.0e-15; 3 or 11 pairs), §3.8 (87 gates, 17 qubits, base (4,8), 10 of 10 tampered rejected, trust limit (i))
+% src: docs/report-4-spinnet-compression.md §3.1 (T(1e-10) 884->1784; per rotation 62.9 vs 63.8), §3.4 (22.4% lower Tbar; general dominated by flags4), §3.6 (Why T rose: -40 / +560; floors), §3.2 (5.13e-15)
 
 % ----------------------------------------------------------------------
-\subsection{Loop-string-hadron encoding}
+\subsubsection{Compression of the LSH circuit}
 \label{sec:compress-lsh}
 
 \paragraph*{What the loop could gain.}
@@ -239,36 +147,16 @@ $\mathcal T^\dagger$: $31+40=71$~CX. The LSH loop therefore measures how
 much of the transcoder cost is forced by the LSH register.
 % src: docs/report-8-lsh-compression.md §1 (71 = 31 + 40)
 
-\paragraph*{Search.}
-Round~0 held ten seeds: the general step, its polished and
-window-optimized versions (all 94~CX), four earlier designs wrapped by the
-transcoder (74 to 84~CX), and three programs of the spin-network loop
-wrapped likewise, including its headline (71~CX), which was the best seed
-as expected. The ideation session proposed five families, of two kinds
-in our terminology: \emph{transcoding} families, which recode all four
-sites and then run a spin-network-style walk (F1, recode--gate fusion;
-F5, a multiplexer over dead syndromes), and \emph{native} families, which
-work on the raw loop-number bits without ever forming the full
-spin-network code (F2, a swap-diagonal frame; F3, minimal-AND synthesis;
-F4, three-product cleaning). From round~3 on only the three best
-families continued. Rounds 1--6 produced 19 programs; all 29 candidates
-were valid. The loop stopped after round~6 at the limit of 20 proposer
-sessions, with two of three rounds without improvement, so the stop does
-not indicate convergence.
-% src: docs/report-8-lsh-compression.md §2 (seeds, ideation families and kinds, rounds, 19 programs 5+5+2+3+3+1, 29/29 valid, 20 of 20 sessions, stop max_sessions, streak 2)
-
-Round~1 gave no gain; its F3 program was the first native frame (76~CX).
-In round~2 a transcoding program merged the first walk toggle into a
-collapse CX as a CZ, an exact identity, and kept 71~CX with
-$T_{\rm fixed}$ lowered from 48 to 40. In round~3 the native frame of
-round~1 was combined with an exact shortest tour (Held--Karp) of 24
-toggles that uses the two outer qubits of site~0 as walk generators
-(70~CX). In round~4 a 22-toggle walk for the same frame, found by
-simulated annealing over toggle sequences, reached 68~CX. Round~5 only
-moved the electric phases earlier across commuting gates, which lowers
-the synthesized depth; round~6 produced a valid 68-CX variant that
-carried the exhaustive search described below.
-% src: docs/report-8-lsh-compression.md §3.4 round-by-round (r01-F3-001 76 CX; r02-F1-002 CZ·CX, 48->40; r03-F3-003 Held–Karp 24 toggles, 70 CX; r04-F3-004 SA 22 toggles, 68 CX; r05 depth-only; r06 negative-result carrier)
+\paragraph*{What the search found.}
+The wrapped spin-network headline (71~CX) was the best seed, as expected.
+The ideation session proposed \emph{transcoding} families, which recode
+all four sites and then run a spin-network-style walk, and \emph{native}
+families, which work on the raw loop-number bits without ever forming
+the full spin-network code (our terms). The gains came from a native
+frame: combined with an exact shortest tour (Held--Karp) of 24 walk
+toggles it reached 70~CX in round~3, and with a 22-toggle walk found by
+simulated annealing over toggle sequences, 68~CX in round~4.
+% src: docs/report-8-lsh-compression.md §2 (seeds, ideation families and kinds), §3.4 round-by-round (r03-F3-003 Held–Karp 24 toggles, 70 CX; r04-F3-004 SA 22 toggles, 68 CX)
 
 \paragraph*{Headline circuit.}
 The headline has 68~CX, 22 rotations, $T_{\rm fixed}=24$ and 24 qubits
@@ -291,12 +179,13 @@ a Gray-code walk of 22 CX toggles applies 18 rotations
 $R_z(\pm\tfrac14\beta)$, a Walsh series over the points
 $(p,y_1,y_2,y_3,e,\ell_{2v}(0))\in\mathbb F_2^6$, where $y_c$ are the
 per-site AND flags. (iii) The walk reads two outer qubits of site~0 as
-controls, $\ell_{2v}(0)$ and $\ell_{v1}(0)$; the latter supplies the
+controls, the out-site loop numbers $\ell_{2v}(0)$ and $\ell_{v1}(0)$
+(Sec.~\ref{sec:enc-lsh}); the latter supplies the
 parity $\ell_{2v}(0)\oplus e$ through the Gauss-law identity
 $\ell_{v1}(0)=\ell_{2v}(0)\oplus e$, which holds on all 433 physical
-codes. Neither outer qubit is ever a target, and deleting or rerouting those controls
-gives error $2.0$. With the four electric phases the circuit has
-$N_{\rm rot}=18+4=22$ and $\CX=46+22=68$.
+codes. Neither outer qubit is ever a target, and deleting or rerouting
+those controls gives error $2.0$. With the four electric phases the
+circuit has $N_{\rm rot}=18+4=22$ and $\CX=46+22=68$.
 % src: docs/report-8-lsh-compression.md §3.5 items 1–5 (frame 23 CX each way, parity fold, Margolus Toffoli 3 CX 4 T, rccx ±i, collapse, T_fixed 24; walk 22 toggles, 18 rz c=±1/4, F_2^6 points; outer q13 q14, Gauss identity; error 2.0; counts), §4 Kernel-checked facts (coupling_by_y_weight, y_parity_invariant)
 
 \paragraph*{Cost and trade-off.}
@@ -311,8 +200,10 @@ rotations instead of 17, so the rotation T rises by 302 and $\Tbar$ by
 $26.1\%$. The headline is the CX minimum of a seven-point Pareto front
 that runs from $(68,1417.4)$ to $(84,585.1)$ and has the largest $\Tbar$
 on it; going from 72 to 68~CX costs $+538.0$ in $\Tbar$. The T-first
-choice is a wrapped earlier design with 84~CX and $\Tbar=585.1$.
-% src: docs/report-8-lsh-compression.md §3.2 (31/71/68, gain 3, overhead 37), §3.1 (T(1e-10) 916->2312; vs wrapped seed +26.1%), §3.3 (front; +538.0; Why T rose 48->24, 17->22, +302)
+choice is a wrapped earlier design with 84~CX and $\Tbar=585.1$. The
+headline is exact to $1.4\times10^{-14}$ on the physical states and
+native-certified (App.~\ref{app:details-headline}).
+% src: docs/report-8-lsh-compression.md §3.2 (31/71/68, gain 3, overhead 37), §3.1 (T(1e-10) 916->2312; vs wrapped seed +26.1%), §3.3 (front; +538.0; Why T rose 48->24, 17->22, +302), §3.6 (1.44e-14)
 % src: docs/report-11-cross-encoding-comparison.md Table 1a/1b/1c (94->68 -27.7%, 31->24, Tbar 592.6±1.6 -> 1417.4±8.0 +139.2%), Table 2 (Pareto points; T-first r00-seed-002 84, 585.1)
 
 \paragraph*{Searches for a floor.}
@@ -321,34 +212,18 @@ headline frame, the points of $\mathbb F_2^6$ above with seven
 single-wire generators, both end points free in $\{0,e\}$, and a rotation allowed
 at every visited point, no walk of at most 21 toggles reproduces the
 target on the 37 relevant labels. A complete depth-first enumeration of
-$9.81\times10^{9}$ plus $9.55\times10^{7}$ search nodes found none; the
-tester rebuilt and reran it, checked its floating-point feasibility test
-against exact modular rank on about $3\times10^7$ calls without a
-mismatch, and confirmed that the same search re-finds the known 22-toggle
-walks. Hence a 67-CX circuit does not exist inside this frame's walk
-space. This is not a lower bound for LSH circuits in general: other
-frames, ancillas, or reads of the outer qubits of sites 1--3 are not
-covered. A second statement was confirmed in the same way: on the 47
-inner codes the electric energy is a constant plus exactly four parity
-characters (least-squares residual $5.9\times10^{-15}$, against $5.79$,
-$4.24$ and $3.00$ with one, two and three characters), so $U_E$ needs
-four rotations in this register. The proposers' further claim that the
-walk needs at least 18 rotations was not tested.
-% src: docs/report-8-lsh-compression.md §4 item 6 (statement, 9.81e9 + 9.55e7 nodes, 2^61-1 rank, ~3e7 calls, 0 mismatches, re-finds 22-toggle walks, scope), item 7 (U_E four characters; 5.79/4.24/3.00; 5.9e-15), item 5 (>=18 rotations, not tested)
-
-\paragraph*{Verification.}
-The headline has total error $1.44\times10^{-14}$ on the 433 states at
-the nominal pair and $1.30\times10^{-14}$, $1.50\times10^{-14}$ at the
-alternates, with zero leak. Because it reads outer qubits, the locked
-Aer check was extended to all 433 physical codes on the data, ancilla
-and read outer qubits, with errors $\le3.1\times10^{-15}$ at the three
-pairs and no change of the outer-pattern probabilities beyond
-$8.0\times10^{-17}$. An independent full-register simulator in the
-physics audit, at 29 angle pairs, found errors $\le7.4\times10^{-15}$.
-The headline relies on Gauss's law: on non-physical inputs it differs
-from the general LSH step by up to $2.0$, which the specification
-allows. With rotations synthesized at $\varepsilon=10^{-6}$ the error is
-$8.1\times10^{-6}$ against the budget $2.2\times10^{-5}$. The headline is
-native-certified (215 gates, 24 qubits) for all angles of its
-angle-linear family, with the certificate bound to the archived program.
-% src: docs/report-8-lsh-compression.md §3.6 (1.44e-14; alt 1.30e-14, 1.50e-14; leak 0; Gauss reliance up to 2.0; audit 29 pairs <= 7.4e-15), §5 amended M8-G2 table (<= 3.10e-15; outer probability change <= 8.0e-17), §3.5 synth table (8.10e-6 vs 2.2001e-5), §3.7 (215 gates, 24 qubits, binding)
+$9.81\times10^{9}$ plus $9.55\times10^{7}$ search nodes found none; an
+independent verification session rebuilt and reran it, checked its
+floating-point feasibility test against exact modular rank on about
+$3\times10^7$ calls without a mismatch, and confirmed that the same search
+re-finds the known 22-toggle walks. Hence a 67-CX circuit does not exist
+inside this frame's walk space. This is not a lower bound for LSH circuits
+in general: other frames, ancillas, or reads of the outer qubits of sites
+1--3 are not covered. A second statement was confirmed in the same way: on
+the 47 inner codes the electric energy is a constant plus exactly four
+parity characters (least-squares residual $5.9\times10^{-15}$, against
+$5.79$, $4.24$ and $3.00$ with one, two and three characters), so in a
+CX$+R_z$ phase-polynomial circuit $U_E$ needs four rotations in this
+register. The proposers' further claim that the walk needs at least 18
+rotations was not tested.
+% src: docs/report-8-lsh-compression.md §4 item 6 (statement, 9.81e9 + 9.55e7 nodes, 2^61-1 rank, ~3e7 calls, 0 mismatches, re-finds 22-toggle walks, scope), item 7 (U_E four characters; 5.79/4.24/3.00; 5.9e-15), item 5 (>=18 rotations, not tested); phase-polynomial qualifier: reports/audits/310 N13

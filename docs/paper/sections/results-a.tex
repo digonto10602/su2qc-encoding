@@ -1,96 +1,81 @@
 % ======================================================================
-% results-a.tex  (W4): Sec. V intro, Sec. V.A general circuits, Sec. V.B compression intro.
-% The per-encoding compression subsections (sec:compress-*) of W2/W3 follow this file;
-% results-b.tex continues with sec:compare.
+% results-a.tex  (W4; revised by the revision editor): Sec. V intro, Sec. V.A general circuits,
+% Sec. V.B compression intro. The per-encoding compression subsubsections (sec:compress-*)
+% of W2/W3 follow this file; results-b.tex continues with sec:compare.
 % Authority: docs/report-11-cross-encoding-comparison.md (Tables 1a-1c), docs/report-12-final-project-report.md
 % ======================================================================
 
 \section{Results}
 \label{sec:results}
 
-This section reports the gate counts of the general (uncompressed) circuits, the course of the five
+This section reports the gate counts of the general (uncompressed) circuits, the course of the
 compression searches, the compressed circuits that the headline rule of Sec.~\ref{sec:headline}
-selects, and the trade-off between the two-qubit and the $T$ cost. One unit of comparison is used
-throughout. We count the first-order step $U_B(\beta)\,U_E(\alpha)$ of Eq.~\eqref{eq:trotter} on the
-four inner links at the nominal angles $(\alpha,\beta)=(0.37,0.61)$, with every arbitrary-angle
-rotation synthesized to operator-norm accuracy $\varepsilon=10^{-6}$. We quote the $T$ count of
-Eq.~\eqref{eq:Tcount} at these angles and the mean $\Tbar$ of Eq.~\eqref{eq:Tbar} over the 20 locked
-angle pairs, $\pm$ its standard error. The electric phases of the eight outer links are the same for
-every circuit of an encoding. We list them separately (Table~\ref{tab:compare}), and they are not part
-of the evaluated unit.
-% src: docs/report-11-cross-encoding-comparison.md Sec. 3.2 "Which circuit is counted"
-Gate counts (CX, rotations, $T$, qubits) are exact integers. The only uncertainty we quote is the
-standard error of $\Tbar$. It measures how much the $T$ count of a fixed gate skeleton scatters with
-the rotation angles, not any randomness of the synthesis, which is deterministic. Errors are the
-operator-norm deviation of Eq.~\eqref{eq:error} on the physical subspace after removing one global
-phase. Every error below lies under the pass tolerance $10^{-10}$ by at least three orders of
-magnitude.
-
-The five encodings implement three different models, and the tables group them into three blocks.
-Block~A contains the 12-qubit link encoding (``twelve''), the spin network and the
-loop-string-hadron (LSH) encoding~\cite{arx1912.06133}. All three encode the Kogut--Susskind (KS)
-Hamiltonian of Eq.~\eqref{eq:H} at $\jmax=\tfrac12$ on the same 433 physical states, so their rows
-can be compared like for like. Block~B is the SU(2) quantum link model with the determinant term
-(rishon encoding~\cite{arxhep-th/9704106,arx1305.1602}), with 38\,432 physical states. Block~C is
-the fuzzy gauge theory~\cite{arx2308.05253} with kinetic term $\mathcal K_1+r\mathcal K_2$, $r=1$,
-and 101\,197\,218 physical states when the far ends of the outer links are fixed.
-% src: docs/report-11-cross-encoding-comparison.md Sec. 3.1 (state counts Lean-counted, Reports 3, 5, 7, 9)
-Blocks~B and~C are different theories on the same lattice. They have other Hilbert spaces and other
-Hamiltonians, and their circuits implement other unitaries. \emph{Ratios between rows of different
-blocks are therefore not statements about the efficiency of an encoding.} Section~\ref{sec:relations}
-states exactly how the three models are related.
+selects, and the trade-off between the two-qubit and the $T$ cost. We count the first-order step
+$U_B(\beta)\,U_E(\alpha)$ of Eq.~\eqref{eq:trotter} on the four inner links at the nominal angles
+$(\alpha,\beta)=(0.37,0.61)$, with every arbitrary-angle rotation synthesized to operator-norm
+accuracy $\varepsilon=10^{-6}$. We quote the $T$ count of Eq.~\eqref{eq:Tcount} at these angles and
+the mean $\Tbar$ of Eq.~\eqref{eq:Tbar} over the 20 pre-registered angle pairs, $\pm$ its standard
+error, the only uncertainty we quote; gate counts are exact integers. The electric phases of the
+eight outer links are the same for every circuit of an encoding; we list them separately
+(Table~\ref{tab:compare}). Errors are the operator-norm deviation of Eq.~\eqref{eq:error} on the
+physical subspace after removing one global phase; every error below lies under the pass tolerance
+$10^{-10}$ by a factor of at least 200. The tables group the encodings into the three blocks of
+Sec.~\ref{sec:encodings}; ratios between rows of different blocks are not statements about the
+efficiency of an encoding (Sec.~\ref{sec:model}).
+% src: docs/report-11-cross-encoding-comparison.md Sec. 3.2 "Which circuit is counted"; largest error 5.0e-13 (results/compress/rishon/three-layer.json, results/rishon/step3.json): 1e-10/5.0e-13 = 200 (reports/tests/452 item 1, audit 310 N10)
 
 % ----------------------------------------------------------------------
 \subsection{General circuits}
 \label{sec:general}
 
 Table~\ref{tab:general} collects the general circuits of Sec.~\ref{sec:encodings}. The qubit count is
-the register as the evaluator sees it: data qubits, plus the whole outer-link register (whose qubits
-are read as controls), plus ancillas. This makes the counts larger than the number of qubits a
-circuit touches. For example, the twelve step touches 34 qubits (12 data and 22 helpers), and the
-evaluator register adds the 16 outer-link qubits.
-% src: docs/report-12-final-project-report.md Sec. 2.2 (qubit conventions); Report 11 Table 1a footnote
+the register as the evaluator sees it: data qubits, plus the whole outer-link register (a read-only
+register; most circuits read none of its qubits), plus ancillas. This makes the counts larger than
+the number of qubits a circuit touches. For example, the twelve step touches 34 qubits (12 data and
+22 helpers), and the evaluator register adds the 16 outer-link qubits. The outer-link register has
+16, 8, 12 and 32 qubits for twelve, spin network, LSH and rishon. The fuzzy inner step does not read
+the outer register, so its count has no outer part.
+% src: docs/report-12-final-project-report.md Sec. 2.2 (qubit conventions); Report 11 Table 1a footnote; results/crosscheck/spectra.json outer_bits_read (reports/tests/452 item 8)
 % src: results/summary/encodings-gate-counts.md Table 1 @ 941e2f0 (step.json qubits 34, 15, 19, 26, 23)
-The outer-link register has 16, 8, 12 and 32 qubits for twelve, spin network, LSH and rishon. The
-fuzzy inner step does not read the outer register, so its count has no outer part.
 
-\begin{table*}
+\begin{table*}[tb]
 \caption{\label{tab:general}General (uncompressed) first-order step $U_B(\beta)U_E(\alpha)$ on the
 inner links at $(\alpha,\beta)=(0.37,0.61)$, before compression. Qubits: data $+$ outer-link
 register $+$ ancillas, as counted by the evaluator. $N_{\rm rot}$: arbitrary-angle rotations to be
 synthesized. $T_{\rm fixed}$: $T$ gates already present (Toffoli-type parts). $T(10^{-6})$: the
 $T$ count of Eq.~\eqref{eq:Tcount} at the nominal angles. $\Tbar$: Eq.~\eqref{eq:Tbar}, $\pm$ standard
 error over the 20 angle pairs. Error: Eq.~\eqref{eq:error} on all physical states unless noted.
-Lean: certificate status (Sec.~\ref{sec:lean}). Rows of blocks B and C describe \emph{different
+Lean: certificate status (Table~\ref{tab:lean}). Rows of blocks B and C describe \emph{different
 models}; compare within a row only.
-$^{a}$Certified by the compiled checker.
-$^{b}$Det layer $U_D(\eta)$, $\eta=0.29$ ($\lambda_D=0.43$), in front of $U_BU_E$. $\Tbar$ is taken
+$^{a}$$U_B$ also kernel-checked.
+$^{b}$Det layer $U_D(\eta)$, $\eta=0.29$ ($\lambda_D=0.43$), applied first. $\Tbar$ is taken
 from the compressed-circuit record and was not re-derived, so no standard error is quoted.
 Certified by composing the unit certificate with the det-layer certificate; no single Lean theorem
 covers the composite.
-$^{c}$Sum of the per-unit means, $2821.0+4\times628.8$ (see Sec.~\ref{sec:compare}). The error is
-combined in quadrature on the assumption that the unit scatters are independent.
-$^{d}$Each layer is certified as a full unitary. The composed step is checked on 40 seeded inputs.}
+$^{c}$Sum of the per-unit means, $2821.0+4\times628.8$ (Sec.~\ref{sec:compare}); error combined in
+quadrature.
+$^{d}$Each layer is verified as a full unitary; the composed step is checked on 40 seeded inputs.
+$^{e}$8 row qubits $+$ 7 work qubits.}
 % src: docs/report-11-cross-encoding-comparison.md Table 1a; results/crosscheck/gate-table.json @ 328e071
 % src (errors): results/summary/encodings-gate-counts.md Table 1 @ 941e2f0
-% src (fuzzy units): docs/report-12-final-project-report.md Sec. 3.1 rows "fuzzy U_B unit", "fuzzy link unit"; Report 11 Table 2 (general T_avg 2821.0, 628.8)
+% src (fuzzy units): docs/report-12-final-project-report.md Sec. 3.1 rows "fuzzy U_B unit", "fuzzy link unit"; Report 11 Table 2 (general T_avg 2821.0, 628.8); fuzzy U_B 15 = 8 row + 7 work qubits (summary Table 2, robust.json; reports/tests/452 item 9)
 \begin{ruledtabular}
 \begin{tabular}{llrrrrrrcl}
 Encoding & Unit & Qubits & CX & $N_{\rm rot}$ & $T_{\rm fixed}$ & $T(10^{-6})$ & $\Tbar$ & Error & Lean\\
 \hline
 \multicolumn{10}{l}{\emph{Block A: Kogut--Susskind, $\jmax=\tfrac12$, 433 physical states}}\\
 twelve & step & 50 (12+16+22) & 294 & 10 & 312 & 952 & $943.2\pm2.3$ & $2.7\times10^{-13}$ & native-certified\\
-spin network & step & 23 (8+8+7) & 54 & 8 & 56 & 566 & $560.6\pm1.6$ & $1.1\times10^{-14}$ & certified$^{a}$\\
+spin network & step & 23 (8+8+7) & 54 & 8 & 56 & 566 & $560.6\pm1.6$ & $1.1\times10^{-14}$ & native-certified$^{a}$\\
 LSH & step & 31 (12+12+7) & 94 & 8 & 88 & 598 & $592.6\pm1.6$ & $1.6\times10^{-14}$ & native-certified\\
 \hline
 \multicolumn{10}{l}{\emph{Block B: SU(2) quantum link model with det term, 38\,432 physical states (different model)}}\\
 rishon & $U_BU_E$ (loop unit) & 58 (16+32+10) & 10\,102 & 166 & 10\,218 & 20\,650 & $20\,620.2\pm58.8$ & $4.1\times10^{-13}$ & native-certified\\
-rishon & $U_BU_EU_D$\,$^{b}$ & 58 & 10\,134 & 174 & 10\,218 & 21\,146 & $21\,121.0^{b}$ & $5.0\times10^{-13}$ & by composition$^{b}$\\
+rishon & $U_BU_DU_E$\,$^{b}$ & 58 & 10\,134 & 174 & 10\,218 & 21\,146 & $21\,121.0^{b}$ & $5.0\times10^{-13}$ & by composition$^{b}$\\
 \hline
 \multicolumn{10}{l}{\emph{Block C: fuzzy gauge theory, $\mathcal K_1+\mathcal K_2$, 101\,197\,218 physical states (different model)}}\\
-fuzzy & inner step & 23 (16+0+7) & 1862 & 56 & 1826 & 5398 & $5336.2\pm17^{c}$ & $1.0\times10^{-14}$\,$^{d}$ & n/a\\
-fuzzy & $U_B$ unit & 15 & 1718 & 16 & 1826 & 2822 & $2821.0$ & $3.8\times10^{-14}$ & n/a\\
-fuzzy & link unit & 4 & 36 & 10 & 0 & 644 & $628.8$ & $3.4\times10^{-15}$ & n/a\\
+fuzzy & inner step & 23 (16+0+7) & 1862 & 56 & 1826 & 5398 & $5336.2\pm17^{c}$ & $1.0\times10^{-14}$\,$^{d}$ & --\\
+fuzzy & $U_B$ unit & 15 (8+0+7)$^{e}$ & 1718 & 16 & 1826 & 2822 & $2821.0$ & $3.8\times10^{-14}$ & --\\
+fuzzy & link unit & 4 & 36 & 10 & 0 & 644 & $628.8$ & $3.4\times10^{-15}$ & --\\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -99,40 +84,28 @@ In the three KS encodings the electric layer $U_E$ is diagonal and costs no CX. 
 sit in the magnetic layer $U_B$: 294, 54 and 94 CX for twelve, spin network and LSH.
 % src: results/summary/encodings-gate-counts.md Table 1 @ 941e2f0 (U_E rows: 0 CX; U_B rows: 294, 54, 94 CX)
 The spread within block~A therefore measures how directly each basis represents the plaquette
-operator. In the spin-network basis it reduces, after a 3-CX frame, to a single bit flip with a
-four-rotation phase walk. The LSH circuit is the spin-network walk wrapped in a per-site basis
-change between LSH bits and spin-network bits, which we call the \emph{transcoder}. The transcoder
-costs 40 CX and 32 fixed $T$ gates in total. The twelve circuit stores three qubits $(j,m,m')$ per
-link. Its $U_B$ contains two multi-controlled rotations, each written exactly as a relative-phase
-Toffoli, a controlled rotation and a second relative-phase Toffoli.
+operator: a single bit flip with a four-rotation phase walk after a 3-CX frame in the spin network,
+the same walk wrapped in the 40-CX transcoder in LSH, and two multi-controlled rotations on
+superpositions of codes in twelve.
 % src: docs/report-12-final-project-report.md Sec. 2.2 (spin-network frame and walk; LSH transcoder 40 CX, 32 T; Report 7 Sec. 3.4)
-In block~B, $U_B$ is a product of 81 commuting two-level rotations, and each one is compiled into a
-multi-controlled rotation with a Toffoli ladder. This gives the four-digit CX count of the rishon
+In block~B, $U_B$ is a product of 81 commuting two-level rotations, each compiled into a
+multi-controlled rotation with a Toffoli ladder; this gives the five-digit CX count of the rishon
 row. In block~C the fuzzy $U_B=e^{+2i\beta\square}$ is decomposed with three conserved parities into
 8 sectors with Clifford sector unitaries, which leaves 16 angle-dependent rotations.
-% src: docs/report-12-final-project-report.md Sec. 2.2 (rishon 81 two-level rotations; fuzzy 3 parities, 8 sectors, 16 rotations)
-In both blocks the general circuits were built one block at a time, without exploiting further
-structure. This is the main reason why they compress so much (Sec.~\ref{sec:compare}).
-
-Verification differs between the rows in two respects. The rishon circuits were checked on all 1296
-inner codes, which covers all 38\,432 physical states through a proved inequality. The Gauss law of
-the outputs was checked on 273 sampled states. The fuzzy layers were certified as full unitaries, but
-the composed fuzzy step was checked on 40 seeded inputs only.
-% src: docs/report-12-final-project-report.md Sec. 2.2 (rishon 1296 inner codes, R6, 273 sampled; fuzzy 40 seeded inputs)
-No Lean certificate exists for any fuzzy circuit, because the project has no exact exporter for the
-fuzzy register.
+% src: docs/report-12-final-project-report.md Sec. 2.2 (rishon 81 two-level rotations; fuzzy 3 parities, 8 sectors, 16 rotations); results/rishon/step.json (10 102: five digits, reports/tests/452 item 2)
+Both general circuits were built pair by pair (rishon) and sector by sector (fuzzy), without
+exploiting structure shared between pairs or sectors. This is the main reason why they compress so
+much (Sec.~\ref{sec:compare}).
 
 % ----------------------------------------------------------------------
 \subsection{Compression}
 \label{sec:compress}
 
-Each general circuit seeded one compression loop of the kind introduced by Gu, Kemeny, Yelin and
-Lukin~\cite{arx2610.22367}. The loop is an LLM-guided program search, described in Sec.~\ref{sec:loop}.
-Proposer sessions (Claude Code agents) wrote short Python programs that build a circuit, grouped in
-design lines that we call \emph{families} (F1--F5). The exact, deterministic evaluator of
-Sec.~\ref{sec:evaluator} accepted or rejected each circuit on all physical states and at three angle
-pairs, and the valid circuits were kept in an archive. Archive entries are labeled by round, family
-and program; for example, \texttt{r05-F2-005} is program 005 of family F2 in round~5.
+Each general circuit seeded one compression loop (Sec.~\ref{sec:loop}). Proposer sessions wrote
+short Python programs that build a circuit, grouped in design lines that we call \emph{families}
+(F1--F5); the exact evaluator accepted or rejected each circuit on all physical states and at three
+angle pairs, and the valid circuits were kept in an archive. Archive entries are labeled by round,
+family and program; for example, \texttt{r05-F2-005} is program 005 of family F2 in round~5.
 % src: docs/report-12-final-project-report.md Terms ("Compression loop, proposer, archive, entry, family") and Sec. 2.3
 For the three KS encodings the loop compressed the full step. For the rishon encoding it compressed
 the two-layer unit $U_BU_E$, and the det layer was added afterwards. The evaluator cannot score a
@@ -140,12 +113,10 @@ whole fuzzy step, so the fuzzy step was compressed as two units: the magnetic un
 unit $U_KU_E$. The inner step is then the $U_B$ unit plus 4 link units, and the step on all links is
 the $U_B$ unit plus 12 link units.
 % src: docs/report-12-final-project-report.md Sec. 2.3 (fuzzy as two units; 4 / 12 link units)
-Six loops ran in total, for 3 to 14 rounds each when the seed round 0 is counted (Table~\ref{tab:loops} of
-Appendix~\ref{app:loopstats}). None stopped at a proven optimum. The twelve loop was stopped by the
-coordinator's judgement (``plateau'') and the fuzzy $U_B$ loop by the project lead's decision. The
-spin-network, rishon and LSH loops were stopped by fixed rules: three rounds without a better robust
-key, or a limit of 20 proposer sessions. The fuzzy link loop ended when an exhaustive search within
-the proposer's model of Clifford cosets found no cheaper circuit. In every case the reported circuit
-is the \emph{headline}, the valid entry with the smallest robust key of Eq.~\eqref{eq:robustkey}, with
-CX compared first. The following subsections describe the search for each encoding.
+Six loops ran in total, for 3 to 14 rounds each when the seed round 0 is counted; their statistics
+and stop reasons are in Table~\ref{tab:loops} and the best key after every round in
+Table~\ref{tab:loops-rounds} (App.~\ref{app:loopstats}). In every case the reported circuit is the
+\emph{headline}, the valid entry with the smallest robust key of Eq.~\eqref{eq:robustkey}, with CX
+compared first. The following subsections describe, per encoding, what the search found and the
+headline circuit; the round-by-round course of each search is in App.~\ref{app:details-search}.
 % src: docs/report-11-cross-encoding-comparison.md Sec. 4 (iii); docs/report-12-final-project-report.md Sec. 2.3, Sec. 4 "Search limits"

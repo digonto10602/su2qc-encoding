@@ -1,7 +1,7 @@
 % ======================================================================
-% intro-model-methods.tex  (writer W1)
-% Sec. I Introduction, Sec. II Model, [Sec. III inserted by coordinator],
-% Sec. IV Methods.  Body only: no preamble.
+% intro-model-methods.tex  (writer W1; revised by the revision editor)
+% Sec. I Introduction, Sec. II Model.  Sec. IV Methods is in part2.
+% Body only: no preamble.
 % Requires in main.tex: amsmath, graphicx, tikz (core only; arrow tip
 % "stealth" is built in, no TikZ library needed); macros \Tbar, \ket,
 % \bra, \jmax, \CX, \KS, \order.
@@ -16,30 +16,31 @@ computer: the Hilbert space is a tensor product of link spaces, the
 Hamiltonian is a sum of local terms, and a product formula (Trotter
 step) approximates the time evolution by a sequence of local unitaries
 that can be compiled into gates~\cite{Kogut1975,arx1903.08807,arx2304.02527,arx2009.11802,arx2212.14030,arx2101.10227}.
-For a fault-tolerant machine the relevant cost of such a circuit is
-the number of two-qubit entangling gates (we count controlled-NOT
-gates, $\CX$) and, above all, the number of non-Clifford $T$ gates
-needed after every rotation by a continuous angle has been
-approximated in the Clifford$+T$ gate set~\cite{arx1403.2975}.
+The cost of such a circuit is measured by the number of two-qubit
+entangling gates (we count controlled-NOT gates, $\CX$), the costly
+gates of present hardware, and by the number of non-Clifford $T$
+gates needed after every rotation by a continuous angle has been
+approximated in the Clifford$+T$ gate set~\cite{arx1403.2975}, the
+costly gates of a fault-tolerant machine. Our search ranks $\CX$
+first; Sec.~\ref{sec:tradeoff} shows what changes if $T$ is ranked
+first.
 
 For SU(2) the link Hilbert space is infinite dimensional, and every
 digital simulation must first truncate it and then store the
-truncated space in qubits. Many such choices have been proposed. In
-the electric (irreducible-representation) basis one keeps link spins
-$j\le\jmax$ and stores the labels $(j,m_L,m_R)$ of each
-link~\cite{BedaqueNotes}. Spin-network (intertwiner) bases keep only
-gauge-invariant combinations at each vertex and evaluate the
-plaquette operator through recoupling
-coefficients~\cite{arx2304.02527}. The loop-string-hadron (LSH)
-formulation rewrites the theory in terms of gauge-invariant integers
-on point-split vertices~\cite{arx1912.06133,arx1812.07554,arx1804.01304,arx1408.6331}.
+truncated space in qubits. In the electric (irreducible-representation)
+basis one keeps link spins $j\le\jmax$ and stores the labels
+$(j,m_L,m_R)$ of each link~\cite{BedaqueNotes}. Spin-network
+(intertwiner) bases keep only gauge-invariant combinations at each
+vertex~\cite{arx2304.02527}. The loop-string-hadron (LSH) formulation
+uses gauge-invariant integers on point-split
+vertices~\cite{arx1912.06133,arx1812.07554,arx1804.01304,arx1408.6331}.
 Quantum link models replace the link by a finite-dimensional algebra
 built from fermionic ``rishons'' at the two ends of the
 link~\cite{arxhep-th/9704106,arx1305.1602,arx1211.2242}. The fuzzy
 gauge theory represents the link wave function by a finite matrix and
 is conjectured to share the continuum limit of the ordinary
 theory~\cite{arx2308.05253}. Further proposals replace the
-gauge group by a discrete group~\cite{arx1903.08807} or orbifold
+gauge group by a discrete group~\cite{arx1903.08807} or use orbifold
 lattices~\cite{arx2604.15132}. These encodings differ in the number of
 qubits per link, in whether Gauss's law is imposed by construction or
 by an energy penalty, and in some cases in the physical model itself:
@@ -49,45 +50,45 @@ for the fuzzy theory the equivalence is an open dynamical
 question~\cite{arx2308.05253}. Systematic comparisons of formulations
 exist for $1+1$ dimensions~\cite{arx2009.11802,arx2212.14030}.
 
-In this work we ask a concrete question on the smallest system on
-which all of these encodings can be written with the same local
-structure as a two-dimensional lattice: a single square plaquette
-whose four corners each carry two additional outer links, so that
-every corner is four-valent, at the truncation $\jmax=\tfrac12$
-(Fig.~\ref{fig:plaquette}). Which encoding gives the cheapest
-fault-tolerant circuit for one Trotter step of the same physics? A
-meaningful answer needs four ingredients that are usually not
-available at once: (i)~one target unitary per model, built
-independently of the circuits; (ii)~exact verification of every
-circuit on every gauge-invariant (Gauss-law) state, with a rigorous
-bound on the operator-norm error; (iii)~one cost model for all
-encodings; and (iv)~a comparable optimisation effort for every
-encoding, because a hand-built circuit reflects the effort spent on it
-as much as the encoding.
+We study the smallest system on which all of these encodings can be
+written with the local structure of a two-dimensional lattice: a
+single square plaquette whose four corners each carry two additional
+outer links, so that every corner is four-valent, at $\jmax=\tfrac12$
+(Fig.~\ref{fig:plaquette}). We ask which encoding gives the cheapest
+circuit for one Trotter step of the same physics. A meaningful answer
+needs (i)~one target unitary per model, built independently of the
+circuits; (ii)~exact verification of every circuit on every
+gauge-invariant (Gauss-law) state, with a rigorous bound on the
+operator-norm error; (iii)~one cost model for all encodings; and
+(iv)~an optimisation of every encoding by the same procedure, because
+a hand-built circuit reflects the effort spent on it as much as the
+encoding.
 
 We address (i)--(iii) with one exact evaluator shared by all
 encodings and all tests: it simulates a candidate circuit on all
 physical states, compares it with the exact target after removing one
-global phase, and returns a certified upper bound on the operator-norm
+global phase, and returns a rigorous upper bound on the operator-norm
 error that includes amplitude leaked out of the code space and out of
 the physical subspace. We complement the numerical verdicts by formal
 verification in the Lean~4 proof assistant: the state counts and the
 generic inequalities used by the evaluator are proved by the Lean
-kernel, and individual circuits receive exact certificates that hold
-for all values of the Trotter angles. For (iv) we follow the
-evaluator-guided program search of Gu, Kemeny, Yelin, and
-Lukin~\cite{arx2610.22367}: large-language-model (LLM) agents propose
-Python programs that build circuits, the evaluator accepts or rejects
-each program, and an archive keeps the best valid programs as parents
-for later rounds. The search runs for the five encodings under the
-same rules, and its outcome is judged only by the exact evaluator.
+kernel, and individual circuits receive exact certificates, checked by
+compiled Lean code, for all angles of the angle-linear gate family
+read off the circuit. For (iv) we follow the evaluator-guided program
+search of Gu, Kemeny, Yelin, and Lukin~\cite{arx2610.22367}:
+large-language-model (LLM) agents propose Python programs that build
+circuits, the evaluator accepts or rejects each program, and an
+archive keeps the best valid programs as parents for later rounds. The
+search runs for the five encodings with the same evaluator, cost key
+and validity rule; how long each search ran differed and is reported
+in App.~\ref{app:loopstats}.
 
-We study five encodings. Three of them, the twelve-qubit electric-basis
-encoding of Ref.~\cite{BedaqueNotes}, the spin-network encoding, and the
-LSH encoding, describe the same truncated Kogut--Susskind (KS) theory
-on the same 433 physical states. Two, the SU(2) quantum link model with
-a determinant term (``rishon'' encoding) and the fuzzy gauge theory,
-are different models on the same lattice, with $38\,432$ and
+Three of the five encodings, the twelve-qubit electric-basis encoding
+of Ref.~\cite{BedaqueNotes}, the spin-network encoding, and the LSH
+encoding, describe the same truncated Kogut--Susskind (KS) theory on
+the same 433 physical states. Two, the SU(2) quantum link model with a
+determinant term (``rishon'' encoding) and the fuzzy gauge theory, are
+different models on the same lattice, with $38\,432$ and
 $101\,197\,218$ physical states.
 % src: docs/report-11-cross-encoding-comparison.md Sec. 3.1 table (433; 38 432; 101 197 218); Lean Counts.lean (Reports 1, 5, 9)
 Our main findings are the following.
@@ -102,8 +103,8 @@ layers, and the composed fuzzy step on 40 seeded inputs.
 \item For the KS theory the search reduced the $\CX$ count of one
 first-order Trotter step from 294 to 111 (twelve-qubit encoding,
 $-62.2\%$), from 54 to 31 (spin network, $-42.6\%$), and from 94 to 68
-(LSH, $-27.7\%$). The spin-network circuit is the cheapest KS circuit
-in $\CX$ (31 $\CX$ on 17 qubits).
+(LSH, $-27.7\%$). The cheapest KS circuit we found in $\CX$ is in the
+spin-network encoding (31 $\CX$ on 17 qubits).
 % src: docs/report-12-final-project-report.md Sec. 3.1 main table (Report 11 Tables 1a-1c); results/crosscheck/gate-table.json @ 328e071
 \item The $\CX$ savings were bought with $T$ gates in two of the three
 KS encodings: the mean $T$ count over 20 angle pairs, $\Tbar$, rose
@@ -111,47 +112,56 @@ from $560.6\pm1.6$ to $1092.0\pm3.1$ (spin network) and from
 $592.6\pm1.6$ to $1417.4\pm8.0$ (LSH), while it stayed nearly constant
 for the twelve-qubit encoding ($943.2\pm2.3\to927.4\pm2.7$). Ranking by
 $T$ first selects different circuits in four of the six archives.
-% src: docs/report-12-final-project-report.md Sec. 3.1 and Sec. 3.2 (Report 11 Table 2); +-: standard error over 20 locked pairs
+% src: docs/report-12-final-project-report.md Sec. 3.1 and Sec. 3.2 (Report 11 Table 2); +-: standard error over the 20 pre-registered pairs
 \item In the two different models the search found the structure that
-the block-by-block general circuits did not use: the rishon step
-($U_BU_E$) went from $10\,102$ to 216 $\CX$ ($-97.9\%$) and the fuzzy
-inner step from 1862 to 131 $\CX$ ($-93.0\%$). These counts refer to
-other unitaries on other registers and are not efficiency statements
-relative to the KS encodings.
+the pair-by-pair (rishon) and sector-by-sector (fuzzy) general circuits
+did not use: the rishon step ($U_BU_E$) went from $10\,102$ to 216 $\CX$
+($-97.9\%$) and the fuzzy inner step from 1862 to 131 $\CX$
+($-93.0\%$).
 % src: docs/report-12-final-project-report.md Sec. 3.1 rows B and C
 \item The three KS encodings agree on all 433 levels of $H$ to
 $2.8\times10^{-14}$ or better. The KS link is an exact compression of
-the rishon link and of the fuzzy link; the rishon model reproduces the
-KS levels in a limit of large determinant coupling $L$, with a closed-sector
-correction $L(\lambda_k-\lambda_k^{\KS})\to-13w_k/(4g^4)$; at $r=0$ only 2 of the 16 flavour
-sectors of the fuzzy model reproduce the KS closed sector; and no KS
-limit exists inside the fuzzy family $a\mathcal K_1+b\mathcal K_2$.
-These four derivations are results of this work.
-% src: docs/report-12-final-project-report.md Sec. 3.3, 3.4; results/crosscheck/spectra.json @ 328e071
-\item Lean~4 certificates establish the exact action of the general
-and the compressed circuits of the twelve-qubit, spin-network, LSH and
-rishon encodings on every physical state for all angles of their
-angle-linear gate families (for the rishon step with the determinant
-layer, by composition of two certificates); no certificate exists for
-the fuzzy circuits.
-% src: docs/report-12-final-project-report.md Sec. 3.1 Lean column; Report 11 Table 1a/1b
+the rishon link and of the fuzzy link; in a three-coupling family the
+rishon model reproduces the KS levels in a limit of large determinant
+coupling $L$, with a closed-sector correction
+$L(\lambda_k-\lambda_k^{\KS})\to-13w_k/(4g^4)$; at $r=0$ only 2 of the
+16 flavour sectors of the fuzzy model reproduce the KS closed sector;
+and no KS limit exists inside the fuzzy family
+$c_1\mathcal K_1+c_2\mathcal K_2$. We did not find these four
+derivations in the literature we searched; for the rishon link the
+representation content (two singlets and one quartet) is
+known~\cite{arxhep-th/9704106}, and what we add there is the explicit
+isometric embedding with its exact identities and leaks.
+% src: docs/report-12-final-project-report.md Sec. 3.3, 3.4; results/crosscheck/spectra.json @ 328e071; attribution: brief (Digonto 2026-11-20) narrowed per reports/audits/310 N4
+\item Native Lean~4 certificates (checked by compiled Lean code)
+establish, relative to exact target data generated in Python and
+pinned by hash, the exact action of the general and the compressed
+circuits of the twelve-qubit, spin-network, LSH and rishon encodings
+on every physical state (for the rishon encoding on the 1296 inner
+codes, which covers all physical states by a written argument), for
+all angles of the angle-linear gate family read off at the nominal
+angles. The rishon step with the determinant layer is certified by
+composition of two certificates; no certificate exists for the fuzzy
+circuits.
+% src: docs/report-12-final-project-report.md Sec. 3.1 Lean column, Sec. 4 (Lean trust limits); Report 11 Table 1a/1b; reports/audits/310 N6 (wording)
 \end{enumerate}
 None of the searches reached a proven optimum; the limits of these
 statements are collected in Sec.~\ref{sec:discussion}.
 
-The paper is organised as follows. Section~\ref{sec:model} defines the
-lattice, the Hamiltonian, the truncation, the physical states and the
-Trotter step. Section~\ref{sec:encodings} describes the five encodings
-and their general circuits. Section~\ref{sec:methods} describes the
-evaluator, the cost model, the formal verification, the compression
-loop and the rule that selects the circuit we quote.
-Section~\ref{sec:results} presents the general and compressed gate
-counts, Sec.~\ref{sec:relations} the relations between the three
-models, Sec.~\ref{sec:discussion} the limits of the results, and
-Sec.~\ref{sec:conclusion} our conclusions. Appendix~\ref{app:repro}
-describes how to reproduce every number, Appendix~\ref{app:conventions}
-collects phase and ordering conventions, and
-Appendix~\ref{app:loopstats} gives the statistics of the search.
+Section~\ref{sec:model} defines the lattice, the Hamiltonian, the
+truncation, the physical states and the Trotter step.
+Section~\ref{sec:encodings} describes the five encodings and their
+general circuits, Sec.~\ref{sec:methods} the evaluator, the cost
+model, the formal verification, the compression loop and the rule that
+selects the circuit we quote. Section~\ref{sec:results} presents the
+general and compressed gate counts, Sec.~\ref{sec:relations} the
+relations between the three models, Sec.~\ref{sec:discussion} the
+limits of the results, and Sec.~\ref{sec:conclusion} our conclusions.
+The appendixes describe how to reproduce every number
+(App.~\ref{app:repro}), collect conventions
+(App.~\ref{app:conventions}), give the verification, Lean and search
+details of each encoding (App.~\ref{app:details}), and the statistics
+of the search (App.~\ref{app:loopstats}).
 
 % ======================================================================
 \section{Model}
@@ -159,25 +169,9 @@ Appendix~\ref{app:loopstats} gives the statistics of the search.
 
 \subsection{Lattice}
 
-We consider one plaquette of a square lattice together with the eight
-links that leave its four corners (Fig.~\ref{fig:plaquette}). The
-four \emph{inner} links are $b$ (bottom, from $(0,0)$ to $(1,0)$), $r$
-(right, from $(1,0)$ to $(1,1)$), $t$ (top, from $(0,1)$ to $(1,1)$),
-and $l$ (left, from $(0,0)$ to $(0,1)$); the corners are
-$c_0,\dots,c_3=(0,0),(1,0),(1,1),(0,1)$. The eight \emph{outer} links
-$o_0,\dots,o_7$ attach two per corner in the orientation of the
-underlying lattice: $o_0$ and $o_1$ enter $c_0$; $o_3$ enters and
-$o_2$ leaves $c_1$; $o_4$ and $o_5$ leave $c_2$; $o_6$ enters and
-$o_7$ leaves $c_3$. Every corner is therefore four-valent, as on an
-infinite two-dimensional lattice, while the plaquette operator acts on
-the inner links only. The far end of each outer link is not acted on
-by any term of the Hamiltonian; we fix its magnetic index, so that it
-is a spectator (see below).
-% src: docs/METHODS.md Sec. 1 (geometry), refs/su2_plaquette_truncations_encodings.md Sec. 1
-
-\begin{figure}[t]
+\begin{figure}[tb]
 \centering
-\begin{tikzpicture}[scale=2.1,>=stealth,
+\begin{tikzpicture}[scale=1.6,>=stealth,
   inner/.style={->,very thick,shorten >=3pt,shorten <=3pt},
   outer/.style={->,thick,gray!70!black,shorten >=3pt,shorten <=3pt}]
   % corners
@@ -218,13 +212,30 @@ links enter through Gauss's law at the corners.}
 \label{fig:plaquette}
 \end{figure}
 
+We consider one plaquette of a square lattice together with the eight
+links that leave its four corners (Fig.~\ref{fig:plaquette}). The
+four \emph{inner} links are $b$ (bottom, from $(0,0)$ to $(1,0)$), $r$
+(right, from $(1,0)$ to $(1,1)$), $t$ (top, from $(0,1)$ to $(1,1)$),
+and $l$ (left, from $(0,0)$ to $(0,1)$); the corners are
+$c_0,\dots,c_3=(0,0),(1,0),(1,1),(0,1)$. The eight \emph{outer} links
+$o_0,\dots,o_7$ attach two per corner in the orientation of the
+underlying lattice: $o_0$ and $o_1$ enter $c_0$; $o_3$ enters and
+$o_2$ leaves $c_1$; $o_4$ and $o_5$ leave $c_2$; $o_6$ enters and
+$o_7$ leaves $c_3$. Every corner is therefore four-valent, as on an
+infinite two-dimensional lattice, while the plaquette operator acts on
+the inner links only. The far end of each outer link is not acted on
+by any term of the Hamiltonian; we fix its magnetic index, so that it
+is a spectator.
+% src: docs/METHODS.md Sec. 1 (geometry), refs/su2_plaquette_truncations_encodings.md Sec. 1
+
+
 \subsection{Hamiltonian}
 
 Each link $\ell$ carries an SU(2) group element $U_\ell$, with left and
 right generators $L^a_\ell$ and $R^a_\ell$ ($a=1,2,3$) acting at its
 start and end, $\sum_aL^a_\ell L^a_\ell=\sum_aR^a_\ell R^a_\ell=j_\ell(j_\ell+1)$.
 We use the Kogut--Susskind Hamiltonian in the normalisation of
-Ref.~\cite{BedaqueNotes} (lattice spacing $a=1$, equal spatial and
+Ref.~\cite{BedaqueNotes} (lattice spacing 1, equal spatial and
 temporal couplings),
 \begin{equation}
 H=\frac{g^2}{2}\,H_E+\frac{1}{g^2}\,H_B,
@@ -264,10 +275,11 @@ C^{j'm_L'}_{\frac12 a;\,j m_L}\,C^{j'm_R'}_{\frac12 b;\,j m_R},
 \label{eq:Ulink}
 \end{equation}
 with Clebsch--Gordan coefficients $C$ in the Condon--Shortley phase
-convention~\cite{Edmonds1957}. The generators $L^a=-(J^a)^{\mathsf T}$
-act on $m_L$ and $R^a=+J^a$ on $m_R$, so that
-$[L^a,U_{ab}]=-(T^aU)_{ab}$ and $[R^a,U_{ab}]=+(UT^a)_{ab}$ with
-$T^a=\sigma^a/2$. At this truncation $j(j+1)\in\{0,\tfrac34\}$, so the
+convention~\cite{Edmonds1957}. The generators $L^d=-(J^d)^{\mathsf T}$
+act on $m_L$ and $R^d=+J^d$ on $m_R$, so that, with the adjoint index
+written $d$ to keep it apart from the colour indices,
+$[L^d,U_{ab}]=-(T^dU)_{ab}$ and $[R^d,U_{ab}]=+(UT^d)_{ab}$ with
+$T^d=\sigma^d/2$. At this truncation $j(j+1)\in\{0,\tfrac34\}$, so the
 electric term of a link is a single phase on its $j=\tfrac12$ states.
 % src: docs/METHODS.md Sec. 3 (identities verified to 4e-16, test M0-A1)
 
@@ -275,30 +287,30 @@ electric term of a link is a single phase on its $j=\tfrac12$ states.
 
 The Gauss-law generator at corner $c$ is
 \begin{equation}
+\begin{gathered}
 G^a_c=\sum_{\ell\ \text{starting at}\ c}L^a_\ell
-     +\sum_{\ell\ \text{ending at}\ c}R^a_\ell ,\qquad
+     +\sum_{\ell\ \text{ending at}\ c}R^a_\ell ,\\
 G^a_c\ket{\psi}=0\quad(a=1,2,3;\ c=0,\dots,3),
+\end{gathered}
 \label{eq:gauss}
 \end{equation}
 and we call a state \emph{physical} if it satisfies
 Eq.~\eqref{eq:gauss} at all four corners. We construct the physical
 states directly as tensor products of corner singlets, never from the
 $5^{12}$-dimensional product space: for each assignment of spins to
-the twelve links, the singlets at a corner are the kernel of
-$\sum_a\big(\sum_{\rm ends}G^a\big)^2$ on the product of the four end
-spaces, labelled by the spin $J\in\{0,\tfrac12,1\}$ of the pair of
-inner links that meet there. The number of singlets at a corner is the
-number of $J$ for which both the inner pair $(j_a,j_b,J)$ and the outer
-pair $(j_1,j_2,J)$ satisfy the triangle rule. With the far ends of the
-outer links fixed, this gives 433 physical states. They comprise 256
-distinct link-spin strings (95 of which carry two or more states) and
-two \emph{closed} states with all outer links at $j=0$; without fixing
-the far ends the physical space has dimension $17\,362$, and
-correctness on the 433 states implies correctness on that space
-because no operator acts on the far-end index. The largest Gauss
-residual of the constructed states is $5\times10^{-16}$. All of these
-counts are proved by kernel evaluation in Lean
-(Sec.~\ref{sec:lean}).
+the twelve links, the singlets at a corner are labelled by the spin
+$J\in\{0,\tfrac12,1\}$ of the pair of inner links that meet there, and
+their number is the number of $J$ for which both the inner pair
+$(j_a,j_b,J)$ and the outer pair $(j_1,j_2,J)$ satisfy the triangle
+rule. With the far ends of the outer links fixed, this gives 433
+physical states. They comprise 256 distinct link-spin strings (95 of
+which carry two or more states) and two \emph{closed} states with all
+outer links at $j=0$; without fixing the far ends the physical space
+has dimension $17\,362$, and correctness on the 433 states implies
+correctness on that space because no operator acts on the far-end
+index. The largest Gauss residual of the constructed states is
+$5\times10^{-16}$. All of these counts are proved by kernel evaluation
+in Lean (Sec.~\ref{sec:lean}).
 % src: docs/METHODS.md Sec. 4 (433; 2 closed; 256 strings, 95 multi; 17 362; residual 5e-16) and Sec. 11.3(a) (kernel-checked counts)
 
 On the physical states the plaquette term has the seven eigenvalues
@@ -314,7 +326,8 @@ in agreement with Ref.~\cite{BedaqueNotes}. We call
 \emph{the KS model} this truncated theory on the 433 states, and its
 time-evolution operators restricted to them the \emph{targets} of the
 twelve-qubit, spin-network and LSH encodings. In a spin-network basis
-in which every corner first couples its two inner links, $H_B$ is block diagonal in the eight outer spins, every block being a
+in which every corner first couples its two inner links, $H_B$ is
+block diagonal in the eight outer spins, every block being a
 restriction of one $47\times47$ matrix on the inner labels
 (Sec.~\ref{sec:enc-spinnet}).
 % src: docs/METHODS.md Sec. 4 (closed block, Paulo Eq. 37) and Sec. 11.3(b) (multiplicities, exact ranks); Report 11 Sec. 3.4 3a (multiplicities in all three KS encodings)
@@ -330,7 +343,9 @@ Secs.~\ref{sec:enc-rishon} and~\ref{sec:enc-fuzzy}. We say that two
 encodings describe the \emph{same model} if their physical states and
 Hamiltonians are related by a change of basis, so that every spectrum
 and transition amplitude agrees, and \emph{different models}
-otherwise; gate counts are comparable only within one model.
+otherwise. Gate counts are comparable only within one model; rows of
+different models implement other unitaries on other registers, and
+their ratios are not statements about the efficiency of an encoding.
 % src: docs/METHODS.md Sec. 13 (jargon: same/different model), 13.5; Report 11 Sec. 3.1
 
 \subsection{Trotter step}
@@ -338,9 +353,11 @@ otherwise; gate counts are comparable only within one model.
 We split $H$ into its electric and magnetic parts and use the
 first-order product formula
 \begin{equation}
-U_1(\alpha,\beta)=U_B(\beta)\,U_E(\alpha),\qquad
+\begin{gathered}
+U_1(\alpha,\beta)=U_B(\beta)\,U_E(\alpha),\\
 U_E(\alpha)=e^{-i\alpha H_E^{\rm inner}},\qquad
 U_B(\beta)=e^{-i\beta H_B},
+\end{gathered}
 \label{eq:trotter}
 \end{equation}
 with $\alpha=g^2\delta t/2$ and $\beta=\delta t/g^2$ for a time step
@@ -361,9 +378,8 @@ two alternates $(0.91,0.23)$ and $(1.70,1.00)$. None of these angles is
 a multiple of $\pi/4$, so no rotation becomes a Clifford gate by
 accident. The unit we compare across encodings is $U_1$ on the four
 inner links at the nominal angles; the phases of the outer links are
-a separate row in every table. For the rishon model the step has a
+a separate row. For the rishon model the step has a
 third layer for the determinant term (Sec.~\ref{sec:enc-rishon}); for
 the fuzzy model the step factorises into a plaquette unit and one
 unit per link (Sec.~\ref{sec:enc-fuzzy}).
 % src: docs/METHODS.md Sec. 2 (nominal/alternates); Report 11 Sec. 3.2 ("which circuit is counted")
-

@@ -1,6 +1,7 @@
 % ---------------------------------------------------------------------------
 % Sec. III (part): the two encodings that implement models different from KS.
-% Writer W3. Body only; included from main.tex after sections/encodings-ks.tex.
+% Writer W3; revised by the revision editor (layer tables, verification
+% numbers and Lean status moved to sections/app-details.tex). Body only.
 % Every number carries a "% src:" comment naming the file it was read from.
 % ---------------------------------------------------------------------------
 
@@ -8,26 +9,17 @@
 \label{sec:enc-rishon}
 
 \paragraph*{What is simulated, and why.}
-The rishon encoding does not store the Kogut--Susskind (KS) theory of
-Sec.~\ref{sec:model}. It stores a different lattice gauge theory on the same
-plaquette: the SU(2) quantum link model (QLM) in its rishon
-representation~\cite{arxhep-th/9704106,arx1305.1602,arx1211.2242}. In a QLM the
-link variables are operators on a finite-dimensional link Hilbert space by
-construction, not by truncation; the space is built from fermionic
-constituents, called rishons, that sit at the two ends of each link. Such
-models are a standard target of quantum simulation proposals for non-Abelian
-gauge theories~\cite{arx1211.2242,arx1305.1602}, and they are expected to reach
-ordinary gauge theory only through dimensional reduction from an extra
-dimension~\cite{arxhep-th/9704106,arxhep-lat/0309182}, a statement that cannot
-be tested on one plaquette. We include the model because its link space is
-fermionic and its register is the textbook Jordan--Wigner register, so it probes
-how the circuit cost and the compression loop behave for a gauge theory whose
-Hilbert space is not a truncation of KS. Its physical space has
-$38\,432$ states, against $433$ for KS at $\jmax=\tfrac12$.
+The rishon encoding stores a lattice gauge theory different from KS on the
+same plaquette: the SU(2) quantum link model (QLM) in its rishon
+representation~\cite{arxhep-th/9704106,arx1305.1602,arx1211.2242}, a standard
+target of quantum simulation proposals for non-Abelian gauge
+theories~\cite{arx1211.2242,arx1305.1602}. Its link space is finite by
+construction, built from fermionic constituents (rishons) at the two ends of each
+link, and its register is the textbook Jordan--Wigner register. We include it to
+see how circuit cost and compression behave for a gauge theory whose Hilbert
+space is not a truncation of KS; the exact relations to KS are given in
+Sec.~\ref{sec:relations}.
 % src: docs/report-5-rishon-general-circuit.md §2; docs/report-11-cross-encoding-comparison.md §3.1
-Gate counts of this encoding are therefore not comparable with those of
-Secs.~\ref{sec:enc-twelve}--\ref{sec:enc-lsh}; the exact relations that do hold
-between the two models are given in Sec.~\ref{sec:relations}.
 
 \paragraph*{Link algebra.}
 Each link carries four fermion modes $c_{L,i}$, $c_{R,i}$ ($i=1,2$ is the colour,
@@ -37,9 +29,11 @@ $N_\ell=\sum_i(c^\dagger_{L,i}c_{L,i}+c^\dagger_{R,i}c_{R,i})$ is fixed to $2$,
 which leaves $\binom42=6$ states per link~\cite{arxhep-th/9704106}. The link
 operators are
 \begin{equation}
-U_{ij}=c_{L,i}\,c^\dagger_{R,j},\qquad
+\begin{gathered}
+U_{ij}=c_{L,i}\,c^\dagger_{R,j},\\
 L_a=\sum_{ij}(T_a)_{ij}\,c^\dagger_{L,i}c_{L,j},\qquad
 R_a=\sum_{ij}(T_a)_{ij}\,c^\dagger_{R,i}c_{R,j},
+\end{gathered}
 \label{eq:rishon-link}
 \end{equation}
 with $T_a=\sigma_a/2$ as in Sec.~\ref{sec:model}, and the link determinant is
@@ -55,9 +49,9 @@ states $U_{ij}$ maps $A\to Q\to B\to0$, and $\det U=2\ket{B}\bra{A}$.
 In the normalisation of Eq.~\eqref{eq:H} the model is
 \begin{equation}
 \begin{gathered}
-H=\frac{g^2}{2}H_E+\frac{1}{g^2}H_B+\lambda_DH_D,\qquad
+H=\frac{g^2}{2}H_E+\frac{1}{g^2}H_B+\lambda_DH_D,\\
 H_E=\sum_{\ell=1}^{12}\tfrac12\sum_a\big(L_a^2+R_a^2\big)_\ell,\\
-H_B=-\big(\mathrm{Tr}\,U_P+\mathrm{Tr}\,U_P^\dagger\big),\qquad
+H_B=-\big(\mathrm{Tr}\,U_P+\mathrm{Tr}\,U_P^\dagger\big),\\
 H_D=\sum_{\ell=1}^{12}\big(\det U_\ell+\det U_\ell^\dagger\big),
 \end{gathered}
 \label{eq:rishon-H}
@@ -74,10 +68,10 @@ the link and vanishes on the quartet. It commutes with $H_E$, because $A$ and $B
 both have spin zero. Only $|\lambda_D|$ matters: the map
 $S=\prod_\ell e^{i\frac\pi4(n_R-n_L)_\ell}$ sends $H_D\to-H_D$ and leaves
 $H_E$ and $H_B$ unchanged (checked numerically to $2\times10^{-16}$).
-% src: docs/METHODS-rishon.md R1, R13; docs/report-5-rishon-general-circuit-addendum-det.md §2
 We impose only the SU(2) Gauss law, with generators
 $G^a_c=\sum_{e\ \mathrm{at}\ c}\sum_{ij}(T_a)_{ij}c^\dagger_{e,i}c_{e,j}$ summed
 over the four link ends $e$ at corner $c$, as in Eq.~\eqref{eq:gauss}.
+% src: docs/METHODS-rishon.md R1, R13; docs/report-5-rishon-general-circuit-addendum-det.md §2
 
 \paragraph*{Physical states.}
 The link type fixes the end spins, so for a given assignment of types the Gauss
@@ -104,7 +98,8 @@ the inner and 32 the outer links. With this ordering every bilinear of one link
 (hence $U_{ij}$, $L_a$, $R_a$ and $\det U$) is a four-qubit operator on that link
 alone, because the JW strings of the two factors cancel outside the link; all
 link operators are even, so operators of different links commute. A valid link
-code is one of 6 of the 16 bit patterns ($A=1100$, $B=0011$ and four quartet
+code is one of 6 of the 16 bit patterns (written in mode order
+$n_{L_1}n_{L_2}n_{R_1}n_{R_2}$: $A=1100$, $B=0011$ and four quartet
 codes), so the inner register has $6^4=1296$ valid codes, which we call the
 inner codes. The span of the inner parts of all physical states is the whole
 $1296$-dimensional code space.
@@ -117,8 +112,10 @@ $W^3=0$. On the inner codes $H_B^{\rm in}=-(W+W^\dagger)$ has spectrum
 $\pm4\sqrt2$ (once), $\pm2$ (48 times), $\pm1$ (32 times) and $0$ (1134 times),
 and it decomposes exactly into
 \begin{equation}
-H_B^{\rm in}=-\sum_{p=1}^{81}\kappa_p\big(\ket{u_p}\bra{v_p}+\ket{v_p}\bra{u_p}\big),
-\qquad \kappa_p\in\{1^{(32)},\,2^{(48)},\,4\sqrt2^{(1)}\},
+\begin{gathered}
+H_B^{\rm in}=-\sum_{p=1}^{81}\kappa_p\big(\ket{u_p}\bra{v_p}+\ket{v_p}\bra{u_p}\big),\\
+\kappa_p\in\{1^{(32)},\,2^{(48)},\,4\sqrt2^{(1)}\},
+\end{gathered}
 \label{eq:rishon-pairs}
 \end{equation}
 % src: docs/METHODS-rishon.md R4; docs/report-5-rishon-general-circuit.md §4
@@ -126,7 +123,7 @@ with 162 orthonormal real vectors $u_p,v_p$ (superscripts give multiplicities)
 and 990 inner codes that $H_B^{\rm in}$ does not touch. We call each pair
 $\{u_p,v_p\}$ a bright pair and the untouched codes dark. Hence
 $U_B(\beta)=e^{-i\beta H_B}$ is a product of 81 commuting two-level rotations by
-angles $2\kappa_p\beta$. The single pair with $\kappa=4\sqrt2$ is the closed
+angles $2\kappa_p\beta$. The single pair with $\kappa_p=4\sqrt2$ is the closed
 bright block $\{\ket{{\rm vac}_A},\ket{\ell},\ket{{\rm vac}_B}\}$, where
 $\ket{{\rm vac}_A}$ has inner types $(A,A,B,B)$ on $(b,r,t,l)$ and
 $\ket{{\rm vac}_B}$ the types $(B,B,A,A)$; in it
@@ -135,26 +132,29 @@ closed levels at $\lambda_D=0$ are
 $0$ and $\tfrac34g^2\pm\big(\tfrac{9}{16}g^4+32g^{-4}\big)^{1/2}$ instead of the
 KS values $\tfrac34g^2\pm\big(\tfrac{9}{16}g^4+4g^{-4}\big)^{1/2}$. We do not
 rescale $\beta$ to absorb this factor; the two models are compared at equal
-angles only as a convention (Sec.~\ref{sec:relations}).
+angles only as a convention.
 % src: docs/METHODS-rishon.md R3, R4; docs/report-5-rishon-general-circuit.md §3.4, §5
 
 \paragraph*{Trotter step and parameters.}
-With $\alpha=g^2dt/2$ and $\beta=dt/g^2$ as in Eq.~\eqref{eq:trotter} and the
-det angle $\eta=\lambda_D\,dt$, the three layers are $U_E(\alpha)$, $U_D(\eta)$
-and $U_B(\beta)$. Because $[H_D,H_E]=0$ there are still only two non-commuting
-groups, and the first- and second-order steps are
+With $\alpha=g^2\delta t/2$ and $\beta=\delta t/g^2$ as in Eq.~\eqref{eq:trotter}
+and the det angle $\eta=\lambda_D\,\delta t$, the three layers are
+$U_E(\alpha)$, $U_D(\eta)=e^{-i\eta H_D}$ and $U_B(\beta)$. Because
+$[H_D,H_E]=0$ there are still only two non-commuting groups, and the first-
+and second-order steps are
 \begin{equation}
-U_1=U_B(\beta)\,U_D(\eta)\,U_E(\alpha),\qquad
+\begin{gathered}
+U_1=U_B(\beta)\,U_D(\eta)\,U_E(\alpha),\\
 U_2=U_E(\tfrac\alpha2)U_D(\tfrac\eta2)\,U_B(\beta)\,U_D(\tfrac\eta2)U_E(\tfrac\alpha2),
+\end{gathered}
 \label{eq:rishon-step}
 \end{equation}
 with the electric layer acting first. The measured slopes of the local error
-between $dt=0.05$ and $0.025$ are $1.994$ and $2.994$, as expected for local
-errors $\order(dt^2)$ and $\order(dt^3)$~\cite{arxmath-ph/0506007}.
+between $\delta t=0.05$ and $0.025$ are $1.994$ and $2.994$, as expected for local
+errors $\order(\delta t^2)$ and $\order(\delta t^3)$~\cite{arxmath-ph/0506007}.
 % src: docs/report-5-rishon-general-circuit-addendum-det.md §2; docs/METHODS-rishon.md R13
 The nominal triple is $(\alpha,\beta,\eta)=(0.37,0.61,0.29)$ with alternates
 $(0.91,0.23,0.53)$ and $(1.70,1.00,1.07)$; the nominal $\eta$ corresponds to
-$\lambda_D=0.4316$ at $g^2=1.1014$ and $dt=0.6719$. These are generic test
+$\lambda_D=0.4316$ at $g^2=1.1014$ and $\delta t=0.6719$. These are generic test
 values chosen so that $2\eta$ and $4\eta$ avoid multiples of $\pi/4$, not a
 physical coupling. The det layer was added after the two-layer circuit had been
 built; every two-layer result below is the $\lambda_D=0$ limit and remains valid.
@@ -162,7 +162,7 @@ built; every two-layer result below is the $\lambda_D=0$ limit and remains valid
 
 \paragraph*{General circuit.}
 \emph{Electric layer.} On a valid code a link is of type $Q$ exactly when
-$n_{L_1}\oplus n_{L_2}=1$, so $U_E$ is CX, $p(-3\alpha/4)$, CX on each inner
+$n_{L_1}\oplus n_{L_2}=1$, so $U_E$ is CX, $P(-3\alpha/4)$, CX on each inner
 link: 8 CX and 4 rotations.
 \emph{Magnetic layer.} For each bright pair a Clifford frame maps $u_p$ and
 $v_p$ to two computational codes that differ in one pivot bit; a rotation
@@ -178,46 +178,27 @@ $B$ to two patterns exchanged by $X_{L_1}X_{R_1}$ and every quartet code to a
 pattern outside that block, so
 $e^{-2i\eta X_{AB}}=e^{-i\eta X_{L_1}X_{R_1}}e^{-i\eta X_{L_1}X_{R_1}Z_{L_2}}$
 on valid codes. The resulting gadget has 8 CX, 2 rotations, no ancilla and global
-phase 1; the inner layer has 32 CX and 8 rotations. Two rotations per link is the
-minimum (the link operator has three distinct eigenphases); 8 CX is not proved
-minimal.
-% src: docs/METHODS-rishon.md R14; docs/report-5-rishon-general-circuit-addendum-det.md §2, §5
+phase 1; the inner layer has 32 CX and 8 rotations. For a fixed gate skeleton
+whose angles depend on $\eta$, two rotations per link is the minimum (the link
+operator has three distinct eigenphases); 8 CX is not proved minimal.
+% src: docs/METHODS-rishon.md R14; docs/report-5-rishon-general-circuit-addendum-det.md §2, §5; fixed-skeleton assumption: reports/audits/310 N14
 \emph{Outer links.} The electric and det terms of the 8 outer links commute with
-everything else and are applied once as separate rows (24 CX and 12 rotations
-for the electric row over all 12 links, 96 CX and 24 rotations for the det row);
-they write the outer register and are excluded from the main counts, as for the
-other encodings. $U_B$ and the step never read or write an outer qubit.
-% src: docs/report-6-rishon-compression.md §3.2 (outer rows table)
+everything else and are applied once, as separate rows that write the outer
+register and are excluded from the main counts. Both rows are recorded for all
+12 links (inner part included): the electric row has 24 CX and 12 rotations, the
+det row 96 CX and 24 rotations. $U_B$ and the step never read or write an outer
+qubit.
+% src: docs/report-6-rishon-compression.md §3.2 (outer rows table: "outer electric row (U_E on all 12 links) 24 CX, 12 rot"; "outer det row (U_D on all 12 links, inner 4 + outer 8) 96 CX, 24 rot")
 
-Table~\ref{tab:rishon-general} lists the counts. The general step is long
-because each of the 81 two-level rotations is a multi-controlled rotation over a
-16-qubit register; Sec.~\ref{sec:compress-rishon} shows that this is not
-intrinsic.
+The general step $U_BU_E$ has $10\,102$ CX, 166 rotations and
+$T_{\rm fixed}=10\,218$ on 26 qubits (Table~\ref{tab:rishon-general} in
+App.~\ref{app:details-general} lists every layer). It is long because each
+of the 81 two-level rotations is a multi-controlled rotation over the
+16-qubit inner register; Sec.~\ref{sec:compress-rishon} shows that this is
+not intrinsic.
+% src: docs/report-5-rishon-general-circuit.md §3.2 (U_BU_E 10 102 CX, 166 rotations, 10 218 fixed T, 26 qubits); METHODS-rishon R4, R2 (81 rotations, 16-qubit register)
 
-\begin{table}
-\caption{\label{tab:rishon-general}Rishon general circuits at the nominal angles
-$(\alpha,\beta,\eta)=(0.37,0.61,0.29)$, inner links only. Qubits: data qubits
-touched plus ancillas. $N_{\rm rot}$: rotations to be synthesised. $T(10^{-6})$:
-Eq.~\eqref{eq:Tcount} with $\varepsilon=10^{-6}$ per rotation. Counts are exact
-integers.}
-\begin{ruledtabular}
-\begin{tabular}{lrrrrr}
-circuit & qubits & CX & $N_{\rm rot}$ & $T_{\rm fixed}$ & $T(10^{-6})$\\
-\hline
-$U_E$ & 16 & 8 & 4 & 0 & 256\\
-$U_B$ & 26 & 10\,094 & 162 & 10\,218 & 20\,394\\
-$U_D$ & 16 & 32 & 8 & 0 & 496\\
-$U_BU_E$, order 1 & 26 & 10\,102 & 166 & 10\,218 & 20\,650\\
-$U_BU_DU_E$, order 1 & 26 & 10\,134 & 174 & 10\,218 & 21\,146\\
-$U_2$, Eq.~\eqref{eq:rishon-step} & 26 & 10\,174 & 186 & 10\,218 & 21\,946\\
-\end{tabular}
-\end{ruledtabular}
-% src: docs/report-5-rishon-general-circuit.md §3.2, §3.3 (U_E, U_B, step order 1);
-%      docs/report-5-rishon-general-circuit-addendum-det.md §3.2, §3.3 (U_D, three-layer orders 1 and 2);
-%      results/rishon/{UE,UB,step}.json @ b4c1917, results/rishon/{UD,step3,step3_order2}.json @ 6fea036
-\end{table}
-
-\paragraph*{Verification.}
+\paragraph*{Verification on the inner codes.}
 The dense physical-state check of Sec.~\ref{sec:evaluator} would need more than
 $20$~GB at $38\,432$ states, so the rishon circuits are judged on the inner
 codes. For a circuit that never touches the outer qubits,
@@ -232,54 +213,16 @@ the code space) the outputs for different $o$ are orthogonal, so
 \label{eq:rishon-inner}
 \end{equation}
 % src: docs/METHODS-rishon.md R6 item 1
-where $V_{\rm in}$ is the exact inner target and $d$ the certified pruning bound
-of the sparse simulator (Sec.~\ref{sec:evaluator}). The right-hand side is a bound
-of the form of Eq.~\eqref{eq:error} with the 1296 inner codes in place of the
-physical states, so a pass on the inner codes certifies the circuit on all
-$38\,432$ physical states. Because the
-inner span is the full code space, the condition is also necessary. The Gauss
-law of the outputs is checked in addition on a sample of 273 physical states
-(the 17 closed reference states and 256 seeded ones, seed $20261104$).
-At the nominal angles the errors are $1.1\times10^{-16}$ ($U_E$),
-$3.4\times10^{-13}$ ($U_B$), $2.8\times10^{-15}$ ($U_D$), $4.1\times10^{-13}$
-(two-layer step) and $5.0\times10^{-13}$ (three-layer step, order 1), with zero
-leaked amplitude, sampled Gauss residuals $\le3.6\times10^{-15}$ and clean
-ancillas; the tolerance is $10^{-10}$.
-% src: docs/report-5-rishon-general-circuit.md §3.1; docs/report-5-rishon-general-circuit-addendum-det.md §3.1
-Independent testers rebuilt the targets from their own JW matrices (deviation
-$\le1.7\times10^{-14}$; the wrong layer order is off by $0.71$--$1.75$) and ran 36
-adversarial circuits through the checker with no false accept. The outer rows
-are certified separately, link by link, with error bounds $0$ (electric) and
-$4.0\times10^{-15}$ (det).
-% src: docs/report-5-rishon-general-circuit.md §3.1, §3.7; docs/report-5-rishon-general-circuit-addendum-det.md §3.1
-After Clifford+T synthesis every inner circuit was re-verified against the
-budget $N_{\rm rot}\varepsilon+10^{-9}$; all rows at $\varepsilon\le10^{-6}$ pass.
-The two three-layer rows at $\varepsilon=10^{-4}$ are not certified (the fallback
-simulator bounds the leak only in Frobenius norm) and are not used.
-% src: docs/report-5-rishon-general-circuit-addendum-det.md §3.3 (10 of 12 rows certified; eps=1e-4 three-layer rows leak 1.93e-2 vs budget 1.74e-2)
-
-\paragraph*{Lean status.}
-Kernel-checked (Sec.~\ref{sec:lean}): the counts $38\,432$ and $4352$ as the
-weighted fusion formula of Eq.~\eqref{eq:rishon-count}; the anticommutation
-relations on four and eight modes, string-freeness of the link bilinears, the
-six-state sector, $U$ as the ladder $A\to Q\to B$, and the operator identity
-$\det U=2U_{11}U_{22}$; for all 81 corner end configurations, the dimension of
-the joint kernel of the JW Gauss generators equals the SU(2) singlet count; and
-the exact action of the generated $U_E$ gate list on all 1296 inner codes for
-all $\alpha$, as a Laurent-polynomial identity. The factorisation of the Gauss
-kernel over corners that links these statements to
-Eq.~\eqref{eq:rishon-count} is a written argument, not a Lean theorem.
-Native-certified: the bright-pair decomposition~\eqref{eq:rishon-pairs}
-(162 orthonormal vectors over $\mathbb Z[\sqrt2]$, the $\kappa$ multiset and the
-990 dark codes). Per circuit, a project-built checker with three formal angle
-variables $z_\alpha=e^{i\alpha/d_\alpha}$, $z_\beta=e^{i\beta/d_\beta}$ and
-$z_\gamma=e^{i\sqrt2\beta/d_\gamma}$ over $\mathbb Q(i,\sqrt2,\sqrt3)$ (the
-third variable is needed for the angle $8\sqrt2\beta$) native-certifies the
-general two-layer step and the det layer for all angles of their angle-linear
-gate families; the three-layer step is certified only by composition of these
-two certificates. A Lean model of the $U_B$ gate list in the kernel was not
-attempted (estimated $3\times10^4$~s of kernel time).
-% src: docs/report-5-rishon-general-circuit.md §3.6, §3.7; docs/report-6-rishon-compression.md §3.8; docs/METHODS-rishon.md R8, R9, R12, R16
+where $V_{\rm in}$ is the exact inner target and $d$ the rigorous pruning bound
+of the sparse simulator. The right-hand side is a bound of the form of
+Eq.~\eqref{eq:error} with the 1296 inner codes in place of the physical states,
+so a pass on the inner codes verifies the circuit on all $38\,432$ physical
+states. Because the inner span is the full code space, the condition is also
+necessary. The Gauss law of the outputs is checked in addition on a sample of
+273 physical states (the 17 closed reference states and 256 seeded ones, seed
+$20261104$). The general circuits pass with errors up to $5.0\times10^{-13}$
+(App.~\ref{app:details-general}).
+% src: docs/report-5-rishon-general-circuit.md §3.1; docs/report-5-rishon-general-circuit-addendum-det.md §3.1 (three-layer 5.0e-13)
 
 % ---------------------------------------------------------------------------
 \subsection{Fuzzy encoding: fuzzy gauge theory with two kinetic terms}
@@ -292,17 +235,12 @@ wavefunction is a $4\times4$ complex matrix $\Psi$ instead of a function on SU(2
 so the link Hilbert space is $16$-dimensional from the start and maps onto four
 qubits without unused codes. Unlike truncated KS, the model is built so that its
 energy gap closes at weak coupling~\cite{arx2308.05253} (on one plaquette this is
-checked in Sec.~\ref{sec:relations}); whether it has the correct continuum limit
-is, by its authors' account, a conjecture that is difficult to
+checked in App.~\ref{app:details-models}); whether it has the correct continuum
+limit is, by its authors' account, a conjecture that is difficult to
 settle~\cite{arx2308.05253}, and one plaquette cannot test it. We
 use the Hamiltonian of a one-page note by Bedaque~\cite{BedaqueFuzzy}, which is
 the paper's Hamiltonian~\cite{arx2308.05253} including its second kinetic term.
-With the far ends of the outer links fixed the physical space has
-$101\,197\,218$ states.
 % src: docs/report-9-fuzzy-general-circuit.md §1, §4; docs/METHODS-fuzzy.md F4; docs/report-11-cross-encoding-comparison.md §3.1
-The structural relations between this model and KS (an exact embedding of the KS
-link, the flavour sectors that reproduce the KS closed block, and the absence of
-a KS limit in the kinetic family) are given in Sec.~\ref{sec:relations}.
 
 \paragraph*{Link space and operators.}
 A link state is $\Psi\in\mathbb C^{4\times4}$ with inner product
@@ -316,13 +254,15 @@ $\Gamma_0=\tfrac12\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$,
 $\Gamma_A=\tfrac12\left(\begin{smallmatrix}0&i\sigma^A\\-i\sigma^A&0\end{smallmatrix}\right)$,
 $\Gamma_5=\mathrm{diag}(1,1,-1,-1)$, $T^A_R=\tfrac12\mathrm{diag}(\sigma^A,0)$,
 $T^A_L=\tfrac12\mathrm{diag}(0,\sigma^A)$ and
-$\mathbb U_{ab}=\delta_{ab}\Gamma_0-i\sigma^A_{ab}\Gamma_A$; the link operators are
-$\mathcal T^A_{L,R}\Psi=[T^A_{L,R},\Psi]$ and $\mathcal U_{ab}\Psi=\mathbb U_{ab}\Psi$.
+$\mathbb U_{ij}=\delta_{ij}\Gamma_0-i\sigma^A_{ij}\Gamma_A$ ($A=1,2,3$; colour
+indices $i,j$); the link operators are the generators
+$\mathcal J^A_{L,R}\Psi=[T^A_{L,R},\Psi]$ and $\mathcal U_{ij}\Psi=\mathbb U_{ij}\Psi$.
 In Pauli form on $(q_1q_2|q_3q_4)$ the two kinetic terms are
 \begin{equation}
 \begin{aligned}
 \mathcal K_1&=\tfrac32-\tfrac14\big(X_2X_4-Y_2Y_4+Z_2Z_4\big)\big(1+Z_1Z_3\big),\\
-\mathcal K_2&=-X_1X_3+Y_1X_2Y_3X_4-Y_1Y_2Y_3Y_4+Y_1Z_2Y_3Z_4 ,
+\mathcal K_2&=-X_1X_3+Y_1X_2Y_3X_4\\
+&\quad-Y_1Y_2Y_3Y_4+Y_1Z_2Y_3Z_4 ,
 \end{aligned}
 \label{eq:fuzzy-K}
 \end{equation}
@@ -332,28 +272,29 @@ $\mathcal K_2\in\{-4,-2^{(4)},0^{(6)},2^{(4)},4\}$, and
 $[\mathcal K_1,\mathcal K_2]=0$. The link space decomposes into the SU(2)$\times$SU(2)
 irreducible representations
 $2(0,0)\oplus2(\tfrac12,\tfrac12)\oplus(1,0)\oplus(0,1)$. The flavour operator
-$F=Z_3$ ($\Psi\mapsto\Psi\Gamma_5$) commutes with $\mathcal U$, $\mathcal T$ and
+$F=Z_3$ ($\Psi\mapsto\Psi\Gamma_5$) commutes with $\mathcal U$, $\mathcal J$ and
 $\mathcal K_1$ but anticommutes with $\mathcal K_2$.
-% src: docs/METHODS-fuzzy.md F2
+% src: docs/METHODS-fuzzy.md F2 (generators written T there; renamed J here to avoid a clash with the LSH transcoder)
 
 \paragraph*{Hamiltonian, Gauss law and physical states.}
 The Hamiltonian is
 \begin{equation}
-H^{\rm fz}=\frac{g^2}{4}\sum_{\ell=1}^{12}\big(\mathcal K_1(\ell)+r\,\mathcal K_2(\ell)\big)-\frac{2}{g^2}\,\square,
-\qquad
-\square=\sum_{abcd}\mathcal U_{ab}(b)\,\mathcal U_{bc}(r)\,\mathcal U_{dc}(t)^\dagger\,\mathcal U_{ad}(l)^\dagger ,
+\begin{gathered}
+H^{\rm fz}=\frac{g^2}{4}\sum_{\ell=1}^{12}\big(\mathcal K_1(\ell)+r\,\mathcal K_2(\ell)\big)-\frac{2}{g^2}\,\square,\\
+\square=\sum_{ijkm}\mathcal U_{ij}(b)\,\mathcal U_{jk}(r)\,\mathcal U_{mk}(t)^\dagger\,\mathcal U_{im}(l)^\dagger ,
+\end{gathered}
 \label{eq:fuzzy-H}
 \end{equation}
-% src: docs/METHODS-fuzzy.md F3; docs/report-9-fuzzy-general-circuit.md §2
+% src: docs/METHODS-fuzzy.md F3; docs/report-9-fuzzy-general-circuit.md §2 (indices abcd renamed ijkm)
 with the loop orientation of Fig.~\ref{fig:plaquette}. The electric
 normalisation is that of Eq.~\eqref{eq:H}: on a flux link
 $\tfrac{g^2}4\mathcal K_1=\tfrac38g^2$, as for $j=\tfrac12$ in KS, while the
 representations $(1,0)$ and $(0,1)$ cost $\tfrac12g^2$, a value that KS at
 $\jmax=\tfrac12$ does not have. Neither the paper nor the note fixes the ratio
-$r=\kappa_2/\kappa_1$; we take $r=1$ and test $r=0$ alongside. We also take the
-plaquette term as $H_B^{\rm fz}=-(\square+\square^\dagger)=-2\square$ with the
-KS sign. The Gauss generator is
-$G^A_c=\sum_{\ell\ \mathrm{out\ of}\ c}\mathcal T^A_L(\ell)+\sum_{\ell\ \mathrm{into}\ c}\mathcal T^A_R(\ell)$
+$r$ of the two kinetic couplings; we take $r=1$ and test $r=0$ alongside. We also
+take the plaquette term as $H_B^{\rm fz}=-(\square+\square^\dagger)=-2\square$
+with the KS sign. The Gauss generator is
+$G^A_c=\sum_{\ell\ \mathrm{out\ of}\ c}\mathcal J^A_L(\ell)+\sum_{\ell\ \mathrm{into}\ c}\mathcal J^A_R(\ell)$
 with the orientation of Ref.~\cite{arx2308.05253}. This orientation is not a free
 convention: with it $\square$ commutes exactly with all corner generators on the
 full $65\,536$-dimensional inner space, while the reversed orientation gives a
@@ -372,16 +313,19 @@ weighted by their dimension.
 \paragraph*{Register and Trotter step.}
 Link $\ell$ occupies qubits $4\ell,\dots,4\ell+3$ in the order
 $b,r,t,l,o_0,\dots,o_7$: 48 qubits, 16 for the inner links. With $\alpha$ and
-$\beta$ as in Eq.~\eqref{eq:trotter} and $\kappa_2=r\alpha/2$ the layers are
+$\beta$ as in Eq.~\eqref{eq:trotter} and the second kinetic angle
+$\alpha_2=r\alpha/2$ the layers are
 \begin{equation}
-U_E(\alpha)=\bigotimes_\ell e^{-i\frac{\alpha}{2}\mathcal K_1(\ell)},\quad
-U_K(\kappa_2)=\bigotimes_\ell e^{-i\kappa_2\mathcal K_2(\ell)},\quad
+\begin{gathered}
+U_E(\alpha)=\bigotimes_\ell e^{-i\frac{\alpha}{2}\mathcal K_1(\ell)},\qquad
+U_K(\alpha_2)=\bigotimes_\ell e^{-i\alpha_2\mathcal K_2(\ell)},\\
 U_B(\beta)=e^{+2i\beta\square},
+\end{gathered}
 \label{eq:fuzzy-layers}
 \end{equation}
-% src: docs/METHODS-fuzzy.md F3
+% src: docs/METHODS-fuzzy.md F3 (angle written kappa_2 there; renamed alpha_2 here)
 and the first-order step is $U_BU_KU_E$ (the kinetic layers act first), the
-second-order step $U_E(\tfrac\alpha2)U_K(\tfrac{\kappa_2}2)\,U_B\,U_K(\tfrac{\kappa_2}2)U_E(\tfrac\alpha2)$.
+second-order step $U_E(\tfrac\alpha2)U_K(\tfrac{\alpha_2}2)\,U_B\,U_K(\tfrac{\alpha_2}2)U_E(\tfrac\alpha2)$.
 Since $[\mathcal K_1,\mathcal K_2]=0$ the two kinetic layers combine exactly. The
 kinetic factors of the outer links commute with everything and are applied once
 as a separate outer row. Unlike in the KS encodings, they are not phases:
@@ -419,60 +363,17 @@ commuting clusters is not a substitute (operator-norm distance $1.989$ from
 $e^{2i\beta\square}$ at $\beta=0.61$).
 % src: docs/report-9-fuzzy-general-circuit.md §2, §3.2, §3.6, §4; docs/METHODS-fuzzy.md F5
 The magnetic layer costs $1718$ CX and $T_{\rm fixed}=7\times246+2\times52=1826$
-(246 Toffoli and 52 controlled-Hadamard gates after level-0 lowering).
-% src: docs/report-9-fuzzy-general-circuit.md §3.2 (U_B macro counts)
-Table~\ref{tab:fuzzy-general} collects the counts.
-
-\begin{table}
-\caption{\label{tab:fuzzy-general}Fuzzy general circuits at $(\alpha,\beta)=(0.37,0.61)$,
-$r=1$ ($\kappa_2=0.185$), inner links only unless stated. Qubits: 16 inner data
-qubits plus work qubits. $T(10^{-6})$ as in Eq.~\eqref{eq:Tcount}.}
-\begin{ruledtabular}
-\begin{tabular}{lrrrrr}
-circuit & qubits & CX & $N_{\rm rot}$ & $T_{\rm fixed}$ & $T(10^{-6})$\\
-\hline
-$U_E$ & 16 & 72 & 24 & 0 & 1584\\
-$U_K$ & 16 & 72 & 16 & 0 & 992\\
-$U_B$ & 23 & 1718 & 16 & 1826 & 2822\\
-step, order 1 & 23 & 1862 & 56 & 1826 & 5398\\
-step, order 2 & 23 & 2006 & 96 & 1826 & 7782\\
-outer row (8 links) & +32 & 288 & 80 & 0 & 5152\\
-\end{tabular}
-\end{ruledtabular}
-% src: docs/report-9-fuzzy-general-circuit.md §3.2, §3.3; results/fuzzy/{UE,UK,UB,step,outer_row}.json
-%      (provenance git_commit 8e71c38, dirty tree; all fields reproduced at 5669592 by reports/tests/301)
-\end{table}
+(246 Toffoli and 52 controlled-Hadamard gates after level-0 lowering); the
+first-order inner step costs 1862 CX and 56 rotations
+(Table~\ref{tab:fuzzy-general} in App.~\ref{app:details-general}).
+% src: docs/report-9-fuzzy-general-circuit.md §3.2 (U_B macro counts; step 1862 CX, 56 rotations)
 
 \paragraph*{Verification.}
 Exactness as a full unitary on the data space implies exactness on every
 physical state, so the $10^8$ physical states are never enumerated. The one-link
-kinetic circuits are compared with the complete $16\times16$ link unitary
-(errors $4.3\times10^{-16}$ for $U_E$ and $1.5\times10^{-15}$ for $U_K$), and
-$U_B$ with the complete $256\times256$ block on the row qubits with work qubits
-in $\ket{0}$ (error $3.8\times10^{-14}$, weight outside the row space
-$1.1\times10^{-16}$); these are certified. The 16-qubit composed step is too large
-for a dense unitary check. It is verified layer by layer (each layer block
-certified as above) and, as a whole, by comparison with the exact step on 40
-seeded inputs (random product states and physical states, seed $20261104$):
-error $1.0\times10^{-14}$ (order 1) and $1.7\times10^{-14}$ (order 2), output
-Gauss residual $5.2\times10^{-15}$. The composed step is therefore
-\emph{sampled}, not certified. An independent statevector simulation of the
-order-2 step as one circuit, with the layer metadata removed, gave
-$1.2\times10^{-14}$. Every synthesised circuit was re-verified at four values of
-$\varepsilon$ and used between $0.017$ and $0.36$ of its budget $N_{\rm rot}\varepsilon$.
+kinetic circuits and $U_B$ are verified exactly as complete $16\times16$ and
+$256\times256$ blocks. The 16-qubit composed step is too large for a dense
+unitary check: it is verified layer by layer and, as a whole, by comparison with
+the exact step on 40 seeded inputs (App.~\ref{app:details-general}). The
+composed step is therefore \emph{sampled}, not verified exactly.
 % src: docs/report-9-fuzzy-general-circuit.md §2, §3.1, §3.3
-% note: Report 10 §3.3 quotes 1.1e-14 for the general step with all 12 links (results/fuzzy/step.json); 1.0e-14 is the inner order-1 value of Report 9 §3.1 and Report 12 §2.2.
-
-\paragraph*{Lean status.}
-Eighteen theorems, kernel-checked over exact Gaussian-integer matrices, establish
-the link algebra: the Clifford and $\Gamma_5$ relations, the su(2) relations of
-the generators, the transformation law $[\mathcal T,\mathcal U]$, pseudo-reality,
-the Pauli forms of $\mathcal U$, $\mathcal T$, $\mathcal K_1$ and $\mathcal K_2$,
-Hermiticity, $[\mathcal K_1,\mathcal K_2]=0$, the spectra (as minimal polynomials
-plus traces) and the flavour and centre relations. Five further kernel-checked
-theorems evaluate the corner-rule counts $50$, $12\,800$, $101\,197\,218$ and
-$6\,767\,266\,914$; that the corner rule equals the dimension of the Gauss kernel
-is a Clebsch--Gordan argument checked numerically by two routes, not in Lean. No
-per-circuit certificate exists for any fuzzy circuit: the certificate exporters
-of Sec.~\ref{sec:lean} were not ported to this encoding.
-% src: docs/report-9-fuzzy-general-circuit.md §3.7; docs/report-10-fuzzy-compression.md §3.4
