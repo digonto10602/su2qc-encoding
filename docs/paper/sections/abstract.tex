@@ -1,0 +1,27 @@
+% Title suggestion (W4):
+%   One SU(2) plaquette in five qubit encodings: verified Trotter circuits,
+%   LLM-guided compression, and exact relations between the models
+% Shorter alternative:
+%   Five qubit encodings of an SU(2) plaquette: exact circuits, compression, and cross-model spectra
+\begin{abstract}
+We construct, verify and compress the circuits of one first-order Trotter step for a single SU(2)
+plaquette with eight outer links in five qubit encodings: three encodings of the Kogut--Susskind
+Hamiltonian at $\jmax=\tfrac12$ (a 12-qubit link encoding, a spin-network encoding and the
+loop-string-hadron encoding; 433 physical states), the SU(2) quantum link model with a determinant
+term (38\,432 states), and the fuzzy gauge theory (101\,197\,218 states). Every circuit is checked
+exactly against its target on all physical states (operator-norm tolerance $10^{-10}$); most are
+also certified with Lean~4.
+% src: docs/report-11-cross-encoding-comparison.md Tables 1a/1b; results/crosscheck/gate-table.json @ 328e071
+An LLM-guided program search with an exact, deterministic evaluator reduces the CNOT count of the
+Kogut--Susskind step from 294, 54 and 94 to 111, 31 and 68, of the quantum-link step from 10\,102
+to 216, and of the fuzzy step from 1862 to 131. In two Kogut--Susskind encodings the reduction raises
+the $T$ count; we quantify this trade-off on the Pareto fronts of the search archives.
+% src: docs/report-11-cross-encoding-comparison.md Sec. 3.4; results/crosscheck/spectra.json @ 328e071
+The three Kogut--Susskind encodings agree to $3\times10^{-13}$ in spectra and step unitaries. For the
+other two models we derive and verify exact relations: the Kogut--Susskind link is an exact
+compression of the rishon and of the fuzzy link, with a large leak; the quantum link model reaches
+the Kogut--Susskind spectrum in a large-determinant limit with level shifts $-13\,w_k/(4g^4L)$,
+confirmed to within $0.3\%$; only 2 of 16 fuzzy flavor sectors reproduce the Kogut--Susskind closed
+sector, and no limit exists in the fuzzy kinetic family $a\mathcal K_1+b\mathcal K_2$. Gate counts of
+different models are not efficiency comparisons.
+\end{abstract}

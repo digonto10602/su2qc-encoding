@@ -1,0 +1,104 @@
+% ======================================================================
+% app-loopstats.tex  (W4): Appendix, compression-loop statistics (tab:loops) and round-by-round keys.
+% Authority: docs/report-12-final-project-report.md Sec. 2.3; per-round data: Reports 2 (Sec. 4.1),
+% 4 (Sec. 3.5), 6 (Sec. 3.4-3.5), 8 (round table), 10 (Sec. 3.1-3.2);
+% fuzzy U_B rounds 4-13: results/compress/fuzzy_ub/round-0NN.json::best_key (not tabulated in a report).
+% ======================================================================
+
+\section{Compression loop statistics}
+\label{app:loopstats}
+
+Table~\ref{tab:loops} summarizes the six compression loops. A \emph{program} is one file written by a
+proposer session. A \emph{candidate} is one circuit submitted to the evaluator, and seeds and
+re-emitted circuits count as candidates. \emph{Valid} candidates passed every check of
+Sec.~\ref{sec:evaluator} and entered the archive. Round~0 evaluates the seed circuits, which are the
+general circuit of Table~\ref{tab:general}, its variants, and circuits imported from earlier work.
+
+\begin{table*}
+\caption{\label{tab:loops}Compression loops. Rounds are counted from the seed round~0. ``Programs /
+candidates / valid'' counts the whole archive. For the fuzzy units the number of programs is not
+reported. The stop rules are three rounds without a better robust key and a limit of 20 proposer
+sessions.}
+% src: docs/report-12-final-project-report.md Sec. 2.3 (table); results/summary/encodings-gate-counts.md Table 2 "State" column @ 941e2f0
+\begin{ruledtabular}
+\begin{tabular}{llcclp{6.4cm}l}
+Encoding & Unit compressed & Rounds & Programs / candidates / valid & Sessions & Why the loop stopped & Headline\\
+\hline
+twelve & step $U_BU_E$ & 0--5 & 17 / 22 / 22 & -- & coordinator judgement (plateau: three families at 111 CX), accepted by the project lead & \texttt{r05-F2-005}\\
+spin network & step $U_BU_E$ & 0--5 & 16 / 23 / 23 & 18 of 20 & stop rule: three rounds without a better robust key & \texttt{r02-F1-002}\\
+rishon & unit $U_BU_E$ & 0--6 & 19 / 24 / 23 & 20 & stop rule: 20-session limit (round 6 still improved) & \texttt{r06-F3-006}\\
+LSH & step $U_BU_E$ & 0--6 & 19 / 29 / 29 & 20 & stop rule: 20-session limit & \texttt{r05-F3-005}\\
+fuzzy & $U_B$ unit & 0--13 & -- / 42 / 41 & -- & closed by the project lead (CX and $T$ unchanged since round 9) & \texttt{r10-F1-010}\\
+fuzzy & link unit $U_KU_E$ & 0--2 & -- / 5 / 4 & -- & exhaustive search in the proposer's coset model found no 11-CX circuit & \texttt{r02-F2-001}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:loops-rounds} follows the best archive entry round by round. The rounds are ranked by
+the archive key $(\mathrm{CX},T(10^{-6}),\mathrm{depth}_{CT},\text{qubits})$ at the nominal angles,
+which is the key the loops recorded while they ran. This key can differ from the robust key that
+selects the headline, which uses $\sum_iT_i$ over the 20 angle pairs and the angle-linearity flag
+$\rho$. The table therefore gives (CX, $T$) of the archive best and not the headline.
+% src: Reports 2 Sec. 4.1, 4 Sec. 3.5, 6 Sec. 3.5, 8 Sec. 3.4 (round tables), 10 Sec. 3.1 and 3.2; fuzzy_ub rounds 4-13: round files
+
+\begin{table*}
+\caption{\label{tab:loops-rounds}Best archive entry after each round, as (CX, $T(10^{-6})$) at the
+nominal angles. A dash marks a round that was not run. ``='' marks a round without change of the key.
+Round 0 is the seed round. For reference, the general circuits have (CX, $T(10^{-6})$) $=(294,952)$,
+$(54,566)$, $(10\,102,20\,650)$, $(94,598)$, $(1718,2822)$ and $(36,644)$, in column order.
+$^{a}$Best seed: the general circuit after a gate-polish pass.
+$^{b}$The archive best moved to \texttt{r12-F1-012} (depth$_{CT}$ 1517), which has the same (CX, $T$)
+as the headline \texttt{r10-F1-010} but contains Clifford offsets.}
+% src: twelve Report 2 Sec. 4.1 (round-00N.json::best_key); spin network Report 4 Sec. 3.5; rishon Report 6 Sec. 3.5;
+% src: LSH Report 8 round table; fuzzy U_B rounds 0-3 Report 10 Sec. 3.1, rounds 4-13 results/compress/fuzzy_ub/round-0NN.json best_key;
+% src: fuzzy link Report 10 Sec. 3.2 and results/compress/fuzzy_link/round-00N.json best_key
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+Round & twelve & spin network & rishon $U_BU_E$ & LSH & fuzzy $U_B$ & fuzzy link\\
+\hline
+0 & (162, 660) & (34, 832) & (6874, 17\,694) & (71, 1118) & (1596, 2682)$^{a}$ & (30, 644)$^{a}$\\
+1 & (126, 738) & (32, 832) & (256, 1020) & = & (200, 3804) & (13, 644)\\
+2 & (120, 912) & (31, 1086) & (252, 1120) & (71, 1110) & (172, 2904) & (12, 644)\\
+3 & (112, 912) & (31, 1062) & (232, 1090) & (70, 1338) & (151, 1902) & --\\
+4 & (111, 912) & (31, 1062) & (228, 846) & (68, 1396) & (116, 1774) & --\\
+5 & (111, 912) & = & (220, 840) & (68, 1396) & (94, 658) & --\\
+6 & -- & -- & (216, 832) & = & (87, 650) & --\\
+7 & -- & -- & -- & -- & (84, 646) & --\\
+8 & -- & -- & -- & -- & (83, 646) & --\\
+9 & -- & -- & -- & -- & (83, 638) & --\\
+10--11 & -- & -- & -- & -- & (83, 638) & --\\
+12--13 & -- & -- & -- & -- & (83, 638)$^{b}$ & --\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\emph{Robust keys round by round.} The spin-network and LSH reports also record the robust key,
+Eq.~\eqref{eq:robustkey}, $(\mathrm{CX},\sum_iT_i,\rho,\sum_i\mathrm{depth}_i,\text{qubits})$, per round.
+% src: docs/report-4-spinnet-compression.md Sec. 3.5 (column "robust best of the round")
+For the spin network the best robust keys of rounds 0--2 were
+$(34,16\,948,0,33\,064,19)$ (seed \texttt{r00-seed-001}), $(32,16\,948,0,33\,256,18)$
+(\texttt{r01-F1-001}) and $(31,21\,840,0,46\,024,17)$ (\texttt{r02-F1-002}, the headline). In
+rounds 3 and 4 the 31-CX programs had the same $\sum_iT_i=21\,840$ but $\rho=1$, because they lowered
+the nominal $T$ count by rewrites that do not survive the average. Round 5 produced the angle-linear
+tie $(31,21\,840,0,46\,104,17)$ (\texttt{r05-F2-005}), whose larger depth sum leaves the headline in
+place. Three rounds without a robust gain triggered the stop rule.
+% src: docs/report-8-lsh-compression.md round table, column "headline (robust key)"
+For LSH the headline evolved as \texttt{r00-seed-005} $(71,22\,480,0,46\,384,25)$, then
+\texttt{r02-F1-002} $(71,22\,320,0,46\,684,25)$, \texttt{r03-F3-003} $(70,27\,086,0,60\,193,24)$,
+\texttt{r04-F3-004} $(68,28\,348,0,63\,598,24)$, and \texttt{r05-F3-005} $(68,28\,348,0,63\,378,24)$.
+The last step is a depth-only tie: four electric phases were moved across commuting gates. Rounds 1
+and 6 left the headline unchanged.
+% src: docs/report-6-rishon-compression.md Sec. 3.4 ranking table (m6-compressed.json::extra.ranking)
+For the rishon unit the report gives the final ranking rather than a per-round key. The top five are
+\texttt{r06-F3-006} $(216,16\,596,0,26\,988,52)$, \texttt{r06-F1-006} $(218,16\,584,0,27\,002,52)$,
+\texttt{r05-F3-005} $(220,16\,584,0,27\,622,53)$, \texttt{r05-F1-005} $(226,16\,876,0,27\,708,52)$ and
+\texttt{r04-F1-004} $(228,16\,876,0,28\,328,53)$.
+% src: docs/report-2-twelve-qubit-compression.md Sec. 4.1; reports/audits/309 Sec. 4.4 (robust tie (111, 18548, 0))
+For twelve, five entries tie at the archive key (111, 912): \texttt{r04-F2-004}, \texttt{r04-F3-004},
+\texttt{r04-F4-004}, \texttt{r05-F2-005} and \texttt{r05-F4-005}. They also tie on the first three
+robust components, $(111,18\,548,0)$, and the depth sum selects \texttt{r05-F2-005}.
+% src: docs/report-10-fuzzy-compression.md Table 3.1b
+For the fuzzy $U_B$ unit the archive best \texttt{r12-F1-012} has robust key
+$(83,12\,688,1,30\,908,10)$ and the headline \texttt{r10-F1-010} has $(83,12\,688,0,30\,902,10)$. The
+$T$-first pick \texttt{r13-F3-013} has $(89,10\,400,1,25\,084,10)$. The fuzzy link headline
+\texttt{r02-F2-001} has $(12,12\,576,0,23\,373,4)$ and is also the archive best.

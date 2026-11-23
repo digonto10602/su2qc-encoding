@@ -1,0 +1,452 @@
+% ======================================================================
+% Sec. III  Encodings (intro) + KS encodings: twelve, spin network, LSH
+% Writer W2. Body only. Numbers traced in % src: comments.
+% ======================================================================
+\section{Five encodings of the plaquette}
+\label{sec:encodings}
+
+An \emph{encoding} is a rule that stores the physical states of
+Sec.~\ref{sec:model} in a register of qubits, together with circuits for
+the two layers $U_E(\alpha)$ and $U_B(\beta)$ of the first-order step,
+Eq.~\eqref{eq:trotter}. We study five encodings. Three of them write the
+same truncated Kogut--Susskind (KS) theory at $\jmax=\tfrac12$ and act on
+the same 433 physical states; we call them block~A. The
+\emph{twelve-qubit} encoding stores each inner link in the electric
+basis $\ket{j,m,m'}$ with three qubits per inner link, following
+unpublished notes of a collaborator~\cite{BedaqueNotes}
+(Sec.~\ref{sec:enc-twelve}). The \emph{spin-network} encoding stores one
+qubit per link and one qubit per corner intertwiner, with the plaquette
+operator obtained from $6j$ recoupling
+coefficients~\cite{arx2304.02527} (Sec.~\ref{sec:enc-spinnet}). The
+\emph{loop-string-hadron} (LSH) encoding stores gauge-invariant integer
+loop numbers on point-split corners~\cite{arx1912.06133}
+(Sec.~\ref{sec:enc-lsh}).
+% src: docs/report-11-cross-encoding-comparison.md §3.1 (block A, 433 states each)
+
+The other two encodings describe different models on the same lattice
+and are kept apart in every comparison. The \emph{rishon} encoding
+(block~B, Sec.~\ref{sec:enc-rishon}) implements the SU(2) quantum link
+model, whose link space is built from fermionic rishon modes at the two
+link ends~\cite{arxhep-th/9704106}, with an added determinant
+term~\cite{arx1305.1602}; it uses four qubits per link and has
+$38\,432$ physical states. The \emph{fuzzy} encoding (block~C,
+Sec.~\ref{sec:enc-fuzzy}) implements the fuzzy gauge theory of
+Ref.~\cite{arx2308.05253}, whose link state is a $4\times4$ matrix stored
+in four qubits, with kinetic term $\mathcal K_1+r\mathcal K_2$ at $r=1$; it
+has $101\,197\,218$ physical states with the far ends of the outer links
+fixed. Rows of different blocks implement different unitaries on
+different registers, and their gate counts are not efficiency
+comparisons (Sec.~\ref{sec:relations}).
+% src: docs/report-11-cross-encoding-comparison.md §3.1 table (state counts 433 / 38 432 / 101 197 218); Terms "Encodings"
+
+Table~\ref{tab:ks-registers} summarizes how the three KS encodings store a
+physical state. Two features control the circuit cost. First, in the
+twelve-qubit encoding a physical state is a superposition of
+computational-basis codes entangled with the outer register, whereas in
+the spin-network and LSH encodings each of the 433 states is a single
+basis code. Second, in the latter two the plaquette term acts as a
+matching: it pairs each of the 16 \emph{bright} inner codes with one
+partner and annihilates the 31 \emph{dark} inner codes, with the same
+$47\times47$ inner operator $K$ in every outer sector. In all three
+encodings the outer-link qubits are read-only; the plaquette never
+changes them, and the evaluator (Sec.~\ref{sec:evaluator}) rejects any
+gate that writes them. The electric energy of the eight outer links
+commutes with the step and is reported as a separate row.
+% src: docs/report-3-spinnet-general-circuit.md §2 (unit codes, 47 inner codes, 16 bright, 31 dark, K identical in every outer block to 2.7e-17); docs/report-7-lsh-general-circuit.md §2 (same for LSH); docs/METHODS.md §3.2 (twelve physical vectors are superpositions entangled with outer register)
+
+\begin{table}[t]
+\caption{\label{tab:ks-registers}Registers of the three KS encodings
+(block~A). ``Valid inner codes'' counts the data-register patterns that
+occur in physical states. ``Ancillas'' refers to the general $U_B$
+circuit. The outer-link qubits are read-only and are included in the
+evaluator's qubit count.}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & twelve & spin net. & LSH \\
+\hline
+qubits per inner link & 3 & 1 & -- \\
+qubits per corner & 0 & 1 & 3 (in-site) \\
+data qubits & 12 & 8 & 12 \\
+outer qubits (read-only) & 16 & 8 & 12 \\
+valid inner codes & 625/4096 & 47/256 & 47/4096 \\
+physical state & superpos. & one code & one code \\
+ancillas, general $U_B$ & 22 & 7 & 7 \\
+\end{tabular}
+\end{ruledtabular}
+% src: docs/METHODS.md §3.2 (twelve codec, 625 valid inner codes, outer 2 qubits per link); docs/report-1-twelve-qubit-general-circuit.md §3.2 (22 helpers)
+% src: docs/report-3-spinnet-general-circuit.md §2, §3.2 (8 data, 8 outer, 47 of 256, 7 ancillas)
+% src: docs/report-7-lsh-general-circuit.md §2, §3.2 (12 data, 12 outer, 47 inner codes, 7 ancillas); docs/METHODS-lsh.md L2
+\end{table}
+
+% ----------------------------------------------------------------------
+\subsection{Twelve-qubit encoding}
+\label{sec:enc-twelve}
+
+\paragraph*{Register.}
+Each inner link $\ell\in\{b,r,t,l\}$ is stored in three qubits
+$(q_{m'},q_m,q_j)$. With bits written $q_jq_mq_{m'}$, the five link
+states at $\jmax=\tfrac12$ are coded as
+$\ket{0}\to000$, $\ket{{+}{+}}\to111$, $\ket{{+}{-}}\to110$,
+$\ket{{-}{+}}\to101$, $\ket{{-}{-}}\to100$; the codes $001$, $010$ and
+$011$ are unused, so 625 of the $2^{12}$ inner codes are valid and the
+remaining 3471 are free (``don't-care'') codes. Each outer link is
+stored in two read-only qubits $(m_{\rm near},j)$, i.e.\ 16 outer qubits.
+The link basis of Ref.~\cite{BedaqueNotes} differs from the
+Clebsch--Gordan electric basis of Sec.~\ref{sec:model} by a symmetric
+signed permutation per link, which we apply to the reference states
+(residual $2\times10^{-16}$). A physical state of this encoding is the
+image of a product of corner singlets and is therefore, in general, a
+superposition of inner codes entangled with the outer register. Of the
+$3^8=6561$ outer spin--projection patterns, 3153 occur, each with between
+1 and 17 inner states, and together the inner components span all 625
+inner codes.
+% src: docs/METHODS.md §3.2 (codec, Paulo Eq. 31), §3.1 (V_P residual 2e-16), §4 and §11.3(a) (3471 don't-care, 3153 of 6561, 1–17)
+% src: docs/report-1-twelve-qubit-general-circuit.md §4 (3153 of 6561, 1–17 inner states, span all 625 codes)
+
+\paragraph*{Circuits.}
+At $\jmax=\tfrac12$ a link with $j=\tfrac12$ has $j(j+1)=\tfrac34$, so
+the electric layer is one phase gate $p(-3\alpha/4)$, with
+$p(\lambda)=\mathrm{diag}(1,e^{i\lambda})$, on the $q_j$ qubit of each
+inner link: 0~CX and four rotations. The magnetic layer is a port of
+the circuit of Ref.~\cite{BedaqueNotes}, whose notebook implements
+$e^{+i\alpha_P\,\mathrm{Re\,Tr}\,U_P}$ with $\alpha_P=2\beta$ in our
+normalization. It first changes the colour basis at each corner by
+Clifford gates, Toffolis and controlled Hadamards conditioned on the two
+$j$ qubits; it then computes Boolean flags on 22 clean ancillas
+(link-pair parities, an eight-input AND chain of relative-phase
+Toffolis, and pair-class flags), applies three
+controlled $X$ rotations with angles $-4\beta$, $-2\beta$ and $-\beta$ on
+one link qubit, and uncomputes. The notebook contains two
+two-control rotations; we replaced each by the exact sequence
+$\mathrm{rccx}\cdot\mathrm{crx}\cdot\mathrm{rccx}$ through one scratch
+ancilla, where rccx is the relative-phase Toffoli (3~CX and 4~T)
+of Ref.~\cite{arx1508.03273}. Each crx lowers to two CX and two
+rotations, so $U_B$ has six rotations. The first-order step is
+$U_B(\beta)U_E(\alpha)$ with the electric layer first; the second-order
+step $U_E(\alpha/2)U_B(\beta)U_E(\alpha/2)$ was built and verified as
+well.
+% src: docs/METHODS.md §2 (alpha_P = 2 beta; p(-3 alpha/4)), §7 (rccx (3,4,0), crx (2,0,2))
+% src: src/su2plaq/circuits/twelve.py build_UB/_paulo_ub (register p4 e4 w7 g3 tmp3 h1; crx angles -2 alpha_P, -alpha_P, -alpha_P/2 with alpha_P = 2 beta)
+% src: docs/report-1-twelve-qubit-general-circuit.md §2 (rccx·crx·rccx replacement, exact; orders 1 and 2)
+
+\paragraph*{Verification.}
+On all 433 physical states, with the 16 outer qubits present, the
+first-order step has operator-norm error $2.7\times10^{-13}$, zero leaked
+amplitude and Gauss residual $3.9\times10^{-15}$ at the nominal angles
+(tolerance $10^{-10}$); $U_E$, $U_B$ and the second-order step have
+errors of $1.2\times10^{-13}$, $2.4\times10^{-13}$ and
+$2.7\times10^{-13}$. Wrong targets are rejected with errors of order
+one: the opposite sign of $\alpha$ or $\beta$, the swapped product
+$U_EU_B$, and the second-order target applied to the first-order
+circuit. Every Clifford+T version obtained by synthesizing each rotation
+to $\varepsilon\in\{10^{-4},\dots,10^{-10}\}$ was re-verified within its
+budget $N_{\rm rot}\varepsilon+10^{-9}$ (Eq.~\eqref{eq:error}); at
+$\varepsilon=10^{-6}$ the step has error $3.2\times10^{-6}$ against a
+budget of $1.0\times10^{-5}$. The 433-state count and the outer-pattern
+structure are kernel-checked in Lean from the corner fusion rule, and
+the first-order step carries a native Lean certificate
+(Sec.~\ref{sec:lean}).
+% src: docs/report-1-twelve-qubit-general-circuit.md §3.1 (errors, Gauss), §3.1 negative controls, §3.3 (3.2e-6 vs 1.0e-5)
+% src: docs/METHODS.md §11.3(a) (433 kernel-checked from corner fusion rule)
+% src: docs/report-11-cross-encoding-comparison.md Table 1a (twelve general: native-certified; results/lean/general_step_certificate.json)
+
+\paragraph*{Gate counts.}
+The first-order step uses 294~CX, ten rotations (four electric, six
+magnetic) and $T_{\rm fixed}=312$ on $12+22=34$ qubits, or 50 with the
+outer register; $T(10^{-6})=952$ (Table~\ref{tab:general}). As a
+like-for-like check against the compiled circuit of
+Ref.~\cite{BedaqueNotes} we ran both $U_B$ circuits at $\beta=1$ through the
+same Qiskit Clifford+T pass at $\varepsilon=10^{-6}$ per rotation: both
+have 294~CX, and ours needs 662~T against 1162. The saving comes from
+reducing 14 rotations to six at the price of 16 additional fixed T
+gates; the two error budgets differ ($6\varepsilon$ against
+$14\varepsilon$), ours being the tighter one. The compiled reference
+circuit itself passes our evaluator with error $1.08\times10^{-5}$
+against its budget $2\times10^{-5}$.
+% src: docs/report-1-twelve-qubit-general-circuit.md §3.2 (294 CX, 10 rot, 312 fixed T, 34 qubits), §3.3 (952), §3.4 (662 vs 1162, 14 -> 6 rotations, +16 fixed T, budgets, 1.08e-5 vs 2e-5)
+% src: docs/report-11-cross-encoding-comparison.md Table 1a (50 = 12+16+22)
+
+% ----------------------------------------------------------------------
+\subsection{Spin-network encoding}
+\label{sec:enc-spinnet}
+
+\paragraph*{Register.}
+We split each corner $c$ into two three-valent vertices, one holding the
+two inner links and one holding the two outer links, joined by a virtual
+link of spin $J_c$; we call this the (inner\,$|$\,outer) splitting. $J_c$
+is the coupled spin of the two inner links and equals that of the two
+outer links. The encoding stores one
+qubit per link, $j=0\to\ket0$ and $j=\tfrac12\to\ket1$, and one qubit per
+corner, $[J_c=1]$, which can be set only when all four links at the
+corner carry $j=\tfrac12$~\cite{BedaqueNotes}. The 8 data qubits are the
+four inner links and the four corner qubits; the 8 outer-link qubits are
+read-only. Each physical label maps to one 16-bit code, so the 433
+physical states are 433 distinct basis states, and 47 of the 256 data
+patterns occur. The plaquette operator in this basis is built from
+products of four recoupling coefficients (Ref.~\cite{arx2304.02527},
+Eq.~(2), restricted to the loop through the four inner corners) and
+agrees with the electric-basis construction up to a diagonal sign
+matrix with 64 entries $-1$ (residual $2.7\times10^{-15}$). It is
+block-diagonal in the outer pattern, with every block equal to one
+$47\times47$ matrix $K$ to $2.7\times10^{-17}$. $K$ pairs each bright
+code $y$ with $y\oplus1111$ (all four inner spins flipped, corner bits
+unchanged) with coupling
+\begin{equation}
+k=\begin{cases}
+-2 & \text{vacuum pair } 0000\leftrightarrow1111,\\
+-\tfrac12 & \text{alternating pair } 0101\leftrightarrow1010,\\
++1 & \text{the six other pairs},
+\end{cases}
+\label{eq:sn-couplings}
+\end{equation}
+and $K=0$ on the 31 dark codes. The outer links are therefore never
+needed: a circuit that is exact on the 47 inner codes is exact on all
+433 states.
+% src: docs/METHODS-spinnet.md §1 (codec, Paulo notes Sec. IV.B), §2 (route B vs route A, 64 minus signs, 2.7e-15; K couplings)
+% src: docs/report-3-spinnet-general-circuit.md §2 (433 distinct codes, 47 of 256, block-diagonal, 2.7e-17, couplings), §4 (outer independence)
+
+\paragraph*{Circuits.}
+$U_E$ is $p(-3\alpha/4)$ on each inner-link qubit. On a bright pair the
+target is $e^{-i\beta kX}$ on the pair, where $X$ stands for the flip of
+all four link bits. The general circuit $U_B$ has four parts. (i) A
+\emph{frame} of three CX gates on the link qubits writes
+$q_0=j_b$, $q_1=j_b\oplus j_r$, $q_2=j_b\oplus j_t$, $q_3=j_r\oplus j_l$;
+the four-link flip becomes a single $X$ on $q_0$, and a Hadamard on
+$q_0$ turns $e^{-i\beta kX}$ into $R_z(2\beta k)$ with
+$R_z(\theta)=\mathrm{diag}(e^{-i\theta/2},e^{i\theta/2})$. (ii) Seven
+\emph{flags}, ancillas holding Boolean functions of the data bits
+(bright, vacuum pair, alternating pair, and intermediate ANDs), are
+computed with 14 relative-phase Toffolis~\cite{arx1508.03273}. (iii) A
+\emph{phase walk} applies four $R_z$ rotations on $q_0$ between CX
+toggles from the flags $F$ (bright), $G_1$ (vacuum pair) and $G_2$
+(alternating pair), i.e.\ a Walsh series of the diagonal
+phase~\cite{arx1306.3991},
+\begin{equation}
+\theta(y)=\theta_0+\theta_F(-1)^{F(y)}+\theta_1(-1)^{G_1(y)}+\theta_2(-1)^{G_2(y)} .
+\label{eq:sn-walk}
+\end{equation}
+(iv) The flags, the Hadamard and the frame are undone. The four angles
+are not typed in; they are solved at build time from $\theta(y)=2\beta
+k(y)$ on all 47 valid codes, with $\theta=0$ on dark codes so that no
+amplitude reaches their invalid partners. The solution is
+\begin{equation}
+(\theta_0,\theta_F,\theta_1,\theta_2)=\left(-\tfrac72,\,-1,\,3,\,\tfrac32\right)\beta ,
+\label{eq:sn-angles}
+\end{equation}
+which gives phase $0$ on dark codes, $2\beta$ on the six ordinary pairs,
+$-4\beta$ on the vacuum pair and $-\beta$ on the alternating pair, with
+least-squares residual $4\times10^{-15}$. The angles are rational
+multiples of $\beta$ and the gate skeleton does not depend on $\beta$.
+% src: docs/METHODS-spinnet.md §4 (frame cx(1,3) cx(0,1) cx(0,2); flags A,B,F,P,Q,G1,G2; walk; angles; residual 4e-15)
+% src: docs/report-3-spinnet-general-circuit.md §2 (14 rccx, angles (-7/2,-1,3,3/2) beta), §3.2 (macro counts 14 rccx, 12 cx)
+
+\paragraph*{Verification.}
+The first-order step has error $1.1\times10^{-14}$ on all 433 states at
+the nominal angles, zero leaked amplitude and Gauss residual
+$5.5\times10^{-16}$ (tolerance $10^{-10}$); $U_B$ alone has
+$1.08\times10^{-14}$. An independent Qiskit-Aer statevector check gives
+errors at or below $4.0\times10^{-15}$. Swapped Trotter order, the
+reversed product $U_EU_B$ and the target at $-\beta$ are rejected with
+errors $\ge0.515$, $\ge0.869$ and $\ge0.888$. The rejection at $-\beta$
+fixes the sign convention of the code basis rather than the physical sign
+of the coupling: the centre element $-\mathbb 1\in SU(2)$ acting on one
+inner link $l$ is the diagonal unitary $Z_l=(-1)^{2j_l}$, which
+anticommutes with $H_B$ and commutes with $H_E$ and Gauss's law, so
+$U_B(-\beta)=Z_lU_B(\beta)Z_l$ in every encoding and at every $\jmax$
+(App.~\ref{app:conventions}). The distance of one product-formula step
+from $e^{-i(\alpha H_E+\beta H_B)}$ at $(\alpha,\beta)=s\,(0.37,0.61)$,
+fitted over $s\in\{\tfrac12,\tfrac14,\tfrac18,\tfrac1{16}\}$, has
+log--log slopes $1.977$ (first order) and $2.980$ (second order), as
+expected for local errors $\order(s^2)$ and $\order(s^3)$; the circuits
+match their own product-formula targets to $\le4\times10^{-15}$ at every
+$s$, so the slopes measure the formulas, not the circuits.
+% src: docs/report-3-spinnet-general-circuit.md §3.1 (1.15e-14 step [Report 11/12 quote 1.1e-14], U_B 1.08e-14, Gauss 5.5e-16; rejections; Aer <= 4.0e-15), §4 (centre symmetry), §3.6 (slopes 1.977, 2.980)
+
+The Lean status of this encoding is the most complete of the five. The
+counts (47 inner codes, 16 bright, 31 dark, 8 bright pairs, 433 states)
+are kernel-checked; Lean computes $K$ from Racah's $6j$ formula in exact
+arithmetic and proves that it equals the table used by the circuit; and
+the theorem \texttt{ub\_exact\_all\_codes} states, as a Laurent-polynomial
+identity in $z=e^{i\beta/4}$ and hence for every real $\beta$, that the
+48-gate $U_B$ list maps each valid inner code with clean ancillas exactly
+to $e^{-i\beta K}$ applied to it. For the $H_B$ spectrum, with
+eigenvalues $-2,-1,-\tfrac12,0,\tfrac12,1,2$ and multiplicities
+$16,96,16,177,16,96,16$, Lean checks the eigen-equations of 433 explicit
+eigenvectors with these multiplicities; that 433 orthogonal
+eigenvectors fix the whole spectrum is standard linear algebra and is
+not re-proved. The first-order step additionally carries a certificate of
+the compiled Lean checker (Sec.~\ref{sec:lean}). What stays numerical is
+the agreement of the recoupling and electric-basis constructions and the
+correspondence between Lean's gate matrices and Qiskit's.
+% src: docs/report-3-spinnet-general-circuit.md §3.5 table and Addendum items 1–3, remaining caveats (i)–(viii)
+% src: docs/report-11-cross-encoding-comparison.md Table 1a (spin network general: certified (compiled checker))
+
+\paragraph*{Gate counts.}
+$U_B$ lowers to 54~CX ($14\times3$ from the relative-phase Toffolis plus
+12 plain CX), four rotations and $T_{\rm fixed}=56$; the first-order step
+has 54~CX, eight rotations, depth 67 and $T(10^{-6})=566$ on
+$8+7=15$ qubits (23 with the outer register). At the angle of the
+15-qubit spin-network circuit of Ref.~\cite{BedaqueNotes}, $\beta=0.05$,
+both $U_B$ circuits have four rotations and therefore the same error
+budget; ours has 54 against 68~CX and $T(10^{-6})=304$ against 316
+(pygridsynth), depth 67 against 90, with seven ancillas in both. That
+reference circuit is exact on all 433 states in the sign convention
+$(-1)^{2j_l}$ on the left link, i.e.\ it equals $U_B(-\beta)$ in our
+signs.
+% src: docs/report-3-spinnet-general-circuit.md §3.2 (54 = 14*3+12, 56 = 14*4, depth 67, 15 qubits), §3.3 (566), §3.4 (Paulo 15-qubit: 68 CX, 316 T, depth 90; ours 54 CX, 304 T at beta=0.05; sign convention)
+% src: docs/report-11-cross-encoding-comparison.md Table 1a (23 = 8+8+7)
+
+% ----------------------------------------------------------------------
+\subsection{Loop-string-hadron encoding}
+\label{sec:enc-lsh}
+
+\paragraph*{Register.}
+In the LSH formulation~\cite{arx1912.06133} each four-valent corner is
+split into two three-valent sites joined by a virtual link, and every
+site carries gauge-invariant loop numbers $\ell_{ij}$, the units of flux
+running from leg $i$ to leg $j$. We use the (inner\,$|$\,outer) splitting
+at all four corners: the in-site of corner $c$ has legs
+$(p(c),n(c),v)$, the previous and next inner link along the loop and the
+virtual link, and the out-site holds the two outer links and $v$. At a
+site with legs $(1,2,3)$ the fluxes $N_i=2j_i$ are
+\begin{equation}
+N_1=\ell_{31}+\ell_{12},\qquad N_2=\ell_{12}+\ell_{23},\qquad N_3=\ell_{23}+\ell_{31}.
+\label{eq:lsh-flux}
+\end{equation}
+With $j\le\tfrac12$ on physical links, and therefore $J\le1$ on virtual
+links, every loop number is 0 or 1, so each site uses three
+qubits~\cite{arx1812.07554}: 12 data qubits (four in-sites) and 12
+read-only outer qubits (four out-sites). Five site codes satisfy the
+flux cap, $\ell_{31}\ell_{23}\ell_{12}\in\{000,001,010,100,110\}$. A
+24-bit code is physical if all eight sites are valid and the
+\emph{Abelian Gauss law} holds, i.e.\ the flux of each inner and virtual
+link agrees at its two ends. Exhaustive enumeration gives exactly 433
+physical codes, the images of the 433 states of the other KS encodings,
+with 47 inner codes (16 bright, 31 dark); without the flux cap the
+Abelian Gauss law alone would admit 5920 states, so the cap is part of
+the rule. Both counts are kernel-checked in Lean from the LSH rules
+alone, so the number 433 is proved twice, by the corner-fusion rule and
+by the LSH rule.
+% src: docs/report-7-lsh-general-circuit.md §1 (jargon), §2 (model, register 24 qubits, five site codes, 433, 47/16/31, 5920), §3.6 (Counts.lean kernel-checked), §3.7 (433 from two rules)
+% src: docs/METHODS-lsh.md L1–L3 (pairing, Eqs. N1..N3, RS20b binary representation)
+
+\paragraph*{Operators.}
+We built the plaquette from the loop operators, ladder factors and
+vertex factors of Ref.~\cite{arx1912.06133} alone, without $6j$ symbols
+or the electric basis. On the 47 inner codes the resulting matrix equals
+the spin-network $K$ of Eq.~\eqref{eq:sn-couplings} entry by entry,
+$\max|K_{\rm LSH}-K_{6j}|=1.8\times10^{-15}$, with no sign change; an
+independent rebuild from a Schwinger-boson Fock space agrees to
+$3.6\times10^{-15}$. The spectra of $\tfrac{g^2}{2}H_E+\tfrac1{g^2}H_B$
+agree with the electric-basis and recoupling constructions to
+$\le1.0\times10^{-14}$ at $g^2\in\{0.5,1,2\}$.
+% src: docs/report-7-lsh-general-circuit.md §2 Operators (1.78e-15, no sign gauge), §3.7 (Fock 3.6e-15; spectra <= 1.0e-14)
+
+\paragraph*{Transcoder and circuits.}
+On a bright in-site the plaquette move is
+$s\mapsto s\oplus(1,0,0)\oplus w(s)(1,1,1)$ with $w=N_v\bmod2$. The eight
+bright pair classes have eight different 12-bit difference vectors, so
+no relabelling by CX gates alone can reduce the move to a single-qubit
+$X$ (kernel-checked). The general circuit therefore first applies a
+reversible map that we call the \emph{transcoder}, $\mathcal T$. On each
+in-site, with $(x,y,z)=(\ell_{pn},\ell_{nv},\ell_{vp})$, it applies
+$\mathrm{cx}(y\to z)$, $\mathrm{cx}(y\to x)$ and
+$\mathrm{rccx}(z,x\to y)$:
+\begin{equation}
+\begin{aligned}
+z'&=\ell_{nv}\oplus\ell_{vp}=w_c,\\
+x'&=\ell_{pn}\oplus\ell_{nv}=2j_{n(c)},\\
+y'&=\ell_{nv}\oplus x'z'=[J_c=1],
+\end{aligned}
+\label{eq:lsh-transcoder}
+\end{equation}
+where $x'$ uses that $\ell_{pn}$ and $\ell_{nv}$ are never both 1. After
+$\mathcal T$ the data register holds the spin-network data code plus four
+redundant parities $w_c=j_{p(c)}\oplus j_{n(c)}$. $\mathcal T$ costs 5~CX
+and 4~T per site, 20~CX and 16~T in total, with no ancilla. The
+magnetic layer is the spin-network construction on the transcoded wires,
+\begin{equation}
+U_B=\mathcal T^\dagger\,\big[\mathcal F\,H\,\mathcal G\,\mathcal W\,\mathcal G^{-1}\,H\,\mathcal F^{-1}\big]\,\mathcal T ,
+\label{eq:lsh-UB}
+\end{equation}
+with frame $\mathcal F$, Hadamard $H$ on the pivot wire, flag
+computation $\mathcal G$ and phase walk $\mathcal W$ as
+in Sec.~\ref{sec:enc-spinnet}; the walk angles, solved from the LSH
+coupling table, are again Eq.~\eqref{eq:sn-angles}. The electric layer is
+$p(-3\alpha/4)$ on both qubits of $N_n=\ell_{pn}+\ell_{nv}$ when applied
+alone (eight phases); inside the step it acts on the four transcoded
+link wires (four phases), which is allowed because $\mathcal T$ permutes
+basis states up to a diagonal phase. No published gate-level circuit for
+the 2+1-dimensional pure-gauge LSH plaquette was found, so this
+construction is our own.
+% src: docs/report-7-lsh-general-circuit.md §2 Circuits (move, eight differences, transcoder cx(y,z) cx(y,x) rccx(z,x,y), 20 CX 16 T, U_B formula, angles, U_E 8 phases, 4 in step); docs/METHODS-lsh.md L7, L13 (eight_differences)
+
+\paragraph*{Verification.}
+The first-order step has error $1.6\times10^{-14}$ on all 433 states,
+zero leak and Gauss residual $5.4\times10^{-16}$ (tolerance $10^{-10}$);
+independent checks with an own gate-walk simulator and with Qiskit
+statevectors against $e^{-i\beta K_{6j}}$ give at most $1.0\times10^{-14}$,
+and the swapped order, $-\beta$ and $U_EU_B$ are rejected with errors
+$0.515$, $1.878$ and $0.990$. In the synthesized Clifford+T circuits the
+Gauss residual stays $\le6.0\times10^{-16}$, because every rotation acts
+on a qubit that is constrained inside the code space. Kernel-checked
+theorems state that $\mathcal T$ is a bijection from the 47 LSH inner
+codes onto the 47 spin-network codes, that the coupling tables agree
+under it, that transcoder and frame map the plaquette move to $X$ on
+wire 0, and that the ancillas return to $\ket0$. The general first-order
+step (31 qubits including the outer register, 252 gates) is
+native-certified for all angles of its angle-linear gate family
+(Sec.~\ref{sec:lean}); the derivation of the couplings from the vertex
+factors remains numerical.
+% src: docs/report-7-lsh-general-circuit.md §3.1 (1.59e-14, Gauss 5.4e-16, independent <= 1.0e-14, rejections 0.515/1.878/0.990), §3.3 (Gauss <= 6.0e-16), §3.6 (theorems; native certificate 31 qubits, 252 gates; couplings numerical)
+
+\paragraph*{Gate counts.}
+$U_B$ lowers to 94~CX, four rotations and $T_{\rm fixed}=88$: the
+spin-network core contributes 54~CX and 56~T, the transcoder pair
+$\mathcal T,\mathcal T^\dagger$ 40~CX and 32~T. The first-order step has
+94~CX, eight rotations, depth 87 and $T(10^{-6})=598$ on $12+7=19$
+qubits (31 with the outer register). The register overhead of LSH
+relative to the spin network is thus exactly the transcoder, $+40$~CX
+and $+32$~T, and it is the same for every spin-network circuit placed
+between $\mathcal T$ and $\mathcal T^\dagger$ (verified for five
+spin-network designs, whose wrapped $U_B$ circuits have 74 to 94~CX). This equivalence holds for the (inner\,$|$\,outer) splitting
+only. In the uniform splitting of Ref.~\cite{arx1912.06133} the same
+spectrum (to $3.3\times10^{-15}$) is carried by a denser $H_B$ with 400
+nonzero entries instead of 256, up to four per row, which depends on the
+outer spins and touches six sites (18 qubits) instead of four; we did
+not build a circuit for it.
+% src: docs/report-7-lsh-general-circuit.md §3.2 (94 CX, 88 T, depth 87, 12+7; split 40/32 + 54/56), §3.3 (598), §3.4 (wrapped pairs9 74 CX, flags4 330 T; +40/+32 for every skeleton), §3.5 (uniform pairing)
+% src: docs/report-8-lsh-compression.md §3.8 (400 vs 256 non-zeros, 6/18 vs 4/12, 3.3e-15)
+% src: docs/report-11-cross-encoding-comparison.md Table 1a (31 = 12+12+7)
+
+\begin{table}[t]
+\caption{\label{tab:ks-teps}T count of the general first-order step of
+the three KS encodings at four synthesis accuracies $\varepsilon$ per
+rotation, at $(\alpha,\beta)=(0.37,0.61)$, from pygridsynth. Each
+rotation costs about $3\log_2(1/\varepsilon)$ T gates plus a few;
+$N_{\rm rot}$ and $T_{\rm fixed}$ do not depend on $\varepsilon$.}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & twelve & spin network & LSH \\
+\hline
+$N_{\rm rot}$ & 10 & 8 & 8 \\
+$T_{\rm fixed}$ & 312 & 56 & 88 \\
+$T(10^{-4})$ & 736 & 406 & 438 \\
+$T(10^{-6})$ & 952 & 566 & 598 \\
+$T(10^{-8})$ & 1148 & 724 & 756 \\
+$T(10^{-10})$ & 1352 & 884 & 916 \\
+\end{tabular}
+\end{ruledtabular}
+% src: docs/report-1-twelve-qubit-general-circuit.md §3.3 (step order 1: 736/952/1148/1352), §3.2 (10 rot, 312 fixed T)
+% src: docs/report-3-spinnet-general-circuit.md §3.3 (step order 1: 406/566/724/884), §3.2 (8 rot, 56 fixed T)
+% src: docs/report-7-lsh-general-circuit.md §3.3 (step order 1: 438/598/756/916), §3.2 (8 rot, 88 fixed T)
+\end{table}
+
+Table~\ref{tab:ks-teps} shows the $\varepsilon$ dependence of the
+three general steps. Within block~A the spin-network circuit is the
+cheapest in both CX and T; the LSH circuit adds the transcoder, and the
+twelve-qubit circuit, which must act on superpositions of 625 inner codes
+rather than on 47 basis codes, needs about five times the CX count.
+These are the starting points of the compression loops of
+Sec.~\ref{sec:compress}.
+% src: Table 1a of docs/report-11-cross-encoding-comparison.md (294 / 54 / 94 CX); 294/54 = 5.4 (trivial arithmetic)

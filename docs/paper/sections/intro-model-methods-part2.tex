@@ -1,0 +1,396 @@
+
+
+% ======================================================================
+\section{Methods}
+\label{sec:methods}
+
+All encodings share one evaluator, one cost model, one formal
+verification layer and one search loop. This section describes them
+in that order and ends with the rule that selects, from each archive,
+the circuit we quote.
+
+\subsection{Exact evaluator}
+\label{sec:evaluator}
+
+The evaluator takes a Qiskit circuit, an encoding, and the target $V$,
+the exact time-evolution operator restricted to the physical states of
+that encoding ($433\times433$ for the KS encodings). Let $\Psi$ be the
+isometry whose columns are the physical states written in the
+encoding's qubit code, with all ancillas in $\ket0$. The evaluator
+proceeds as follows.
+
+(1)~The circuit is lowered to the simulator basis at optimisation
+level~0, so that the design is tested as written. (2)~Every gate that
+touches an outer-link qubit must be diagonal on it (checked as
+$[O,Z_q]=0$ to $10^{-12}$): a circuit may read the outer links as
+controls but never change them. (3)~For each pattern of the outer
+qubits that the circuit actually reads, the circuit is specialised
+and all compatible inner codes are propagated at once by an exact
+batched sparse state-vector simulator in double precision. (4)~The
+physical block $A=\Psi^\dagger U\Psi$ is assembled, and one global
+phase $\varphi=\arg\mathrm{tr}(V^\dagger A)$ is removed. (5)~The output
+on the physical inputs is decomposed into three mutually orthogonal
+pieces, $U\Psi=\Psi A+S+X$, where $X$ lies outside the code space (an
+ancilla left in $\ket1$ or an invalid data code) and $S$ lies inside
+the code space but outside the span of the physical states. (6)~The
+Gauss residual of the decoded outputs is computed.
+
+Because the three pieces are orthogonal, the deviation of the circuit
+from the target on the physical subspace obeys
+\begin{equation}
+\begin{aligned}
+\big\|(U-e^{i\varphi}\Psi V\Psi^\dagger)\Psi\big\|_2
+&\le\delta_{\rm tot},\\
+\delta_{\rm tot}&=\|A-e^{i\varphi}V\|_2+d+\|X\|_2+\|S\|_2,
+\end{aligned}
+\label{eq:error}
+\end{equation}
+where $\|\cdot\|_2$ is the operator (spectral) norm and $d$ is a
+certified bound on the error introduced by the simulator's pruning of
+small amplitudes (below). We call $\|X\|_2$ the leaked amplitude and
+$\|S\|_2$ the span leak. Leakage is judged as an amplitude, not as a
+weight: a leaked amplitude $\delta$ enters $\|A-e^{i\varphi}V\|_2$ only
+at order $\delta^2$, so a weight criterion would let errors of order
+$10^{-6}$ pass a $10^{-12}$ test. Each term of $S^\dagger S$ is formed
+directly as a residual per outer pattern, never as a difference of Gram
+matrices, which would bottom out near $6\times10^{-8}$.
+% src: docs/METHODS.md Sec. 6 (decomposition, leak as amplitude prompts/004, span leak prompts/008 Sec. 5, Gram floor 6e-8)
+A circuit is \emph{valid} only if $\delta_{\rm tot}\le\tau$ and the
+Gauss residual $\max_{k,c,a}\|G^a_cU\psi_k\|\le\tau_G$, with
+$\tau=\tau_G=10^{-10}$ for circuits with exact rotation angles. For a
+circuit in which each of its $N_{\rm rot}$ rotations is replaced by a
+Clifford$+T$ word of operator-norm accuracy $\varepsilon$, the triangle
+inequality over the product of unitaries bounds the whole distance by
+$N_{\rm rot}\varepsilon$, and we use
+$\tau=\tau_G=N_{\rm rot}\varepsilon+10^{-9}$. The Gauss residual is the
+first-order detector of gauge-breaking errors and is mandatory in
+every verdict.
+% src: docs/METHODS.md Sec. 6 (tolerances prompts/003, 004; synth_tolerances)
+
+The sparse engine drops, after every branching gate, amplitudes below
+$10^{-14}$ times the largest amplitude of the same input column, and
+tallies the dropped $L^2$ weight $d_c$ of every column $c$. Since the
+pruning error is block diagonal in the outer pattern, its norm is
+bounded by $d=\max_r(\sum_cd_c^2)^{1/2}$, the maximum over groups $r$ of
+outer patterns simulated together. A verdict is rejected if
+$d>10^{-2}\tau$ (rishon: $10^{-1}\tau$), so that the simulator uses at
+most one per cent of the error budget; the measured headroom on the
+exact-angle KS circuits is a factor 6.6 to 8.3. A second engine based
+on matrix-product states (Qiskit Aer) is accurate only to about
+$2\times10^{-10}$ per amplitude and was used only where $\tau\ge10^{-9}$.
+% src: docs/METHODS.md Sec. 6 (PRUNE_REL 1e-14, PRUNE_FRACTION 1e-2, headroom 8.3/6.8/6.6, aer_mps 2e-10); METHODS-rishon R6, R15 (rishon cap 1e-1)
+
+Two encodings need adaptations of the same rule. For the rishon model
+a dense target on the $38\,432$ physical states is too large; the
+evaluator instead compares the circuit with the inner operator on all
+$1296$ inner codes, which bounds the error on every physical state for
+any circuit that does not read the outer links, and the Gauss residual
+is checked on 273 seeded physical states (Sec.~\ref{sec:enc-rishon}).
+For the fuzzy model the evaluator certifies each layer as a full
+unitary on its register (the plaquette unit on 8 qubits, the link unit
+on 4 qubits), and the composed step is checked on 40 seeded inputs
+(Sec.~\ref{sec:enc-fuzzy}).
+% src: docs/METHODS-rishon.md R6 (1296 inner codes, 17 closed + 256 seeded = 273); docs/METHODS-fuzzy.md F6, F9; Report 12 Sec. 2.2, Sec. 4
+
+A valid verdict also constrains the spectrum of the circuit. The
+target $e^{i\varphi}V$ is unitary, hence normal, so by the Bauer--Fike
+theorem~\cite{Bauer1960} every eigenvalue $\mu$ of the circuit's
+physical block $A$ satisfies
+$\min_\lambda|\mu-\lambda|\le\|A-e^{i\varphi}V\|_2\le\delta_{\rm tot}$,
+where $\lambda$ runs over the eigenvalues of $e^{i\varphi}V$: a passing
+verdict certifies the eigenphases of the step up to one common phase,
+and no separate eigenvalue extraction from circuits is needed.
+% src: docs/METHODS.md Sec. 13.1 (Bauer-Fike); reports/research/006
+
+Every circuit enters a verdict at the nominal angle pair and at both
+alternates, and the three lowered circuits must have the same
+\emph{skeleton} (the same gate names on the same qubits). This rule
+excludes circuits that are correct only at special angles. Each
+delivered circuit was in addition re-checked by an independent
+implementation (Qiskit Aer state vectors on specialised circuits of at
+most 24 qubits, or the testers' own simulators;
+Appendix~\ref{app:repro}).
+% src: docs/METHODS.md Sec. 6 (cross-checks), Sec. 9 (validity); Report 12 Sec. 2.1
+
+\subsection{Cost model}
+\label{sec:cost}
+
+Logical counts are taken after lowering the circuit at optimisation
+level~0 to the basis $\{\CX,H,S,S^\dagger,T,T^\dagger,X,Z,R_z\}$ with a
+fixed transpiler seed. We record the number of $\CX$ gates, the
+number $N_{\rm rot}$ of $R_z$ rotations whose angle is not a multiple
+of $\pi/4$, and the number $T_{\rm fixed}$ of $T$ and $T^\dagger$ gates
+(including $R_z$ at odd multiples of $\pi/4$). Multi-qubit macros have
+fixed lowerings, given as ($\CX$, $T_{\rm fixed}$, $N_{\rm rot}$): Toffoli
+(6,7,0)~\cite{arx1308.4134,arx1206.0758}, relative-phase Toffoli
+(3,4,0)~\cite{arx1508.03273}, controlled-$Z$ (1,0,0), controlled-$H$
+(1,2,0), controlled $R_z$ and $R_x$ (2,0,2), and controlled phase
+(2,0,3). A Toffoli with $k\ge3$ controls uses $k-2$ clean ancillas,
+$(k-2)$ relative-phase Toffolis, one Toffoli and $(k-2)$ uncomputing
+relative-phase Toffolis, i.e.\ $6+6(k-2)$ $\CX$ and $7+8(k-2)$ $T$;
+measurement-based uncomputation~\cite{arx1709.06648} was not used.
+% src: docs/METHODS.md Sec. 7 (macro lowering costs measured with the level-0 transpile, seed 20261104)
+
+Each rotation $R_z(\theta)=\mathrm{diag}(e^{-i\theta/2},e^{i\theta/2})$
+is synthesised with the Ross--Selinger algorithm~\cite{arx1403.2975}
+(pygridsynth~1.2.0) into a Clifford$+T$ word with operator-norm error at
+most $\varepsilon$ up to a global phase. The $T$ count at accuracy
+$\varepsilon$ is
+\begin{equation}
+T(\varepsilon)=T_{\rm fixed}+\sum_{r=1}^{N_{\rm rot}}T_r(\varepsilon),
+\label{eq:Tcount}
+\end{equation}
+where $T_r$ is the number of $T$ gates in the word of rotation $r$.
+Typically $T_r\approx3\log_2(1/\varepsilon)+\order(\log\log(1/\varepsilon))$;
+at $\varepsilon=10^{-6}$ we measure $T_r$ between 62 and 64. We use
+$\varepsilon=10^{-6}$ per rotation throughout and write $T(10^{-6})$.
+Qiskit's Clifford$+T$ pass manager, used as a second implementation,
+agrees with pygridsynth within $\pm6$ $T$ per rotation.
+% src: docs/METHODS.md Sec. 7 (62-64 at 1e-6; +-6 per rotation); Report 1 Sec. 4
+
+The word length of one rotation depends on its angle, so the $T$ count
+of a program at one angle pair is partly a matter of luck. We therefore
+also quote the mean over 20 fixed angle pairs $(\alpha_i,\beta_i)$,
+drawn once with a seeded generator (seed 20261107) from
+$\alpha_i\sim\mathcal U(0.05,2.0)$ and $\beta_i\sim\mathcal U(0.05,1.2)$,
+\begin{equation}
+\Tbar=\frac{1}{20}\sum_{i=1}^{20}T_{10^{-6}}(\alpha_i,\beta_i),
+\qquad
+\sigma_{\Tbar}=\frac{s}{\sqrt{20}},
+\label{eq:Tbar}
+\end{equation}
+with $s$ the sample standard deviation of the 20 values. The quoted
+uncertainty describes the scatter of the $T$ count with the angle; the
+synthesis itself is deterministic.
+% src: docs/METHODS.md Sec. 12.4 (locked set default_rng(20261107)); Report 11 Terms (s.e. definition)
+
+For tie-breaking we also record $\mathrm{depth}_{\rm CT}$, the depth of
+the circuit after every non-Clifford rotation has been replaced by its
+word, and the number of qubits, counted as data qubits plus the outer
+qubits of the evaluator's register plus ancillas. The cost order of the
+project, fixed before any circuit was built, is $\CX$ first, then
+$T(10^{-6})$, then $\mathrm{depth}_{\rm CT}$, then qubits. Putting $\CX$
+first is a choice, not a consequence of physics; Sec.~\ref{sec:tradeoff}
+shows what changes if $T$ is ranked first.
+% src: docs/METHODS.md Sec. 7 (depth_CT; cost order); prompts/001 Sec. 1 (cost order)
+
+\subsection{Formal verification in Lean 4}
+\label{sec:lean}
+
+We use the Lean~4 proof assistant (toolchain v4.35.0 with the Mathlib
+library of the same tag) at two levels of trust. A statement is
+\emph{kernel-checked} if Lean's small trusted kernel verifies its proof
+using only the three standard axioms of Lean. A statement is
+\emph{native-certified} if it is decided by compiled Lean code (the
+\texttt{native\_decide} tactic, or a compiled checker program); its
+trust root is then the Lean compiler together with the checker source.
+The numerical evaluator remains the ground truth of every verdict;
+Lean adds proofs and exact certificates and never decides validity.
+% src: docs/METHODS.md Sec. 11 (toolchain, trust levels, rule)
+
+\emph{Generic theorems (kernel-checked).} Over finite-dimensional
+complex inner-product spaces we prove the inequality chain behind
+Eq.~\eqref{eq:error}: the norm of a sum of maps with mutually
+orthogonal ranges is at most the sum of the norms; the pruning error
+enters additively and its norm is the maximum over the outer blocks;
+and $\|U\Phi-c\,\Phi V\|\le b+d+l+s$ follows from the four separate
+bounds for any isometry $\Phi$ and $|c|=1$. We also prove the
+synthesis bound $\|U_1\cdots U_N-V_1\cdots V_N\|\le\sum_i\|U_i-V_i\|$
+for factors of norm at most one, gate identities such as the exact
+compute--uncompute rule by which a relative-phase Toffoli pair around
+a controlled rotation equals a doubly controlled rotation, and the
+commutation of the outer electric energy with $H$. Every rewrite rule
+of the deterministic polishing passes used in the search names one of
+these kernel-checked theorems.
+% src: docs/METHODS.md Sec. 11.1 (a)-(h), Sec. 11.4 (polish rules)
+
+\emph{Structure of the problem.} The state counts of
+Sec.~\ref{sec:model} (433 physical states, 256 link-spin strings, 95
+with several states, 2 closed, $17\,362$ with free far ends, and the
+$3153$ outer patterns with support) are kernel-checked by evaluating
+the corner fusion rule with \texttt{decide}; the count of 433 takes
+about 60--70~s of kernel time. The counts of the other models are
+kernel-checked in the same way ($38\,432$ rishon and $101\,197\,218$
+fuzzy states), and the LSH count of 433 is proved twice by different
+rules. A native structure certificate recomputes $H_B$ from exact
+physical states and verifies Gauss's law, orthonormality, the block
+structure in the outer spins and the spectrum multiplicities
+$16,96,16,177,16,96,16$. The completeness of the 433 states rests on
+these counts and on one unformalised lemma about kernels of sums of
+positive operators on disjoint tensor factors.
+% src: docs/METHODS.md Sec. 11.3 (a), (b); Report 5 Sec. 3.6 (rishon Counts.lean); Report 9 Sec. 3.7 (fuzzy Counts.lean); Report 12 Sec. 2.2 (LSH counted twice)
+
+\emph{Per-circuit certificates (native-certified).} Clifford$+T$ matrix
+entries lie in $\mathbb Z[\tfrac{1}{\sqrt2},i]$~\cite{arx1212.0506},
+and the physical states and the plaquette operator have coefficients
+in $\mathbb Q(\sqrt2,\sqrt3)$, so all exact data live in the field
+$K=\mathbb Q(i,\sqrt2,\sqrt3)$. Writing every rotation angle as an
+integer multiple of a base angle $\theta_\alpha=\alpha/d_\alpha$ or
+$\theta_\beta=\beta/d_\beta$, each gate of an \emph{angle-linear}
+circuit (all rotation angles of the form $c_\alpha\alpha+c_\beta\beta$)
+is a Laurent polynomial over $K$ in $z_\alpha=e^{i\theta_\alpha}$ and
+$z_\beta=e^{i\theta_\beta}$, and so is the target, written through exact
+spectral projectors of $H_B$. A compiled checker replays the gate list
+on all physical states and accepts if and only if
+$U\psi_k=c\sum_{k'}V_{k'k}\psi_{k'}$ holds exactly for every $k$, with a
+unit $c=\kappa\,z_\alpha^{p}z_\beta^{q}$ ($\kappa\in K$, $|\kappa|=1$).
+An identity of Laurent polynomials holds for all real angles, so one
+certificate proves block exactness, zero leak, clean ancillas and
+Gauss's law for every $(\alpha,\beta)$. Circuits whose angles are not
+rational multiples of $\alpha$ or $\beta$ with denominator at most 64,
+that contain opaque unitary gates, or that need a phase outside $K$
+are not certifiable (status \texttt{n\_a}). Exporters exist for the
+twelve-qubit, spin-network, LSH and rishon encodings, not for the
+fuzzy encoding.
+% src: docs/METHODS.md Sec. 11.2; Report 12 Terms (Lean certificate), Sec. 4 (fuzzy n_a)
+
+The certificates have two limits. First, the exact physical states and
+target blocks are produced in Python; inside Lean they are pinned by
+cryptographic hashes and tied to the floating-point construction by a
+locked test at the $10^{-12}$ level, not derived from the Hamiltonian
+by a Lean proof. Second, ``for all angles'' holds for the angle-linear
+gate family read off the circuit at the nominal angles; that the
+generating program emits this family at every angle is checked
+numerically at a finite set of angle pairs.
+% src: docs/METHODS.md Sec. 11.5 (N3 i, ii); Report 12 Sec. 4 (Lean trust limits)
+
+\subsection{Compression loop}
+\label{sec:loop}
+
+We compress the general circuits with the evaluator-guided program
+search of Gu, Kemeny, Yelin, and Lukin~\cite{arx2610.22367}. A
+candidate is a Python program \texttt{build(spec)} that returns a
+circuit for any angle pair through a small builder interface
+(allocation of clean ancillas, the gate set of Sec.~\ref{sec:cost}).
+Representing candidates as programs rather than gate lists keeps
+loops, subroutines and named registers visible, so that one
+conceptual change can reorganise the whole circuit~\cite{arx2610.22367}.
+
+\emph{Proposers.} Each proposal is written by a fresh LLM agent
+session (Claude Code, with the Claude Opus~5.5 model) that receives a
+brief: the task specification (encoding, target, angles, tolerances,
+gate set, cost key, and the structural facts proved in Lean), a parent
+program with its evaluator feedback, two to three alternative programs
+from the archive with their costs, summaries of recent attempts, and
+short notes recorded by earlier sessions. Within the session the agent
+may run drafts in a trial mode (64 seeded physical inputs at the
+nominal angles, a few seconds per run) and query an oracle for
+columns and entries of the exact target. It submits one program with a
+one-line summary and at most three recorded insights. Proposers can
+write only into the program directory and a scratch area and cannot
+start sub-agents; their brief never contains the full search history,
+so information passes between sessions only through archived
+programs, verdicts and the recorded notes.
+% src: docs/METHODS.md Sec. 9, 11.4; prompts/001 Sec. 3 M2 step 2.0, 2.3, 2.6 and Sec. 4 (proposer role, trial mode 64 inputs, brief contents, write limits, spawn depth 1)
+
+\emph{Rounds.} Round~0 evaluates seeds: the general circuit, the
+general circuit after deterministic polishing passes, a Qiskit
+level-3 optimisation with a fixed seed, and, where available, circuits
+imported from earlier work. One ideation session then proposes up to
+five distinct circuit architectures from the specification alone; each
+founds a \emph{family} (labelled F1--F5, our labels). In every later
+round one fresh proposer works on each active family, with the family's
+best program as parent (up to five families in rounds 1 and 2, the best
+three afterwards; a family without a valid program after round 2 is
+dropped). Every third round the global best is offered as an
+alternative parent (migration between families). The coordinator
+evaluates all submissions with the full evaluator, archives the valid
+ones and writes the next briefs.
+% src: docs/METHODS.md Sec. 9; docs/METHODS-spinnet.md 10.5 (family policy, migration every third round); prompts/001 Sec. 4
+
+\emph{Validity and score.} A program is valid if it uses only allowed
+gates, needs at most 32 qubits beyond the data and outer registers,
+passes the evaluator at the nominal and both alternate angle pairs with
+an identical skeleton, returns every ancilla to $\ket0$, and builds and
+evaluates within fixed wall-time budgets (300~s for the nominal
+verdict). Invalid programs are never archived. A valid program is
+scored by the lexicographic key
+$(\CX,\,T(10^{-6}),\,\mathrm{depth}_{\rm CT},\,\text{qubits})$ at the
+nominal angles. Following Ref.~\cite{arx2610.22367} the archive is a
+MAP-Elites grid~\cite{arx1504.04909}: the $(\CX,T)$ plane is divided into
+cells $(\lfloor8\log_2(\CX+1)\rfloor,\lfloor8\log_2(T+1)\rfloor)$, each
+about 9\% wide, and each cell keeps its program of smallest key, so
+that circuits with a different trade-off remain available as parents.
+% src: docs/METHODS.md Sec. 9 (validity, budgets 300+120+120+120 s, key, cells)
+
+\emph{Stopping.} A loop stops after 8 rounds (6 for the first
+encoding), after three consecutive rounds without a better key, or
+after 20 proposer sessions. Two loops (twelve-qubit step and fuzzy
+plaquette unit) were instead closed by decision once they had stopped
+improving, and the fuzzy link loop ended when no cheaper circuit was
+found by an exhaustive search within the proposer's design
+(Sec.~\ref{sec:compress}); no loop reached a proven optimum.
+% src: docs/METHODS.md Sec. 9 (stop rule); Report 12 Sec. 2.3 and Sec. 4 (stop reasons)
+
+\emph{Provenance.} Every archive entry stores the SHA-256 hashes of
+its program, of the evaluator code and of the task specification,
+together with the commit, package versions, seeds and machine. Results
+are cached under the evaluator hash, so any change of the evaluator
+invalidates every cached verdict. After the evaluator was consolidated
+for all encodings, each archive was replayed in recorded order under
+the new code; the replay was required to keep every valid entry valid
+with an unchanged key. Lean certificates (Sec.~\ref{sec:lean}) were
+produced for the round-0 general circuit, for every new global best
+and for the final best of each loop, within a separate time budget
+and without influence on any verdict.
+% src: docs/METHODS.md Sec. 9 (provenance, cache), 12.2-12.3 (hashes, replay invariants), 11.4 (Lean in the loop, <=1200 s per round)
+
+\emph{Differences from Ref.~\cite{arx2610.22367}.} Gu et al.\ compile
+reversible classical functions, whose correctness reduces to
+computational-basis inputs, and score Toffoli count times qubit count.
+Our targets are unitaries with continuous angles on a constrained
+subspace, so the evaluator checks the full operator on all physical
+states at three angle pairs, and the score is lexicographic with
+$\CX$ first. We used our own implementation of the loop rather than
+the OpenEvolve framework used in Ref.~\cite{arx2610.22367}, and our
+proposer sessions could not delegate subtasks.
+% src: refs/2610.22367v1.txt (Methods "Evolutionary search": OpenEvolve, MAP-Elites, TQ cost, subagents); prompts/001 Sec. 3 step 2.0
+
+\subsection{Selection of the quoted circuit}
+\label{sec:headline}
+
+The archive key measures $T$ at the nominal angle pair only. Because
+the Ross--Selinger word length has an angle-dependent remainder, the
+nominal $T$ count of one program scatters by 12 to 53 $T$ gates over
+angle pairs for programs with 10 to 28 rotations, and an exact rewrite
+such as $R_z(\theta)=R_z(\theta\pm\pi/4)\,T^{\mp1}$ can lower the
+nominal count while raising the average (in one spin-network round,
+$-24$ $T$ at the nominal pair but $+13.2\pm2.3$ $T$ on average over the
+20 pairs). The archive key still steers the search, but the circuit we
+quote, which we call the \emph{headline} of an archive, is the valid
+entry with the smallest \emph{robust key}
+\begin{equation}
+\Big(\CX,\ \sum_{i=1}^{20}T_{10^{-6}}(\alpha_i,\beta_i),\ \rho,\
+\sum_{i=1}^{20}\mathrm{depth}_{\rm CT}(\alpha_i,\beta_i),\ \text{qubits}\Big),
+\label{eq:robustkey}
+\end{equation}
+compared lexicographically over the 20 angle pairs of
+Eq.~\eqref{eq:Tbar}. Here $\rho=0$ if every rotation angle of the
+program equals $c_\alpha\alpha+c_\beta\beta$ (to $10^{-9}$) with no
+constant term at all 20 pairs and the nominal pair, and $\rho=1$
+otherwise; an entry whose skeleton changes inside the set has no
+robust key.
+% src: docs/METHODS.md Sec. 12.4 (scatter 12-53 T for 10-28 rotations; spinnet round 3: -24 / +13.2+-2.3, reports/tests/115)
+
+A constant term $k\pi/2$ in a rotation angle is a Clifford factor,
+$R_z(\theta+k\pi/2)=e^{-ik\pi/4}R_z(\theta)S^k$, and costs no $T$
+gate; we call it a \emph{Clifford offset}. Programs with Clifford
+offsets keep $\rho=1$, so that ``angle-linear'' means the same for
+every encoding and matches the form the Lean exporters accept; for the
+fuzzy plaquette unit counting such offsets as linear would select the
+same headline. The headline of every archive was re-verified at two
+further seeded angle pairs (seed 20261110) with the nominal skeleton
+and $\delta_{\rm tot}\le10^{-10}$. For an angle-linear program with a
+fixed skeleton the error is a trigonometric polynomial in
+$(\alpha,\beta)$, so a non-zero error is detected with probability one
+at a point chosen independently of the program.
+% src: docs/METHODS.md Sec. 12.4 and its prompts/010 amendment (Clifford offsets; fuzzy_ub headline unchanged r10-F1-010); re-verification default_rng(20261110), M2C-G4
+
+We also report two alternatives. The \emph{T-first pick} is the entry
+with the smallest robust key after exchanging its first two components,
+i.e.\ the smallest $\sum_iT_i$ and then the smallest $\CX$. A
+\emph{Pareto point} is an entry not beaten in both $\CX$ and $\Tbar$ by
+another entry. Both are read from the same archives
+(Sec.~\ref{sec:tradeoff}); the search itself always ranked $\CX$
+first.
+% src: docs/METHODS.md Sec. 13.6 (T-first pick, Pareto front); Report 12 Terms

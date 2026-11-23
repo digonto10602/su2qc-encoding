@@ -1,0 +1,49 @@
+\documentclass[prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\Tbar}{\bar{T}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\jmax}{j_{\max}}
+\newcommand{\CX}{\mathrm{CX}}
+\newcommand{\KS}{\mathrm{KS}}
+\newcommand{\order}{\mathcal{O}}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{One SU(2) plaquette in five qubit encodings: verified Trotter circuits,\\ LLM-guided compression, and exact relations between the models}
+
+\author{[Author names and affiliations to be filled in]}
+
+\date{\today}
+
+\input{sections/abstract}
+
+\maketitle
+
+\input{sections/intro-model-methods-part1}
+\input{sections/encodings-ks}
+\input{sections/encodings-other}
+\input{sections/intro-model-methods-part2}
+\input{sections/results-a}
+\input{sections/compress-ks}
+\input{sections/compress-other}
+\input{sections/results-b}
+
+\begin{acknowledgments}
+[Acknowledgments to be filled in.] The circuit-compression searches used large-language-model proposer sessions (Claude Code) within an exact, deterministic evaluator, following Ref.~\cite{arx2610.22367}.
+\end{acknowledgments}
+
+\appendix
+\input{sections/appendices-a}
+\input{sections/app-loopstats}
+
+\bibliography{refs}
+
+\end{document}
