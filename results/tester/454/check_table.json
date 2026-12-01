@@ -1,0 +1,1995 @@
+{
+ "schema": "guide-check-1",
+ "commit": "50323b6",
+ "guide": "docs/report-13-study-guide.md",
+ "date": "2026-11-30",
+ "seed": null,
+ "note": "deterministic document check; no random numbers; each row = one verified claim group (a row with a list of numbers counts as one row, individual numbers checked: >=200)",
+ "summary": {
+  "all:PASS": 2,
+  "ch1:FAIL": 3,
+  "ch1:NOTE": 3,
+  "ch1:PASS": 62,
+  "ch2:FAIL": 1,
+  "ch2:NOTE": 1,
+  "ch2:PASS": 79,
+  "ch3:FAIL": 2,
+  "ch3:NOTE": 2,
+  "ch3:PASS": 59,
+  "ch4:FAIL": 1,
+  "ch4:NOTE": 1,
+  "ch4:PASS": 54,
+  "front:FAIL": 2,
+  "front:NOTE": 1,
+  "front:PASS": 8
+ },
+ "rows": [
+  {
+   "chapter": "front",
+   "guide_line": 74,
+   "claim": "twelve CX 294->111; Tbar 943.2+-2.3 -> 927.4+-2.7; err 1.0e-13",
+   "source": "R11 T1a/1b; R12 s3.1",
+   "status": "PASS"
+  },
+  {
+   "chapter": "front",
+   "guide_line": 75,
+   "claim": "spin network 54->31; 560.6+-1.6 -> 1092.0+-3.1; 5.1e-15",
+   "source": "R11; R12",
+   "status": "PASS"
+  },
+  {
+   "chapter": "front",
+   "guide_line": 76,
+   "claim": "LSH 94->68; 592.6+-1.6 -> 1417.4+-8.0; 1.4e-14",
+   "source": "R11; R12",
+   "status": "PASS"
+  },
+  {
+   "chapter": "front",
+   "guide_line": 77,
+   "claim": "rishon UBUE 10102->216; 20620.2+-58.8 -> 829.8+-2.2; 1.35e-13",
+   "source": "R11; R12 (R6 s3.7)",
+   "status": "PASS"
+  },
+  {
+   "chapter": "front",
+   "guide_line": 78,
+   "claim": "rishon 3-layer 10134->248; 21121.0 -> 1330.6; 1.54e-13",
+   "source": "R11; R12",
+   "status": "PASS"
+  },
+  {
+   "chapter": "front",
+   "guide_line": 79,
+   "claim": "fuzzy inner 1862->131; 5336.2+-17 -> 3149.6+-16; 1.2e-14 (40 inputs)",
+   "source": "R11; R12",
+   "status": "PASS"
+  },
+  {
+   "chapter": "front",
+   "guide_line": 64,
+   "claim": "block table 433 / 38 432 / 101 197 218",
+   "source": "R11 s3.1",
+   "status": "PASS"
+  },
+  {
+   "chapter": "front",
+   "guide_line": 9,
+   "claim": "main.pdf 31 pages, short.pdf 5 pages",
+   "source": "pdfinfo main.pdf/short.pdf",
+   "status": "PASS"
+  },
+  {
+   "chapter": "front",
+   "guide_line": 9,
+   "claim": "short paper reviewed in audits 310/311 and number-checked in tests 452/453",
+   "source": "audit 311 s8 l.269; tests 453 header (tested 622a152, short.tex added 40e6037)",
+   "status": "FAIL"
+  },
+  {
+   "chapter": "front",
+   "guide_line": 94,
+   "claim": "\"paper is written and reviewed\" (both versions)",
+   "source": "audit 311 s8",
+   "status": "FAIL"
+  },
+  {
+   "chapter": "front",
+   "guide_line": 56,
+   "claim": "goal item 2 \"check it exactly on every physical state\" without the fuzzy/rishon qualification",
+   "source": "audit 310 B1",
+   "status": "NOTE"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1767,
+   "claim": "master table row twelve gen: 50(12+16+22),294,10,312,952,943.2+-2.3,2.7e-13",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1768,
+   "claim": "master table row spin gen: 23(8+8+7),54,8,56,566,560.6+-1.6,1.1e-14",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1769,
+   "claim": "master table row LSH gen: 31(12+12+7),94,8,88,598,592.6+-1.6,1.6e-14",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1770,
+   "claim": "master table row rishon gen: 58(16+32+10),10102,166,10218,20650,20620.2+-58.8,4.1e-13",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1771,
+   "claim": "master table row rishon 3L gen: 58,10134,174,10218,21146,21121.0,5.0e-13",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1772,
+   "claim": "master table row fuzzy step gen: 23(16+0+7),1862,56,1826,5398,5336.2+-17,1.0e-14",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1773,
+   "claim": "master table row fuzzy UB gen: 15(8+0+7),1718,16,1826,2822,2821.0,3.8e-14",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1774,
+   "claim": "master table row fuzzy link gen: 4,36,10,0,644,628.8,3.4e-15",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1780,
+   "claim": "master table row twelve hl: r05-F2-005 31(12+16+3),111,13,104,912,927.4+-2.7,1.0e-13",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1781,
+   "claim": "master table row spin hl: r02-F1-002 17(8+8+1),31,17,16,1086,1092.0+-3.1,5.1e-15",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1782,
+   "claim": "master table row LSH hl: r05-F3-005 24(12+12+0),68,22,24,1396,1417.4+-8.0,1.4e-14",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1783,
+   "claim": "master table row rishon hl: r06-F3-006 52(16+32+4),216,10,196,832,829.8+-2.2,1.35e-13",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1784,
+   "claim": "master table row rishon 3L hl: 52,248,18,196,1328,1330.6,1.54e-13",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1785,
+   "claim": "master table row fuzzy step hl: 18(16+0+2),131,49,72,3214,3149.6+-16,1.2e-14",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1786,
+   "claim": "master table row fuzzy UB hl: r10-F1-010 10,83,9,72,638,634.4+-3.2,5.4e-14",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1787,
+   "claim": "master table row fuzzy link hl: r02-F2-001 4,12,10,0,644,628.8+-3.8,5.5e-15",
+   "source": "R11 T1a/T1b; R12 s3.1; paper tab:general/tab:headline",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1794,
+   "claim": "Table 1c row: 294->111 x2.65 -62.2%; 943.2->927.4 -1.7%",
+   "source": "R11 T1c; paper tab:compare",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1795,
+   "claim": "Table 1c row: 54->31 x1.74 -42.6%; 560.6->1092.0 +94.8%",
+   "source": "R11 T1c; paper tab:compare",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1796,
+   "claim": "Table 1c row: 94->68 x1.38 -27.7%; 592.6->1417.4 +139.2%",
+   "source": "R11 T1c; paper tab:compare",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1797,
+   "claim": "Table 1c row: 10102->216 -97.9%; 20620.2->829.8 -96.0%",
+   "source": "R11 T1c; paper tab:compare",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1798,
+   "claim": "Table 1c row: 10134->248 x40.9 -97.6%; 21121.0->1330.6 -93.7%",
+   "source": "R11 T1c; paper tab:compare",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1799,
+   "claim": "Table 1c row: 1862->131 x14.2 -93.0%; 5336.2->3149.6 -41.0%",
+   "source": "R11 T1c; paper tab:compare",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1800,
+   "claim": "Table 1c row: 2150->227 -89.4%",
+   "source": "R11 T1c; paper tab:compare",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1803,
+   "claim": "Table 1c row: twelve outer 8 rot, 0 CX, T=512",
+   "source": "R11 T1c; paper tab:compare",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2014,
+   "claim": "Table 2 row: twelve T-first r00-seed-001 162, 666.6; Pareto 3 pts",
+   "source": "R11 Table 2; results-b.tex 138-143",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2015,
+   "claim": "Table 2 row: spin T-first r01-F5-001 46,486.7; Pareto 6 pts",
+   "source": "R11 Table 2; results-b.tex 138-143",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2016,
+   "claim": "Table 2 row: LSH T-first r00-seed-002 84,585.1; Pareto 7 pts",
+   "source": "R11 Table 2; results-b.tex 138-143",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2017,
+   "claim": "Table 2 row: rishon r06-F1-006 218,829.2",
+   "source": "R11 Table 2; results-b.tex 138-143",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2018,
+   "claim": "Table 2 row: fuzzy UB r13-F3-013 89,520.0",
+   "source": "R11 Table 2; results-b.tex 138-143",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2019,
+   "claim": "Table 2 row: fuzzy link same entry; 36,628.8",
+   "source": "R11 Table 2; results-b.tex 138-143",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 54,
+   "claim": "433 physical states",
+   "source": "METHODS s4",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 215,
+   "claim": "65 250 states at jmax=1",
+   "source": "METHODS s4 l.44",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 209,
+   "claim": "5 and 14 link states (1+4, 1+4+9)",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 238,
+   "claim": "256 strings, 95 with >=2 states, 2 closed, 17 362",
+   "source": "METHODS s11.3; STATUS 2026-11-04",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 243,
+   "claim": "kernel count 60-70 s",
+   "source": "METHODS s11.3",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 430,
+   "claim": "625 valid / 3471 free of 4096",
+   "source": "arithmetic; METHODS s11.3",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 433,
+   "claim": "3153 of 6561 outer patterns, 1-17 states",
+   "source": "METHODS s4; STATUS",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 432,
+   "claim": "V_P residual 2e-16",
+   "source": "paper encodings-ks l.87",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 372,
+   "claim": "slopes 1.977 / 2.980",
+   "source": "METHODS-spinnet l.75; app-details l.42",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 361,
+   "claim": "g^2=1.1014, dt=0.6719 (arithmetic)",
+   "source": "sqrt(2a/b), sqrt(2ab)",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 401,
+   "claim": "T per rotation 62-64 at 1e-6",
+   "source": "METHODS s7",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 455,
+   "claim": "twelve Gauss residual 3.9e-15",
+   "source": "app-details l.18",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 459,
+   "claim": "14->6 rotations, +16 fixed T, 662 vs 1162 T",
+   "source": "Report 1 l.57; encodings-ks l.133",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 463,
+   "claim": "5.4 x spin-network CX",
+   "source": "encodings-ks l.336; 294/54=5.44",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 495,
+   "claim": "K block-diag to 2.7e-17",
+   "source": "encodings-ks l.158",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 502,
+   "claim": "64 sign entries, 2.7e-15",
+   "source": "encodings-ks l.156",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 517,
+   "claim": "LSq residual 4e-15",
+   "source": "paper",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 526,
+   "claim": "54 = 14x3 + 12",
+   "source": "Report 3; encodings-ks",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 532,
+   "claim": "spin Gauss 5.5e-16, Aer 4.0e-15",
+   "source": "app-details l.31,46",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 544,
+   "claim": "Paulo 15q: 54 vs 68 CX, T 304 vs 316, depth 67 vs 90",
+   "source": "Report 3 l.73-74",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 571,
+   "claim": "5^8=390 625; 5920 without cap",
+   "source": "METHODS-lsh l.21",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 585,
+   "claim": "LSH K vs 6j 1.8e-15; Fock 3.6e-15",
+   "source": "encodings-ks l.266-268",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 587,
+   "claim": "400 non-zero vs 256; 6 sites 18 qubits; 3.3e-15",
+   "source": "METHODS-lsh l.10",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 599,
+   "claim": "transcoder 5 CX/4 T per site, 20/16 total",
+   "source": "Report 7; arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 619,
+   "claim": "LSH Gauss 5.4e-16",
+   "source": "app-details l.49",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 620,
+   "claim": "252 gates, 31 qubits",
+   "source": "METHODS-lsh l.62",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 622,
+   "claim": "74 to 94 CX wrapped U_B, five designs",
+   "source": "encodings-ks l.321-322",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 688,
+   "claim": "38 432; 4352=2^8x17",
+   "source": "METHODS-rishon R3/R8",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 693,
+   "claim": "81 pairs: 32/48/1; 990 untouched codes",
+   "source": "METHODS-rishon l.39-41; encodings-other l.123",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 697,
+   "claim": "closed levels sqrt(9/16 g^4+32 g^-4) (heights argument)",
+   "source": "METHODS-rishon R4; checked algebra",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 711,
+   "claim": "lambda_D=0.4316 = 0.29/0.6719",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 725,
+   "claim": "U_B 10094 + U_E 8 = 10102 CX; 162+4=166 rot",
+   "source": "arithmetic vs R11",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 742,
+   "claim": ">20 GB dense; 273 sampled states; seed 20261104",
+   "source": "METHODS-rishon l.57; app-details l.204",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 779,
+   "claim": "K1/K2 spectra multiplicities sum to 16",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 796,
+   "claim": "commutator norm 1.0 reversed orientation",
+   "source": "encodings-other l.301",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 804,
+   "claim": "50 / 12 800 / 101 197 218 / 6 767 266 914",
+   "source": "METHODS-fuzzy F4 l.68,123",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 834,
+   "claim": "spectrum multiplicities sum to 256",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 837,
+   "claim": "31 000 CX, 37 000 rotations",
+   "source": "encodings-other l.360; Report 9 l.178",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 838,
+   "claim": "four-cluster distance 1.989",
+   "source": "encodings-other l.362",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 844,
+   "claim": "fuzzy U_E 72/24/1584; U_K 72/16/992; U_B 1718/16/1826/2822; step 1862/56/5398 additive",
+   "source": "arithmetic vs R11",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 852,
+   "claim": "fuzzy kinetic errors 4.3e-16, 1.5e-15",
+   "source": "app-details l.147-148",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 854,
+   "claim": "fuzzy step 40 inputs 1.0e-14, Gauss 5.2e-15",
+   "source": "app-details l.155",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 880,
+   "claim": "64 signs spin/LSH vs twelve",
+   "source": "results-b l.200",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 879,
+   "claim": "spectra 2.8e-14,1.2e-14,2.7e-14",
+   "source": "R11 3a",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 947,
+   "claim": "embedding table rishon 4.7e-16, 1/2, 15",
+   "source": "R11 3b",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 948,
+   "claim": "fuzzy 3.1e-16, 1/2, 33/8",
+   "source": "R11 3b",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 949,
+   "claim": "fuzzy 4.7e-16, 1, 4",
+   "source": "R11 3b",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 952,
+   "claim": "independent V to 1.9e-14",
+   "source": "results-b l.265",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 960,
+   "claim": "leak sqrt(28)=5.29",
+   "source": "R11 3b",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1005,
+   "claim": "rishon limit table L=128: 7.0947/2.1972/0.7465; slopes -0.9973/-1.0010/-1.0043; pred 7.1067/2.1956/0.7443; 0.17/0.08/0.30 %",
+   "source": "R11 3c",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1013,
+   "claim": "gap 4L-7.3..4L-9.6",
+   "source": "R11 3c",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1014,
+   "claim": "0.17% at L=256, 0.04% at L=1024",
+   "source": "results-b l.344-345",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1015,
+   "claim": "fit a/L+b/L^2: 5.3e-4",
+   "source": "results-b l.344",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1003,
+   "claim": "13/16 x 4 = 13/4 (arithmetic)",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1019,
+   "claim": "c_E<0 for L>3g^2/16",
+   "source": "arithmetic c_E=g^2/2-8L/3",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1036,
+   "claim": "distances 3.69/1.48/0.608; 4.17/2.27/1.15",
+   "source": "R11 3c",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1040,
+   "claim": "7.1e-15 sparse reconstruction",
+   "source": "results-b l.393",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1071,
+   "claim": "-0.031, 1.299 vs -1.386, 2.886 at g^2=1",
+   "source": "research 006 l.90; results-b l.417",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1081,
+   "claim": "K2-only exponent 7.0004; gaps 8.405e-9/6.297e-8",
+   "source": "R11 3c",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1082,
+   "claim": "7.0286; 16.003; 0.9999973",
+   "source": "R11 3c",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1083,
+   "claim": "KS gap 26.7, 20.0",
+   "source": "R11 3c",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 898,
+   "claim": "closed-level table -1.3860,-4.9564,-6.5251,-6.6389",
+   "source": "R11 3d",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 202,
+   "claim": "\"evaluator checks every circuit on all physical states and nowhere else\"",
+   "source": "audit 310 B1; METHODS-rishon R6; Report 12 s4",
+   "status": "FAIL"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 215,
+   "claim": "\"smallest truncation keeps every circuit exactly checkable on all physical states\" (unsupported)",
+   "source": "no source; fuzzy 1e8 states never enumerated",
+   "status": "FAIL"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 461,
+   "claim": "heading \"the most expensive KS circuit\"",
+   "source": "paper encodings-ks l.331 \"general circuit we built\"; audit 310 N5",
+   "status": "FAIL"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 106,
+   "claim": "\"two one-line checks marked (arithmetic)\" (three are marked)",
+   "source": "guide l.245,257,361",
+   "status": "NOTE"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 1046,
+   "claim": "\"My own observation\" contradicts \"adds no new physics\" (l.16); unsourced",
+   "source": "guide l.16",
+   "status": "NOTE"
+  },
+  {
+   "chapter": "ch1",
+   "guide_line": 533,
+   "claim": "spin network Lean \"certified (compiled checker)\" vs Ch2 \"N\"",
+   "source": "paper app-details l.247 (= native-certified, audit 310 N21)",
+   "status": "NOTE"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1267,
+   "claim": "pruning headroom 6.6-8.3 @0495049",
+   "source": "intro-model-methods-part2 l.84",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1320,
+   "claim": "prune per gate 5e-16..1.1e-15; 2.7-3.8e-12; 1.96e-13",
+   "source": "app-details l.388-401",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1299,
+   "claim": "budgets 300+120+120+120 s, <=32 qubits",
+   "source": "part2 l.324,336",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1315,
+   "claim": "273 = 17+256",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1350,
+   "claim": "rishon independent 1.98-2.02e-14, Aer 1.18e-14, 578 mutants",
+   "source": "app-details l.206-207",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1357,
+   "claim": "spin rejections 0.515/0.869/1.878",
+   "source": "app-details l.35-36",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1438,
+   "claim": "T(1e-4) 736/406/438",
+   "source": "app-details l.71",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1440,
+   "claim": "T(1e-8) 1148/724/756",
+   "source": "app-details l.73",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1441,
+   "claim": "T(1e-10) 1352/884/916",
+   "source": "app-details l.74",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1445,
+   "claim": "3log2N_rot gap 2-3 T for 13 vs 22 rotations (arithmetic)",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1484,
+   "claim": "scatter 12-53 T for 10-28 rotations; -24 / +13.2+-2.3",
+   "source": "part2 l.376,395; app-details l.349",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1575,
+   "claim": "432-gate list, 31 qubits",
+   "source": "app-details l.221",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1579,
+   "claim": "87 gates, 17 qubits, alpha/4 beta/8, 10 tampered",
+   "source": "app-details l.242-248",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1582,
+   "claim": "LSH headline 215 gates, 24 qubits; general 252 gates",
+   "source": "app-details l.258; METHODS-lsh l.62",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1584,
+   "claim": "1994 mutated certificates",
+   "source": "app-details l.288",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1603,
+   "claim": "<=1200 s Lean per round",
+   "source": "part2 l.362",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1634,
+   "claim": "64 seeded trial inputs",
+   "source": "part2 l.302",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1662,
+   "claim": "cell width 2^(1/8)=1.0905 (9%)",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1676,
+   "claim": "twelve 17/22/22, 17 sessions",
+   "source": "Report 2 l.77,107; app-loopstats",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1677,
+   "claim": "spin 16/23/23, 18 of 20",
+   "source": "app-loopstats",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1678,
+   "claim": "rishon 19/24/23, 20",
+   "source": "app-loopstats",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1679,
+   "claim": "LSH 19/29/29, 20",
+   "source": "app-loopstats",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1680,
+   "claim": "fuzzy UB 42/41 rounds 0-13",
+   "source": "app-loopstats; summary.json n_rounds=14",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1731,
+   "claim": "11 of 41 fuzzy UB entries with offsets",
+   "source": "compress-other l.193; STATUS l.215",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1810,
+   "claim": "twelve CX 162,126,120,112,111,111; T 660->912",
+   "source": "app-loopstats table",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1830,
+   "claim": "T_fixed 312->104; 640->808; 1352->1456 +7.7%",
+   "source": "compress-ks l.63-64",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1833,
+   "claim": "3.7e-6 vs budget 13x1e-6",
+   "source": "arithmetic; app-details",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1836,
+   "claim": "depth sums 34 384 vs 34 404; 18 548",
+   "source": "results summary.json robust_key; R11 note",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1858,
+   "claim": "spin T_fixed -40, rotation T +560; 884->1784",
+   "source": "arithmetic; compress-ks l.119",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1863,
+   "claim": "spin robust keys per round",
+   "source": "app-loopstats l.84-90",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1892,
+   "claim": "LSH +26.1%; 916->2312; +538.0",
+   "source": "compress-ks l.197-202",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1895,
+   "claim": "9.81e9+9.55e7 nodes; ~3e7 calls",
+   "source": "compress-ks l.215-218",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1901,
+   "claim": "LSH headline robust key per round",
+   "source": "app-loopstats l.93-97",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1930,
+   "claim": "130+3x26+8=216; 31.8x; depth 1350",
+   "source": "compress-other l.70,85; arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1935,
+   "claim": "rishon det 13% CX, 37% T; 1.54/1.59/1.57e-13",
+   "source": "arithmetic; compress-other l.108",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1938,
+   "claim": "rishon per-round (CX,T)",
+   "source": "app-loopstats table",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1951,
+   "claim": "fuzzy link 36 (30) ->13->12; 2^4-2=14",
+   "source": "compress-other l.150",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1964,
+   "claim": "fuzzy UB key (83,638,1517,10); 1546; 30 908 vs 30 902; 12 688",
+   "source": "compress-other l.196-208; summary.json",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1968,
+   "claim": "-95.2% CX, -77.4% T",
+   "source": "arithmetic; compress-other l.212",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1972,
+   "claim": "227 CX, 129 rot, 50 qubits, 1.2e-14, 5.9e-15; 144 of 227",
+   "source": "R11 T1b; compress-other l.228-233",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1980,
+   "claim": "fuzzy UB per-round CX 1596..83",
+   "source": "app-loopstats table",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2005,
+   "claim": "T factors 1.95, 2.39",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2023,
+   "claim": "22.4% lower Tbar; 44 CX 553.1",
+   "source": "arithmetic; compress-ks l.127",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2026,
+   "claim": "16 CX, 832.3 T; 51 CX, 260.8 T",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2029,
+   "claim": "-124 nominal / -114.4 Tbar; 137 CX, 3035.2",
+   "source": "compress-other l.216,235",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2031,
+   "claim": "composed T-first step prototype unverified",
+   "source": "compress-other l.236",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2052,
+   "claim": "headline cross-verdicts 4.8e-15..1.0e-13",
+   "source": "R11 3a",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2054,
+   "claim": "negative control 2.0000000012/18/34e-6",
+   "source": "R11 3a",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2099,
+   "claim": "one search per encoding",
+   "source": "results-b l.446",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 2003,
+   "claim": "\"The spin network is the cheapest KS circuit in CX\" (unqualified; paper says \"we found\")",
+   "source": "audit 310 N5; results-b l.98",
+   "status": "FAIL"
+  },
+  {
+   "chapter": "ch2",
+   "guide_line": 1428,
+   "claim": "T per rotation 62-66 vs Ch1 l.401 62-64",
+   "source": "paper part2 l.150; METHODS s7",
+   "status": "NOTE"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2176,
+   "claim": "src/su2plaq 110 tracked",
+   "source": "git ls-files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2177,
+   "claim": "tests 268 tracked, independent 94",
+   "source": "git ls-files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2178,
+   "claim": "lean 63 tracked; 148 961 on disk; .lake 7.8G",
+   "source": "git ls-files; find; du",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2179,
+   "claim": "results 3096 tracked, 53 MB",
+   "source": "git ls-files; du",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2180,
+   "claim": "compress 556 tracked; 12 676 on disk; cache 12 033, 48 MB",
+   "source": "git ls-files; find; du",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2181,
+   "claim": "scripts 16",
+   "source": "git ls-files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2182,
+   "claim": "tools 7",
+   "source": "git ls-files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2183,
+   "claim": "docs 37 tracked; 13 reports incl addendum",
+   "source": "git ls-files; ls docs",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2185,
+   "claim": "reports 194 = 142+19+19+13+1",
+   "source": "git ls-files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2186,
+   "claim": "prompts 28",
+   "source": "git ls-files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2187,
+   "claim": "notes 11",
+   "source": "git ls-files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2188,
+   "claim": "refs 12",
+   "source": "git ls-files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2189,
+   "claim": "env 2",
+   "source": "git ls-files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2190,
+   "claim": "scratch 11 tracked, 245 625 on disk, 2.2G",
+   "source": "git ls-files; find; du",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2191,
+   "claim": "should-be-deleted 26G",
+   "source": "du",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2192,
+   "claim": "graphify 14 796 nodes, 257 MB",
+   "source": "graph.json; du",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2184,
+   "claim": "12 section files; main 31pp; short 5pp",
+   "source": "ls; pdfinfo",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2395,
+   "claim": "unit: 92 files, 1247 tests",
+   "source": "pytest --collect-only -q tests/unit",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2399,
+   "claim": "acceptance 407 = 342 not slow + 65 slow",
+   "source": "pytest --collect-only (and -m slow)",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2410,
+   "claim": "m0 34",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2411,
+   "claim": "m1 22",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2412,
+   "claim": "m2 46",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2413,
+   "claim": "m2c 28",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2414,
+   "claim": "m3 24",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2415,
+   "claim": "m3x 4",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2416,
+   "claim": "m4 19",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2417,
+   "claim": "m5 56",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2418,
+   "claim": "m5x 8",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2419,
+   "claim": "m6 33",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2420,
+   "claim": "m7 29",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2421,
+   "claim": "m8 33",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2422,
+   "claim": "m9 28",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2423,
+   "claim": "m10 10",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2424,
+   "claim": "m11 33",
+   "source": "collect",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2435,
+   "claim": "LOCK.json 83 files, 15 milestones, 4 shared files",
+   "source": "json",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2438,
+   "claim": "LOCK OK",
+   "source": "python tools/check_lock.py",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2439,
+   "claim": "PASS matches acceptance-v23",
+   "source": "acceptance-check",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2441,
+   "claim": "acceptance-v1..v23 commit hashes and dates (23 tags)",
+   "source": "git for-each-ref",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2469,
+   "claim": "65536^2 x16 B = 68.7 GB",
+   "source": "arithmetic",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2495,
+   "claim": "summary table: rounds/candidates/valid per loop (6 rows)",
+   "source": "results/compress/*/summary.json",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2495,
+   "claim": "global best keys (6 rows)",
+   "source": "summary.json",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2483,
+   "claim": "results/twelve 13, lsh 23, fuzzy 19, compress 399, crosscheck 4, summary 3, lean 1",
+   "source": "git ls-files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2506,
+   "claim": "provenance example twelve step.json (commit a9702e5, versions, seeds, platform, 12 cpus)",
+   "source": "results/twelve/step.json",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2620,
+   "claim": "installed versions 3.12.16/2.5.4/1.18.1/2.5.2/0.17.2/1.4/3.8.0/9.2.0/pygridsynth 1.2.0",
+   "source": "conda env coding",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2336,
+   "claim": "graphify god nodes 458/202/92/91/88/80/73/70/69/67",
+   "source": "graphify god-nodes",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2352,
+   "claim": "toolchain v4.35.0, Mathlib v4.35.0",
+   "source": "lean/lean-toolchain, lakefile",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2354,
+   "claim": "2 libs + 4 executables",
+   "source": "lakefile.toml",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2596,
+   "claim": "su2qc.slice MemoryMax=11G, comments say 24G/22G",
+   "source": "slice file; tools/*",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2652,
+   "claim": "2243 compared values",
+   "source": "STATUS 2026-11-20",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2685,
+   "claim": "merge-desktop-tracks 50323b6 2026-11-23, 8 ahead of master",
+   "source": "git branch -vv",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2686,
+   "claim": "master=origin/master=1086649 2026-11-22",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2687,
+   "claim": "origin/m9-fuzzy f4b2305 2026-11-06",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2694,
+   "claim": "milestone-11 = 9b83d10 2026-11-20",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2695,
+   "claim": "pre-consolidation-008 767699d 2026-11-14",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2696,
+   "claim": "archive-2x2-lattice 92a5b67 2026-11-04",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2709,
+   "claim": "STATUS says pushed; paper commits not pushed",
+   "source": "STATUS l.3; git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2711,
+   "claim": "acceptance-v14 at a STATUS commit 995dedc",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2713,
+   "claim": "archive entry r01-F2-001 git_dirty true",
+   "source": "json",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2372,
+   "claim": "Rishon/Counts.lean 8.04 s, 8.30 GB (bench 200), 8.43 GB (bench 303)",
+   "source": "benchmarks 200 l.56; 303 l.90",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2698,
+   "claim": "\"16 extra worktrees\" (git worktree list = 16 entries incl. main checkout)",
+   "source": "git worktree list | tail -n +2 | wc -l = 15",
+   "status": "FAIL"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2372,
+   "claim": "\"Counts.lean ~15 GB is the plan limit, not a measurement\"",
+   "source": "reports/tests/028 l.32,62: measured 15.3 GB peak RSS (Structure/Counts.lean, clean build)",
+   "status": "FAIL"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2483,
+   "claim": "results/ subfolder \"Files\" column mixes on-disk (682/726/385) and tracked (680/721/384) counts under a \"3096 tracked\" heading",
+   "source": "git ls-files vs find",
+   "status": "NOTE"
+  },
+  {
+   "chapter": "ch3",
+   "guide_line": 2688,
+   "claim": "spinnet/rishon track branch heads \"2026-11-08 / 11-06\": both heads are 2026-11-08; master 11-05, laptop-master 11-06",
+   "source": "git log",
+   "status": "NOTE"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2961,
+   "claim": "545 commits; commits per day (20 days)",
+   "source": "git log",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2916,
+   "claim": "4108afa 2026-11-02; 30acd44, 92a5b67, 3b16585 on 11-04",
+   "source": "git log",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2812,
+   "claim": "76fee39 M0 step 0.2 message",
+   "source": "git log",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2974,
+   "claim": "1468e37 fuzzy merge 11-06; 97a54d5, ea80084 11-09",
+   "source": "git log",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2969,
+   "claim": "bundle at a2ec571",
+   "source": "git log",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2878,
+   "claim": "final lock acceptance-v23 b94a6f9",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2992,
+   "claim": "milestone-0 7743b18 11-04",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2993,
+   "claim": "milestone-1 5906103 11-05",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2994,
+   "claim": "milestone-2 5111d69 11-06",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2995,
+   "claim": "milestone-2-gate a845afa",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2996,
+   "claim": "milestone-3 526503a",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2997,
+   "claim": "milestone-5 a8f051e",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2998,
+   "claim": "milestone-5x b5bfee2",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2999,
+   "claim": "milestone-9 430e314",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3000,
+   "claim": "milestone-10 6b50bd2",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3001,
+   "claim": "milestone-4 08f811d 11-13",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3002,
+   "claim": "milestone-7 08f811d",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3003,
+   "claim": "milestone-5d a5f73cd",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3005,
+   "claim": "milestone-2c 0290a01 11-19",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3006,
+   "claim": "milestone-6 e541b12 11-19",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3007,
+   "claim": "milestone-8 5082162 11-20",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3008,
+   "claim": "milestone-11 9b83d10 11-20",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3009,
+   "claim": "98c7ff4 11-22",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3010,
+   "claim": "50323b6 11-23",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3018,
+   "claim": "v1..v23 locked commits (23 rows)",
+   "source": "git for-each-ref",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3066,
+   "claim": "prompt dates (28 rows)",
+   "source": "git log --diff-filter=A; file headers",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3106,
+   "claim": "report number blocks and counts 42/19/23/4/54",
+   "source": "ls reports/tests",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3107,
+   "claim": "audit numbers (19)",
+   "source": "ls",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3108,
+   "claim": "benchmark numbers (13)",
+   "source": "ls",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3110,
+   "claim": "research numbers (19)",
+   "source": "ls",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3138,
+   "claim": "audit 310 FAIL, 32 notes; 311 PASS WITH NOTES",
+   "source": "audit files",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3153,
+   "claim": "fix 001 cause: label duplicates; 22/22, 42/42",
+   "source": "STATUS l.236",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3169,
+   "claim": "tests 450: 96 of 106, 10 edits",
+   "source": "reports/tests/450 l.11",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3170,
+   "claim": "tests 452: 204 of 211, 13 edits",
+   "source": "reports/tests/452 l.10",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3171,
+   "claim": "tests 453: all numbers match, 1 sentence",
+   "source": "reports/tests/453 l.11",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3245,
+   "claim": "OOM 2026-11-09 23:50, 2026-11-10 12:17",
+   "source": "STATUS l.152",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3259,
+   "claim": "GParted crash 13:48",
+   "source": "STATUS l.155",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3256,
+   "claim": "slice 24G->11G on 11-16 (1ff2671)",
+   "source": "STATUS l.221; git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3254,
+   "claim": "prompts/007 fix 2.0 GB, 237 s",
+   "source": "STATUS l.155",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3290,
+   "claim": "resume did not fire 11-17 02:27 / manual 20:22; 11-19 15:40 97% / 11-20 00:30",
+   "source": "STATUS l.231,276,277",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3287,
+   "claim": "11-13 10:45 pause, 11:21 resume; 19:35 usage rule",
+   "source": "STATUS l.189-193",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3321,
+   "claim": "rishon eps=1e-4 synth 52 070 s (14.5 h)",
+   "source": "STATUS l.178",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3324,
+   "claim": "spinnet cert file restored 11-20",
+   "source": "STATUS l.277",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2906,
+   "claim": "hash freeze cf7077f 11-17",
+   "source": "STATUS l.234; git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3319,
+   "claim": "fc1cb05 deleted sitehook",
+   "source": "git show",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3054,
+   "claim": "machines: laptop 12 cores 7.2.11-arch1; 48-core 5.15 / 251 GB; supremecommander 7.0.0-38; omnicommander 20 cores 31 GiB + 62 GiB swap",
+   "source": "results/*/step.json provenance; bench 300; free",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2772,
+   "claim": "agent models (builder/tester sonnet-5-5; fixer/auditor/proposer opus-5-5; planner fable-5-2)",
+   "source": "~/.claude/agents/*.md",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2922,
+   "claim": "prompts 000 = 51 lines, 001 = 221 lines",
+   "source": "wc -l",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 2737,
+   "claim": "STATUS 290 lines, last updated 2026-11-22",
+   "source": "wc; STATUS l.3",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3332,
+   "claim": "tester 452/453; research 402 32 entries",
+   "source": "reports",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3349,
+   "claim": "main.tex:22, short.tex:26 author placeholder",
+   "source": "grep",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3350,
+   "claim": "appendices-a.tex:12-13, short.tex:430 URL placeholder",
+   "source": "grep",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3363,
+   "claim": "main.tex:40 AI disclosure",
+   "source": "sed",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3352,
+   "claim": "8 commits ahead of origin/master",
+   "source": "git",
+   "status": "PASS"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3519,
+   "claim": "\"16 registered git worktrees\" (15 extra)",
+   "source": "git worktree list",
+   "status": "FAIL"
+  },
+  {
+   "chapter": "ch4",
+   "guide_line": 3010,
+   "claim": "paper row \"tests 452, 453; audits 310, 311\" read as covering both long and short versions",
+   "source": "audit 311 s8",
+   "status": "NOTE"
+  },
+  {
+   "chapter": "all",
+   "guide_line": 0,
+   "claim": "backtick file paths: all repo paths exist (script paths2.py; residual hits are placeholders, outside-repo files, or shorthand prompt/report numbers that resolve)",
+   "source": "scripts",
+   "status": "PASS"
+  },
+  {
+   "chapter": "all",
+   "guide_line": 0,
+   "claim": "no unicode math outside code spans / $...$ (only section sign, en/em dash, ellipsis, one accented letter)",
+   "source": "scripts uni.py, plain.py",
+   "status": "PASS"
+  }
+ ]
+}
