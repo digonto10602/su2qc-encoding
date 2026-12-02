@@ -1,6 +1,6 @@
 # STATUS — su2qc-encoding
 
-Last updated: 2026-11-30 (coordinator, omnicommander; all milestones done; paper + study guide committed on merge-desktop-tracks, NOT pushed: origin/master = 1086649)
+Last updated: 2026-12-02 (coordinator, omnicommander; jmax=1/2 milestones M0-M11 done; NEW PHASE jmax=1 started: planner writing prompts/500 + tests/acceptance/m12; NOT pushed: origin/master = 1086649)
 
 ## Goal
 One SU(2) plaquette with 8 outer links (12 links, 4 four-valent corners), $j_{\max}=1/2$.
@@ -71,6 +71,8 @@ Latest acceptance tag: acceptance-v23 (m8 G2 erratum, prompts/402); previously a
 - Paulo (Fig. 2) vs note §4.2 on whether the spin-network plaquette depends on the outer links: SETTLED by M0-X5 (reports/tests/006): in the (inner|outer) pairing H_B is block-diagonal in outer spins, 128 blocks all equal to one 47×47 K (2.7e-15), J conserved → Paulo right; in a mixed pairing amplitudes depend on outer spins → note §4.2 right there.
 
 ## Next action
+2026-12-02 NEW PHASE jmax=1 (Digonto: "start building all the encoding for jmax=1 and then perform the compression ... continue your work for jmax up to 1"). Step 1 RUNNING: planner -> prompts/500-jmax1-plan.md (per-encoding definition at jmax=1 with sources; rishon/fuzzy may have no standard jmax=1 version -> ask Digonto), state counts, feasibility vs 11G cap, locked tests tests/acceptance/m12 (M12+). Then: acceptance-lock, builder M12 step 1, tester. Teaching explainer docs/report-14-plaquette-explainer.html (artifact FKW9iV5dmES6ecDYYQmVy4) to be updated as jmax=1 milestones finish.
+
 PAUSED 2026-11-19 15:40 by usage guard (5-hour 97 %, reset 16:20 EST). Resume steps, in order:
 1. DONE: LSH round 3 evaluated + tester 441 PASS + committed (new headline r03-F3-003 native 70 CX).
 2. DONE: LSH loop STOPPED after round 6 (max_sessions 20; tester 444). Headline r05-F3-005 (68,1396,3210,24), robust (68,28348,0,63378,24).
@@ -290,3 +292,4 @@ Rishon M6 DONE (milestone-6, Report 6 final). Earlier items: see Log.
 - 2026-11-22: Final project report docs/report-12-final-project-report.md written (number check reports/tests/450: 106 claims, no wrong number, 10 text fixes applied). Drafting issues fixed: stale text in Reports 2, 4, 5 addendum, 11; CLAUDE.md peak memory line; summary table general-step Lean status from certificates + audit 309 N10 m11_results --root (tester 451 PASS: unit 1247, m11 33, hashes unchanged; 941e2f0), results/summary regenerated clean. Remaining defaults accepted by Digonto (Decisions). All su2qc-wt worktrees moved to should-be-deleted/worktrees/. Pushed master + branch.
 - 2026-11-23: PRD paper docs/paper/main.tex (31 pp) drafted from Reports 1-12 (a9795f6); refs.bib verified (reports/research/402); number check reports/tests/452 (204/211, 13 edits); physics review reports/audits/310 FAIL on 3 overclaims B1-B3 + 32 notes; revision 622a152; re-check tests/453 (1 provenance sentence) and audits/311 PASS WITH NOTES (R1-R11); fixes 50323b6. 5-page short version docs/paper/short.tex (40e6037) condensed from 622a152, R-fixes propagated, NOT separately reviewed. Placeholders open: authors, repo URL, Bedaque-notes citation; not pushed.
 - 2026-11-30: Study guide docs/report-13-study-guide.md (~3500 lines: physics, methods+results, repository, process, glossary, inconsistencies, open items); number check reports/tests/454 FAIL minor (no number wrong; 6 required + 6 small text edits, all applied); main tables re-checked against latest results/summary/encodings-gate-counts.json @ 941e2f0 (all match). Inconsistencies recorded in the guide: su2qc.slice MemoryMax=11G vs 24G in CLAUDE.md; no environment lock (numpy 2.5.4/scipy 1.18.1 installed vs 2.5.2/1.18 in CLAUDE.md); nonexistent spinnet-/rishon-acceptance tag names in this log.
+- 2026-12-02: Report 14 teaching explainer docs/report-14-plaquette-explainer.html (plaquette diagram, five encodings, evaluator, loop, physics-vs-generic CX savings from compress/archive r00 seeds: generic tools alone 0-32 %). jmax=1 phase started: planner dispatched (prompts/500, m12).
