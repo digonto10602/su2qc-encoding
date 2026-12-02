@@ -1,0 +1,195 @@
+{
+ "encoding": "lsh_j1",
+ "kind": "UE",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "e3361a9",
+  "git_dirty": false,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "angle_set": 20261107,
+   "tests": 20261104
+  },
+  "timestamp_utc": "2026-12-02T17:39:38Z",
+  "command": "tools/run-capped python scripts/m14_results.py"
+ },
+ "params": {
+  "alpha": 0.37,
+  "beta": null
+ },
+ "verification": {
+  "ok": true,
+  "reason": "ok",
+  "certified": true,
+  "engine": "sparse",
+  "method": "inner_span",
+  "total_error": 4.965068306494546e-16,
+  "block_error": 4.965068306494546e-16,
+  "dropped_total": 0.0,
+  "leak_amplitude": 0.0,
+  "span_leak": 0.0,
+  "gauss_residual": 0.0,
+  "dirty_ancilla": 0.0,
+  "n_inputs": 650,
+  "n_blocks": 1,
+  "outer_bits_read": 0,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "seconds": 8.05698537826538
+ },
+ "metrics": {
+  "logical": {
+   "cx": 8,
+   "n_rot": 28,
+   "t_fixed": 0,
+   "depth": 6,
+   "qubits": 24,
+   "ancilla": 0
+  },
+  "t_1e-6": {
+   "t_total": 1832,
+   "t_fixed": 0,
+   "n_rot": 28,
+   "t_estimate": 1674.2517598232307,
+   "eps": 1e-06
+  },
+  "t_bar": {
+   "pairs": [
+    [
+     1.5818052784823036,
+     0.24787348121639236
+    ],
+    [
+     1.3913089640547196,
+     0.5836353810196808
+    ],
+    [
+     0.3360095773947437,
+     0.39073680193578786
+    ],
+    [
+     1.8190557455302436,
+     0.3767699975600882
+    ],
+    [
+     0.33572525392510616,
+     0.8476462311709164
+    ],
+    [
+     0.08470346209341775,
+     0.4499752918444941
+    ],
+    [
+     1.8460880515966787,
+     0.2549654454920952
+    ],
+    [
+     1.8896754493003163,
+     0.13873246811039036
+    ],
+    [
+     0.15242045264915124,
+     0.3282913539426798
+    ],
+    [
+     1.0723488492846547,
+     1.1817170306277758
+    ],
+    [
+     1.819426073763483,
+     0.9937035318627143
+    ],
+    [
+     1.758143729151256,
+     0.7355528313725614
+    ],
+    [
+     1.7887278032509966,
+     0.36072784229323085
+    ],
+    [
+     0.15554078568626348,
+     0.44565184679683306
+    ],
+    [
+     0.36332287203539654,
+     1.0782523899176797
+    ],
+    [
+     1.7441876387932538,
+     0.5706910207580119
+    ],
+    [
+     1.7034373382202712,
+     0.5071174730948823
+    ],
+    [
+     0.48804855868846264,
+     0.322365214664361
+    ],
+    [
+     1.739370534827694,
+     0.3328437734947383
+    ],
+    [
+     1.6253345877680132,
+     1.0226819502944016
+    ]
+   ],
+   "values": [
+    1760,
+    1736,
+    1760,
+    1760,
+    1776,
+    1688,
+    1808,
+    1776,
+    1744,
+    1744,
+    1736,
+    1728,
+    1768,
+    1792,
+    1760,
+    1720,
+    1776,
+    1792,
+    1800,
+    1776
+   ],
+   "mean": 1760.0,
+   "sem": 6.591861010287412,
+   "eps": 1e-06
+  }
+ },
+ "extra": {
+  "transcoder": {
+   "cx": 252,
+   "t_fixed": 260,
+   "n_rot": 0,
+   "depth": 273,
+   "qubits": 25
+  },
+  "outer_register_simulated": false,
+  "outer_register_note": "24 + 24 + ancillas qubits exceed the 62-bit key of the sparse simulator; M14-S2 proves gate identity with the verified circuit (24 idle wires inserted)",
+  "split_error_nominal": 0.6748252062433605,
+  "split_error_by_beta": {
+   "0.61": 0.6748252062433605,
+   "0.23": 0.10452718330019237,
+   "1.0": 1.4652577198078036
+  },
+  "note": "U_B is the ordered product over the 16 classes (docs/METHODS.md \u00a714.3), not the exact exponential; general circuit = transcoder^dagger . spin-network circuit . transcoder (docs/METHODS.md \u00a714.11)"
+ }
+}
