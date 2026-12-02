@@ -1,0 +1,9 @@
+{"report":"reports/tests/457-m12-full-gate.md","date":"2026-12-02","mode":"full","target_commit":"26d3dc2","live_tree_head_at_end":"84a1733","acceptance_tag_on_disk":"acceptance-v25","seed":"fixed in tests (20261104/20261107)","machine":"omnicommander, 20 cores, 31 GiB, load 5-17 from other agents",
+"acceptance_live_tree_passed":{"m0":34,"m1":22,"m2":46,"m2c":28,"m3":24,"m3x":4,"m4":19,"m5":56,"m5x":8,"m6":33,"m7":29,"m8":33,"m9":28,"m10":10,"m11":33,"m12":49},
+"acceptance_failed":0,"acceptance_total_passed":456,
+"acceptance_wall_s":{"m0":19,"m1":146,"m2":116,"m2c":38,"m3":17,"m3x":9,"m4":40,"m5":2157,"m5x":33,"m6":3223,"m7":22,"m8":173,"m9":1531,"m10":248,"m11":134,"m12":162},
+"m12_isolated_worktree_26d3dc2":{"passed":49,"failed":0,"wall_s":168},
+"unit_live_tree":{"passed":1357,"failed":3,"wall_s":1169},
+"unit_worktree_26d3dc2":{"passed":1262,"failed":3,"wall_s":1351},
+"unit_failures":["test_lean_project_unit.py::test_program_lemma_files","test_lean_project_unit.py::test_lemma_files_with_side_effects_or_no_theorem","test_lean_round_unit.py::test_round_lean_default_records_certificate_and_lemma_check"],
+"unit_failures_rerun_alone":"3 passed in 64.7 s; also pass in -n 8 lean/cert subset (267 passed) and -n 8 5-file subset (95 passed)"}
