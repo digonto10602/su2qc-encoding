@@ -1,0 +1,40 @@
+     27 PENDING: NotImplementedError: 
+      3 tests/acceptance/m16/test_j1_kslink_metrics.py:68: AssertionError
+      1 FAILED tests/acceptance/m16/test_j1_kslink_metrics.py::test_M16_R1_results_files[UE]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_metrics.py::test_M16_R1_results_files[UB]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_metrics.py::test_M16_R1_results_files[step]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_evaluator.py::test_M16_V4_evaluator_is_discriminating
+      1 FAILED tests/acceptance/m16/test_j1_kslink_evaluator.py::test_M16_V3_split_layers
+      1 FAILED tests/acceptance/m16/test_j1_kslink_evaluator.py::test_M16_V2_basis_change_error_rejects_a_wrong_basis_change
+      1 FAILED tests/acceptance/m16/test_j1_kslink_evaluator.py::test_M16_V1_basis_change_error_is_an_upper_bound
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_W1_wrap_core
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_S4_step_direct_and_bound_is_honest[0]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_S2_skeleton_angles_and_outer_register
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_S1_step[0]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_E1_electric_layer[0.91]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_E1_electric_layer[0.37]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B2_magnetic_layer[0.61]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[9]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[8]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[7]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[6]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[5]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[4]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[3]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[2]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[15]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[14]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[13]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[12]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[11]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[10]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[1]
+      1 FAILED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[0]
+      1 E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/results/j1/kslink/UE.json
+      1 E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/results/j1/kslink/UB.json
+      1 E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/results/j1/kslink/step.json
+      1 30 failed, 19 passed, 88 warnings in 33.17s
+
+real	0m33.480s
+user	1m57.231s
+sys	0m1.906s
