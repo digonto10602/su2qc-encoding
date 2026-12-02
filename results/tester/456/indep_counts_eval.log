@@ -1,0 +1,16 @@
+gate names {'p': 8, 'cx': 366, 'x': 11728, 'rccx': 15168, 'ccx': 784, 'h': 32, 'rz': 151}
+CX 50574 n_rot 159 T_fixed 66160 T(1e-6) 76276
+Tbar spot 0 {'pair': [1.5818052784823036, 0.24787348121639236], 'own': 76232, 'file': 76232}
+Tbar spot 1 {'pair': [1.3913089640547196, 0.5836353810196808], 'own': 76134, 'file': 76134}
+Tbar spot 7 {'pair': [1.8896754493003163, 0.13873246811039036], 'own': 76188, 'file': 76188}
+Tbar spot 13 {'pair': [0.15554078568626348, 0.44565184679683306], 'own': 76188, 'file': 76188}
+Tbar spot 19 {'pair': [1.6253345877680132, 1.0226819502944016], 'own': 76142, 'file': 76142}
+T-bar own 76176.4 15.0966012208395 file 76176.4 values equal: True
+own target, inner_span: {'ok': True, 'reason': 'ok', 'total_error': 2.0764790858124367e-11, 'block_error': 3.214022312577542e-12, 'dropped_total': 1.7550768545546824e-11, 'leak_amplitude': 0.0, 'span_leak': 0.0, 'gauss_residual': 0.0, 'dirty_ancilla': 0.0, 'method': 'inner_span', 'n_inputs': 650, 'certified': True}
+physical: {'ok': True, 'reason': 'ok', 'total_error': 2.076498097061594e-11, 'block_error': 3.214212425069117e-12, 'dropped_total': 1.7550768545546824e-11, 'leak_amplitude': 0.0, 'span_leak': 0.0, 'gauss_residual': 0.0, 'dirty_ancilla': 0.0, 'method': 'physical', 'n_inputs': 65250, 'certified': True} 11.379396915435791
+physical, production target: {'ok': True, 'reason': 'ok', 'total_error': 2.0764928531150436e-11, 'block_error': 3.2141599856036106e-12, 'dropped_total': 1.7550768545546824e-11, 'leak_amplitude': 0.0, 'span_leak': 0.0, 'gauss_residual': 0.0, 'dirty_ancilla': 0.0, 'method': 'physical', 'n_inputs': 65250, 'certified': True}
+neg beta+1e-6 {'ok': False, 'reason': 'error', 'total_error': 2.8284451516442366e-06, 'block_error': 2.828427600875691e-06, 'dropped_total': 1.7550768545546824e-11, 'leak_amplitude': 0.0, 'span_leak': 0.0, 'gauss_residual': 0.0, 'dirty_ancilla': 0.0, 'method': 'inner_span', 'n_inputs': 650, 'certified': True}
+neg reversed_class_order {'ok': False, 'reason': 'error', 'total_error': 1.2400057275924052, 'block_error': 1.2400057275748544, 'dropped_total': 1.7550768545546824e-11, 'leak_amplitude': 0.0, 'span_leak': 0.0, 'gauss_residual': 0.0, 'dirty_ancilla': 0.0, 'method': 'inner_span', 'n_inputs': 650, 'certified': True}
+neg swapped_UE_UB {'ok': False, 'reason': 'error', 'total_error': 1.9263268743570496, 'block_error': 1.9263268743394988, 'dropped_total': 1.7550768545546824e-11, 'leak_amplitude': 0.0, 'span_leak': 0.0, 'gauss_residual': 0.0, 'dirty_ancilla': 0.0, 'method': 'inner_span', 'n_inputs': 650, 'certified': True}
+neg exact_exponential_UB {'ok': False, 'reason': 'error', 'total_error': 0.6748252062600805, 'block_error': 0.6748252062425297, 'dropped_total': 1.7550768545546824e-11, 'leak_amplitude': 0.0, 'span_leak': 0.0, 'gauss_residual': 0.0, 'dirty_ancilla': 0.0, 'method': 'inner_span', 'n_inputs': 650, 'certified': True}
+neg alpha+1e-6 {'ok': False, 'reason': 'error', 'total_error': 5.392325242988631e-06, 'block_error': 5.392307692220086e-06, 'dropped_total': 1.7550768545546824e-11, 'leak_amplitude': 0.0, 'span_leak': 0.0, 'gauss_residual': 0.0, 'dirty_ancilla': 0.0, 'method': 'inner_span', 'n_inputs': 650, 'certified': True}

@@ -1,0 +1,223 @@
+{
+ "commit": "837ceae",
+ "note": "dirty tree",
+ "recount_nominal": {
+  "names": {
+   "p": 8,
+   "cx": 366,
+   "x": 11728,
+   "rccx": 15168,
+   "ccx": 784,
+   "h": 32,
+   "rz": 151
+  },
+  "cx": 50574,
+  "n_rot": 159,
+  "t_fixed": 66160,
+  "T_1e-6": 76276
+ },
+ "tbar_spot": {
+  "0": {
+   "pair": [
+    1.5818052784823036,
+    0.24787348121639236
+   ],
+   "own": 76232,
+   "file": 76232
+  },
+  "1": {
+   "pair": [
+    1.3913089640547196,
+    0.5836353810196808
+   ],
+   "own": 76134,
+   "file": 76134
+  },
+  "7": {
+   "pair": [
+    1.8896754493003163,
+    0.13873246811039036
+   ],
+   "own": 76188,
+   "file": 76188
+  },
+  "13": {
+   "pair": [
+    0.15554078568626348,
+    0.44565184679683306
+   ],
+   "own": 76188,
+   "file": 76188
+  },
+  "19": {
+   "pair": [
+    1.6253345877680132,
+    1.0226819502944016
+   ],
+   "own": 76142,
+   "file": 76142
+  }
+ },
+ "tbar_file_mean": 76176.4,
+ "tbar_file_values": [
+  76232,
+  76134,
+  76208,
+  76098,
+  76072,
+  76200,
+  76234,
+  76188,
+  76146,
+  76200,
+  76122,
+  76012,
+  76226,
+  76188,
+  76252,
+  76240,
+  76288,
+  76140,
+  76206,
+  76142
+ ],
+ "tbar_own_values": [
+  76232,
+  76134,
+  76208,
+  76098,
+  76072,
+  76200,
+  76234,
+  76188,
+  76146,
+  76200,
+  76122,
+  76012,
+  76226,
+  76188,
+  76252,
+  76240,
+  76288,
+  76140,
+  76206,
+  76142
+ ],
+ "tbar_own_mean": 76176.4,
+ "tbar_own_sem": 15.0966012208395,
+ "evaluator": {
+  "inner_span_own_target": {
+   "ok": true,
+   "reason": "ok",
+   "total_error": 2.0764790858124367e-11,
+   "block_error": 3.214022312577542e-12,
+   "dropped_total": 1.7550768545546824e-11,
+   "leak_amplitude": 0.0,
+   "span_leak": 0.0,
+   "gauss_residual": 0.0,
+   "dirty_ancilla": 0.0,
+   "method": "inner_span",
+   "n_inputs": 650,
+   "certified": true
+  },
+  "physical_outer_register_own_target": {
+   "ok": true,
+   "reason": "ok",
+   "total_error": 2.076498097061594e-11,
+   "block_error": 3.214212425069117e-12,
+   "dropped_total": 1.7550768545546824e-11,
+   "leak_amplitude": 0.0,
+   "span_leak": 0.0,
+   "gauss_residual": 0.0,
+   "dirty_ancilla": 0.0,
+   "method": "physical",
+   "n_inputs": 65250,
+   "certified": true
+  },
+  "physical_outer_register_production_target": {
+   "ok": true,
+   "reason": "ok",
+   "total_error": 2.0764928531150436e-11,
+   "block_error": 3.2141599856036106e-12,
+   "dropped_total": 1.7550768545546824e-11,
+   "leak_amplitude": 0.0,
+   "span_leak": 0.0,
+   "gauss_residual": 0.0,
+   "dirty_ancilla": 0.0,
+   "method": "physical",
+   "n_inputs": 65250,
+   "certified": true
+  },
+  "neg_beta+1e-6": {
+   "ok": false,
+   "reason": "error",
+   "total_error": 2.8284451516442366e-06,
+   "block_error": 2.828427600875691e-06,
+   "dropped_total": 1.7550768545546824e-11,
+   "leak_amplitude": 0.0,
+   "span_leak": 0.0,
+   "gauss_residual": 0.0,
+   "dirty_ancilla": 0.0,
+   "method": "inner_span",
+   "n_inputs": 650,
+   "certified": true
+  },
+  "neg_reversed_class_order": {
+   "ok": false,
+   "reason": "error",
+   "total_error": 1.2400057275924052,
+   "block_error": 1.2400057275748544,
+   "dropped_total": 1.7550768545546824e-11,
+   "leak_amplitude": 0.0,
+   "span_leak": 0.0,
+   "gauss_residual": 0.0,
+   "dirty_ancilla": 0.0,
+   "method": "inner_span",
+   "n_inputs": 650,
+   "certified": true
+  },
+  "neg_swapped_UE_UB": {
+   "ok": false,
+   "reason": "error",
+   "total_error": 1.9263268743570496,
+   "block_error": 1.9263268743394988,
+   "dropped_total": 1.7550768545546824e-11,
+   "leak_amplitude": 0.0,
+   "span_leak": 0.0,
+   "gauss_residual": 0.0,
+   "dirty_ancilla": 0.0,
+   "method": "inner_span",
+   "n_inputs": 650,
+   "certified": true
+  },
+  "neg_exact_exponential_UB": {
+   "ok": false,
+   "reason": "error",
+   "total_error": 0.6748252062600805,
+   "block_error": 0.6748252062425297,
+   "dropped_total": 1.7550768545546824e-11,
+   "leak_amplitude": 0.0,
+   "span_leak": 0.0,
+   "gauss_residual": 0.0,
+   "dirty_ancilla": 0.0,
+   "method": "inner_span",
+   "n_inputs": 650,
+   "certified": true
+  },
+  "neg_alpha+1e-6": {
+   "ok": false,
+   "reason": "error",
+   "total_error": 5.392325242988631e-06,
+   "block_error": 5.392307692220086e-06,
+   "dropped_total": 1.7550768545546824e-11,
+   "leak_amplitude": 0.0,
+   "span_leak": 0.0,
+   "gauss_residual": 0.0,
+   "dirty_ancilla": 0.0,
+   "method": "inner_span",
+   "n_inputs": 650,
+   "certified": true
+  }
+ },
+ "wall_s": 125.12407755851746
+}

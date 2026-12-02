@@ -115,9 +115,44 @@ def test_evaluate_j1_physical_with_outer_electric(enc):
         evaluate_j1(build_UE(a), enc, exact.inner_target("UE", alpha=a), outer_electric_alpha=a)
 
 
-def test_stubs_raise_not_implemented():
-    from su2plaq.j1 import metrics, spinnet_circuits as sc
-    for f, args in ((sc.build_class, ((0, 0, 0, 0), 0.1)), (sc.build_UB, (0.1,)), (sc.build_step, (0.1, 0.2)),
-                    (metrics.t_count, (None, 1e-6)), (metrics.t_bar, (None,))):
-        with pytest.raises(NotImplementedError):
-            f(*args)
+def test_build_class_structure_and_errors():
+    from su2plaq.j1.spinnet_circuits import build_class
+    qc = build_class((0, 0, 0, 0), 0.61)
+    assert qc.num_qubits == 16 + 29 and [r.name for r in qc.qregs] == ["d", "a"]
+    ops = qc.count_ops()
+    assert ops["rz"] >= 1 and set(ops) <= {"x", "h", "rz", "cx", "ccx", "rccx"}
+    a, b = build_class((0, 1, 1, 0), 0.2), build_class((0, 1, 1, 0), 0.9)    # skeleton independent of the angle
+    assert [(i.operation.name, [a.find_bit(q).index for q in i.qubits]) for i in a.data] == \
+        [(i.operation.name, [b.find_bit(q).index for q in i.qubits]) for i in b.data]
+    assert build_class((0, 0, 0, 0), 0.1, with_outer=True).num_qubits == 16 + 16 + 29
+    with pytest.raises(ValueError):
+        build_class((0, 0, 2, 0), 0.1)
+
+
+def test_class_factor_exact_on_inner_labels(enc):
+    from su2plaq.j1.spinnet_circuits import build_class
+    sigma, beta = (1, 0, 0, 1), 0.61            # 16 pairs
+    v = evaluate_j1(build_class(sigma, beta), enc, exact.inner_target("class", beta=beta, sigma=sigma))
+    assert v.ok and v.total_error <= 1e-10
+    wrong = evaluate_j1(build_class(sigma, beta), enc, exact.inner_target("class", beta=-beta, sigma=sigma))
+    assert not wrong.ok and wrong.block_error > 1e-3
+
+
+def test_step_layout_and_t_count():
+    from su2plaq.j1.metrics import t_bar, t_count
+    from su2plaq.j1.spinnet_circuits import build_UB, build_step
+    s = build_step(0.37, 0.61)
+    ub = build_UB(0.61)
+    assert s.num_qubits == 45 and build_step(0.37, 0.61, with_outer=True).num_qubits == 61
+    assert s.count_ops()["p"] == 8 and s.size() == ub.size() + 8
+    r = t_count(build_UE(0.37), 1e-6)
+    assert r["n_rot"] == 8 and r["t_fixed"] == 0 and r["t_total"] > 0
+    with pytest.raises(ValueError):                      # skeleton change inside the angle set
+        t_bar(lambda a, b: build_UE(a) if a > 1.0 else build_UE(a).copy().compose(build_UE(a)), 1e-6)
+
+
+def test_t_bar_on_electric_layer():
+    from su2plaq.j1.metrics import t_bar
+    r = t_bar(lambda a, b: build_UE(a), 1e-6)
+    assert len(r["values"]) == 20 and abs(r["mean"] - np.mean(r["values"])) < 1e-9
+    assert abs(r["sem"] - np.std(r["values"], ddof=1) / np.sqrt(20)) < 1e-9

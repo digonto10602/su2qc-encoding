@@ -1,0 +1,64 @@
+bringing up nodes...
+bringing up nodes...
+
+.................................................                        [100%]
+=============================== warnings summary ===============================
+tests/acceptance/m12/test_j1_reference.py: 8 warnings
+tests/acceptance/m12/test_j1_gauge.py: 8 warnings
+  /home/digimonk/miniforge3/envs/coding/lib/python3.12/site-packages/mpmath/libmp/libintmath.py:75: DeprecationWarning: bitcount function is deprecated
+    warnings.warn("bitcount function is deprecated",
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_C3_inner_labels_and_blocks
+PASSED tests/acceptance/m12/test_j1_gauge.py::test_M12_G2_physical_states_obey_gauss_law
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_X1_electric_reference_matches_recoupling
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_X2_closed_sector[0.5]
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_X2_closed_sector[1.0]
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_X2_closed_sector[2.0]
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_C1_state_counts[1.0-expected1]
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_C2_transfer_matrix[0.5-433]
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_C2_transfer_matrix[1.0-65250]
+PASSED tests/acceptance/m12/test_j1_gauge.py::test_M12_G3_labels_are_electric_states
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_C1_state_counts[0.5-expected0]
+PASSED tests/acceptance/m12/test_j1_evaluator.py::test_M12_V1_accepts_identity_and_electric_phases
+PASSED tests/acceptance/m12/test_j1_evaluator.py::test_M12_V2_rejections
+PASSED tests/acceptance/m12/test_j1_evaluator.py::test_M12_V3_interface_and_prune_cap
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_X3_class_split
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_E1_electric_layer[0.91]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[0]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[1]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[2]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[6]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_E2_outer_electric_row
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[3]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[8]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[7]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[4]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[10]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[5]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[9]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[11]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[12]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[13]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[14]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B1_class_factor[15]
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_X4_targets
+PASSED tests/acceptance/m12/test_j1_reference.py::test_M12_G1_plaquette_terms_are_gauge_invariant
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_E1_electric_layer[0.37]
+PASSED tests/acceptance/m12/test_j1_spinnet_codec.py::test_M12_K2_physical_codes_and_layout
+PASSED tests/acceptance/m12/test_j1_spinnet_codec.py::test_M12_H1_shared_evaluator_files_untouched
+PASSED tests/acceptance/m12/test_j1_spinnet_metrics.py::test_M12_T1_logical_counts_and_t_count
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B2_magnetic_layer[0.61]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B2_magnetic_layer[0.23]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_S1_step_three_angle_pairs
+PASSED tests/acceptance/m12/test_j1_spinnet_codec.py::test_M12_K1_inner_codec
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_S2_all_physical_states_with_outer_register
+PASSED tests/acceptance/m12/test_j1_spinnet_metrics.py::test_M12_R1_results_files[step]
+PASSED tests/acceptance/m12/test_j1_spinnet_metrics.py::test_M12_T2_t_bar_over_locked_angle_set
+PASSED tests/acceptance/m12/test_j1_spinnet_metrics.py::test_M12_R1_results_files[UE]
+PASSED tests/acceptance/m12/test_j1_spinnet_circuits.py::test_M12_B2_magnetic_layer[1.0]
+PASSED tests/acceptance/m12/test_j1_spinnet_metrics.py::test_M12_R1_results_files[UB]
+49 passed, 16 warnings in 102.31s (0:01:42)
+done
