@@ -1,0 +1,16 @@
+bringing up nodes...
+bringing up nodes...
+
+.............................................                            [100%]
+=============================== warnings summary ===============================
+tests/acceptance/m12/test_j1_gauge.py: 8 warnings
+tests/acceptance/m12/test_j1_reference.py: 16 warnings
+  /home/digimonk/miniforge3/envs/coding/lib/python3.12/site-packages/mpmath/libmp/libintmath.py:75: DeprecationWarning: bitcount function is deprecated
+    warnings.warn("bitcount function is deprecated",
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+45 passed, 24 warnings in 122.48s (0:02:02)
+
+real	2m2.937s
+user	5m5.741s
+sys	0m3.462s

@@ -123,14 +123,15 @@ def evaluate_circuit(qc, spec: J1Spec, mode: str = "full", alt_circuits=None, *,
                 ok_a, why = E._classify(va, E._gate_violations(qa))
                 if not ok_a:
                     valid, reason = False, f"alt_angles:{why}"
-    met = None
+    met, message = None, ""
     try:
         from su2plaq.compress.metrics import metrics
 
         met = metrics(qc, spec, measured=(mode == "full" and valid))
-    except ValueError:
-        met = None   # a circuit the lowering rejects (unitary, wide mcx, ...) has no metrics; as the shared evaluate_circuit
-    return result(valid, reason, verdict, alts, skel_ok, met)
+    except ValueError as exc:      # the lowering rejects the circuit (unitary, wide mcx, ...): there is no cost, so it cannot be archived
+        if valid:
+            valid, reason, message = False, "metrics", f"metrics lowering rejected the circuit: {exc}"
+    return result(valid, reason, verdict, alts, skel_ok, met, message)
 
 
 def build_circuits(source: bytes, specs: list, timeout: float = BUILD_TIMEOUT_S):
