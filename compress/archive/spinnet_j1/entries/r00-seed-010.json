@@ -1,0 +1,186 @@
+{
+ "id": "r00-seed-010",
+ "program_path": "compress/programs/spinnet_j1/seed/010-general_polish.py",
+ "program_sha256": "8dae6263c0ffa46a0b41ea981c8f0b524023f26993beeca6ebc1352124d1fa5c",
+ "parent": null,
+ "family": "seed",
+ "round": 0,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  42698,
+  65796,
+  75459,
+  61
+ ],
+ "cell": [
+  123,
+  128
+ ],
+ "metrics_raw": {
+  "cx": 42698,
+  "t_fixed": 55680,
+  "n_rot": 159,
+  "t_eps": 65796,
+  "t_estimate": {
+   "1e-06": 65187.35820756763,
+   "1e-10": 71525.59701261272
+  },
+  "t_measured": {
+   "1e-06": 65796,
+   "1e-10": 72192
+  },
+  "synth_error_bound": 0.000159,
+  "depth": 75284,
+  "depth_ct": 75459,
+  "qubits": 61,
+  "gates": {
+   "cx": 42698,
+   "t": 28232,
+   "tdg": 27448,
+   "h": 26696,
+   "x": 2244,
+   "rz": 159
+  },
+  "measured": true
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 1.6587361570362135e-11,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   -3.2853194645438117e-16
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 1.3933188382788925e-11,
+  "block_error": 2.6541731875732083e-12,
+  "leak_amplitude": 0.0,
+  "seconds": 11.970582723617554,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 1.6587361570362135e-11,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 1.6147495560847214e-11,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    8.551594078504298e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.360378060673097e-11,
+   "block_error": 2.5437149541162433e-12,
+   "leak_amplitude": 0.0,
+   "seconds": 12.846042156219482,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 1.6147495560847214e-11,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 1.5855550486000764e-11,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    1.1222361679258023e-13
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.3234927454680802e-11,
+   "block_error": 2.6206230313199627e-12,
+   "leak_amplitude": 0.0,
+   "seconds": 15.28659439086914,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 1.5855550486000764e-11,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [],
+ "summary": "the general circuit after the deterministic polish passes (gate list).",
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "git_commit": "3f795f0",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 52.13281798362732,
+ "written_utc": "2026-12-02T17:58:04Z",
+ "git_dirty": false,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000159
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082"
+}

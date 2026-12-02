@@ -1,0 +1,214 @@
+{
+ "round": 0,
+ "n_valid": 2,
+ "n_invalid": 0,
+ "best_key": [
+  42698,
+  65796,
+  75459,
+  61
+ ],
+ "entries": [
+  "r00-seed-000",
+  "r00-seed-010"
+ ],
+ "encoding": "spinnet_j1",
+ "kind": "step",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "3f795f0",
+  "git_dirty": false,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "trial_seed": 0
+  },
+  "timestamp_utc": "2026-12-02T17:58:04Z"
+ },
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "shared_evaluator_sha256": "99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "invalid": [],
+ "candidates": [
+  {
+   "label": "general",
+   "id": "r00-seed-000",
+   "family": "seed",
+   "program_sha256": "236e1b283a23b06c0ad802f8566077f27998b3de67768fde5e0e0c2eaf980da6",
+   "program_path": "compress/programs/spinnet_j1/seed/000-general.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    50574,
+    76276,
+    88559,
+    61
+   ],
+   "metrics": {
+    "cx": 50574,
+    "t_fixed": 66160,
+    "n_rot": 159,
+    "t_eps": 76276,
+    "t_estimate": {
+     "1e-06": 75667.35820756762,
+     "1e-10": 82005.59701261272
+    },
+    "t_measured": {
+     "1e-06": 76276,
+     "1e-10": 82672
+    },
+    "synth_error_bound": 0.000159,
+    "depth": 88384,
+    "depth_ct": 88559,
+    "qubits": 61,
+    "gates": {
+     "cx": 50574,
+     "t": 33472,
+     "tdg": 32688,
+     "h": 31936,
+     "x": 11728,
+     "rz": 159
+    },
+    "measured": true
+   },
+   "parent": null,
+   "verdict": {
+    "ok": true,
+    "total_error": 2.067263993993762e-11,
+    "block_error": 3.1910933261682793e-12,
+    "dropped_total": 1.748154661376934e-11,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 80.91333270072937
+  },
+  {
+   "label": "general+polish",
+   "id": "r00-seed-010",
+   "family": "seed",
+   "program_sha256": "8dae6263c0ffa46a0b41ea981c8f0b524023f26993beeca6ebc1352124d1fa5c",
+   "program_path": "compress/programs/spinnet_j1/seed/010-general_polish.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    42698,
+    65796,
+    75459,
+    61
+   ],
+   "metrics": {
+    "cx": 42698,
+    "t_fixed": 55680,
+    "n_rot": 159,
+    "t_eps": 65796,
+    "t_estimate": {
+     "1e-06": 65187.35820756763,
+     "1e-10": 71525.59701261272
+    },
+    "t_measured": {
+     "1e-06": 65796,
+     "1e-10": 72192
+    },
+    "synth_error_bound": 0.000159,
+    "depth": 75284,
+    "depth_ct": 75459,
+    "qubits": 61,
+    "gates": {
+     "cx": 42698,
+     "t": 28232,
+     "tdg": 27448,
+     "h": 26696,
+     "x": 2244,
+     "rz": 159
+    },
+    "measured": true
+   },
+   "parent": null,
+   "verdict": {
+    "ok": true,
+    "total_error": 1.6587361570362135e-11,
+    "block_error": 2.6541731875732083e-12,
+    "dropped_total": 1.3933188382788925e-11,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 52.13281798362732
+  }
+ ],
+ "external": [
+  {
+   "source": "qiskit_l3",
+   "window": 32,
+   "seed": 12345,
+   "archived": false,
+   "metrics": {
+    "cx": 45310,
+    "t_fixed": 57702,
+    "n_rot": 1289,
+    "t_eps": 134777.3756575766,
+    "t_estimate": {
+     "1e-06": 134777.3756575766,
+     "1e-10": 186160.9594292943
+    },
+    "t_measured": null,
+    "synth_error_bound": 0.001289,
+    "depth": 82175,
+    "depth_ct": 82175,
+    "qubits": 61,
+    "gates": {
+     "cx": 45310,
+     "h": 29906,
+     "t": 29243,
+     "tdg": 28459,
+     "x": 4403,
+     "rz": 2419
+    },
+    "measured": false
+   },
+   "verified": true,
+   "reason": "ok",
+   "total_error": 3.5746879162760666e-11,
+   "wall_s": 967.7512707710266
+  }
+ ],
+ "split_error": {
+  "beta": 0.61,
+  "value": 0.6748252062433605
+ },
+ "synthesis_verification": {
+  "ok": null,
+  "reason": "not simulated at j_max = 1 (METHODS 14.7); bound N_rot * eps",
+  "bound": 0.000159
+ },
+ "wall_s": 1126.8931374549866,
+ "written_utc": "2026-12-02T18:14:33Z"
+}

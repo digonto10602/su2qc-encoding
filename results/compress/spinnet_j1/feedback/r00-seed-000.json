@@ -1,0 +1,149 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 2.067263993993762e-11,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   -3.855886718682717e-16
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 1.748154661376934e-11,
+  "block_error": 3.1910933261682793e-12,
+  "leak_amplitude": 0.0,
+  "seconds": 17.913727283477783,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 2.067263993993762e-11,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.0235475644770115e-11,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    9.879970883609628e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.7171754257622473e-11,
+   "block_error": 3.063721387147642e-12,
+   "leak_amplitude": 0.0,
+   "seconds": 12.529667615890503,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 2.0235475644770115e-11,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 1.9998016977739992e-11,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    1.2553805131529114e-13
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.6842985281716153e-11,
+   "block_error": 3.155031696023841e-12,
+   "leak_amplitude": 0.0,
+   "seconds": 18.51548409461975,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 1.9998016977739992e-11,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 50574,
+  "t_fixed": 66160,
+  "n_rot": 159,
+  "t_eps": 76276,
+  "t_estimate": {
+   "1e-06": 75667.35820756762,
+   "1e-10": 82005.59701261272
+  },
+  "t_measured": {
+   "1e-06": 76276,
+   "1e-10": 82672
+  },
+  "synth_error_bound": 0.000159,
+  "depth": 88384,
+  "depth_ct": 88559,
+  "qubits": 61,
+  "gates": {
+   "cx": 50574,
+   "t": 33472,
+   "tdg": 32688,
+   "h": 31936,
+   "x": 11728,
+   "rz": 159
+  },
+  "measured": true
+ },
+ "program_sha256": "236e1b283a23b06c0ad802f8566077f27998b3de67768fde5e0e0c2eaf980da6",
+ "wall_s": 80.91333270072937,
+ "discoveries": [],
+ "summary": "general circuit G0 of the j_max = 1 spin-network step (METHODS 14.5): 8 electric phases, then the 16 class factors in the fixed order; per class a 3-CX frame, one condition flag, one 12-control ladder per pair into one flag per signed coupling value, a Walsh walk on the frame qubit, uncompute."
+}
