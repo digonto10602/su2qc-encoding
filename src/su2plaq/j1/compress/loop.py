@@ -217,6 +217,7 @@ def run_round(round: int, evaluate: bool = True, dry_run: bool = False, root=Non
     sp = spec(kind)
     arch = _archive(root, sp)
     t0 = time.time()
+    auto = proposals is None                        # programs discovered under compress/programs (not given by the caller)
     results = []                                    # (label, result, program path (relative), family, parent)
     if round == 0 and proposals is None:
         for label, path in (seed_candidates(sp, root) if evaluate else []):
@@ -241,6 +242,14 @@ def run_round(round: int, evaluate: bool = True, dry_run: bool = False, root=Non
             else:
                 r = JE.evaluate_program(path, sp, "full", cache=not dry_run, root=root)
             results.append((pathlib.Path(path).stem, r, _rel(path, root), fam, par))
+    rfile = root / "results" / "compress" / sp.encoding / f"round-{round:03d}.json"
+    if evaluate and auto and not results and rfile.exists():
+        # Resume: this round was already evaluated and archived (e.g. the run died while computing robust keys).  Nothing new to evaluate:
+        # keep the round file as written (rewriting it would replace the candidate records by an empty list) and finish the bookkeeping.
+        old = json.loads(rfile.read_text())
+        if kind == KIND:
+            stop_state(root)
+        return {k: old[k] for k in ("round", "n_valid", "n_invalid", "best_key", "entries")}
     fdir = root / "results" / "compress" / sp.encoding / "feedback"
     fdir.mkdir(parents=True, exist_ok=True)
     adir = root / "compress" / "attempts"
@@ -295,6 +304,29 @@ def seed_round(root=None, dry_run: bool = False, external: bool = True) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------ robust key, headline
+ROBUST_BUILD_CHUNK = 3     # specs per build-worker call: the number of specs one full evaluation builds in ONE call (nominal + 2 alternates)
+
+
+def build_chunked(source: bytes, specs: list, chunk: int = ROBUST_BUILD_CHUNK, timeout: float | None = None) -> list:
+    """Circuits of `source` at `specs`, built in worker calls of at most `chunk` specs each.  Every call has the build budget
+    `JE.BUILD_TIMEOUT_S` (unchanged: the sandbox rule 'a build of one evaluation's specs fits in 120 s' keeps its meaning); the 21 builds
+    of a robust key are not required to fit into ONE call.  A call that exceeds the budget raises `RuntimeError` naming the chunk: that program
+    is too slow to build and must be reported, not retried with a larger budget."""
+    import subprocess
+
+    timeout = JE.BUILD_TIMEOUT_S if timeout is None else timeout
+    out = []
+    for k in range(0, len(specs), chunk):
+        part = specs[k:k + chunk]
+        try:
+            circuits, _ = JE.build_circuits(source, part, timeout)
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f"build of specs {k}..{k + len(part) - 1} exceeded the build budget of {timeout:g} s "
+                               f"(program sha256 {hashlib.sha256(source).hexdigest()[:12]})") from exc
+        out += list(circuits)
+    return out
+
+
 def robust_metrics(kind: str, program_path, root=None, encoding: str = ENC) -> dict:
     """Angle-averaged cost of a program (the record of `compress.robust.robust_metrics`): rebuilt at the 20 pairs of the locked angle set and at
     the nominal pair through the j_max = 1 worker; rho from the generic linear fit (no constant term allowed)."""
@@ -305,7 +337,7 @@ def robust_metrics(kind: str, program_path, root=None, encoding: str = ENC) -> d
         raise ValueError("robust metrics are defined for the kinds step, UB, UE")
     src = RB._program_file(program_path, root).read_bytes()
     specs = [sp.with_angles(a, b) for a, b in RB.ANGLE_SET]
-    circuits, _ = JE.build_circuits(src, [*specs, sp], JE.BUILD_TIMEOUT_S)
+    circuits = build_chunked(src, [*specs, sp])
     nominal, circuits = circuits[-1], circuits[:-1]
     skeleton_equal = len({tuple(map(tuple, JE.skeleton(c))) for c in [*circuits, nominal]}) == 1
     ms = [M.metrics(c, s, measured=True) for c, s in zip(circuits, specs)]
@@ -409,9 +441,10 @@ def stop_state(root=None) -> dict:
         if r in done:
             continue
         h = headline(KIND, root)
-        rec = stop_record(h["id"], root) if h["id"] else None
+        top = next((x for x in h["ranking"] if x["round"] <= r), None)         # a resumed run may find later entries in the archive
+        rec = stop_record(top["id"], root) if top else None
         last = next((x["record"] for x in reversed(rounds) if x["improved"]), None)
-        rounds.append({"round": r, "headline_id": h["id"], "robust_key": list(h["robust_key"]) if h["robust_key"] else None, "record": rec,
+        rounds.append({"round": r, "headline_id": top["id"] if top else None, "robust_key": list(top["robust_key"]) if top else None, "record": rec,
                        "improved": improves(rec, last)})
     streak = 0
     for x in reversed(rounds):

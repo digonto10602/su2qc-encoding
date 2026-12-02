@@ -62,8 +62,10 @@ def _fake_rounds(tmp_path, monkeypatch, records, sessions=()):
     cur = {}
 
     def fake_headline(kind, root=None, refresh=False, encoding=ENC):
+        cur["n"] = cur.get("n", -1) + 1
         cur["rec"] = next(it)
-        return {"id": cur["rec"]["id"], "robust_key": (cur["rec"]["cx"], cur["rec"]["t_sum"], cur["rec"]["rho"], 0, cur["rec"]["qubits"])}
+        rk = (cur["rec"]["cx"], cur["rec"]["t_sum"], cur["rec"]["rho"], 0, cur["rec"]["qubits"])
+        return {"id": cur["rec"]["id"], "robust_key": rk, "ranking": [{"id": cur["rec"]["id"], "robust_key": rk, "round": cur["n"]}]}
 
     monkeypatch.setattr(L, "headline", fake_headline)
     monkeypatch.setattr(L, "stop_record", lambda entry_id, root=None: dict(cur["rec"]))
@@ -229,3 +231,75 @@ def test_cli_files_and_stop_state(tmp_path, capsys):
     assert L.main(["stop-state", "--root", str(tmp_path)]) == 0
     st = json.loads(capsys.readouterr().out)
     assert st["rounds"] == [] and st["stop"] is False and st["sessions"] == 0          # the brief is not a session; the proposer writes the ideation file
+
+
+# ------------------------------------------------------------------------------------------------ chunked builds, resume
+def test_build_chunked_splits_keeps_order_and_budget(monkeypatch):
+    calls = []
+
+    def fake(source, specs, timeout):
+        calls.append((len(specs), timeout))
+        return [s.alpha for s in specs], [[] for _ in specs]
+
+    monkeypatch.setattr(JE, "build_circuits", fake)
+    specs = [JS.default_spec(ENC, "UE").with_angles(0.1 * k, 0.5) for k in range(21)]
+    out = L.build_chunked(b"src", specs)
+    assert out == [s.alpha for s in specs] and [n for n, _ in calls] == [3] * 7
+    assert {t for _, t in calls} == {JE.BUILD_TIMEOUT_S}                     # the per-call budget is the unchanged build rule
+    calls.clear()
+    assert L.build_chunked(b"src", specs[:7], chunk=1) == [s.alpha for s in specs[:7]] and len(calls) == 7
+    assert L.build_chunked(b"src", []) == []
+
+
+def test_build_chunked_timeout_names_the_chunk(monkeypatch):
+    import subprocess
+
+    def slow(source, specs, timeout):
+        raise subprocess.TimeoutExpired("w", timeout)
+
+    monkeypatch.setattr(JE, "build_circuits", slow)
+    specs = [JS.default_spec(ENC, "UE")] * 4
+    with pytest.raises(RuntimeError, match=r"specs 0\.\.2 exceeded the build budget of 120 s"):
+        L.build_chunked(b"src", specs)
+
+
+def test_robust_metrics_builds_21_circuits_in_chunks(tmp_path, monkeypatch):
+    sizes = []
+
+    def fake(source, specs, timeout):
+        sizes.append(len(specs))
+        return [SC.build_UE(s.alpha, with_outer=True) for s in specs], [[] for _ in specs]
+
+    monkeypatch.setattr(JE, "build_circuits", fake)
+    f = tmp_path / "p.py"
+    f.write_text("# program text is irrelevant here: the builds are faked\n")
+    r = L.robust_metrics("UE", f, root=tmp_path)
+    assert sizes == [3] * 7 and len(r["t_eps"]) == 20 and r["skeleton_equal"] and r["angle_linear"] and r["robust_key"][2] == 0
+    assert r["program_sha256"] == hashlib.sha256(f.read_bytes()).hexdigest()
+
+
+def test_run_round_resume_keeps_the_round_file_and_finishes_the_state(tmp_path, monkeypatch):
+    rdir = tmp_path / "results" / "compress" / ENC
+    rdir.mkdir(parents=True)
+    old = {"round": 2, "n_valid": 3, "n_invalid": 0, "best_key": [1, 2, 3, 4], "entries": ["a", "b", "c"], "candidates": [{"label": "x"}] * 3}
+    (rdir / "round-002.json").write_text(json.dumps(old))
+    seen = []
+    monkeypatch.setattr(L, "stop_state", lambda root=None: seen.append(root))
+    info = L.run_round(2, root=tmp_path)
+    assert info == {k: old[k] for k in ("round", "n_valid", "n_invalid", "best_key", "entries")} and seen == [tmp_path]
+    assert json.loads((rdir / "round-002.json").read_text()) == old                 # not overwritten by an empty round
+    L.run_round(3, root=tmp_path)                                                   # a new number writes its own (empty) round file
+    assert json.loads((rdir / "round-003.json").read_text())["candidates"] == [] and len(seen) == 2
+
+
+def test_stop_state_resume_uses_only_entries_up_to_the_round(tmp_path, monkeypatch):
+    rdir = tmp_path / "results" / "compress" / ENC
+    rdir.mkdir(parents=True)
+    for r in (0, 1):
+        (rdir / f"round-{r:03d}.json").write_text("{}")
+    rows = [{"id": "late", "robust_key": (30000, 1, 0, 0, 61), "round": 1}, {"id": "early", "robust_key": (40000, 1, 0, 0, 61), "round": 0}]
+    recs = {"late": _rec(1, id="late", cx=30000), "early": _rec(0, id="early")}
+    monkeypatch.setattr(L, "headline", lambda *a, **k: {"id": "late", "robust_key": rows[0]["robust_key"], "ranking": rows})
+    monkeypatch.setattr(L, "stop_record", lambda entry_id, root=None: dict(recs[entry_id]))
+    st = L.stop_state(tmp_path)
+    assert [x["headline_id"] for x in st["rounds"]] == ["early", "late"] and [x["improved"] for x in st["rounds"]] == [True, True]
