@@ -25,7 +25,7 @@ def _blocks(enc):
     full = enc.full_labels(); codes = enc.physical_codes()
     outer = {}
     for lab, code in zip(full, codes):
-        outer.setdefault(int(code) >> 16, lab[0][4:])
+        outer.setdefault(int(code) >> enc.n_data, lab[0][4:])
     pats = sorted(outer); masks, eout = [], []
     for o in pats:
         js = outer[o]; m = np.ones(len(labels), dtype=bool)

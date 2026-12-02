@@ -1,0 +1,17 @@
+
+527 tests collected in 0.57s
+LOCK OK
+PASS: tests/acceptance matches acceptance-v25
+99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37
+e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082
+ src/su2plaq/j1/compress/evaluate.py |   9 +-
+ src/su2plaq/j1/compress/loop.py     | 565 +++++++++++++++++++++++++++++++++---
+ src/su2plaq/j1/compress/seeds.py    |  85 +++++-
+ src/su2plaq/j1/evaluate.py          |   2 +-
+ 4 files changed, 620 insertions(+), 41 deletions(-)
+ M src/su2plaq/j1/compress/evaluate.py
+ M src/su2plaq/j1/compress/loop.py
+ M src/su2plaq/j1/compress/seeds.py
+ M src/su2plaq/j1/evaluate.py
+?? results/tester/460/
+?? tests/unit/test_j1_compress_loop_unit.py

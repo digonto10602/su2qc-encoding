@@ -1,0 +1,27 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+PENDING: compress/archive/spinnet_j1 missing (prompts/501 step 13.8: round 0)
+/home/digimonk/Projects/su2qc-encoding/tests/acceptance/m13/test_j1_compress_gate.py:73: Failed: PENDING: compress/archive/spinnet_j1 missing (prompts/501 step 13.8: round 0)
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+PENDING: results/j1/spinnet/m13-compressed.json missing (prompts/501 step 13.11)
+/home/digimonk/Projects/su2qc-encoding/tests/acceptance/m13/test_j1_compress_gate.py:325: Failed: PENDING: results/j1/spinnet/m13-compressed.json missing (prompts/501 step 13.11)
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+PENDING: compress/archive/spinnet_j1 missing (prompts/501 step 13.8: round 0)
+/home/digimonk/Projects/su2qc-encoding/tests/acceptance/m13/test_j1_compress_gate.py:73: Failed: PENDING: compress/archive/spinnet_j1 missing (prompts/501 step 13.8: round 0)
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+PENDING: compress/archive/spinnet_j1 missing (prompts/501 step 13.8: round 0)
+/home/digimonk/Projects/su2qc-encoding/tests/acceptance/m13/test_j1_compress_gate.py:73: Failed: PENDING: compress/archive/spinnet_j1 missing (prompts/501 step 13.8: round 0)
+=========================== short test summary info ============================
+FAILED tests/acceptance/m13/test_j1_compress_gate.py::test_M13_G2_independent_target_and_second_engine
+FAILED tests/acceptance/m13/test_j1_compress_gate.py::test_M13_R1_results_file
+FAILED tests/acceptance/m13/test_j1_compress_gate.py::test_M13_G1_archive_best_and_headline
+FAILED tests/acceptance/m13/test_j1_compress_gate.py::test_M13_G3_stop_rule_budgets_lineage
+4 failed in 1.31s
+
+real	0m1.725s
+user	0m4.416s
+sys	0m0.369s
