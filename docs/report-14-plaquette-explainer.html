@@ -1,0 +1,375 @@
+<title>SU(2) Plaquette Encodings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a teaching report for one physicist studying their own project
+   IDEA an engineering datasheet for a quantum circuit: exact panels, one cobalt strip, numbers with sources
+   PICTURE the plaquette itself, drawn large with every link, corner and orientation; then a stage chart of where CX savings came from
+   COLOUR white ground, ink black, cobalt #1240e0 lead, pale #eef2ff zones, amber #d97706 for generic optimisation, green #0f8a5f for physics
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT laptop: title strip, then plaquette left 55% with status panel right; phone: title, plaquette, status stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5163,#a3abc2);--cob:light-dark(#1240e0,#7b9bff);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dbec,#2a3350);--amb:light-dark(#b45309,#f0a33a);--grn:light-dark(#0f7a54,#4cc58f);--card:light-dark(#ffffff,#0f1424);--outer:light-dark(#8a93a8,#7d87a1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-top:.2em}
+h3{font-size:19px;font-weight:600;margin-top:1.4em}
+p{margin:.6em 0;max-width:72ch}
+a{color:var(--cob)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--cob);color:#fff;padding-block:28px 22px}
+.strip p{color:#dfe6ff;max-width:80ch;font-size:17px}
+.zone{background:var(--zone)}
+.grid2{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,11fr) minmax(0,9fr)}.grid2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.status li{margin:.35em 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:3px;white-space:nowrap}
+.done{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grn)}
+.run{background:color-mix(in srgb,var(--amb) 18%,transparent);color:var(--amb)}
+.wait{background:color-mix(in srgb,var(--mute) 18%,transparent);color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card h3{margin-top:0}
+.reg{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0 4px}
+.q{width:13px;height:13px;border-radius:2px}
+.q.d{background:var(--cob)}
+.q.o{background:transparent;border:2px solid var(--outer)}
+.q.a{background:var(--amb)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.blk{font-size:13px;font-weight:600;color:var(--mute)}
+.route{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));counter-reset:st}
+.stn{border-top:4px solid var(--cob);background:var(--card);padding:12px 14px;border-radius:0 0 6px 6px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stn b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:4px}
+.stn p{font-size:14px;margin:0}
+.stage{min-height:420px;position:relative}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.split{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.why{border-left:4px solid var(--line);padding:4px 0 4px 14px}
+.why.p{border-color:var(--grn)}
+.why.g{border-color:var(--amb)}
+.why h3{margin:0 0 4px;font-size:17px}
+.why p{font-size:15px;margin:.3em 0}
+.k{font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+dl{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 20px}
+@media(min-width:760px){dl{grid-template-columns:max-content minmax(0,1fr)}}
+dt{font-weight:600}
+dd{margin:0 0 8px}
+.big{font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1}
+.figs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin:16px 0}
+.figs div{border-top:1px solid var(--line);padding-top:8px}
+.figs small{display:block;color:var(--mute);font-size:13px}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<header class="band strip">
+ <div class="wrap">
+  <h1>SU(2) plaquette encodings</h1>
+  <p>Five ways to store one SU(2) plaquette on qubits, the circuits for one time step in each, and how an AI-driven search cut their cost. Everything here is at $j_{\max}=\tfrac12$. The next phase, $j_{\max}=1$, has started. Report 14, 2026-12-02, branch <code>merge-desktop-tracks</code> at <code>8b000a3</code>. Every number has its source in brackets.</p>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>The system: one square, twelve links</h2>
+   <div class="fig panel" id="plaq"></div>
+   <p class="cap">Inner links $b,r,t,l$ (cobalt) form the square. Outer links $o_0,\dots,o_7$ (grey) make each corner four-valent: four links meet there, as in the middle of a large 2D lattice. The arrows show each link's orientation; $U_1$ points along $x$ and $U_2$ along $y$. [<code>docs/METHODS.md</code> §1]</p>
+  </div>
+  <div>
+   <h2>Where we are</h2>
+   <div class="panel status">
+    <ul style="padding-left:18px;margin:0">
+     <li><span class="tag done">done</span> All milestones M0–M11 at $j_{\max}=\tfrac12$ are tagged; the last is <code>milestone-11</code>.</li>
+     <li><span class="tag done">done</span> Five encodings built, checked exactly and compressed. Headline (best-found) circuits, in CX gates: twelve-qubit 111, spin network 31, LSH 68, rishon 216, fuzzy 131.</li>
+     <li><span class="tag done">done</span> 31-page paper and 5-page short paper (the short one has not had its own review), Report 13 study guide.</li>
+     <li><span class="tag wait">not pushed</span> About 10 commits on <code>merge-desktop-tracks</code> are ahead of <code>origin/master</code> (<code>1086649</code>). Pushing needs your approval.</li>
+     <li><span class="tag run">started today</span> $j_{\max}=1$. A planner agent is researching what $j_{\max}=1$ means for each encoding, counting states, and writing the plan (<code>prompts/500</code>) and locked tests (<code>tests/acceptance/m12</code>).</li>
+    </ul>
+    <div class="figs">
+     <div><span class="big">433</span><small>physical states at $j_{\max}=\tfrac12$ (KS)</small></div>
+     <div><span class="big">65 250</span><small>at $j_{\max}=1$ [METHODS §4]</small></div>
+     <div><span class="big">5 → 14</span><small>states per link</small></div>
+    </div>
+   </div>
+   <h3>The question, in one line</h3>
+   <p>Make the cheapest possible circuit for one time step of this system, prove it exact on every allowed state, and see how the cost depends on the way the physics is stored in qubits (the <em>encoding</em>).</p>
+  </div>
+ </div>
+</section>
+
+<section class="band zone">
+ <div class="wrap">
+  <h2>1. The physics in four steps</h2>
+  <div class="grid2 even">
+   <div>
+    <h3>Links carry spin</h3>
+    <p>In Hamiltonian lattice gauge theory (Kogut–Susskind, <em>KS</em>, Phys. Rev. D 11, 395 (1975)) each link holds a quantum state of the group SU(2). It is labelled by a spin $j=0,\tfrac12,1,\dots$ and two magnetic indices $m_L,m_R$, one at each end, so there are $(2j+1)^2$ states for each $j$. A computer cannot hold infinitely many, so we <em>truncate</em>: keep $j\le j_{\max}$.</p>
+    <p>At $j_{\max}=\tfrac12$ a link has $1+4=5$ states. At $j_{\max}=1$ it has $1+4+9=14$.</p>
+    <h3>The energy</h3>
+    <p>$$H=\frac{g^2}{2}H_E+\frac1{g^2}H_B,\qquad H_E=\sum_\ell j_\ell(j_\ell+1),\qquad H_B=-\big(\mathrm{Tr}\,U_P+\mathrm{Tr}\,U_P^\dagger\big)$$</p>
+    <p>$H_E$ (electric) is diagonal: it just reads the spin of each link. $H_B$ (magnetic) is the <em>plaquette</em> operator $U_P=U_bU_rU_t^\dagger U_l^\dagger$. It changes the spins of all four inner links at once. $g$ is the coupling constant.</p>
+   </div>
+   <div>
+    <h3>Gauss's law picks the allowed states</h3>
+    <p>At each corner the four link ends must combine to total spin zero (a <em>singlet</em>). Only states that satisfy this at every corner are <em>physical</em>. Counting singlets corner by corner, using the triangle rule $|j-j'|\le J\le j+j'$, gives
+    $$N_{\rm phys}=\sum_{j\in\{0,\frac12\}^{12}}\prod_{c=0}^{3}n_c(j)=433 .$$
+    A corner where all four links carry $j=\tfrac12$ has <em>two</em> singlets ($J=0$ or $J=1$). Because of this, 433 states are spread over only 256 spin patterns. [study guide Ch. 1 §1.9]</p>
+    <h3>Why the outer links matter</h3>
+    <p>Without them each corner would have only two links, and Gauss's law would leave just 2 states (empty and one loop). With them the corners behave like the bulk of a real 2D lattice. Outer spins never change in time ($H_E^{\rm outer}$ commutes with $H$), so circuits may <em>read</em> outer qubits but never <em>write</em> them.</p>
+   </div>
+  </div>
+  <h3>What we simulate: one Trotter step</h3>
+  <p>$H_E$ and $H_B$ do not commute, so we approximate $e^{-iH\delta t}$ by a product (a first-order <em>Trotter step</em>):
+  $$U_1(\alpha,\beta)=U_B(\beta)\,U_E(\alpha)=e^{-i\beta H_B}\,e^{-i\alpha H_E^{\rm inner}},\qquad \alpha=\tfrac{g^2\delta t}{2},\ \beta=\tfrac{\delta t}{g^2}.$$
+  Every circuit is a program that works for any angles. It is judged at $(\alpha,\beta)=(0.37,0.61)$ and two other pairs. $U_E$ is cheap: a phase gate on each excited link. $U_B$ is where all the cost is.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>2. Five encodings</h2>
+  <p>An <em>encoding</em> is a rule for writing the physical states as qubit bit strings, plus circuits for $U_E$ and $U_B$. Each square below is one qubit.</p>
+  <div class="legend"><span><i class="q d"></i>data (inner links)</span><span><i class="q o"></i>outer links, read-only</span><span><i class="q a"></i>ancilla (helper, starts and ends in $|0\rangle$)</span></div>
+  <div class="cards" id="encs" style="margin-top:18px"></div>
+  <p class="note">Qubit counts are those of the general circuits, with the whole outer register included [Report 11 Table 1a]. The fuzzy outer links belong to a separate "outer row" circuit and are not part of its compared step.</p>
+ </div>
+</section>
+
+<section class="band zone">
+ <div class="wrap grid2">
+  <div>
+   <h2>3. Same physics or different physics</h2>
+   <p>The five encodings fall into three <em>blocks</em>. Gate counts may be compared only inside a block.</p>
+   <div class="scroll"><table>
+    <thead><tr><th>Block</th><th>Model</th><th>Encodings</th><th class="n">Physical states</th></tr></thead>
+    <tbody>
+     <tr><td>A</td><td>KS SU(2), $j_{\max}=\tfrac12$</td><td>twelve-qubit, spin network, LSH</td><td class="n">433</td></tr>
+     <tr><td>B</td><td>SU(2) quantum link model + determinant term</td><td>rishon</td><td class="n">38 432</td></tr>
+     <tr><td>C</td><td>fuzzy gauge theory</td><td>fuzzy</td><td class="n">101 197 218</td></tr>
+    </tbody></table></div>
+   <p>Block A is one theory written three ways. All 433 energy levels agree to $2.8\times10^{-14}$ at $g^2=0.5,1,2$ (tolerance $10^{-10}$) [<code>results/crosscheck/spectra.json</code> @ 328e071]. Blocks B and C are <em>different models</em>: their link spaces are 6- and 16-dimensional from the start, not truncations of KS.</p>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Four exact relations the project found</h3>
+   <ol>
+    <li><span class="k">The KS link sits exactly inside the rishon and fuzzy links.</span> A $16\times5$ isometry reproduces the KS link and plaquette operators to $\le4.7\times10^{-16}$. This holds for the operators only; amplitude still leaks out of the embedded space at order one, so the full models differ.</li>
+    <li><span class="k">Rishon → KS in a large-determinant limit</span>, with coefficient $13/(4g^4)$ and error $\propto1/L$ (measured slopes $-0.997$ to $-1.004$). It needs a three-coupling family with $c_E<0$.</li>
+    <li><span class="k">Fuzzy at $r=0$:</span> exactly 2 of the 16 flavour sectors reproduce the KS closed block (to $1.8\times10^{-15}$).</li>
+    <li><span class="k">No fuzzy → KS limit</span> exists inside $\xi_1\mathcal K_1+\xi_2\mathcal K_2$. The fuzzy gap closes like $(g^2)^{7}$ (fitted exponent $7.03$), by design.</li>
+   </ol>
+   <p class="note">[Report 11 §3.4; study guide Ch. 1 §11]</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>4. How a circuit is judged</h2>
+  <div class="grid2 even">
+   <div>
+    <p><span class="k">The evaluator.</span> One program simulates the circuit exactly on every physical input and compares it with the exact target $U_1$. It removes one global phase and bounds the operator-norm error, including any amplitude that leaks into unused codes or out of the physical subspace. A circuit is <em>valid</em> if the total error is $\le10^{-10}$ and Gauss's law holds to $10^{-10}$, at three angle pairs, with the same gate skeleton each time. The skeleton rule stops a circuit from being tuned to one lucky angle.</p>
+    <p><span class="k">Lean 4</span> is a proof assistant. For most circuits a compiled checker verified an exact certificate of the circuit's action on every physical state, for all angles (marked N). The rishon three-layer step is certified by composing two certificates (C). Fuzzy has no per-circuit certificate.</p>
+   </div>
+   <div>
+    <p><span class="k">CX</span> is the two-qubit CNOT gate, the costly gate on today's hardware. The search ranks CX first.</p>
+    <p><span class="k">T gates.</span> On a future error-corrected machine the gate set is Clifford+T, and $T=\mathrm{diag}(1,e^{i\pi/4})$ is the expensive gate. Each rotation by an arbitrary angle is approximated to accuracy $\varepsilon=10^{-6}$ by the Ross–Selinger algorithm (arXiv:1403.2975), which costs about 62–66 T per rotation. So
+    $$T(\varepsilon)=T_{\rm fixed}+\sum_{\rm rotations}T_r(\varepsilon).$$
+    $\bar T$ is the mean over 20 fixed random angle pairs (seed 20261107), $\pm$ the standard error.</p>
+    <p><span class="k">Don't-care codes</span> are bit strings that no physical state uses. A circuit may do anything on them. This freedom is a large part of why physics knowledge saves gates.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band zone">
+ <div class="wrap">
+  <h2>5. How the compression was done</h2>
+  <p>The method follows Gu, Kemeny, Yelin and Lukin (arXiv:2610.22367): a language model writes <em>programs</em> that build circuits, a fixed checker scores them, and the best become parents for the next round. Programs, not gate lists, because a program can express one idea (a new basis frame, a new walk order) that reorganises the whole circuit, and it can build the circuit at any angle.</p>
+  <div class="route">
+   <div class="stn"><b>Seeds</b><p>Round 0: the general circuit, deterministic clean-up, Qiskit's level-3 optimiser, and earlier designs.</p></div>
+   <div class="stn"><b>Ideation</b><p>One session proposes up to 5 architectures. Each founds a <em>family</em> F1–F5 (project label).</p></div>
+   <div class="stn"><b>Proposer</b><p>A fresh Claude Opus session per family per round. It reads a <em>brief</em> (task, parent program, alternatives, notes), tries drafts, and submits one program.</p></div>
+   <div class="stn"><b>Evaluator</b><p>Exact check at 3 angle pairs, then CX, T and depth counts. Invalid programs are never kept.</p></div>
+   <div class="stn"><b>Archive</b><p>A MAP-Elites grid over (CX, T) keeps the best program in each cell, so different trade-offs survive.</p></div>
+   <div class="stn"><b>Stop</b><p>After 8 rounds, 3 rounds without gain, or 20 sessions. The <em>headline</em> is the valid entry with the smallest robust key (CX, then $\sum T$ over 20 angle pairs, then depth, then qubits).</p></div>
+  </div>
+  <p class="note">Rounds actually run: twelve 0–5, spin network 0–5, LSH 0–6, rishon 0–6, fuzzy $U_B$ 0–13, fuzzy link 0–2. No search reached a proven optimum. [study guide Ch. 2 §4.5]</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>6. Where the savings came from: physics or generic optimisation</h2>
+  <p>Each row follows one circuit from the general version (right end) to the headline (left end), on a log scale of CX count. <span style="color:var(--amb);font-weight:600">Amber</span> steps are generic optimisation, which knows nothing about the physics: Qiskit's level-3 transpiler, deterministic clean-up passes, or swapping Toffolis for cheaper relative-phase Toffolis. <span style="color:var(--grn);font-weight:600">Green</span> steps use a fact about this Hamiltonian or Gauss's law. <span style="color:var(--cob);font-weight:600">Cobalt</span> steps are search rounds that mixed both.</p>
+  <div class="panel"><div class="stage" id="stage"></div></div>
+  <p class="note">Seed values come from <code>compress/archive/&lt;encoding&gt;/entries/r00-seed-*.json</code> (key[0] = CX). The general→headline values come from Report 11 Tables 1a–1b. The physics/generic labels are my reading of the proposers' explanations, which independent sessions confirmed for exactness and counts but not for reasoning.</p>
+
+  <h3>What the generic tools achieved alone</h3>
+  <div class="scroll"><table>
+   <thead><tr><th>Encoding</th><th class="n">General CX</th><th>Best generic seed</th><th class="n">Generic CX</th><th class="n">Saving</th><th class="n">Headline CX</th></tr></thead>
+   <tbody>
+    <tr><td>twelve-qubit</td><td class="n">294</td><td>Qiskit level 3</td><td class="n">290</td><td class="n">1.4 %</td><td class="n">111</td></tr>
+    <tr><td>spin network</td><td class="n">54</td><td>Qiskit level 3 / clean-up</td><td class="n">54</td><td class="n">0 %</td><td class="n">31</td></tr>
+    <tr><td>LSH</td><td class="n">94</td><td>Qiskit level 3 / clean-up</td><td class="n">94</td><td class="n">0 %</td><td class="n">68</td></tr>
+    <tr><td>rishon $U_BU_E$</td><td class="n">10 102</td><td>relative-phase Toffolis</td><td class="n">6 874</td><td class="n">32.0 %</td><td class="n">216</td></tr>
+    <tr><td>fuzzy $U_B$</td><td class="n">1 718</td><td>clean-up</td><td class="n">1 596</td><td class="n">7.1 %</td><td class="n">83</td></tr>
+    <tr><td>fuzzy link</td><td class="n">36</td><td>clean-up</td><td class="n">30</td><td class="n">16.7 %</td><td class="n">12</td></tr>
+   </tbody></table></div>
+  <p><span class="k">The lesson.</span> Generic optimisers removed 0–32 % of the CX gates. Everything beyond that came from knowing which states are physical and what structure $H_B$ has on them. A generic tool must reproduce the circuit on all $2^n$ inputs. A physics-aware design only has to be right on the physical ones, and can use the pattern of the plaquette operator there.</p>
+
+  <div class="split" style="margin-top:20px">
+   <div class="why p"><h3>Twelve-qubit: 294 → 111</h3>
+    <p><b>Physics.</b> $H_B$ splits the 433 states into 128 <em>bright pairs</em> (a state and its partner with all four inner spins flipped) and 177 <em>dark</em> states that $H_B$ annihilates: $2\cdot128+177=433$. At a corner whose two inner links differ, Gauss's law gives $t_c=j_\ell\oplus j_{\ell'}=j_o\oplus j_{o'}$, so the circuit can read it from the outer links. The coupling $|\kappa|=2\cdot2^{-n_1/2}\in\{2,1,\tfrac12\}$ depends only on how many such corners there are.</p>
+    <p><b>Generic.</b> A five-CX gadget per corner turns the four-spin flip into one $X$ on a pivot qubit. The angle, a function of four bits, becomes a Walsh series (a sum of bit-parity terms) applied by a 15-CX Gray-code walk (CX toggles that visit each parity once). Total $2\times48+15=111$.</p></div>
+   <div class="why p"><h3>Spin network: 54 → 31</h3>
+    <p><b>Physics.</b> In this basis $H_B$ is already a <em>matching</em>: 16 bright codes paired with their all-flipped partners, 31 dark codes. It ignores the outer links completely, so the circuit reads no outer qubit. In the frame, the coupling is $\kappa=1-\chi(\tfrac94+\tfrac34Z_e)$, giving the values $1,-2,-\tfrac12$.</p>
+    <p><b>Generic.</b> Seven flag ancillas became one. A relative-phase Toffoli on a target that is not clean has its phase cancel on uncompute. Then a 13-CX Gray-code walk. The CX saving cost T: $\bar T$ rose from 560.6 to 1092.0.</p></div>
+   <div class="why p"><h3>LSH: 94 → 68</h3>
+    <p><b>Physics.</b> With this corner splitting, the LSH basis is the spin-network basis written in other bits. So the obvious design wraps the spin-network circuit in a 40-CX <em>transcoder</em> (project label): $31+40=71$. The search then found a native frame: on bright codes, the parity $p=\bigoplus_c\ell_{nv}(c)$ is the class bit, and a Gauss-law identity lets it read two outer qubits.</p>
+    <p><b>Generic.</b> The walk order was optimised by an exact travelling-salesman solver (Held–Karp, 24 toggles → 70 CX) and then simulated annealing (22 toggles → 68 CX). Exhaustive search found no walk of 21 or fewer toggles in this frame.</p></div>
+   <div class="why p"><h3>Rishon: 10 102 → 216</h3>
+    <p><b>Generic first.</b> Using relative-phase Toffolis: 10 102 → 6 874.</p>
+    <p><b>Physics, the big step.</b> The general $U_B$ is 81 separate two-level rotations, one per bright pair, with couplings $\kappa\in\{1,2,4\sqrt2\}$. One fixed reversible frame maps every bright pair onto the same pivot qubit, so the 81 rotations become one rotation whose angle is chosen by flag qubits: 6 874 → 256. Later, because only 3 coupling values occur, two flags were enough.</p>
+    <p><b>Generic.</b> A Hadamard-test identity for $e^{i\theta\Pi}$ and local rewrites such as $CZ\cdot CX=S\cdot CY$ took it to 216. Unlike block A, T fell too: $\bar T$ 20 620 → 830.</p></div>
+   <div class="why p"><h3>Fuzzy plaquette $U_B$: 1 718 → 83</h3>
+    <p><b>Generic first.</b> Clean-up: 1 718 → 1 596.</p>
+    <p><b>Physics.</b> Three conserved parities split the plaquette into 8 sectors. In each sector it is a flag flip times Bell-pair projectors (a Bell pair is a maximally entangled two-qubit state). Round 1: 1 596 → 200. Then the sector frames turned out not to need sector control, so neighbouring frames merge. A signed relabelling maps two sectors onto two others.</p>
+    <p><b>Generic.</b> A 9-term Walsh series with a 9-CX walk: 200 → 83 by round 8, with no change in rounds 9–13.</p></div>
+   <div class="why g"><h3>Fuzzy link: 36 → 12</h3>
+    <p><b>Physics (already in the general circuit).</b> The two kinetic terms commute, $[\mathcal K_1,\mathcal K_2]=0$, so one Clifford frame makes both diagonal. The 10 rotations are fixed by the Hamiltonian, so T did not change.</p>
+    <p><b>Generic.</b> What remains is a <em>phase polynomial</em> (a circuit of CX and $R_z$ only), whose CX count was minimised: 30 → 13 → 12. Exhaustive coset search found no 10- or 11-CX circuit.</p></div>
+  </div>
+  <p class="note">Sources: study guide Ch. 2 §§5.2–5.6; paper §V.B; Reports 2, 4, 6, 8, 10. Why rishon and fuzzy shrank most: their general circuits were built pair by pair and sector by sector without shared structure, so their uncompressed counts do not measure the cost of the models themselves.</p>
+ </div>
+</section>
+
+<section class="band zone">
+ <div class="wrap">
+  <h2>7. Final circuits</h2>
+  <p>One first-order step on the 4 inner links at $(\alpha,\beta)=(0.37,0.61)$. $\bar T$ is at $\varepsilon=10^{-6}$ per rotation. The error is the operator-norm distance to the exact step, against a tolerance of $10^{-10}$. [Report 11 Tables 1a–1c; <code>results/summary/encodings-gate-counts.json</code> @ 941e2f0]</p>
+  <div class="scroll"><table>
+   <thead><tr><th>Block</th><th>Encoding</th><th>Headline</th><th class="n">CX</th><th class="n">$\bar T$</th><th class="n">Error</th><th>Lean</th></tr></thead>
+   <tbody>
+    <tr><td>A</td><td>twelve-qubit</td><td><code>r05-F2-005</code></td><td class="n">294 → 111</td><td class="n">943.2 → 927.4 ± 2.7</td><td class="n">$1.0\times10^{-13}$</td><td>N</td></tr>
+    <tr><td>A</td><td>spin network</td><td><code>r02-F1-002</code></td><td class="n">54 → 31</td><td class="n">560.6 → 1092.0 ± 3.1</td><td class="n">$5.1\times10^{-15}$</td><td>N</td></tr>
+    <tr><td>A</td><td>LSH</td><td><code>r05-F3-005</code></td><td class="n">94 → 68</td><td class="n">592.6 → 1417.4 ± 8.0</td><td class="n">$1.4\times10^{-14}$</td><td>N</td></tr>
+    <tr><td>B</td><td>rishon $U_BU_E$</td><td><code>r06-F3-006</code></td><td class="n">10 102 → 216</td><td class="n">20 620.2 → 829.8 ± 2.2</td><td class="n">$1.35\times10^{-13}$</td><td>N</td></tr>
+    <tr><td>B</td><td>rishon $U_BU_DU_E$</td><td>+ det layer</td><td class="n">10 134 → 248</td><td class="n">21 121.0 → 1330.6</td><td class="n">$1.54\times10^{-13}$</td><td>C</td></tr>
+    <tr><td>C</td><td>fuzzy inner step</td><td>$U_B$ + 4 links</td><td class="n">1 862 → 131</td><td class="n">5 336.2 → 3 149.6 ± 16</td><td class="n">$1.2\times10^{-14}$*</td><td>–</td></tr>
+   </tbody></table></div>
+  <p class="note">* The fuzzy composed step is checked on 40 seeded inputs; each of its units is checked as a complete unitary. Rishon is checked on all 1 296 inner codes, which bounds the error on every physical state.</p>
+  <div class="grid2 even" style="margin-top:12px">
+   <div><h3>CX was bought with T</h3><p>In block A the CX-first search raised $\bar T$ for spin network (×1.95) and LSH (×2.39). That follows from ranking CX first, not from physics. If T is ranked first instead, the answer changes in 4 of 6 archives. For example, spin network at 46 CX has $\bar T=486.7$, lower than its general circuit. [Report 11 Table 2]</p></div>
+   <div><h3>Honest limits</h3><p>No proven optimum; one search per encoding. The circuits are exact only on physical inputs. Only the first-order step was compressed. The rishon det layer (32 CX, 496 T) was not optimised.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>8. Next: $j_{\max}=1$</h2>
+   <p>Each link now has the spin-1 states as well: $1+4+9=14$ states instead of 5, and the plaquette has 65 250 physical states instead of 433 [METHODS §4]. Three things change:</p>
+   <ul>
+    <li><b>Corners get richer.</b> With spins up to 1, two links can couple to $J\in\{0,1,2\}$, so a corner can hold up to three singlets. The spin-network corner label needs more than one bit.</li>
+    <li><b>The plaquette is no longer a simple pairing.</b> $U$ now steps $0\leftrightarrow\tfrac12\leftrightarrow1$, so $H_B$ connects chains of states, not just pairs. Its matrix elements involve more $6j$ symbols.</li>
+    <li><b>$H_E$ has two phases</b>, $\tfrac34$ and $2$, so $U_E$ needs two rotations per link.</li>
+   </ul>
+   <p>The KS encodings (link basis, spin network, LSH) generalise directly. Rishon and fuzzy are different models whose link space is fixed by their construction. Whether a standard "$j_{\max}=1$ version" of them exists is being researched now. If none does, I will ask you before choosing one.</p>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Plan of work (physics loop)</h3>
+   <ol>
+    <li><span class="tag run">running</span> Planner: definitions with sources, state counts, feasibility against the 11 GiB job cap, the plan <code>prompts/500</code>, locked tests <code>tests/acceptance/m12</code>.</li>
+    <li><span class="tag wait">next</span> Lock the tests, then the builder writes the $j_{\max}=1$ states, Hamiltonian and evaluator, checked by the tester.</li>
+    <li><span class="tag wait">then</span> General circuits per encoding, KS link basis first, then spin network and LSH, each checked exactly on all physical states.</li>
+    <li><span class="tag wait">then</span> Audit, then the compression loop per encoding, with the same evaluator rules and cost key as at $j_{\max}=\tfrac12$.</li>
+   </ol>
+   <p class="note">This page will be updated as the $j_{\max}=1$ milestones finish.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band zone">
+ <div class="wrap">
+  <h2>Glossary</h2>
+  <dl>
+   <dt>Singlet</dt><dd>A combination of spins with total spin 0. Gauss's law requires one at every corner.</dd>
+   <dt>Intertwiner</dt><dd>The label saying <em>how</em> the four link ends at a corner combine into a singlet (here, by the intermediate spin $J_c$).</dd>
+   <dt>Bright / dark</dt><dd>Bright states are moved by the plaquette operator; dark states are annihilated by it.</dd>
+   <dt>Point splitting</dt><dd>Replacing a four-valent corner by two three-valent vertices joined by a virtual link, which makes the intertwiner explicit.</dd>
+   <dt>Ancilla</dt><dd>A helper qubit that starts in $|0\rangle$ and must be returned to $|0\rangle$.</dd>
+   <dt>Relative-phase Toffoli</dt><dd>A Toffoli gate that is correct up to phases on some inputs. It is cheaper (3 CX, 4 T) and exact when the phases cancel later.</dd>
+   <dt>Walsh series / Gray-code walk</dt><dd>Writing a diagonal phase as a sum of bit-parity terms, then applying them with a sequence of CX toggles that changes one parity at a time.</dd>
+   <dt>MAP-Elites</dt><dd>A search archive that keeps the best solution in each cell of a feature grid, here (CX, T), so that different trade-offs survive (arXiv:1504.04909).</dd>
+   <dt>Headline <span class="note">(project label)</span></dt><dd>The valid archive entry with the smallest robust key; the circuit quoted in reports.</dd>
+   <dt>Transcoder <span class="note">(project label)</span></dt><dd>The LSH block that rewrites loop-number bits into spin-network bits.</dd>
+  </dl>
+ </div>
+</section>
+
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<script>
+{
+const S=[160,360,360,160];
+const C=[[150,390],[390,390],[390,150],[150,150]];
+const L=110;
+const inner=[["b",0,1],["r",1,2],["t",3,2],["l",0,3]];
+const outer=[["o_0",[-1,0],0,"in"],["o_1",[0,1],0,"in"],["o_2",[1,0],1,"out"],["o_3",[0,1],1,"in"],["o_4",[1,0],2,"out"],["o_5",[0,-1],2,"out"],["o_6",[-1,0],3,"in"],["o_7",[0,-1],3,"out"]];
+const arrow=(x1,y1,x2,y2,cls)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,s=11;return `<path d="M${mx+ux*s} ${my+uy*s} L${mx-ux*s-uy*s*.7} ${my-uy*s+ux*s*.7} L${mx-ux*s+uy*s*.7} ${my-uy*s-ux*s*.7}Z" class="${cls}"/>`};
+let g='';
+outer.forEach(([n,[dx,dy],c,dir])=>{const [cx,cy]=C[c];const fx=cx+dx*L,fy=cy+dy*L;const [x1,y1,x2,y2]=dir==="in"?[fx,fy,cx,cy]:[cx,cy,fx,fy];g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ol"/>`+arrow(x1,y1,x2,y2,"oa")+`<circle cx="${fx}" cy="${fy}" r="4" class="far"/>`;const lx=cx+dx*(L*.62)+(dy!==0?18:0),ly=cy+dy*(L*.62)+(dx!==0?-12:0)+5;g+=`<text x="${lx}" y="${ly}" class="ot" text-anchor="${dy!==0?'start':'middle'}">${n.replace('_','')}</text>`});
+inner.forEach(([n,a,b])=>{const [x1,y1]=C[a],[x2,y2]=C[b];g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="il"/>`+arrow(x1,y1,x2,y2,"ia");const mx=(x1+x2)/2,my=(y1+y2)/2;const off=n==="b"?[0,30]:n==="t"?[0,-18]:n==="r"?[24,5]:[-24,5];g+=`<text x="${mx+off[0]}" y="${my+off[1]}" class="it" text-anchor="middle">${n}</text>`});
+C.forEach(([x,y],i)=>{g+=`<circle cx="${x}" cy="${y}" r="15" class="cn"/><text x="${x}" y="${y+5}" class="ct" text-anchor="middle">c${i}</text>`});
+g+=`<text x="270" y="275" class="up" text-anchor="middle">U_P = U_b U_r U_t† U_l†</text><path d="M240 300 A40 40 0 1 0 300 300" class="loop"/><path d="M300 300 l-4 -12 l12 4z" class="la"/>`;
+g+=`<text x="12" y="525" class="lg">(0,0) is c0 · x to the right, y up · far ends of outer links are fixed spectators</text>`;
+document.getElementById('plaq').innerHTML=`<svg viewBox="0 0 540 540" role="img" aria-label="One SU(2) plaquette: four inner links b, r, t, l around corners c0 to c3, with two outer links o0 to o7 at each corner"><style>.il{stroke:var(--cob);stroke-width:7;stroke-linecap:round}.ia{fill:var(--bg);stroke:var(--cob);stroke-width:2.5}.ol{stroke:var(--outer);stroke-width:4;stroke-dasharray:1 0}.oa{fill:var(--outer)}.far{fill:var(--bg);stroke:var(--outer);stroke-width:2}.cn{fill:var(--ink)}.ct{fill:var(--bg);font:600 13px Inter,sans-serif}.it{fill:var(--cob);font:600 22px "Space Grotesk",sans-serif}.ot{fill:var(--mute);font:500 16px Inter,sans-serif}.up{fill:var(--ink);font:500 15px Inter,sans-serif}.loop{fill:none;stroke:var(--mute);stroke-width:1.5}.la{fill:var(--mute)}.lg{fill:var(--mute);font:13px Inter,sans-serif}text{paint-order:stroke;stroke:var(--card);stroke-width:4px}</style>${g}</svg>`;
+
+const E=[
+ {n:"Twelve-qubit (link basis)",b:"Block A · KS",d:12,o:16,a:22,idea:"Store each inner link directly as $(j,m,m')$ in 3 qubits; each outer link in 2. The most literal encoding, after Paulo Bedaque's notes.",hb:"A physical state is a superposition of up to 17 inner codes entangled with the outer register, so $U_B$ must act on 625 inner codes. Built from Paulo's circuit: basis change, 22 flag ancillas, three controlled rotations.",c:"294 CX, $\\bar T=943.2$"},
+ {n:"Spin network",b:"Block A · KS",d:8,o:8,a:7,idea:"Split each corner into two three-valent vertices joined by a virtual link $J_c$. Store one bit per link ($j=0$ or $\\tfrac12$) and one bit per corner ($J_c=1$). Every physical state is a single code.",hb:"$H_B$ pairs 16 bright codes with their all-flipped partners (couplings $-2,-\\tfrac12,1$) and kills 31 dark codes. Matrix elements are products of $6j$ symbols (arXiv:2304.02527).",c:"54 CX, $\\bar T=560.6$"},
+ {n:"Loop-string-hadron (LSH)",b:"Block A · KS",d:12,o:12,a:7,idea:"Raychowdhury–Stryker (arXiv:1912.06133): every three-valent site stores gauge-invariant loop numbers $\\ell_{ij}\\in\\{0,1\\}$, 3 qubits per site. Only a simple Abelian flux-matching rule remains.",hb:"Same operator as the spin network, built from LSH loop operators alone. A 40-CX <em>transcoder</em> rewrites the LSH bits into spin-network bits, and the spin-network circuit runs in between.",c:"94 CX, $\\bar T=592.6$"},
+ {n:"Rishon",b:"Block B · quantum link model",d:16,o:32,a:10,idea:"Each link holds 4 fermion modes (rishons) with rishon number 2, which gives 6 states per link, mapped to 4 qubits by Jordan–Wigner. A determinant term keeps the gauge group SU(2) instead of U(2).",hb:"On the 1 296 inner codes $H_B$ is 81 independent two-level rotations (bright pairs, $\\kappa\\in\\{1,2,4\\sqrt2\\}$). The general circuit does them one by one with multi-controlled rotations.",c:"10 102 CX, $\\bar T=20\\,620$"},
+ {n:"Fuzzy",b:"Block C · fuzzy gauge theory",d:16,o:0,a:7,idea:"Alexandru et al. (arXiv:2308.05253): the link wavefunction is a $4\\times4$ complex matrix, i.e. 16 states on 4 qubits with no unused codes. It has two singlets, two flux quartets and two spin-1 triplets.",hb:"The plaquette is 64 Pauli strings on 8 qubits. Three CX expose conserved parities; in each of 8 sectors it is a flag flip, and the angle-dependent part is 8 controlled rotations.",c:"1 862 CX, $\\bar T=5\\,336$"}];
+const sq=(k,n)=>Array.from({length:n},()=>`<i class="q ${k}"></i>`).join('');
+document.getElementById('encs').innerHTML=E.map(e=>`<div class="panel card"><div class="blk">${e.b}</div><h3>${e.n}</h3><div class="reg" aria-label="${e.d} data, ${e.o} outer, ${e.a} ancilla qubits">${sq('d',e.d)}${sq('o',e.o)}${sq('a',e.a)}</div><div class="note">${e.d} data · ${e.o} outer · ${e.a} ancilla</div><p><b>Idea.</b> ${e.idea}</p><p><b>How the plaquette acts.</b> ${e.hb}</p><p><b>General circuit:</b> ${e.c}</p></div>`).join('');
+
+const R=[
+ {n:"twelve-qubit",s:[[294,"general"],[290,"g","Qiskit L3"],[162,"p","earlier design"],[111,"m","loop"]]},
+ {n:"spin network",s:[[54,"general"],[54,"g","Qiskit L3"],[34,"p","earlier design"],[31,"m","loop"]]},
+ {n:"LSH",s:[[94,"general"],[94,"g","Qiskit L3"],[71,"p","wrap spin net"],[68,"m","loop"]]},
+ {n:"rishon",s:[[10102,"general"],[6874,"g","rel.-phase Toffoli"],[256,"p","one pivot frame"],[216,"m","loop"]]},
+ {n:"fuzzy U_B",s:[[1718,"general"],[1596,"g","clean-up"],[200,"p","parity sectors"],[83,"m","loop"]]},
+ {n:"fuzzy link",s:[[36,"general"],[30,"g","clean-up"],[12,"m","loop"]]}];
+const col={g:"var(--amb)",p:"var(--grn)",m:"var(--cob)"};
+const st=document.getElementById('stage');
+const draw=()=>{const W=st.clientWidth,H=st.clientHeight,narrow=W<560;const ml=narrow?84:120,mr=24,mt=34,mb=36;const x=v=>ml+(Math.log10(20000)-Math.log10(v))/(Math.log10(20000)-Math.log10(8))*(W-ml-mr);const rh=(H-mt-mb)/R.length;let s='';
+ [10,30,100,300,1000,3000,10000].forEach(t=>{if(narrow&&(t===30||t===300||t===3000))return;s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${mt-8}" y2="${H-mb}" stroke="var(--line)"/><text x="${x(t)}" y="${H-mb+18}" text-anchor="middle" class="tk">${t>=1000?t/1000+'k':t}</text>`});
+ s+=`<text x="${W-mr}" y="${mt-16}" text-anchor="end" class="tk">← fewer CX (log scale)</text>`;
+ R.forEach((r,i)=>{const y=mt+rh*i+rh/2;s+=`<text x="8" y="${y+5}" class="rn">${r.n}</text>`;
+  for(let k=1;k<r.s.length;k++){const [a]=r.s[k-1],[b,kind,lab]=r.s[k];if(a!==b){s+=`<line x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}" stroke="${col[kind]}" stroke-width="7" stroke-linecap="round"/>`;if(!narrow||kind==='p')s+=`<text x="${(x(a)+x(b))/2}" y="${y-12}" text-anchor="middle" class="sl" fill="${col[kind]}">${lab}</text>`}}
+  r.s.forEach(([v,kind],k)=>{const last=k===r.s.length-1;s+=`<circle cx="${x(v)}" cy="${y}" r="${last?7:4.5}" fill="${last?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>`});
+  const f=r.s[0][0],h=r.s[r.s.length-1][0];s+=`<text x="${x(h)-12}" y="${y+5}" text-anchor="end" class="vl">${h}</text><text x="${x(f)+10}" y="${y+5}" class="vg">${f.toLocaleString('en')}</text>`});
+ const ly=H-8;s+=`<g class="tk"><circle cx="${ml}" cy="${ly-4}" r="5" fill="var(--amb)"/><text x="${ml+10}" y="${ly}">generic</text><circle cx="${ml+90}" cy="${ly-4}" r="5" fill="var(--grn)"/><text x="${ml+100}" y="${ly}">physics</text><circle cx="${ml+180}" cy="${ly-4}" r="5" fill="var(--cob)"/><text x="${ml+190}" y="${ly}">search loop (mixed)</text></g>`;
+ st.innerHTML=`<svg role="img" aria-label="CX count from general circuit to headline for each encoding, split by generic and physics-based steps"><style>.tk{fill:var(--mute);font:13px Inter,sans-serif}.rn{fill:var(--ink);font:600 14px Inter,sans-serif}.sl{font:500 13px Inter,sans-serif}.vl{fill:var(--ink);font:700 14px Inter,sans-serif}.vg{fill:var(--mute);font:13px Inter,sans-serif}text{paint-order:stroke;stroke:var(--card);stroke-width:4px}</style>${s}</svg>`};
+const ro=new ResizeObserver(draw);ro.observe(st);
+}
+</script>
