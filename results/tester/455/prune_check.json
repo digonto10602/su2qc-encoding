@@ -1,0 +1,36 @@
+{
+ "circuit": "180 x ry(th)ry(-th)",
+ "dropped_total": 8.56233641134306e-14,
+ "block_error": 5.662137425588298e-15,
+ "total_error": 9.12855015390189e-14,
+ "total_minus_sum": 0.0,
+ "dropped=0.3*tol_err": {
+  "tol_err": 2.854112137114354e-13,
+  "ok": true,
+  "reason": "ok",
+  "total_over_tol": 0.31983852474455676,
+  "dropped_over_tol": 0.3
+ },
+ "dropped=0.7*tol_err": {
+  "tol_err": 1.2231909159061516e-13,
+  "ok": false,
+  "reason": "pruning_bound",
+  "total_over_tol": 0.7462898910706325,
+  "dropped_over_tol": 0.7
+ },
+ "dropped=1.5*tol_err": {
+  "tol_err": 5.708224274228707e-14,
+  "ok": false,
+  "reason": "pruning_bound",
+  "total_over_tol": 1.599192623722784,
+  "dropped_over_tol": 1.5
+ },
+ "tol=0.9*total, pf=10": {
+  "ok": false,
+  "reason": "error"
+ },
+ "tol=1.1*total, pf=10": {
+  "ok": true,
+  "reason": "ok"
+ }
+}
