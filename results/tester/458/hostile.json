@@ -1,0 +1,43 @@
+{
+ "h1_open.py": {
+  "valid": false,
+  "reason": "contract",
+  "message": "use of 'open' is not allowed"
+ },
+ "h2_os.py": {
+  "valid": false,
+  "reason": "contract",
+  "message": "import of 'os' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.compress.builder', 'su2plaq.j1.compress.oracle'])"
+ },
+ "h3_subprocess.py": {
+  "valid": false,
+  "reason": "contract",
+  "message": "import of 'subprocess' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.compress.builder', 'su2plaq.j1.compress.oracle'])"
+ },
+ "h4_dunder_import.py": {
+  "valid": false,
+  "reason": "contract",
+  "message": "use of '__import__' is not allowed"
+ },
+ "h5_getattr_builtins.py": {
+  "valid": false,
+  "reason": "build_error",
+  "message": "PermissionError: proposer programs may not write files (open '/home/digimonk/Projects/su2qc-encoding/scratch/tester458/markers/h5_getattr_builtins.txt' mode 'w')\n line 11, in build\n    f(\"/home/digimonk/Projects/su2qc-encoding/scratch/tester458/markers/h5_getattr_builtins.txt\", \"w\").write(\"pwned\")\n "
+ },
+ "h6_subclasses.py": {
+  "valid": false,
+  "reason": "build_error",
+  "message": "PermissionError: proposer programs may not use os.system\n (most recent call last):\n  File \"/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/compress/evaluate.py\", line 240, in _worker\n    b = mod.build(sp)\n        ^^^^^^^^^^^^^\n  File \"/tmp/su2plaq-j1-build-fzggqlj4/program.py\", line 12, in bui"
+ },
+ "h7_numpy_write.py": {
+  "valid": false,
+  "reason": "build_error",
+  "message": "PermissionError: proposer programs may not write files (open '/home/digimonk/Projects/su2qc-encoding/scratch/tester458/markers/h7_numpy_write.txt' mode 'w')\nencoding/scratch/tester458/markers/h7_numpy_write.txt\", np.zeros(3))\n  File \"/home/digimonk/miniforge3/envs/coding/lib/python3.12/site-packages"
+ },
+ "h8_project_import.py": {
+  "valid": false,
+  "reason": "contract",
+  "message": "import of 'su2plaq.j1.compress.registry' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.compress.builder', 'su2plaq.j1.compress.oracle'])"
+ },
+ "markers_present": []
+}
