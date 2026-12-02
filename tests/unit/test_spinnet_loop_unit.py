@@ -515,13 +515,17 @@ def test_certify_best_also_certifies_a_different_headline(round0, monkeypatch):
     assert A.Archive.load("spinnet", root=root, n_alt=len(L.spec().alt_angles), strict=True).entries()
 
 
-def test_real_spinnet_certificate_goes_through_the_shared_certify():
+def test_real_spinnet_certificate_goes_through_the_shared_certify(tmp_path, monkeypatch):
     """The spin-network exporter writes the gate-list hash as `program_sha256` (no `gates_sha256`): the shared `round._certify`
     must still return the entry's lean dict with exactly the fields of the existing spinnet archive entries (plus
-    `program_file_sha256`).  Uses the compiled checker (about 3 s); rewrites the tracked certificate byproducts."""
+    `program_file_sha256`).  Uses the compiled checker (about 3 s).  The certificate goes to tmp_path (the exporter's default
+    CERT_DIR is the tracked results/spinnet/certs/, which this test used to rewrite on every run)."""
     import hashlib
 
     from su2plaq.compress import baselines as BL
+    from su2plaq.spinnet import lean_export
+
+    monkeypatch.setattr(lean_export, "CERT_DIR", tmp_path / "certs")
 
     sp = L.spec()
     src = ROOT / "compress" / "programs" / "spinnet" / "seed" / "000-general.py"
@@ -532,6 +536,7 @@ def test_real_spinnet_certificate_goes_through_the_shared_certify():
     assert set(d) == set(old) | {"program_file_sha256"}, (sorted(d), sorted(old))
     assert d["checker_sha256"] == old["checker_sha256"] and d["axioms"] == old["axioms"] and d["theorem_path"] is None
     assert "gates_sha256" not in d
+    assert pathlib.Path(d["cert_path"]).parent == tmp_path / "certs"        # nothing written under results/spinnet/certs/
 
 
 def test_certify_records_gates_sha256_when_the_certificate_names_it(tmp_path, monkeypatch):

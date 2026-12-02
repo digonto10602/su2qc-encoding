@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 import pathlib
 import re
+import signal
 import subprocess
 import time
 
@@ -44,9 +45,44 @@ def _env() -> dict:
     return env
 
 
+def _kill_group(proc: subprocess.Popen) -> None:
+    """SIGKILL the whole process group of `proc` (it was started with start_new_session=True, so pgid == proc.pid)."""
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:              # the group is already gone
+        pass
+
+
+def run_group(cmd: list[str], *, cwd, env, timeout: float) -> subprocess.CompletedProcess:
+    """`subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)`, except that the command runs in its own process
+    group and on a timeout (or any other interruption) the WHOLE group is killed, not only `cmd` itself.
+
+    Why (reports/fixes, lean unit isolation): `lake env lean F` and `lake build` spawn `lean` as a CHILD of `lake`;
+    `subprocess.run` kills only `lake` on a timeout, so the `lean` child was orphaned and kept running (holding its mapped
+    Mathlib .olean pages and a CPU) after the caller had already reported "timeout", which slowed the next Lean call in the
+    same memory-capped job until it timed out as well.  Raises subprocess.TimeoutExpired (with the partial output) as
+    `subprocess.run` does."""
+    with subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                          start_new_session=True) as proc:
+        try:
+            out, err = proc.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            _kill_group(proc)
+            out, err = proc.communicate()
+            raise subprocess.TimeoutExpired(proc.args, timeout, output=out, stderr=err) from None
+        except BaseException:               # KeyboardInterrupt etc.: do not leave the group behind
+            _kill_group(proc)
+            proc.wait()
+            raise
+    # (no group kill after a normal exit: `lake` has been reaped, so its pid -- the group id -- may already be reused;
+    # on the two paths above it is not yet reaped, so the group id is still ours)
+    return subprocess.CompletedProcess(proc.args, proc.returncode, out, err)
+
+
 def lake(args: list[str], timeout: float = 1800.0) -> subprocess.CompletedProcess:
-    """Run `lake <args>` with cwd = LEAN_DIR and ~/.elan/bin on PATH; returns the CompletedProcess (text mode)."""
-    return subprocess.run(["lake", *args], cwd=LEAN_DIR, env=_env(), capture_output=True, text=True, timeout=timeout)
+    """Run `lake <args>` with cwd = LEAN_DIR and ~/.elan/bin on PATH; returns the CompletedProcess (text mode).  On a timeout
+    the whole process group (lake and the lean / build processes it spawned) is killed, then subprocess.TimeoutExpired."""
+    return run_group(["lake", *args], cwd=LEAN_DIR, env=_env(), timeout=timeout)
 
 
 def build(target: str | None = None, timeout: float = 1800.0) -> dict:

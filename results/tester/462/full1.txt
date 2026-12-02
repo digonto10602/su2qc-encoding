@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/digimonk/Projects/su2qc-encoding
+configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0, cov-7.1.0, xdist-3.8.0
+created: 8/8 workers
+8 workers [1365 items]
+
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+.....................................................................    [100%]
+=============================== warnings summary ===============================
+tests/unit/test_robust_atomic_unit.py::test_two_concurrent_writers_and_a_reader_never_fail_or_see_a_partial_cache
+tests/unit/test_robust_atomic_unit.py::test_two_concurrent_writers_and_a_reader_never_fail_or_see_a_partial_cache
+  /home/digimonk/miniforge3/envs/coding/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=2164783) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 12 durations =============================
+319.51s setup    tests/unit/test_rishon_compress_replay_unit.py::test_replay_record_and_backup
+219.31s setup    tests/unit/test_compress_replay_unit.py::test_record_schema_backup_and_hashes
+185.13s setup    tests/unit/test_rishon_results_unit.py::test_quick_result_files[UE]
+113.00s call     tests/unit/test_crosscheck_limits_unit.py::test_isolated_plaquette_levels
+99.24s call     tests/unit/test_rishon_det_unit.py::test_verify_refuses_fraction_below_shared_and_det_paths_pending
+98.67s call     tests/unit/test_compress_replay_unit.py::test_tampered_archive_entry_is_a_problem_named_in_the_record_and_the_cli_exits_1
+80.22s call     tests/unit/test_rishon_det_unit.py::test_det_layer_exact_on_inner_codes_and_wrong_sign_rejected
+78.10s call     tests/unit/test_fuzzy_verify.py::test_verify_step_samples_small[1]
+74.33s setup    tests/unit/test_lsh_loop_unit.py::test_dry_seed_round_files_and_stop_record
+72.99s call     tests/unit/test_rishon_verify_unit.py::test_wrong_alpha_rejected_and_gauss_counts
+71.15s call     tests/unit/test_fuzzy_verify.py::test_verify_step_samples_small[2]
+65.78s call     tests/unit/test_compress_replay_unit.py::test_archived_entry_that_no_recorded_round_produced_is_a_problem
+================= 1365 passed, 2 warnings in 821.93s (0:13:41) =================
+
+real	13m42.379s
+user	71m36.596s
+sys	2m52.944s
+DONE

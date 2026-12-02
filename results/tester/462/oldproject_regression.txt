@@ -1,0 +1,4 @@
+        assert r["status"] == "failed" and r["message"].startswith("timeout after"), r
+FAILED tests/unit/test_lean_subprocess_group_unit.py::test_lake_timeout_kills_the_child_processes_too
+FAILED tests/unit/test_lean_subprocess_group_unit.py::test_lemma_check_timeout_leaves_no_lean_process_and_no_temp_file
+2 failed, 1 passed in 22.12s

@@ -6,11 +6,11 @@
 # tests/acceptance/m9/test_fuzzy_circuits.py::test_M9_S1_step_orders, which built a dense 65536x65536 complex kron
 # (68.7 GB; 137 GB for order 2).  Fixed by prompts/007 (acceptance-v15): factor-by-factor, 2.0 GB peak.
 #
-# Runs through tools/run-capped (shared su2qc.slice, 24G total for all su2qc jobs, no swap): if anything runs away
+# Runs through tools/run-capped (shared su2qc.slice, 11G total (was 24G) for all su2qc jobs, no swap): if anything runs away
 # again, the kernel kills only the offending pytest worker; the terminal and the desktop survive.
 #
 #   tools/pytest-safe -n 8 -m "not slow" tests/acceptance      # same arguments as pytest
-#   PYTEST_MEM_MAX=12G tools/pytest-safe ...                   # per-run cap (default 22G, inside the 24G slice)
+#   PYTEST_MEM_MAX=12G tools/pytest-safe ...                   # per-run cap (default 11G; the whole slice is capped at 11G too)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; cd "$HERE/.."
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-1} OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1} MKL_NUM_THREADS=${MKL_NUM_THREADS:-1}

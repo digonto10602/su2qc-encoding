@@ -47,6 +47,7 @@ def test_lake_build_checker_and_exe():
     assert r.returncode == 1 and r.stdout.strip().startswith("REJECT cannot read")
 
 
+@pytest.mark.lean_mathlib       # imports Su2Plaq (Mathlib): runs alone, see tests/unit/conftest.py
 def test_print_axioms_real_and_unknown():
     ax = project.print_axioms(["Nat.add_comm", "Classical.em", "Su2Plaq.does_not_exist"], timeout=600)
     assert ax["Nat.add_comm"] == frozenset()
@@ -59,6 +60,7 @@ def test_lean_cert_defaults():
     assert certify.LeanCert("n_a", "r", None, 0.0, "").axioms == []
 
 
+@pytest.mark.lean_mathlib       # imports Su2Plaq (Mathlib): runs alone, see tests/unit/conftest.py
 def test_polish_rules_table_and_theorems():
     from su2plaq.lean import rules
 
@@ -73,6 +75,7 @@ def test_polish_rules_table_and_theorems():
         assert a <= project.STANDARD_AXIOMS, (n, sorted(a))
 
 
+@pytest.mark.lean_mathlib       # imports Su2Plaq (Mathlib): runs alone, see tests/unit/conftest.py
 def test_program_lemma_files(tmp_path):
     from su2plaq.lean import lemmas
 
@@ -98,6 +101,7 @@ def test_program_lemma_files(tmp_path):
     assert not list((project.LEAN_DIR).glob("Lemma_*.lean"))
 
 
+@pytest.mark.lean_mathlib       # imports Su2Plaq (Mathlib): runs alone, see tests/unit/conftest.py
 def test_lemma_files_with_side_effects_or_no_theorem(tmp_path):
     from su2plaq.lean import lemmas
 

@@ -23,6 +23,7 @@ def _program(tmp_path, with_lemma):
     return prog
 
 
+@pytest.mark.lean_mathlib       # imports Su2Plaq (Mathlib): runs alone, see tests/unit/conftest.py
 def test_round_lean_default_records_certificate_and_lemma_check(tmp_path):
     prog = _program(tmp_path, with_lemma=True)
     info = R.run_round("twelve", "step", 0, evaluate=True, dry_run=True, root=tmp_path, proposals=[str(prog)])

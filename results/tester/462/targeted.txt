@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/digimonk/Projects/su2qc-encoding
+configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0, cov-7.1.0, xdist-3.8.0
+created: 4/4 workers
+4 workers [65 items]
+
+.................................................................        [100%]
+============================= slowest 8 durations ==============================
+42.72s call     tests/unit/test_lean_round_unit.py::test_certify_best_after_a_lean_free_round
+42.61s call     tests/unit/test_lean_round_unit.py::test_round_lean_default_records_certificate_and_lemma_check
+23.05s setup    tests/unit/test_spinnet_loop_unit.py::test_certify_best_goes_through_the_shared_round_and_the_registry_hook
+21.06s setup    tests/unit/test_spinnet_loop_unit.py::test_seed_round_writes_labels_external_rows_and_our_key
+20.88s setup    tests/unit/test_spinnet_loop_unit.py::test_briefs_name_our_commands_and_the_spec_file_is_ours
+17.60s call     tests/unit/test_spinnet_loop_unit.py::test_report_and_run_round_one_annotation
+17.60s setup    tests/unit/test_spinnet_loop_unit.py::test_cli_brief_ideation_report_and_seed_dispatch
+16.40s call     tests/unit/test_spinnet_loop_unit.py::test_certify_best_goes_through_the_shared_round_and_the_registry_hook
+======================== 65 passed in 197.90s (0:03:17) ========================
+
+real	3m18.410s
+user	7m33.930s
+sys	0m29.251s
