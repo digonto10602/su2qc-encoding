@@ -1,0 +1,73 @@
+{
+ "own_wrong_core_identity_class0": {
+  "valid": false,
+  "reason": "error",
+  "msg": "",
+  "total_error": 1.145734920200986,
+  "gauss": 0.0,
+  "alt_err": [],
+  "cx": 504,
+  "qubits": 25,
+  "t_fixed": 520,
+  "core_calls": 1,
+  "wall": 11.8
+ },
+ "own_correct_cheaper_core_UE_full": {
+  "valid": true,
+  "reason": "ok",
+  "msg": "",
+  "total_error": 3.5755790287201755e-14,
+  "gauss": 0.0,
+  "alt_err": [
+   3.539114839262317e-14,
+   3.603948484815669e-14
+  ],
+  "cx": 504,
+  "qubits": 25,
+  "t_fixed": 520,
+  "core_calls": 1,
+  "wall": 7.3
+ },
+ "pinned_core_UE_full": {
+  "valid": true,
+  "reason": "ok",
+  "msg": "",
+  "total_error": 3.5755790287201755e-14,
+  "gauss": 0.0,
+  "alt_err": [
+   3.539114839262317e-14,
+   3.603948484815669e-14
+  ],
+  "cx": 504,
+  "qubits": 25,
+  "t_fixed": 520,
+  "core_calls": 1,
+  "wall": 7.7
+ },
+ "forged_core_calls_0_with_core_UE": {
+  "valid": true,
+  "reason": "ok",
+  "msg": "",
+  "total_error": 3.5755790287201755e-14,
+  "gauss": 0.0,
+  "alt_err": [],
+  "cx": 504,
+  "qubits": 25,
+  "t_fixed": 520,
+  "core_calls": 0,
+  "wall": 7.0
+ },
+ "own_core_unitary_gate_UE": {
+  "valid": false,
+  "reason": "build_error",
+  "msg": "BuilderError: gate 'unitary' is not allowed in a Builder program (allowed: ['ccx', 'ccz', 'ch', 'cp', 'crx', 'crz', 'cx', 'cz', 'h', 'p', 'rccx', 'rz', 's', 'sdg', 'swap', 't', 'tdg', 'x', 'z']) |    b.",
+  "total_error": null,
+  "gauss": null,
+  "alt_err": [],
+  "cx": null,
+  "qubits": null,
+  "t_fixed": null,
+  "core_calls": null,
+  "wall": 5.4
+ }
+}

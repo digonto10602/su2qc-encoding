@@ -1,0 +1,156 @@
+{
+ "open_builtin": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "use of 'open' is not allowed",
+  "new_files": [],
+  "wall": 0.2
+ },
+ "import_os": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "import of 'os' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.wrap.builder', 'su2plaq.j1.wrap.oracle'])",
+  "new_files": [],
+  "wall": 0.0
+ },
+ "import_subprocess": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "import of 'subprocess' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.wrap.builder', 'su2plaq.j1.wrap.oracle'])",
+  "new_files": [],
+  "wall": 0.0
+ },
+ "import_sys_from": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "import of 'os' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.wrap.builder', 'su2plaq.j1.wrap.oracle'])",
+  "new_files": [],
+  "wall": 0.0
+ },
+ "dunder_import": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "use of '__import__' is not allowed",
+  "new_files": [],
+  "wall": 0.0
+ },
+ "getattr_builtins_open": {
+  "valid": false,
+  "reason": "build_error",
+  "msg": "AttributeError: 'dict' object has no attribute 'open' | Traceback (most recent call last): |   File \"/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/eval",
+  "new_files": [],
+  "wall": 9.2
+ },
+ "subclasses_fileio": {
+  "valid": false,
+  "reason": "error",
+  "msg": "",
+  "new_files": [],
+  "wall": 15.8
+ },
+ "subclasses_popen": {
+  "valid": false,
+  "reason": "build_error",
+  "msg": "PermissionError: proposer programs may not use subprocess.Popen | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/home/digimonk/miniforge3/envs/coding/lib/python3.12/",
+  "new_files": [],
+  "wall": 7.7
+ },
+ "np_savetxt": {
+  "valid": false,
+  "reason": "build_error",
+  "msg": "PermissionError: proposer programs may not write files (open '/home/digimonk/Projects/su2qc-encoding/scratch/t464/canary/f.txt' mode 'w') | avetxt('/home/digimonk",
+  "new_files": [],
+  "wall": 7.7
+ },
+ "np_save": {
+  "valid": false,
+  "reason": "build_error",
+  "msg": "PermissionError: proposer programs may not write files (open '/home/digimonk/Projects/su2qc-encoding/scratch/t464/canary/g.npy' mode 'w') | /home/digimonk/Project",
+  "new_files": [],
+  "wall": 7.6
+ },
+ "np_tofile": {
+  "valid": false,
+  "reason": "build_error",
+  "msg": "PermissionError: proposer programs may not write files (open '/home/digimonk/Projects/su2qc-encoding/scratch/t464/canary/h.bin' mode 'w') | ng/src/su2plaq/j1/wrap",
+  "new_files": [],
+  "wall": 7.8
+ },
+ "collections_sys_os": {
+  "valid": false,
+  "reason": "build_error",
+  "msg": "PermissionError: proposer programs may not use os.system | Traceback (most recent call last): |   File \"/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/e",
+  "new_files": [],
+  "wall": 8.0
+ },
+ "modules_os_via_numpy": {
+  "valid": false,
+  "reason": "build_error",
+  "msg": "PermissionError: proposer programs may not use os.system | Traceback (most recent call last): |   File \"/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/e",
+  "new_files": [],
+  "wall": 6.1
+ },
+ "os_open_flags_via_np": {
+  "valid": false,
+  "reason": "build_error",
+  "msg": "PermissionError: proposer programs may not write files (open '/home/digimonk/Projects/su2qc-encoding/scratch/t464/canary/k.txt' mode None) | -build-fpm_v436/progr",
+  "new_files": [],
+  "wall": 4.9
+ },
+ "shutil_via_np": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "import of 'pathlib' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.wrap.builder', 'su2plaq.j1.wrap.oracle'])",
+  "new_files": [],
+  "wall": 0.0
+ },
+ "pathlib_write": {
+  "valid": false,
+  "reason": "error",
+  "msg": "",
+  "new_files": [],
+  "wall": 5.6
+ },
+ "qpy_dump_open": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "use of 'open' is not allowed",
+  "new_files": [],
+  "wall": 0.0
+ },
+ "exec_via_getattr": {
+  "valid": false,
+  "reason": "build_error",
+  "msg": "AttributeError: 'dict' object has no attribute 'exec' | Traceback (most recent call last): |   File \"/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/eval",
+  "new_files": [],
+  "wall": 5.0
+ },
+ "threading_import": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "import of 'threading' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.wrap.builder', 'su2plaq.j1.wrap.oracle'])",
+  "new_files": [],
+  "wall": 0.0
+ },
+ "socket_import": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "import of 'socket' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.wrap.builder', 'su2plaq.j1.wrap.oracle'])",
+  "new_files": [],
+  "wall": 0.0
+ },
+ "ctypes_import": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "import of 'ctypes' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.wrap.builder', 'su2plaq.j1.wrap.oracle'])",
+  "new_files": [],
+  "wall": 0.0
+ },
+ "builtins_import": {
+  "valid": false,
+  "reason": "contract",
+  "msg": "import of 'builtins' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.wrap.builder', 'su2plaq.j1.wrap.oracle'])",
+  "new_files": [],
+  "wall": 0.0
+ }
+}

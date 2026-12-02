@@ -1,0 +1,93 @@
+bringing up nodes...
+bringing up nodes...
+
+...........F....F.                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_M15_L1_stop_rule_and_summary_numbers ___________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+PENDING
+
+During handling of the above exception, another exception occurred:
+PENDING: NotImplementedError: PENDING
+___________________________ test_M15_L2_seed_program ___________________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+source = ''
+
+    def scan_source(source: str) -> dict:
+        """Program contract + static safety net (as the shared one, with the wrap import list)."""
+        try:
+>           header = SB.parse_program_header(source)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/su2plaq/j1/wrap/evaluate.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = ''
+
+    def parse_program_header(source: str) -> dict:
+        """Contract of a program file: the module docstring starts with `SUMMARY: ...` and has at most 3 `DISCOVERY: ...` lines;
+        module-level `FAMILY = "..."` and `PARENT = "..." | None`; a `def build(spec)`.  Returns {summary, discoveries, family,
+        parent}; raises BuilderError on a contract violation."""
+        import ast
+    
+        try:
+            tree = ast.parse(source)
+        except SyntaxError as exc:
+            raise BuilderError(f"program does not parse: {exc}") from exc
+        doc = ast.get_docstring(tree)
+        if not doc or not doc.lstrip().startswith("SUMMARY:"):
+>           raise BuilderError("the module docstring must start with 'SUMMARY: ...'")
+E           su2plaq.compress.builder.BuilderError: the module docstring must start with 'SUMMARY: ...'
+
+src/su2plaq/compress/builder.py:237: BuilderError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-digimonk/pytest-165/popen-gw3/test_M15_L2_seed_program0')
+
+    def test_M15_L2_seed_program(tmp_path):
+        """`loop.SEED_PROGRAM` (written to compress/programs/lsh_j1/seed/000-wrap-general.py by the seed round): family
+        `seed`, no parent, passes the program contract, calls the core once, and is valid for the class factor 0 with the
+        stand-in core with the CX count of the reference wrap and no more qubits than 24 + 1 + (core ancillas)."""
+        L = W("loop")
+        assert L.SEED_FAMILY == "seed" and tuple(L.SEED_LABELS) == ("wrap-general",)
+>       h = W("evaluate").scan_source(L.SEED_PROGRAM)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/acceptance/m15/test_j1_wrap_machinery.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = ''
+
+    def scan_source(source: str) -> dict:
+        """Program contract + static safety net (as the shared one, with the wrap import list)."""
+        try:
+            header = SB.parse_program_header(source)
+        except SB.BuilderError as exc:
+>           raise ContractError(str(exc)) from exc
+E           su2plaq.compress.evaluate.ContractError: the module docstring must start with 'SUMMARY: ...'
+
+src/su2plaq/j1/wrap/evaluate.py:47: ContractError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_R1_registry_and_spec
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_R2_hashes_are_isolated
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_B1_builder_and_core_macro
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_C1_strip_outer
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E2_whole_step_verdict_decides[WRONG_WIRES-False-None]
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_C2_core_circuits_through_the_m13_worker
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E1_reference_wrap_is_exact[UE]
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E2_whole_step_verdict_decides[TWO_CORES-False-None]
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E2_whole_step_verdict_decides[BAD_IMPORT-False-contract]
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E1_reference_wrap_is_exact[class]
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E5_oracle
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E2_whole_step_verdict_decides[COPY_LINK-False-None]
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E2_whole_step_verdict_decides[FORBIDDEN_PROJECT_IMPORT-False-contract]
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E2_whole_step_verdict_decides[COPY_CORNER-True-ok]
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E2_whole_step_verdict_decides[NO_INVERSE-False-None]
+PASSED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_E3_native_program_and_core_checks
+FAILED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_L1_stop_rule_and_summary_numbers
+FAILED tests/acceptance/m15/test_j1_wrap_machinery.py::test_M15_L2_seed_program
+2 failed, 16 passed in 37.56s
+done

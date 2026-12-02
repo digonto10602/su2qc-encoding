@@ -1,0 +1,8 @@
+{
+ "syntax_error": "CoreBuildError: 'the pinned core program could not be built: ContractError: program does not parse: invalid syntax (<unknown>, line 1)'",
+ "runtime_error": "CoreBuildError: 'the pinned core program could not be built: RuntimeError: ZeroDivisionError: broken core\\nTraceback (most recent call last):\\n  File \"/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/compress/evalu'",
+ "forbidden_import_os": "CoreBuildError: \"the pinned core program could not be built: ContractError: import of 'os' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.compress.builder', 'su2plaq.j1.compress.oracle\"",
+ "reads_outer_qubit": "CoreBuildError: 'the pinned core program could not be built: ValueError: core: a gate touches the spin-network outer register (the core is not outer-blind)'",
+ "no_d_register_wrong_builder": "CoreBuildError: \"the pinned core program could not be built: ContractError: import of 'su2plaq.compress.builder' is not allowed (allowed: numpy, qiskit, standard maths modules and ['su2plaq.j1.compress.builder', 'su2p\"",
+ "bad_candidate_healthy_core": "valid=False reason=build_error msg='BuilderError: core(wires) needs 16 integer wires\\nTraceback (most recent call last):\\n  File \"/home/di'"
+}

@@ -1,0 +1,256 @@
+"""Unit tests of su2plaq.j1.wrap (prompts/504 steps 15.0-15.4): registry / spec / core / builder / oracle / evaluate.
+
+Small inputs only (UE and one class factor, the stand-in core = the general M13 spin-network program); no test evaluates the whole step."""
+import dataclasses
+import hashlib
+import pathlib
+
+import numpy as np
+import pytest
+from qiskit import QuantumCircuit, QuantumRegister
+
+from su2plaq.j1 import exact
+from su2plaq.j1 import spinnet_circuits as SC
+from su2plaq.j1.compress import registry as m13_registry
+from su2plaq.j1.compress.seeds import GENERAL_PROGRAM
+from su2plaq.j1.wrap import builder as WB
+from su2plaq.j1.wrap import core as WC
+from su2plaq.j1.wrap import evaluate as WE
+from su2plaq.j1.wrap import oracle as WO
+from su2plaq.j1.wrap import registry as WR
+from su2plaq.j1.wrap import spec as WS
+
+ENC = "lsh_j1"
+HEAD = '"""SUMMARY: {s}\n\n"""\nFAMILY = "t"\nPARENT = None\n\nfrom su2plaq.j1.wrap.builder import Builder\n\n'
+EMPTY = HEAD.format(s="nothing.") + "def build(spec):\n    return Builder(spec)\n"
+
+
+def _core(tmp_path) -> pathlib.Path:
+    f = tmp_path / "core.py"
+    f.write_text(GENERAL_PROGRAM)
+    return f
+
+
+def _spec(core, kind="UE", sigma=None, **kw):
+    sp = WS.default_spec(ENC, kind, sigma, core_sha256=hashlib.sha256(pathlib.Path(core).read_bytes()).hexdigest())
+    for k, v in kw.items():
+        setattr(sp, k, v)
+    return sp
+
+
+# ------------------------------------------------------------------------------------------------ registry / spec
+def test_registry_table_and_files():
+    assert WR.names() == (ENC,) and WR.info(ENC).registers[2] == ("site2", (6, 7, 8, 18, 19, 20))
+    with pytest.raises(ValueError):
+        WR.info("nope")
+    files = WR.evaluator_files(ENC)
+    assert all(f.exists() for f in files) and len(files) == len(set(files))
+    assert {f.name for f in files} >= {"lsh.py", "operators.py", "spinnet.py", "evaluate.py", "builder.py", "oracle.py", "spec.py", "core.py", "registry.py"}
+    assert WR.code_hash(ENC) == WR.code_hash(ENC) and WR.code_hash(ENC) != m13_registry.code_hash("spinnet_j1")
+
+
+def test_registry_missing_file_is_an_error(monkeypatch):
+    t = dict(WR._TABLE)
+    t[ENC] = WR.WrapInfo(name=ENC, factory="su2plaq.j1.lsh:LSHJ1", evaluator_files=("j1/does_not_exist.py",))
+    monkeypatch.setattr(WR, "_TABLE", t)
+    with pytest.raises(FileNotFoundError):
+        WR.evaluator_files(ENC)
+
+
+def test_spec_hash_roundtrip_and_core_spec():
+    s = WS.default_spec(ENC, "class", 7, core_sha256="c" * 64)
+    d = s.to_dict()
+    d["alt_angles"] = tuple(tuple(x) for x in d["alt_angles"])
+    assert WS.WrapSpec(**d).sha256() == s.sha256()
+    assert s.with_angles(0.5, 0.5).sha256() != s.sha256() and s.with_angles(*(s.alpha, s.beta)).sha256() == s.sha256()
+    assert WS.default_spec(ENC, "class", 7, core_sha256="d" * 64).sha256() != s.sha256()
+    assert WS.default_spec(ENC, "class", 8, core_sha256="c" * 64).sha256() != s.sha256()
+    assert s.peak_qubit_cap() == 62 and dataclasses.replace(WS.default_spec(ENC, "UE"), max_qubits=30).peak_qubit_cap() == 30
+    cs = s.core_spec()
+    assert (cs.encoding, cs.kind, cs.sigma, cs.alpha, cs.beta, cs.alt_angles) == ("spinnet_j1", "class", 7, s.alpha, s.beta, s.alt_angles)
+    with pytest.raises(ValueError):
+        WS.WrapSpec(encoding="spinnet_j1", kind="UE", alpha=0.1, beta=0.1)
+
+
+# ------------------------------------------------------------------------------------------------ core
+def test_strip_outer_keeps_phase_angles_and_refuses_outer_use():
+    sigma = exact.CLASS_ORDER[3]
+    with_o = SC.build_class(sigma, 0.4, with_outer=True)
+    with_o.global_phase = 0.25
+    got = WC.strip_outer(with_o)
+    assert got.global_phase == 0.25 and [r.name for r in got.qregs][0] == "d" and got.num_qubits == with_o.num_qubits - 16
+    assert [i.operation.name for i in got.data] == [i.operation.name for i in with_o.data]
+    no_o = QuantumCircuit(QuantumRegister(16, "d"))
+    no_o.cx(0, 1)
+    assert WC.strip_outer(no_o).num_qubits == 16                      # a circuit without any outer register passes unchanged
+    for bad in (with_o.copy(),):
+        bad.x(16)
+        with pytest.raises(ValueError):
+            WC.strip_outer(bad)
+    with pytest.raises(ValueError):
+        WC.strip_outer(QuantumCircuit(QuantumRegister(15, "d")))
+    with pytest.raises(NotImplementedError):                          # step 15.6 is not part of this phase
+        WC.pin()
+
+
+def test_core_sha256():
+    assert WC.sha256(b"abc") == hashlib.sha256(b"abc").hexdigest()
+
+
+# ------------------------------------------------------------------------------------------------ builder
+def _installed(tmp_path, n_anc=2):
+    core = _core(tmp_path)
+    sp = _spec(core)
+    qc = QuantumCircuit(QuantumRegister(16, "d"), QuantumRegister(n_anc, "a"))
+    qc.cx(0, 1)
+    qc.rccx(2, 3, 16)
+    qc.rccx(2, 3, 16)
+    WB.set_core(sp, qc)
+    return sp, qc
+
+
+def test_builder_registers_and_core_bookkeeping(tmp_path):
+    sp, qc = _installed(tmp_path)
+    b = WB.Builder(sp)
+    assert b.reg("site0") == [0, 1, 2, 12, 13, 14] and b.n_fixed == 24 and b.core_calls == 0
+    b.core(list(range(16)))
+    b.core(list(range(8, 24)))                                          # a second call reuses the freed ancillas
+    out = b.circuit()
+    assert b.core_calls == 2 and out.num_qubits == 24 + 2 and b.peak_qubits == 26 and [r.name for r in out.qregs] == ["d", "anc"]
+    assert sorted(b.alloc(2)) == [24, 25]
+
+
+def test_builder_core_argument_checks(tmp_path):
+    sp, _ = _installed(tmp_path)
+    b = WB.Builder(sp)
+    for bad in (list(range(17)), list(range(15)), [0] * 16, list(range(9, 25)), [0.0] + list(range(1, 16)),
+                [True] + list(range(1, 16)), [-1] + list(range(1, 16))):
+        with pytest.raises(WB.BuilderError):
+            b.core(bad)
+    assert b.core_calls == 0 and b.circuit().num_qubits == 24 and b.n_gates == 0
+
+
+def test_builder_core_is_keyed_by_the_spec(tmp_path):
+    sp, _ = _installed(tmp_path)
+    with pytest.raises(WB.BuilderError):
+        WB.Builder(sp.with_angles(0.11, 0.22)).core(list(range(16)))
+    with pytest.raises(WB.BuilderError):
+        WB.Builder(WS.default_spec(ENC, "UE", core_sha256="z" * 64)).core(list(range(16)))
+
+
+def test_builder_rejects_gate_outside_basis_in_core(tmp_path):
+    core = _core(tmp_path)
+    sp = _spec(core, "UB")
+    qc = QuantumCircuit(QuantumRegister(16, "d"))
+    qc.mcx([0, 1, 2], 3)                                               # native 3-control X is not allowed in a Builder program
+    WB.set_core(sp, qc)
+    b = WB.Builder(sp)
+    with pytest.raises(WB.BuilderError):
+        b.core(list(range(16)))
+    assert b.n_gates == 0 and b.core_calls == 0
+
+
+# ------------------------------------------------------------------------------------------------ oracle
+def test_oracle_arrays_are_read_only_and_consistent(tmp_path):
+    sp = _spec(_core(tmp_path), "class", 3)
+    labs, c, cc, js = WO.labels(sp), WO.codes(sp), WO.core_codes(sp), WO.corner_spins(sp)
+    assert len(labs) == 650 and c.shape == cc.shape == (650,) and js.shape == (650, 4)
+    for a in (c, cc, js, WO.target(sp)):
+        assert not a.flags.writeable
+    assert len(set(c.tolist())) == 650 and len(set(cc.tolist())) == 650 and cc.max() < 2 ** 16 and c.max() < 2 ** 24
+    assert js.min() >= 0 and js.max() <= 4 and WO.target(sp).shape == (650, 650)
+    V = WO.target(sp)
+    assert np.abs(V.conj().T @ V - np.eye(650)).max() < 1e-12
+    assert WO.target(sp) is WO.target(sp.with_angles(sp.alpha, sp.beta))              # cached by (kind, angles, class)
+
+
+def test_reference_transcoder_is_a_gate_list_of_self_inverse_gates():
+    rt = WO.reference_transcoder()
+    assert {op[0] for op in rt["ops"]} == {"x", "cx", "ccx", "rccx"} and rt["ancilla"] < 0
+    assert sorted(rt["sn_wire"] + rt["spare"]) == list(range(24))
+
+
+# ------------------------------------------------------------------------------------------------ evaluate: scan, circuit contract
+@pytest.mark.parametrize("src,msg", [
+    (EMPTY.replace("from su2plaq", "import os\nfrom su2plaq"), "os"),
+    (EMPTY.replace("from su2plaq.j1.wrap.builder", "from su2plaq.j1.wrap.core"), "core"),
+    (EMPTY.replace("from su2plaq.j1.wrap.builder", "from su2plaq.j1.wrap import evaluate\nfrom su2plaq.j1.wrap.builder"), "evaluate"),
+    (EMPTY.replace("from su2plaq.j1.wrap.builder", "from su2plaq.j1.compress.oracle"), "compress"),
+    (EMPTY.replace("from su2plaq.j1.wrap.builder", "from . import x\nfrom su2plaq.j1.wrap.builder"), "relative"),
+    (EMPTY + "\nx = open('f')\n", "open"),
+    (EMPTY + "\nx = eval('1')\n", "eval"),
+    (EMPTY.replace("SUMMARY: nothing.", "nothing."), "SUMMARY"),
+    (EMPTY.replace("def build(spec)", "def make(spec)"), "build"),
+])
+def test_scan_source_rejects(src, msg):
+    with pytest.raises(WE.ContractError, match=msg):
+        WE.scan_source(src)
+
+
+def test_scan_source_accepts_oracle_and_numpy():
+    h = WE.scan_source(EMPTY.replace("from su2plaq", "import numpy as np\nfrom su2plaq.j1.wrap import oracle\nfrom su2plaq"))
+    assert h["family"] == "t" and h["parent"] is None and h["summary"] == "nothing."
+
+
+def test_evaluate_circuit_contract_and_limits(tmp_path):
+    sp = _spec(_core(tmp_path), "UE", max_qubits=100)
+    with_outer = QuantumCircuit(QuantumRegister(24, "d"), QuantumRegister(24, "o"))
+    r = WE.evaluate_circuit(with_outer, sp, "trial")
+    assert not r.valid and r.reason == "contract" and r.verdict is None and r.metrics is None
+    r = WE.evaluate_circuit(QuantumCircuit(QuantumRegister(16, "d")), sp, "trial")
+    assert not r.valid and r.reason == "contract"
+    r = WE.evaluate_circuit(QuantumCircuit(QuantumRegister(24, "d"), QuantumRegister(39, "anc")), sp, "trial")
+    assert not r.valid and r.reason == "engine_qubit_limit"
+    r = WE.evaluate_circuit(QuantumCircuit(QuantumRegister(24, "d"), QuantumRegister(9, "anc")), _spec(_core(tmp_path), "UE", max_qubits=30), "trial")
+    assert not r.valid and r.reason == "max_qubits"
+    with pytest.raises(ValueError):
+        WE.evaluate_circuit(QuantumCircuit(QuantumRegister(24, "d")), sp, "fast")
+
+
+def test_evaluate_circuit_identity_is_invalid_for_ue_and_counts_core_calls(tmp_path):
+    sp = _spec(_core(tmp_path), "UE")
+    qc = QuantumCircuit(QuantumRegister(24, "d"))
+    qc.cx(0, 1)
+    qc.cx(0, 1)
+    r = WE.evaluate_circuit(qc, sp, "trial", core_calls=3)
+    assert not r.valid and r.verdict.total_error > 1e-3 and r.metrics["core_calls"] == 3 and r.metrics["qubits"] == 24 and r.metrics["cx"] == 2
+
+
+# ------------------------------------------------------------------------------------------------ evaluate: programs and the sandbox
+def test_program_that_writes_a_file_fails_in_the_worker(tmp_path):
+    core = _core(tmp_path)
+    target = tmp_path / "leak.npy"
+    src = EMPTY.replace("from su2plaq", "import numpy as np\nfrom su2plaq").replace(
+        "    return Builder(spec)", f"    np.save({str(target)!r}, np.zeros(3))\n    return Builder(spec)")
+    p = tmp_path / "p.py"
+    p.write_text(src)
+    r = WE.evaluate_program(p, _spec(core, "UE"), "trial", core=core)
+    assert not r.valid and r.reason == "build_error" and "PermissionError" in r.message and not target.exists()
+
+
+def test_program_returning_the_wrong_builder_is_a_contract_error(tmp_path):
+    core = _core(tmp_path)
+    p = tmp_path / "p.py"
+    p.write_text(EMPTY.replace("return Builder(spec)", "from su2plaq.compress.builder import Builder as B0\n    return B0(n_qubits=24)"))
+    r = WE.evaluate_program(p, _spec(core, "UE"), "trial", core=core)
+    assert not r.valid and r.reason == "contract"
+
+
+def test_program_with_a_circuit_outer_register_never_exists_and_bad_core_is_not_the_candidates_fault(tmp_path):
+    bad_core = tmp_path / "bad-core.py"
+    bad_core.write_text("this is not python !\n")
+    p = tmp_path / "p.py"
+    p.write_text(EMPTY)
+    with pytest.raises(WE.CoreBuildError):
+        WE.evaluate_program(p, _spec(bad_core, "UE"), "trial", core=bad_core)
+
+
+def test_program_oracle_target_is_usable_inside_the_sandbox(tmp_path):
+    core = _core(tmp_path)
+    src = EMPTY.replace("from su2plaq", "from su2plaq.j1.wrap import oracle\nfrom su2plaq").replace(
+        "    return Builder(spec)",
+        "    V = oracle.target(spec)\n    assert V.shape == (650, 650) and oracle.core_codes(spec).shape == (650,)\n    assert oracle.reference_transcoder()['ops']\n    return Builder(spec)")
+    p = tmp_path / "p.py"
+    p.write_text(src)
+    r = WE.evaluate_program(p, _spec(core, "UE"), "trial", core=core)
+    assert r.reason != "build_error" and r.reason != "contract" and r.metrics["core_calls"] == 0
