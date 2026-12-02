@@ -1,0 +1,153 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 5.989059487123034e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   -2.4654221183978974e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 5.591133190183951e-13,
+  "block_error": 3.979262969390839e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 0.7658631801605225,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 5.989059487123034e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.955526255784183e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    -6.1244650602252435e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.587311956361458e-13,
+   "block_error": 3.68214299422725e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.79978346824646,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.955526255784183e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 8.028434977511402e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    -1.1411686926089064e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 7.616122254076553e-13,
+   "block_error": 4.123127234348483e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.8272440433502197,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 8.028434977511402e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 1028,
+  "t_fixed": 664,
+  "n_rot": 330,
+  "t_eps": 21416,
+  "t_estimate": {
+   "1e-06": 20396.252883630932,
+   "1e-10": 33551.08813938489
+  },
+  "t_measured": {
+   "1e-06": 21416,
+   "1e-10": 34778
+  },
+  "synth_error_bound": 0.00033,
+  "depth": 1404,
+  "depth_ct": 52523,
+  "qubits": 45,
+  "gates": {
+   "cx": 1028,
+   "h": 364,
+   "t": 332,
+   "tdg": 332,
+   "rz": 330,
+   "x": 100
+  },
+  "measured": true
+ },
+ "program_sha256": "97809832cc93635ec0924b581d9993646ea4173636355f2c6d6efd926df64063",
+ "wall_s": 10.688051700592041,
+ "discoveries": [
+  "DISCOVERY: only the region bits of a multiplexor index need the class flag: with fv = f AND [o_c1 = o_c2] (32-pair classes also e = fv AND [o_c1 = o_d]) masked and the other pair coordinates (one o form, the J lo bits) used raw, the sparse Walsh walk only has to vanish on the unflagged raw patterns: 16-pair classes take 20 rotations at 28 CX (gated mux: 24 at 30), 32-pair classes 28 rotations at 44 CX (gated mux: 38 at 46).",
+  "DISCOVERY: class 15: |g| = 2 A^w B^nJ C^d with w = #(o_c = 1), nJ = popcount(J), d = popcount(J xor o) and sign -1 iff all o_c equal, so the index (f, e' = f AND [all o equal], o0 raw, popcount(J), bit 1 and the two carries of popcount(J xor o)) determines the coupling; the second count is formed in place by CX of the o forms into the corner lo bits (its parity equals that of popcount(J) because o has even weight): 34 rotations at 124 CX instead of the 128-term gated walk (154 CX).",
+  "DISCOVERY: dropping one class-flag literal and putting its qubit into the walk index (the intruders it admits must get angle 0) pays only for classes 4 and 5 (a few CX each), and letting frame rows of unused qubits keep pair-invariant values only for class 4; frame transitions of the parent's 64 pivot/tree frames are within 2 CX of a beam-searched optimum, so the remaining cost is the 61-pair literal tree (366 CX) and the walks."
+ ],
+ "summary": "parent's per-class CX frame and shared three-level literal flag tree, but the multiplexor index masks only its region bits with the class flag and keeps the other pair coordinates raw (the walk cancels them on unflagged codes): F1's gated Gray multiplexor for the 8-pair classes, region index (f, f and [o_c = o_c'], raw o, J) for the 16/32-pair classes, class 15 by (f, e', o0, popcount(J), carries of popcount(J xor o)) formed in place; frames, stages, dropped literals and relaxed frames chosen by coordinate descent."
+}

@@ -1,0 +1,153 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 2.417652011392195e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   4.3935834265203015e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 2.066075355965976e-13,
+  "block_error": 3.515766554262189e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 0.6295254230499268,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 2.417652011392195e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.3279395102752697e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    1.1281532698908574e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.9909380448805793e-13,
+   "block_error": 3.3700146539469065e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.7440996170043945,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 2.3279395102752697e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.49126102462e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    2.0594843914614133e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 2.0728683787902897e-13,
+   "block_error": 4.1839264582971e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.7652993202209473,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 2.49126102462e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 1070,
+  "t_fixed": 584,
+  "n_rot": 465,
+  "t_eps": 29888,
+  "t_estimate": {
+   "1e-06": 28388.53815420722,
+   "1e-10": 46924.89692367871
+  },
+  "t_measured": {
+   "1e-06": 29888,
+   "1e-10": 48610
+  },
+  "synth_error_bound": 0.00046499999999999997,
+  "depth": 1823,
+  "depth_ct": 75189,
+  "qubits": 40,
+  "gates": {
+   "cx": 1070,
+   "rz": 465,
+   "h": 324,
+   "t": 292,
+   "tdg": 292,
+   "x": 120
+  },
+  "measured": true
+ },
+ "program_sha256": "77502ce6371f4539e96f800b52e7aef55f89ed6b16470b134e2d8042edc5c31d",
+ "wall_s": 32.545717000961304,
+ "discoveries": [
+  "DISCOVERY: A flag ancilla t = x AND l moves to t = x AND m with ONE rccx(l xor m, x, t) (literal first control, parent second): the Margolus -1 phase (controls 1,0, target 1) never fires on t = x AND (.) and the i phase stays on t = 1, so it composes with plain rccx uncomputation; with lookahead ordering of the head literal, l xor m is one bit (3 CX instead of 6) at the 4 leaf transitions with s_l = 0 and two bits (5 CX) at the 4 with s_l = 1 and at 2 of 4 B transitions: 1094 -> 1076 CX.",
+  "DISCOVERY: The CX/X runs between flag levels (ladder undo/redo, literal forming) commute past rccx controls and can be merged into affine blocks on at most 7 data qubits; optimal re-synthesis by bidirectional BFS saves 6 CX (an A-level transition 8 -> 4 CX), giving 1070 CX; affine (non-coordinate) gating of the multiplexor saves no CX after peephole (class 15: the f-layer terms have a 4:2 bipartite imbalance, so 128 + 8 walk steps are optimal).",
+  "DISCOVERY: The flag literal sets are tight in this paradigm: with the F1 A/B regions no literal of any level can be dropped, a single B functional (with re-chosen leaf covers) saves one AND only in block (10,11), every leaf needs 3 affine functionals (2 for the merge classes; 1 only for classes 11, 15 with the full affine hull of the B block) and the 3-literal leaves of classes 0-2, 4-6, 8 have no one-AND (multiplicative complexity 1) form, so further CX savings need a flag that is not an AND of literals."
+ ],
+ "summary": "F1-style flag tree (A: links l,t + corner 3 / B: link r + corner 2 / class: link b + corners 1,0, literal merges) and flag-gated Gray-code multiplexor on the pivot, plus XOR head transitions: between consecutive classes the head ancilla t = x AND l of the changed level moves to x AND m with one rccx on the single-bit form l xor m (head literal chosen by lookahead, formed in the old, parent or new frame), and commutation-aware CX/X blocks re-synthesised optimally by bidirectional BFS; every angle = beta x Walsh coefficient of the oracle couplings, U_E fitted to the oracle energies."
+}

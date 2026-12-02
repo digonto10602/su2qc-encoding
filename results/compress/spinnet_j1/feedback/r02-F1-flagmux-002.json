@@ -1,0 +1,153 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 3.5792486433798607e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   7.981520879424234e-16
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 3.3400844532909387e-13,
+  "block_error": 2.3916419008892212e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 5.001758813858032,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 3.5792486433798607e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.463856692151436e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    1.860135121987976e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.2243188962892e-13,
+   "block_error": 2.3953779586223635e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 1.909710168838501,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.463856692151436e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.6647381015905113e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    3.310826749460974e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.319974712114801e-13,
+   "block_error": 3.447633894757103e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 1.0965487957000732,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.6647381015905113e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 1052,
+  "t_fixed": 484,
+  "n_rot": 449,
+  "t_eps": 28786,
+  "t_estimate": {
+   "1e-06": 27331.82286287966,
+   "1e-10": 45230.37143813277
+  },
+  "t_measured": {
+   "1e-06": 28786,
+   "1e-10": 46850
+  },
+  "synth_error_bound": 0.00044899999999999996,
+  "depth": 1599,
+  "depth_ct": 72183,
+  "qubits": 46,
+  "gates": {
+   "cx": 1052,
+   "rz": 449,
+   "t": 242,
+   "tdg": 242,
+   "h": 226,
+   "x": 132
+  },
+  "measured": true
+ },
+ "program_sha256": "c663f3fbbf6520cf61384973133fb062489bf54c8960bdaeb51eae1270d19122",
+ "wall_s": 48.98466467857361,
+ "discoveries": [
+  "DISCOVERY: two relative-phase Toffolis on the same target t with the same outer control o, separated only by gates touching neither, collapse to H T CX(o,t) T+ CX(m,t) CX(m',t) T CX(o,t) T+ H (4 CX, 4 T instead of 6 CX, 8 T), i.e. t ^= o AND (m xor m'); so recomputing a flag node at a class boundary costs 4 CX whenever its outer input is unchanged, which pays for 8 f-boundaries, 4 B-boundaries and 11 gating boundaries here (1094 -> 1052 CX, T_fixed 632 -> 484).",
+  "DISCOVERY: the parent's flag tree is near-minimal in AND count: a branch-and-bound over all GF(2) forms constant on the class unions (A: 4 classes, B: 2, leaf: 1) gives 59 ANDs against 61, and even with every form constant on the 2-class hull an even class still needs 3 leaf forms (odd classes 2; classes 11 and 15 one), so further CX must come from merging rather than from fewer literals.",
+  "DISCOVERY: an AND of pure corner literals (lo_c = 0 at a (0,0) corner, hi_c = 0 at a (1,1) corner) is invariant under every class move because corner bits never move, so it can be computed once for the whole step and shared by non-adjacent classes; and the class-15 coupling is C(n_o) 2^(n_oJ) (2/3)^((n_J - n_oJ)/2) with n_o = #(o_c = 1) in {0, 2, 4}, n_J = #(J_c = 1), n_oJ = #(both), 19 distinct values."
+ ],
+ "summary": "parent's flag tree and gated Gray-code multiplexor, but every relative-phase AND is emitted as H T CX(o) T+ CX(m) T CX(o) T+ H with the longer-lived input as outer control o and a commutation-aware cancellation pass merges the uncompute/recompute pairs at class boundaries (flag f under an unchanged B, B under an unchanged A, gating AND on a K coordinate untouched between classes: 4 CX instead of 6); gating plans by a DP over a dry-run of touched qubits with fewer rotations as tie-break; a once-computed AND of the pure corner literals lo0 = lo1 = 0 shared by classes 0 and 4; U_E coefficients fitted from oracle.electric_energies."
+}
