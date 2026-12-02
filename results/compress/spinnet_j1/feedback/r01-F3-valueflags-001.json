@@ -1,0 +1,153 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 7.373662918526642e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   4.233949771867846e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 6.822680430998014e-13,
+  "block_error": 5.509824875286285e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 0.7336347103118896,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 7.373662918526642e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.310254960806594e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    0.9999999999999999,
+    1.0644964155621598e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 4.77484042273477e-13,
+   "block_error": 5.354145380718245e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.5356650352478027,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.310254960806594e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 8.889914758420104e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    0.9999999999999999,
+    2.0361478056993853e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 8.312761230884635e-13,
+   "block_error": 5.77153527535468e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.7805764675140381,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 8.889914758420104e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 1320,
+  "t_fixed": 1016,
+  "n_rot": 410,
+  "t_eps": 26798,
+  "t_estimate": {
+   "1e-06": 25531.829340268734,
+   "1e-10": 41875.71556711456
+  },
+  "t_measured": {
+   "1e-06": 26798,
+   "1e-10": 43340
+  },
+  "synth_error_bound": 0.00041,
+  "depth": 1840,
+  "depth_ct": 65714,
+  "qubits": 46,
+  "gates": {
+   "cx": 1320,
+   "h": 540,
+   "t": 508,
+   "tdg": 508,
+   "rz": 410,
+   "x": 288
+  },
+  "measured": true
+ },
+ "program_sha256": "80bbf881415414d7b41bba65d11289df42de707873ce954de2ed33ddf9e706f8",
+ "wall_s": 9.273707389831543,
+ "discoveries": [
+  "DISCOVERY: In post-ladder coordinates the pair set of every class is an affine GF(2) subspace of dimension log2(#pairs) that contains no valid unpaired code, so at most 2 parity checks (4 for classes 5 and 10) formed in place by CNOTs turn the class predicate into an AND of single-bit literals (class 5 tree: about 130 -> 60 CX).",
+  "DISCOVERY: With the checks every class flag needs at most 8 literals (4 link + up to 4 corner/check); link literals of links l, t are stable over 4-class blocks and of r over 2-class blocks, corner literals d7 (s 0-3), d15 (s 12-15), d6 (s 0,1 and 8,9), d14 (s 6,7 and 14,15) are shared too, so one AND hierarchy of flags is kept alive across classes.",
+  "DISCOVERY: Offset value flags (one RZZ on the flag with the branch's dominant coupling, corrections below it) are chosen by the CX+rotation DP in 11 of 16 classes; the step needs 410 rotations at 1320 CX (312 rotations at 1477 CX with a heavier rotation weight)."
+ ],
+ "summary": "Value-flag circuit per class: pivot ladder plus 0-4 in-place GF(2) parity checks make the class predicate an AND of 8 single-bit literals (link and corner literals shared across 4- and 2-class blocks); below the flag a DP-chosen tree of offset value flags (one RZZ(flag, pivot) per coupling value), splits and flag-conditioned Walsh multiplexors; every angle = beta x oracle coupling."
+}

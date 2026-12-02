@@ -1,0 +1,153 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 3.060569391725916e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   -1.1821843565207337e-16
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 2.667561417943219e-13,
+  "block_error": 3.930079737826973e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 3.874253034591675,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 3.060569391725916e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.9110030202053113e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    0.9999999999999999,
+    2.9237121572051407e-18
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 2.5666546944409785e-13,
+   "block_error": 3.4434832576433303e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.5332903861999512,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 2.9110030202053113e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.009629054534589e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    2.462156055916348e-16
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 2.604822260272815e-13,
+   "block_error": 4.0480679426177414e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.7178573608398438,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.009629054534589e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 1094,
+  "t_fixed": 632,
+  "n_rot": 467,
+  "t_eps": 30064,
+  "t_estimate": {
+   "1e-06": 28556.127565623166,
+   "1e-10": 47172.21260937195
+  },
+  "t_measured": {
+   "1e-06": 30064,
+   "1e-10": 48858
+  },
+  "synth_error_bound": 0.00046699999999999997,
+  "depth": 1631,
+  "depth_ct": 75132,
+  "qubits": 40,
+  "gates": {
+   "cx": 1094,
+   "rz": 467,
+   "h": 348,
+   "t": 316,
+   "tdg": 316,
+   "x": 112
+  },
+  "measured": true
+ },
+ "program_sha256": "90b90e053401cd3ba04b336733d9f5fb84b275f2baae9378a0d9c7726e492bbb",
+ "wall_s": 41.58595013618469,
+ "discoveries": [
+  "DISCOVERY: every class flag is exactly an AND of 8 literals, one per inner link (d[8+l]=0 if s_l=0, d[l]=1 if s_l=1) and one per corner (lo=0 for (0,0), hi=0 for (1,1), lo xor x_p xor x_n = const for a mixed corner, x = moving bit); on the 650 valid codes it selects exactly the paired codes and no literal is redundant; with a star ladder from link l the k = 3 + #(1,1)-corners pair coordinates (3 link parities + lo bits of (1,1) corners) take all 2^k patterns.",
+  "DISCOVERY: a (1,1)-corner literal hi_c=0 and an adjacent link literal d_q=1 (s_q=1) merge into the single literal hi_c xor d_q = 1 (d_q=0 forces J_c = j_other <= 1); at level A with s_t != s_l the three literals reduce to two functionals (d_q1 xor d_{8+q0} = 1 and lo_3 xor x_t xor x_l xor d_q1 = const); flag tree = 63 rccx pairs for 16 classes.",
+  "DISCOVERY: the pair multiplexor needs no full flag control: with a_j = f AND (K_j xor c_j) the unflagged states see K_G = c, so only the Walsh terms of theta(K_G=c, K_R) need an f factor; for classes 0,1,4,5,10 that restriction is constant (gating = 1 rccx pair + 2 CX), for class 15 it depends on 3 of 4 free coordinates (154 CX for 128 pairs)."
+ ],
+ "summary": "per class: star ladder on link l (pair -> one pivot bit), class flag = AND of 8 literals kept in a 3-level rccx tree (A: s_t,s_l / B: s_r / f: s_b) with literal merges, Gray-code Rz multiplexor on the pivot over the k pair coordinates, gated by a_j = f AND (K_j xor c_j) on a subcube where the coupling restricted to K_G = c depends on few coordinates; U_E = 8 phase gates."
+}

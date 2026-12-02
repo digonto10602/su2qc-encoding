@@ -1,0 +1,153 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 5.777141695582067e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   -2.529257352475533e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 5.166295009940024e-13,
+  "block_error": 6.108466856420431e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 0.9090981483459473,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 5.777141695582067e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 4.601308543937833e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    0.9999999999999999,
+    -5.903298638365327e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.99260862915353e-13,
+   "block_error": 6.086999147843031e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.8048596382141113,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 4.601308543937833e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 7.39919740408608e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    -1.0089724672640277e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 6.778648789675813e-13,
+   "block_error": 6.205486144102662e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.48096299171447754,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 7.39919740408608e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 1254,
+  "t_fixed": 1088,
+  "n_rot": 215,
+  "t_eps": 14684,
+  "t_estimate": {
+   "1e-06": 13943.861727214093,
+   "1e-10": 22514.436212023487
+  },
+  "t_measured": {
+   "1e-06": 14684,
+   "1e-10": 23280
+  },
+  "synth_error_bound": 0.000215,
+  "depth": 1478,
+  "depth_ct": 34466,
+  "qubits": 54,
+  "gates": {
+   "cx": 1254,
+   "h": 576,
+   "t": 544,
+   "tdg": 544,
+   "rz": 215,
+   "x": 98
+  },
+  "measured": true
+ },
+ "program_sha256": "99e2364362ca9cb615772272745fb26811f0ea8a461286c7adee9e0f006a98cd",
+ "wall_s": 7.506499767303467,
+ "discoveries": [
+  "DISCOVERY: every class coupling is sign(o) * C_s * prod_c h_type(o_c, J_c) with universal corner factors per corner type (00, mixed, 11), o_c = m_p xor m_n, sign = -1 iff all four o_c are equal; so it depends on o only through per-type counts of o_c = 1 and the sign, and an index of masked count bits needs 4/6/13/25/19 rotations for the 8(uniform)/8(mixed)/16/32/128-pair classes instead of 9/9/17/33/129 (class 15: index (f, all-equal, all-one, popcount(J), popcount(J and o) mod 4)).",
+  "DISCOVERY: masking every index bit with the class flag (f and x, 6 CX per bit) sends all non-flagged codes to one pattern, so the flag costs one extra Walsh term (Z_f) instead of doubling the support; index bits may be any form equal on flagged codes modulo the class literals.",
+  "DISCOVERY: among the 650 valid codes these literal pairs are never violated together: lo_b with not-Jhi of an adjacent (1,1) corner (odd classes), lo_r with not-Jhi_2 (s_r = s_t = 1), lo_l with not-Jhi_3 (s_t = s_l = 1), and links l, t with corner (t,l) are never all violated when s_t != s_l; their XOR forms replace two literals by one (one rccx less per merge)."
+ ],
+ "summary": "per class a CX frame (pivot + corner-orientation parities, mixed-corner triangle literal Jlo^o), a shared three-level flag tree (8 literals, XOR-merged where never jointly violated), then an index register of flag-masked corner-type count bits (orientation-parity collapse; popcounts of J and J&o for class 15) and a sparse Walsh walk on the pivot: 215 rotations instead of 376+."
+}
