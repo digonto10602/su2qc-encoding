@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/digimonk/miniforge3/envs/coding/bin/python
+rootdir: /home/digimonk/Projects/su2qc-encoding
+configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0, cov-7.1.0, xdist-3.8.0
+created: 2/2 workers
+2 workers [13 items]
+
+scheduling tests via LoadScheduling
+
+tests/unit/test_j1_lsh_circuits_unit.py::test_site_map_is_injective_on_valid_sites 
+tests/unit/test_j1_lsh_circuits_unit.py::test_site_steps_on_all_14_site_codes[0] 
+[gw1] [  7%] PASSED tests/unit/test_j1_lsh_circuits_unit.py::test_site_map_is_injective_on_valid_sites 
+tests/unit/test_j1_lsh_circuits_unit.py::test_transcoder_classical_on_inner_codes 
+[gw0] [ 15%] PASSED tests/unit/test_j1_lsh_circuits_unit.py::test_site_steps_on_all_14_site_codes[0] 
+tests/unit/test_j1_lsh_circuits_unit.py::test_site_steps_on_all_14_site_codes[3] 
+[gw0] [ 23%] PASSED tests/unit/test_j1_lsh_circuits_unit.py::test_site_steps_on_all_14_site_codes[3] 
+tests/unit/test_j1_lsh_circuits_unit.py::test_build_UE_structure_and_errors 
+[gw0] [ 30%] PASSED tests/unit/test_j1_lsh_circuits_unit.py::test_build_UE_structure_and_errors 
+tests/unit/test_j1_lsh_circuits_unit.py::test_with_outer_register_is_idle 
+[gw1] [ 38%] PASSED tests/unit/test_j1_lsh_circuits_unit.py::test_transcoder_classical_on_inner_codes 
+tests/unit/test_j1_lsh_circuits_unit.py::test_wrap_spinnet_qubit_mapping_hand_made 
+[gw1] [ 46%] PASSED tests/unit/test_j1_lsh_circuits_unit.py::test_wrap_spinnet_qubit_mapping_hand_made 
+tests/unit/test_j1_lsh_unit.py::test_inner_codes_sorted_and_K_basics 
+[gw1] [ 53%] PASSED tests/unit/test_j1_lsh_unit.py::test_inner_codes_sorted_and_K_basics 
+tests/unit/test_j1_lsh_unit.py::test_codec_round_trip 
+[gw1] [ 61%] PASSED tests/unit/test_j1_lsh_unit.py::test_codec_round_trip 
+tests/unit/test_j1_lsh_unit.py::test_is_physical_code_rejects 
+[gw0] [ 69%] PASSED tests/unit/test_j1_lsh_circuits_unit.py::test_with_outer_register_is_idle 
+tests/unit/test_j1_lsh_unit.py::test_site_model_small 
+[gw0] [ 76%] PASSED tests/unit/test_j1_lsh_unit.py::test_site_model_small 
+tests/unit/test_j1_lsh_unit.py::test_inner_target_is_shared 
+[gw1] [ 84%] PASSED tests/unit/test_j1_lsh_unit.py::test_is_physical_code_rejects 
+tests/unit/test_j1_lsh_unit.py::test_layout_of 
+[gw1] [ 92%] PASSED tests/unit/test_j1_lsh_unit.py::test_layout_of 
+[gw0] [100%] PASSED tests/unit/test_j1_lsh_unit.py::test_inner_target_is_shared 
+
+============================== 13 passed in 6.73s ==============================
