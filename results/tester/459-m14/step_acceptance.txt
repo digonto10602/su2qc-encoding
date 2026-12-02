@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/digimonk/miniforge3/envs/coding/bin/python
+rootdir: /home/digimonk/Projects/su2qc-encoding
+configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0, cov-7.1.0, xdist-3.8.0
+created: 4/4 workers
+4 workers [25 items]
+
+scheduling tests via LoadScheduling
+
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_T1_transcoder 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_E1_electric_layer[0.91] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_W1_wrap_spinnet 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[1] 
+[gw1] [  4%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_T1_transcoder 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_E1_electric_layer[0.37] 
+[gw1] [  8%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_E1_electric_layer[0.37] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[3] 
+[gw0] [ 12%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[1] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[2] 
+[gw3] [ 16%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_W1_wrap_spinnet 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[0] 
+[gw2] [ 20%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_E1_electric_layer[0.91] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_E2_outer_electric_row 
+[gw2] [ 24%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_E2_outer_electric_row 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[7] 
+[gw0] [ 28%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[2] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[5] 
+[gw3] [ 32%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[0] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[6] 
+[gw0] [ 36%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[5] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[9] 
+[gw1] [ 40%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[3] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[4] 
+[gw2] [ 44%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[7] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[8] 
+[gw3] [ 48%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[6] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[10] 
+[gw0] [ 52%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[9] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[11] 
+[gw2] [ 56%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[8] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[13] 
+[gw3] [ 60%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[10] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[14] 
+[gw1] [ 64%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[4] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[12] 
+[gw0] [ 68%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[11] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[15] 
+[gw3] [ 72%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[14] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_S1_step[0] 
+[gw2] [ 76%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[13] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B2_magnetic_layer[0.61] 
+[gw1] [ 80%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[12] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_S2_skeleton_angles_and_outer_register 
+[gw1] [ 84%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_S2_skeleton_angles_and_outer_register 
+[gw0] [ 88%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B1_class_factor[15] 
+tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_V1_evaluator_is_discriminating_for_this_encoding 
+[gw0] [ 92%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_V1_evaluator_is_discriminating_for_this_encoding 
+[gw3] [ 96%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_S1_step[0] 
+[gw2] [100%] PASSED tests/acceptance/m14/test_j1_lsh_circuits.py::test_M14_B2_magnetic_layer[0.61] 
+
+======================== 25 passed in 139.11s (0:02:19) ========================
+done

@@ -1,0 +1,72 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/digimonk/Projects/su2qc-encoding
+configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0, cov-7.1.0, xdist-3.8.0
+created: 3/3 workers
+3 workers [11 items]
+
+.FF......F.                                                              [100%]
+=================================== FAILURES ===================================
+________________________ test_M14_R1_results_files[UE] _________________________
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+kind = 'UE', root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    @pytest.mark.parametrize("kind", ["UE", "UB", "step"])
+    def test_M14_R1_results_files(kind, root):
+        """results/j1/lsh/<kind>.json (written by scripts/m14_results.py): provenance with the git commit; nominal parameters;
+        the verdict (ok, certified, sparse, inner_span, total_error <= 1e-10, 650 inputs); logical counts equal to a live
+        recount; T(1e-6) at the nominal pair; the transcoder's own counts; for 'step' the T-bar record and the split error at
+        the nominal beta; the statement that the circuit with the outer register was not simulated."""
+        p = root / "results" / "j1" / "lsh" / f"{kind}.json"
+>       assert p.exists(), f"missing {p}"
+E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/results/j1/lsh/UE.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/digimonk/Projects/su2qc-encoding/results/j1/lsh/UE.json').exists
+
+tests/acceptance/m14/test_j1_lsh_metrics.py:72: AssertionError
+________________________ test_M14_R1_results_files[UB] _________________________
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+kind = 'UB', root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    @pytest.mark.parametrize("kind", ["UE", "UB", "step"])
+    def test_M14_R1_results_files(kind, root):
+        """results/j1/lsh/<kind>.json (written by scripts/m14_results.py): provenance with the git commit; nominal parameters;
+        the verdict (ok, certified, sparse, inner_span, total_error <= 1e-10, 650 inputs); logical counts equal to a live
+        recount; T(1e-6) at the nominal pair; the transcoder's own counts; for 'step' the T-bar record and the split error at
+        the nominal beta; the statement that the circuit with the outer register was not simulated."""
+        p = root / "results" / "j1" / "lsh" / f"{kind}.json"
+>       assert p.exists(), f"missing {p}"
+E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/results/j1/lsh/UB.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/digimonk/Projects/su2qc-encoding/results/j1/lsh/UB.json').exists
+
+tests/acceptance/m14/test_j1_lsh_metrics.py:72: AssertionError
+_______________________ test_M14_R1_results_files[step] ________________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+kind = 'step', root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    @pytest.mark.parametrize("kind", ["UE", "UB", "step"])
+    def test_M14_R1_results_files(kind, root):
+        """results/j1/lsh/<kind>.json (written by scripts/m14_results.py): provenance with the git commit; nominal parameters;
+        the verdict (ok, certified, sparse, inner_span, total_error <= 1e-10, 650 inputs); logical counts equal to a live
+        recount; T(1e-6) at the nominal pair; the transcoder's own counts; for 'step' the T-bar record and the split error at
+        the nominal beta; the statement that the circuit with the outer register was not simulated."""
+        p = root / "results" / "j1" / "lsh" / f"{kind}.json"
+>       assert p.exists(), f"missing {p}"
+E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/results/j1/lsh/step.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/digimonk/Projects/su2qc-encoding/results/j1/lsh/step.json').exists
+
+tests/acceptance/m14/test_j1_lsh_metrics.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED tests/acceptance/m14/test_j1_lsh_metrics.py::test_M14_R1_results_files[UE]
+FAILED tests/acceptance/m14/test_j1_lsh_metrics.py::test_M14_R1_results_files[UB]
+FAILED tests/acceptance/m14/test_j1_lsh_metrics.py::test_M14_R1_results_files[step]
+========================= 3 failed, 8 passed in 22.68s =========================

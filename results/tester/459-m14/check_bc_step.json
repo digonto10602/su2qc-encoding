@@ -1,0 +1,69 @@
+{
+ "commit": "76556c5",
+ "alpha": 0.37,
+ "beta": 0.61,
+ "transcoder": {
+  "cx": 252,
+  "t_fixed": 260,
+  "n_rot": 0,
+  "qubits": 25,
+  "ancilla": 1,
+  "depth": 273
+ },
+ "step": {
+  "cx": 51078,
+  "t_fixed": 66680,
+  "n_rot": 159,
+  "qubits": 53,
+  "ancilla": 29,
+  "depth": 88909
+ },
+ "sn_step": {
+  "cx": 50574,
+  "t_fixed": 66160,
+  "n_rot": 159,
+  "qubits": 45,
+  "ancilla": 29,
+  "depth": 88384
+ },
+ "cx_bound": {
+  "step": 51078,
+  "sn_plus_2T": 51078
+ },
+ "nominal_step": {
+  "ok": true,
+  "reason": "ok",
+  "total_error": 2.064339477903899e-11,
+  "block_error": 3.261415906150484e-12,
+  "gauss": 0.0,
+  "anc": NaN,
+  "wall": 19.318161010742188
+ },
+ "neg_beta_flipped": {
+  "ok": false,
+  "reason": "error",
+  "total_error": 1.9860052218692348,
+  "block_error": 1.986005221851853,
+  "gauss": 0.0,
+  "anc": NaN,
+  "wall": 13.835092544555664
+ },
+ "neg_no_T_first": {
+  "ok": false,
+  "reason": "leak",
+  "total_error": 2.0000000000115667,
+  "block_error": 1.0000000000000007,
+  "gauss": 0.9999999999992224,
+  "anc": NaN,
+  "wall": 11.05630874633789
+ },
+ "neg_no_Tdag_last": {
+  "ok": false,
+  "reason": "leak",
+  "total_error": 2.0000000000168336,
+  "block_error": 1.0000000000000007,
+  "gauss": 0.9999999999992178,
+  "anc": NaN,
+  "wall": 15.538269996643066
+ }
+}
