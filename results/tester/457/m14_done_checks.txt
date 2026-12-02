@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/digimonk/miniforge3/envs/coding/bin/python
+rootdir: /home/digimonk/Projects/su2qc-encoding
+configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0, cov-7.1.0, xdist-3.8.0
+created: 4/4 workers
+4 workers [7 items]
+
+scheduling tests via LoadScheduling
+
+tests/acceptance/m14/test_j1_lsh_model.py::test_M14_C1_site_codes_and_counts 
+tests/acceptance/m14/test_j1_lsh_model.py::test_M14_X2_targets_in_lsh_variables 
+tests/acceptance/m14/test_j1_lsh_model.py::test_M14_K1_ladder_factors_from_prepotentials 
+tests/acceptance/m14/test_j1_lsh_model.py::test_M14_X1_plaquette_from_loop_arithmetic 
+[gw0] [ 14%] PASSED tests/acceptance/m14/test_j1_lsh_model.py::test_M14_C1_site_codes_and_counts 
+tests/acceptance/m14/test_j1_lsh_codec.py::test_M14_K2_inner_codec 
+[gw1] [ 28%] PASSED tests/acceptance/m14/test_j1_lsh_model.py::test_M14_K1_ladder_factors_from_prepotentials 
+tests/acceptance/m14/test_j1_lsh_codec.py::test_M14_K3_physical_codes_gauss_law_and_layout 
+[gw0] [ 42%] PASSED tests/acceptance/m14/test_j1_lsh_codec.py::test_M14_K2_inner_codec 
+[gw2] [ 57%] PASSED tests/acceptance/m14/test_j1_lsh_model.py::test_M14_X1_plaquette_from_loop_arithmetic 
+tests/acceptance/m14/test_j1_lsh_codec.py::test_M14_H1_shared_evaluator_files_untouched 
+[gw2] [ 71%] PASSED tests/acceptance/m14/test_j1_lsh_codec.py::test_M14_H1_shared_evaluator_files_untouched 
+[gw1] [ 85%] PASSED tests/acceptance/m14/test_j1_lsh_codec.py::test_M14_K3_physical_codes_gauss_law_and_layout 
+[gw3] [100%] PASSED tests/acceptance/m14/test_j1_lsh_model.py::test_M14_X2_targets_in_lsh_variables 
+
+============================== 7 passed in 27.70s ==============================
