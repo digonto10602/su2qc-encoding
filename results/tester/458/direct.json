@@ -1,0 +1,31 @@
+{
+ "builder_step": {
+  "valid": true,
+  "reason": "ok",
+  "op_norm_error": 2.076473841559537e-11,
+  "dropped_total": 1.7550768545546824e-11
+ },
+ "beta_negated": {
+  "valid": false,
+  "reason": "error",
+  "op_norm_error": 1.9860052218689634,
+  "dropped_total": 1.7550768545546824e-11
+ },
+ "full_with_alts": {
+  "valid": true,
+  "reason": "ok",
+  "skeleton_equal": true,
+  "alt_op_norm": [
+   2.0284874529108608e-11,
+   1.995339864404348e-11
+  ],
+  "alt_dropped": [
+   1.7219430887475565e-11,
+   1.6803156930745004e-11
+  ],
+  "nominal_op_norm": 2.076473841559537e-11,
+  "nominal_dropped": 1.7550768545546824e-11,
+  "wall_s": 48.890857219696045,
+  "metrics_is_none": false
+ }
+}

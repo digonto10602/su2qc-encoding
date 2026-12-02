@@ -1,0 +1,82 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFF...........F...F.                                                  [100%]
+=================================== FAILURES ===================================
+____________________________ test_M13_K3_stop_rule _____________________________
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+
+During handling of the above exception, another exception occurred:
+PENDING: NotImplementedError: 
+________________ test_M13_B1_briefs_structure_and_seed_program _________________
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+
+During handling of the above exception, another exception occurred:
+PENDING: NotImplementedError: 
+_______________ test_M13_V1_general_program_on_class_factors[6] ________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+
+During handling of the above exception, another exception occurred:
+PENDING: NotImplementedError: 
+_______________ test_M13_V1_general_program_on_class_factors[15] _______________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+
+During handling of the above exception, another exception occurred:
+PENDING: NotImplementedError: 
+__________________ test_M13_A1_K2_round_archive_and_headline ___________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+
+During handling of the above exception, another exception occurred:
+PENDING: NotImplementedError: 
+__________________________ test_M13_K1_robust_metrics __________________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+
+During handling of the above exception, another exception occurred:
+PENDING: NotImplementedError: 
+_________________ test_M13_H1_shared_tables_and_hash_untouched _________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    def test_M13_H1_shared_tables_and_hash_untouched(root):
+        """In a fresh interpreter: snapshot of the shared registry names, NOMINAL_ANGLES, ALT_ANGLES, the spec cache, the
+        evaluator file list, the shared hash, the Builder basis, the angle-set hash and the identity of 18 shared functions;
+        then the whole j_max = 1 machinery is imported and USED (spec, encoding object, Builder, oracle, one evaluation);
+        the snapshot afterwards is identical.  'spinnet_j1' is not a shared-registry name, and the shared hash is the value
+        recorded at plan time (prompts/500 M12-H1): no shared evaluator file was edited."""
+        env = {**os.environ, "PYTHONPATH": str(root / "src") + os.pathsep + os.environ.get("PYTHONPATH", ""),
+               "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+        p = subprocess.run([sys.executable, "-c", _PROBE], capture_output=True, text=True, timeout=300, env=env, cwd=str(root))
+>       assert p.returncode == 0, p.stderr[-2000:]
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 15, in <module>
+E           File "/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/compress/loop.py", line 24, in spec
+E             raise NotImplementedError
+E         NotImplementedError
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/digimonk/miniforge3/envs/coding/bin/python', '-c', '\nimport json, sys\nfrom su2plaq.enc...2qc-encoding/src/su2plaq/j1/compress/loop.py", line 24, in spec\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/acceptance/m13/test_j1_compress_registry.py:71: AssertionError
+_______________ test_M13_V1_general_program_on_class_factors[0] ________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+
+During handling of the above exception, another exception occurred:
+PENDING: NotImplementedError: 
+=========================== short test summary info ============================
+FAILED tests/acceptance/m13/test_j1_compress_archive.py::test_M13_K3_stop_rule
+FAILED tests/acceptance/m13/test_j1_compress_archive.py::test_M13_B1_briefs_structure_and_seed_program
+FAILED tests/acceptance/m13/test_j1_compress_evaluate.py::test_M13_V1_general_program_on_class_factors[6]
+FAILED tests/acceptance/m13/test_j1_compress_evaluate.py::test_M13_V1_general_program_on_class_factors[15]
+FAILED tests/acceptance/m13/test_j1_compress_archive.py::test_M13_A1_K2_round_archive_and_headline
+FAILED tests/acceptance/m13/test_j1_compress_archive.py::test_M13_K1_robust_metrics
+FAILED tests/acceptance/m13/test_j1_compress_registry.py::test_M13_H1_shared_tables_and_hash_untouched
+FAILED tests/acceptance/m13/test_j1_compress_evaluate.py::test_M13_V1_general_program_on_class_factors[0]
+8 failed, 15 passed in 51.97s
