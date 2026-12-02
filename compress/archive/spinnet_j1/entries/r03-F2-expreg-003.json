@@ -1,0 +1,190 @@
+{
+ "id": "r03-F2-expreg-003",
+ "program_path": "compress/programs/spinnet_j1/F2-expreg/003-merged-ands-walk-tours.py",
+ "program_sha256": "f97006f99b80a0335685cad0b927355090a328890127241105dc08df363d104c",
+ "parent": "r02-F2-expreg-002",
+ "family": "F2-expreg",
+ "round": 3,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  973,
+  21062,
+  52332,
+  45
+ ],
+ "cell": [
+  79,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 973,
+  "t_fixed": 494,
+  "n_rot": 327,
+  "t_eps": 21062,
+  "t_estimate": {
+   "1e-06": 20046.868766507014,
+   "1e-10": 33082.11461084503
+  },
+  "t_measured": {
+   "1e-06": 21062,
+   "1e-10": 34284
+  },
+  "synth_error_bound": 0.000327,
+  "depth": 1611,
+  "depth_ct": 52332,
+  "qubits": 45,
+  "gates": {
+   "cx": 973,
+   "rz": 327,
+   "t": 247,
+   "tdg": 247,
+   "h": 222,
+   "x": 120
+  },
+  "measured": true
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.364905709698527e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   0.9999999999999999,
+   -2.588778831839444e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.13355257050127e-13,
+  "block_error": 2.313531391972566e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 0.7383866310119629,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.364905709698527e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.362818639001e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    0.9999999999999999,
+    -6.5345187860320965e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.1297325174741883e-13,
+   "block_error": 2.3308612152681164e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.7073779106140137,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.362818639001e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.501764811804362e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    -1.212620643568344e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.200898001414754e-13,
+   "block_error": 3.0086681038960874e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.7298040390014648,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.501764811804362e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: the parent's index walks were far from optimal tours: with random light-first Walsh supports and 2-opt + or-opt tours the class-15 index (f, e', o0, popcount(J), popcount(J xor o) bits) needs 31 terms at 32 CX (parent 34 terms at 42 CX) and the 32-pair walks 28 terms at 28 CX (parent 30); all 8/16-pair walks already sit at their bound (CX = terms); keeping the popcount carries raw instead of XOR-combining them costs +22 (w) / +12 (w2) walk CX against 4 CX saved, so the combined bits are right.",
+  "DISCOVERY: in the lowered form two ANDs on one ancilla merge whenever the gates between them conjugate Z_o to +Z_o (o may be changed and restored); in this frame/tree design that gives only 12 merges (the bottom AND of the class-flag and B chains at boundaries where their parent node survives), 4 of them with m xor m' held by one data qubit at some point of the frame transition (3 CX): every X-level literal changes between classes s and s+1, and an affine form usable as a literal of both classes (equal to it on the codes where the other literals hold, pair-invariant in both frames) exists only at odd-to-even boundaries and has weight 5-6 (at least 4 CX away from both frames).",
+  "DISCOVERY: the flag transition D_s = P_s xor P_(s+1) (paired-code indicators of consecutive classes) is not of the form (a AND b) xor affine on the B region (checked for s = 0: 44 codes), so a flag transition by one AND inside an o = B window cannot beat the merged chain (4 + 6 + 6 CX)."
+ ],
+ "summary": "parent's region-masked index circuit (per-class CX frames, three-level literal flag tree, region-masked sparse Walsh walks), but every relative-phase AND is lowered to H T CX(o) T+ CX(m) T CX(o) T+ H with its outer control o chosen so that consecutive ANDs on one ancilla merge (uncompute/recompute across a class boundary with o returned unchanged: t ^= o AND (m xor m'), 4 CX instead of 6, the merged m-part re-expressed at the best frame point), a once-computed AND of the pure corner literals lo0 = lo1 = 0 shared by classes 0 and 4, the index-stage walks re-toured (random light-first supports + 2-opt/or-opt: class 15 from 42 to 32 CX, 32-pair classes from 30 to 28) and frames, literal orders and frame-row adjustments re-chosen by coordinate descent on the lowered count.",
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "git_commit": "5085349",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 6.2115638256073,
+ "written_utc": "2026-12-02T23:34:14Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000327
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082"
+}

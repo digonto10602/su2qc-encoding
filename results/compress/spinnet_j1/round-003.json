@@ -1,0 +1,242 @@
+{
+ "round": 3,
+ "n_valid": 3,
+ "n_invalid": 0,
+ "best_key": [
+  973,
+  21062,
+  52332,
+  45
+ ],
+ "entries": [
+  "r03-F1-flagmux-003",
+  "r03-F2-expreg-003",
+  "r03-F3-valueflags-003"
+ ],
+ "encoding": "spinnet_j1",
+ "kind": "step",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "5085349",
+  "git_dirty": true,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "trial_seed": 0
+  },
+  "timestamp_utc": "2026-12-02T23:34:14Z"
+ },
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "shared_evaluator_sha256": "99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "invalid": [],
+ "candidates": [
+  {
+   "label": "003-merged-ands-region-index",
+   "id": "r03-F1-flagmux-003",
+   "family": "F1-flagmux",
+   "program_sha256": "86a0950ed9cbd08cb9c7fc70df5c71031c0cac37f3f321ca9a4fe9cc7e6635fb",
+   "program_path": "compress/programs/spinnet_j1/F1-flagmux/003-merged-ands-region-index.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    984,
+    21248,
+    52513,
+    46
+   ],
+   "metrics": {
+    "cx": 984,
+    "t_fixed": 496,
+    "n_rot": 330,
+    "t_eps": 21248,
+    "t_estimate": {
+     "1e-06": 20228.252883630932,
+     "1e-10": 33383.08813938489
+    },
+    "t_measured": {
+     "1e-06": 21248,
+     "1e-10": 34610
+    },
+    "synth_error_bound": 0.00033,
+    "depth": 1322,
+    "depth_ct": 52513,
+    "qubits": 46,
+    "gates": {
+     "cx": 984,
+     "rz": 330,
+     "t": 248,
+     "tdg": 248,
+     "h": 228,
+     "x": 102
+    },
+    "measured": true
+   },
+   "parent": "r02-F1-flagmux-002",
+   "verdict": {
+    "ok": true,
+    "total_error": 5.930745869604543e-13,
+    "block_error": 2.460794916921487e-14,
+    "dropped_total": 5.684666377912394e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 23.144604682922363
+  },
+  {
+   "label": "003-merged-ands-walk-tours",
+   "id": "r03-F2-expreg-003",
+   "family": "F2-expreg",
+   "program_sha256": "f97006f99b80a0335685cad0b927355090a328890127241105dc08df363d104c",
+   "program_path": "compress/programs/spinnet_j1/F2-expreg/003-merged-ands-walk-tours.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    973,
+    21062,
+    52332,
+    45
+   ],
+   "metrics": {
+    "cx": 973,
+    "t_fixed": 494,
+    "n_rot": 327,
+    "t_eps": 21062,
+    "t_estimate": {
+     "1e-06": 20046.868766507014,
+     "1e-10": 33082.11461084503
+    },
+    "t_measured": {
+     "1e-06": 21062,
+     "1e-10": 34284
+    },
+    "synth_error_bound": 0.000327,
+    "depth": 1611,
+    "depth_ct": 52332,
+    "qubits": 45,
+    "gates": {
+     "cx": 973,
+     "rz": 327,
+     "t": 247,
+     "tdg": 247,
+     "h": 222,
+     "x": 120
+    },
+    "measured": true
+   },
+   "parent": "r02-F2-expreg-002",
+   "verdict": {
+    "ok": true,
+    "total_error": 4.364905709698527e-13,
+    "block_error": 2.313531391972566e-14,
+    "dropped_total": 4.13355257050127e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 6.2115638256073
+  },
+  {
+   "label": "003-value-merged-pairs-annealed-walks",
+   "id": "r03-F3-valueflags-003",
+   "family": "F3-valueflags",
+   "program_sha256": "1fd95af2ac5f93076b389a44c47c0ddc5d56d8347f20a6296bb84388a92ac924",
+   "program_path": "compress/programs/spinnet_j1/F3-valueflags/003-value-merged-pairs-annealed-walks.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    976,
+    21108,
+    52180,
+    45
+   ],
+   "metrics": {
+    "cx": 976,
+    "t_fixed": 608,
+    "n_rot": 326,
+    "t_eps": 21108,
+    "t_estimate": {
+     "1e-06": 20101.07406079904,
+     "1e-10": 33096.4567679984
+    },
+    "t_measured": {
+     "1e-06": 21108,
+     "1e-10": 34304
+    },
+    "synth_error_bound": 0.000326,
+    "depth": 1509,
+    "depth_ct": 52180,
+    "qubits": 45,
+    "gates": {
+     "cx": 976,
+     "h": 336,
+     "rz": 326,
+     "t": 304,
+     "tdg": 304,
+     "x": 108
+    },
+    "measured": true
+   },
+   "parent": "r02-F3-valueflags-002",
+   "verdict": {
+    "ok": true,
+    "total_error": 3.604465554455132e-13,
+    "block_error": 3.5262822543833743e-14,
+    "dropped_total": 3.2518373290167947e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 4.921835660934448
+  }
+ ],
+ "external": [],
+ "split_error": {
+  "beta": 0.61,
+  "value": 0.6748252062433605
+ },
+ "synthesis_verification": {
+  "ok": null,
+  "reason": "not simulated at j_max = 1 (METHODS 14.7); bound N_rot * eps",
+  "bound": 0.000327
+ },
+ "wall_s": 38.87803554534912,
+ "written_utc": "2026-12-02T23:34:19Z"
+}

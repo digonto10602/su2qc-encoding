@@ -1,0 +1,190 @@
+{
+ "id": "r03-F1-flagmux-003",
+ "program_path": "compress/programs/spinnet_j1/F1-flagmux/003-merged-ands-region-index.py",
+ "program_sha256": "86a0950ed9cbd08cb9c7fc70df5c71031c0cac37f3f321ca9a4fe9cc7e6635fb",
+ "parent": "r02-F1-flagmux-002",
+ "family": "F1-flagmux",
+ "round": 3,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  984,
+  21248,
+  52513,
+  46
+ ],
+ "cell": [
+  79,
+  115
+ ],
+ "metrics_raw": {
+  "cx": 984,
+  "t_fixed": 496,
+  "n_rot": 330,
+  "t_eps": 21248,
+  "t_estimate": {
+   "1e-06": 20228.252883630932,
+   "1e-10": 33383.08813938489
+  },
+  "t_measured": {
+   "1e-06": 21248,
+   "1e-10": 34610
+  },
+  "synth_error_bound": 0.00033,
+  "depth": 1322,
+  "depth_ct": 52513,
+  "qubits": 46,
+  "gates": {
+   "cx": 984,
+   "rz": 330,
+   "t": 248,
+   "tdg": 248,
+   "h": 228,
+   "x": 102
+  },
+  "measured": true
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 5.930745869604543e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   -2.5764385240483284e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 5.684666377912394e-13,
+  "block_error": 2.460794916921487e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 2.400482177734375,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 5.930745869604543e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.916956792638353e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    -6.460232744024995e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.6706438504535497e-13,
+   "block_error": 2.463129421848036e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.489149808883667,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.916956792638353e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 8.045980953704574e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    0.9999999999999999,
+    -1.203396239542544e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 7.751375751858187e-13,
+   "block_error": 2.9460520184638684e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.49672961235046387,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 8.045980953704574e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: re-emitting F2-002's 83 rccx pairs as relative-phase ANDs whose outer control is chosen per ancilla by a DP over its compute/uncompute sequence (gain 2 when the outer is unchanged between an uncompute and the next recompute, 1 when one CX changes it) merges the boundaries 1028 -> 1004 CX, the identity CX(a,t) CX(q,a) CX(a,t) = CX(q,a) CX(q,t) after the merge gives 994, re-searched literal orders, the corner AND and two rc3x leaves 984; F2's frames, stages and dropped literals stay optimal under the merged cost (single-class and neighbouring-pair frame searches find nothing).",
+  "DISCOVERY: rc3x (qiskit RC3X, 6 CX) is symmetric in its two inner controls, but its relative phase depends on which control is outer and it is not self-inverse, so the uncompute must be its dagger with the same outer; an uncompute/recompute pair with an unchanged outer cancels both H T CX T+ H blocks (12 -> 8 CX, 6 if the first inner control is unchanged too), which beats the rccx chain (4 + 6) only in the 4-input leaf chains of classes 10 and 14.",
+  "DISCOVERY: two walls: consecutive class walks can never share one H sandwich on the pivot (every non-pivot frame row must be invariant under the class flip set, so a transition that avoids the pivot would need 15 independent rows in a 14-dimensional space), and a leaf node C shared by classes s, s+1 with one affine literal per class does not exist (no affine form is 1 on the union of the two pair sets yet non-constant on the B region, and the pair set of s is not affinely separable from that of s+1 inside the union)."
+ ],
+ "summary": "F2-expreg r02's class frames, shared three-level literal flag chain and region-masked index multiplexors re-emitted with F1's merged relative-phase ANDs: every rccx becomes H T CX(o) T+ CX(m) T CX(o) T+ H with the outer control o chosen per ancilla by a DP over its uncompute/recompute sequence, the leaf chains of classes 10 and 14 start with one relative-phase 3-control AND (rc3x, outer = B node, uncomputed by its dagger), a commutation-aware cancellation pass plus the identity CX(a,t) CX(q,a) CX(a,t) = CX(q,a) CX(q,t) merges the class boundaries; one step-long AND of the pure corner literals lo0 = lo1 = 0; chain literal orders by coordinate descent on the emitted CX count; U_E fitted from oracle.electric_energies.",
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "git_commit": "5085349",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 23.144604682922363,
+ "written_utc": "2026-12-02T23:34:14Z",
+ "git_dirty": false,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.00033
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082"
+}

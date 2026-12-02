@@ -1,0 +1,190 @@
+{
+ "id": "r03-F3-valueflags-003",
+ "program_path": "compress/programs/spinnet_j1/F3-valueflags/003-value-merged-pairs-annealed-walks.py",
+ "program_sha256": "1fd95af2ac5f93076b389a44c47c0ddc5d56d8347f20a6296bb84388a92ac924",
+ "parent": "r02-F3-valueflags-002",
+ "family": "F3-valueflags",
+ "round": 3,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  976,
+  21108,
+  52180,
+  45
+ ],
+ "cell": [
+  79,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 976,
+  "t_fixed": 608,
+  "n_rot": 326,
+  "t_eps": 21108,
+  "t_estimate": {
+   "1e-06": 20101.07406079904,
+   "1e-10": 33096.4567679984
+  },
+  "t_measured": {
+   "1e-06": 21108,
+   "1e-10": 34304
+  },
+  "synth_error_bound": 0.000326,
+  "depth": 1509,
+  "depth_ct": 52180,
+  "qubits": 45,
+  "gates": {
+   "cx": 976,
+   "h": 336,
+   "rz": 326,
+   "t": 304,
+   "tdg": 304,
+   "x": 108
+  },
+  "measured": true
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 3.604465554455132e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   -2.5178271974065356e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 3.2518373290167947e-13,
+  "block_error": 3.5262822543833743e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 0.32268714904785156,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 3.604465554455132e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.729282591027006e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    0.9999999999999999,
+    -6.071016210764632e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 2.3833206002764417e-13,
+   "block_error": 3.4596199075056425e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.3149721622467041,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 2.729282591027006e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 4.620655393260288e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    -1.1614772431379048e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 4.2333022284093627e-13,
+   "block_error": 3.873531648509255e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.3159298896789551,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 4.620655393260288e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: two rccx on the same target t sharing a control c that is only read in between act on the reachable states (t = 0 or t = c AND m) as t ^= c AND (m xor m'), so their merge needs the middle parity only where c = 1: 0 CX if m = m' there, a controlled-Y (S+ CX S, 1 CX, no T) if m' = not m, 3 CX if some qubit holds m xor m' at some point in between, else 4; the orientation of each rccx is free whenever the emulated states never have t = 1 with a != b, so the shared control can always be made the outer one; on F2-002's gate list this merges the head of every one of the 12 boundaries that keep the A node (1028 -> 1003 CX), while the 3 A-boundaries share no literal qubit.",
+  "DISCOVERY: index patterns that never occur on the valid codes are don't-cares of the Walsh fit, so the support can be traded for a shorter Gray tour: annealing over supports (least-squares feasibility, 2-opt/or-opt tour) gives 28 terms in 28 CX for each 32-pair class (was 28 in 30) and 30 terms in 32 CX for class 15 (was 34 in 42); a closed walk on the hypercube has even length, so 31 visited masks cost at least 32; the 16-pair and 8-pair tours are already Hamiltonian and an extra raw index bit does not shorten any of them.",
+  "DISCOVERY: with the merges every one of the 12 boundaries that keep the A node merges its deepest changed head (8 at 4 CX, 4 at 3 CX; never 0 or 1 CX, consecutive heads neither agree nor complement on the parent region), so the remaining tree cost is the uncompute/recompute of the non-head chain nodes (every X literal depends on s_b); the shared pure-corner AND of classes 0 and 4 saves 3 CX net, retuned chain-head orders 4 CX, while BFS re-synthesis of the data CX blocks, re-randomised frame syntheses and extra raw index bits save nothing."
+ ],
+ "summary": "F2-002's per-class frames, shared literal flag tree and region-masked index stages, plus a value-aware merge of AND pairs: every same-target rccx uncompute/recompute pair with a shared control that is only read in between becomes H T CX(c) T+ [middle] T CX(c) T+ H, the middle being one CX from any qubit that equals m xor m' wherever c = 1 on the reachable states (650 codes emulated classically, walks skipped) or else 2 CX; rccx orientation chosen freely where the emulation shows t in {0, a AND b}; control polarities carried inside the gate; the pure-corner AND [lo0 = 0][lo1 = 0] kept alive from class 0 to class 4; chain-head orders retuned by coordinate descent; walk supports of the 32-pair classes and class 15 re-chosen by annealing over the don't-care index patterns; angles = beta x least-squares Walsh weights of the oracle couplings, U_E fitted to the oracle energies.",
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "git_commit": "5085349",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 4.921835660934448,
+ "written_utc": "2026-12-02T23:34:14Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000326
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082"
+}
