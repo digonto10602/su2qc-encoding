@@ -1,0 +1,193 @@
+{
+ "id": "r01-F2-relaxed-001",
+ "program_path": "compress/programs/lsh_j1/F2-relaxed/001-onehot-neighbour-links.py",
+ "program_sha256": "e58f4ce8ceed5cbc8eafa1d8c7e6d27df62620be89b99854d105cdc9e45cb35b",
+ "parent": null,
+ "family": "F2-relaxed",
+ "round": 1,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  1012,
+  20768,
+  51347,
+  42
+ ],
+ "cell": [
+  79,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 1012,
+  "t_fixed": 546,
+  "n_rot": 321,
+  "t_eps": 20768,
+  "t_estimate": {
+   "1e-06": 19740.10053225918,
+   "1e-10": 32536.1675537653
+  },
+  "t_measured": {
+   "1e-06": 20768,
+   "1e-10": 33684
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1452,
+  "depth_ct": 51347,
+  "qubits": 42,
+  "gates": {
+   "cx": 1012,
+   "rz": 321,
+   "h": 306,
+   "t": 273,
+   "tdg": 273,
+   "x": 110,
+   "s": 44,
+   "sdg": 32
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.757761390066777e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.5212733121403972e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.477868462567227e-13,
+  "block_error": 2.7989292749955056e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 5.397971868515015,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.757761390066777e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.822214061455201e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.4212068245369535e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.541937583023846e-13,
+   "block_error": 2.802764784313549e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 5.608644485473633,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.822214061455201e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.749132394650148e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2041935015773561e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.395414803584005e-13,
+   "block_error": 3.5371759106614296e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 5.193752765655518,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.749132394650148e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: In one-hot loop-number bits ([L=1],[L=2]) the link flux of a corner is linear in its low bit, [N=1] = [X=1]+[Y=1], and [N=2] = [X=2]+[Y=2]+[X=1][Y=1] needs one Toffoli; the neighbour's one-hot link bits give [N_p=1] = [X=1]+[Z=1] for free, so every Z wire is erased against site c-1 without a clearing pass.",
+  "DISCOVERY: Corner code per site with ext links: [floor J=2] = [Y=2][Z=2] is ([X=2]+[Z=2])*not[N=2] added to [Z=2]; [floor J=1] = [X=1]+[N=2]+[N_p=2]+[N=1][N_p=1]. Every rccx here is exact with S/Sdg on the target except one sign on (X,Y,Z)=(0,1,2), fixed by CZ([Y=1],[Z=2]); a 2J mod 2 wire is legal spare garbage and saves a CX.",
+  "DISCOVERY: Lower bounds (GF(2) span of functions on the 14 site states): 12 new nonlinear directions for the whole transcoder (3 per site); exhaustive IDA* finds no per-site circuit <= 16 CX-equivalent with 3 Toffolis given the neighbour's thermometer link bits; this program uses 4 Toffolis + 13 CX per site."
+ ],
+ "summary": "relaxed wrap, 25 CX per site (100 pre + 100 post, no clearing pass): loop numbers to one-hot, link code [N=1],[N=2] with one Toffoli per site, corner code from the neighbour site's one-hot link bits (= [N_p=1],[N_p=2]) with three relative-phase Toffolis; the two spare wires per site end as 0 and 2J mod 2 (corner-spin garbage).",
+ "evaluator_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "git_commit": "40ad574",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 22.9746835231781,
+ "written_utc": "2026-12-03T11:49:57Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000321
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76"
+}

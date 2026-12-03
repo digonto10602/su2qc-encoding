@@ -1,0 +1,193 @@
+{
+ "id": "r01-F1-transcoder-001",
+ "program_path": "compress/programs/lsh_j1/F1-transcoder/001-rphase-gauss-sites.py",
+ "program_sha256": "fecf3cd03f3e3fc6c6fb135fb0bd6df959ec559402c797448965b3e88a24af1c",
+ "parent": null,
+ "family": "F1-transcoder",
+ "round": 1,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  994,
+  20784,
+  51506,
+  42
+ ],
+ "cell": [
+  79,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 994,
+  "t_fixed": 562,
+  "n_rot": 321,
+  "t_eps": 20784,
+  "t_estimate": {
+   "1e-06": 19756.10053225918,
+   "1e-10": 32552.1675537653
+  },
+  "t_measured": {
+   "1e-06": 20784,
+   "1e-10": 33700
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1584,
+  "depth_ct": 51506,
+  "qubits": 42,
+  "gates": {
+   "cx": 994,
+   "rz": 321,
+   "h": 298,
+   "t": 281,
+   "tdg": 281,
+   "x": 198,
+   "s": 48,
+   "sdg": 36
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.98965327587635e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.504696842551006e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.701817866633492e-13,
+  "block_error": 2.8783540924285873e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 7.32873272895813,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.98965327587635e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 4.0638558981177486e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.3706647395339394e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.7721493047137817e-13,
+   "block_error": 2.917065934039669e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.053378343582153,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 4.0638558981177486e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.97497950394307e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2054885292103396e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.61371409481088e-13,
+   "block_error": 3.6126540913219e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.146009683609009,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.97497950394307e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: On the 650 valid codes, every Toffoli of the M14 transcoder has a target that is constant whenever exactly one control fires (after choosing which control is the rccx q0). Then s(t) . rccx . sdg(t) is an exact Toffoli on those inputs (3 CX, 4 T), which alone takes the transcoder from 252 to 168 CX.",
+  "DISCOVERY: Per site, on the 14 valid (X, Y, Z) triples with N_p read from the previous site, the span of the wire functions needs at least 4 Toffoli steps (BFS over subspaces). A beam search over (at most 2 CX + 1 Toffoli) steps restricted to minimal paths of such subspaces reaches 22 CX (4 x 3 + 10); the X-and-Z part alone needs at least 3 steps and costs 18.",
+  "DISCOVERY: The finished N_n need not stay on the Y pair. The 22-CX site leaves N_n on (x1, y1), floor J on (y2, NOT z1), |0> on x2 and a function of J_c on z2 (allowed garbage), so the next site reads N_p from (x1, y1) of the previous site. No ancilla is needed."
+ ],
+ "summary": "exact LSH -> spin-network transcoder at 91 CX instead of 252 (and its inverse after the core, again 91). Sites 1-3 each take one 22-CX, 4-Toffoli circuit that reads N_p(c) = N_n(c - 1) from the finished previous site (Gauss law). Site 0 breaks the cycle: N_n = X + Y first (7 CX), then the X and Z pairs (18 CX) once N_n(3) exists. Every Toffoli is s . rccx . sdg (3 CX, 4 T), exact on the valid codes. All circuits were found by a beam search guided by the span of the wire functions.",
+ "evaluator_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "git_commit": "40ad574",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 35.78047823905945,
+ "written_utc": "2026-12-03T11:49:57Z",
+ "git_dirty": false,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000321
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76"
+}

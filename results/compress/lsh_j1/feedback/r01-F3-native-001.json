@@ -1,0 +1,156 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.791004687914069e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.527976995326699e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.5081722391966966e-13,
+  "block_error": 2.8283244871737244e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 4.44525146484375,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.791004687914069e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.865889574592163e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.396303078152002e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.5817701581131414e-13,
+   "block_error": 2.8411941647902177e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.265313148498535,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.865889574592163e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.791401139164785e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2051003803746678e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.434159941753595e-13,
+   "block_error": 3.572411974111902e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.337189197540283,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.791401139164785e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 996,
+  "t_fixed": 546,
+  "n_rot": 321,
+  "t_eps": 20768,
+  "t_estimate": {
+   "1e-06": 19740.10053225918,
+   "1e-10": 32536.1675537653
+  },
+  "t_measured": {
+   "1e-06": 20768,
+   "1e-10": 33684
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1366,
+  "depth_ct": 51260,
+  "qubits": 42,
+  "gates": {
+   "cx": 996,
+   "rz": 321,
+   "h": 290,
+   "t": 273,
+   "tdg": 273,
+   "x": 190,
+   "s": 44,
+   "sdg": 32
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "program_sha256": "ae134c81ffe3b0d431dbe9478aec5fcd128f34908ebed7ec8ecf8e363e0ad9f7",
+ "wall_s": 19.796408653259277,
+ "discoveries": [
+  "DISCOVERY: per site the thermometer map (X,Y,Z) -> (N_n, floor J, N_p) needs 4 two-input ANDs (GF(2) subspace bound on the 14 valid site codes: dim(S0 \u2229 W) = 3 of 7), and 4 suffice when every AND targets a bit that is constant on the controls' 11-set: then rccx + s(t) before + sdg(t) after is an exact Toffoli on the valid codes (3 CX, 4 T).",
+  "DISCOVERY: a phase (-1)^{[N_n(c)=1][N_p(c)=1]} left by each site is harmless: summed over the plaquette cycle it is invariant under flipping all four [N_l = 1] bits, hence a function of the parities of 2J_c only (a corner-spin phase that the core conserves).",
+  "DISCOVERY: the n,p-first order (compute both link fluxes, then turn X into floor J) is not on any 4-AND path; the cheapest site circuits interleave the floor-J products (ey*ez, z2*not y2) with the link products."
+ ],
+ "summary": "pinned core between a 23-CX-per-site transcoder and its inverse: per site 10 CX + 4 logical-AND gadgets (rccx with s/sdg, exact because the target is known to be 0 or 1 whenever both controls are 1), the N_p copy cleared by one CX from the neighbour's link bit, no ancilla, no ccx."
+}
