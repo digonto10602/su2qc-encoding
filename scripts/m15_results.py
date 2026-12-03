@@ -1,0 +1,347 @@
+"""Step 15.9 (prompts/504 §5, §6): compressed LSH step at j_max = 1 -> results/j1/lsh/compressed.json.
+
+    tools/run-capped python scripts/m15_results.py [--root R] [--allow-running] [--allow-dirty] [--reuse-archive-verdicts]
+
+Reads the REAL pin, archive and loop files (nothing is typed in here: no entry id, no count, no tolerance):
+
+* core = the pin file compress/specs/lsh_j1-core.json (copied into the record), re-derived from the M13 archive with
+  `wrap.core.choose` and required to be identical (a stale pin is an error);
+* headline = `wrap.loop.headline()["id"]`, the valid entry with the smallest ROBUST key (CX, sum of T over the 20 locked angle pairs, rho,
+  sum of depth_CT, qubits); T-bar and its standard error come from the 20 measured T counts in results/compress/lsh_j1/robust.json (the cache
+  that `headline` fills);
+* seed = the archive entry of family `seed` in file `seed/000-wrap-general.py` (core + the two transcoders); wrapped_cx = its CX, required to
+  be core_cx + 2 * (transcoder CX of results/j1/lsh/step.json extra.transcoder.cx);
+* summary = `wrap.loop.summary_numbers(core_cx, wrapped_cx, headline_cx)`; core_cx = CX of the pinned entry in the pin file;
+* verification = a FRESH full evaluation (`wrap.evaluate.evaluate_program`, no cache) of the headline (and of the archive best when
+  different) at the nominal pair and the two alternate pairs of the spec; `--reuse-archive-verdicts` takes the stored verdicts and metrics
+  of the archive entry instead (dry runs only; recorded in the file);
+* general = the M14 general LSH step (results/j1/lsh/step.json: counts and T-bar over the 20 pairs), the "before" row; its CX is
+  re-counted from `lsh_circuits.build_step` and must agree;
+* stop = results/compress/lsh_j1/stop.json, checked against the round files and the headline;
+* split error of the target at the nominal beta (docs/METHODS.md §14.3), next to every count.
+
+Provenance is taken once, first, before anything is read or written: git_commit and `git_dirty` (uncommitted tracked changes) are those of the
+git tree under `--root`.  The script REFUSES to write while that tree is dirty (or is not a git tree) unless `--allow-dirty` is given; then the
+record carries `git_dirty: true`, `provenance.gate_record: false` and must not be committed.  Run on a clean commit after the loop has stopped.
+Refuses to write while `stop.json` says `stop: false` unless `--allow-running` (then the file is a dry run, `gate_record: false`, and must not be
+committed), and never writes when a refusal check fails.  The stop state is not just trusted: the archive (entry files and index.json) and the
+attempts log must hold nothing from a round later than the last round of stop.json, and the archive entry ids must be exactly the ids of the
+round files.  `--root R` reads the pin, archive and results from R and writes
+under R.  A full run: one fresh evaluation of about 30 s (a second one when headline != archive best) plus the build of any robust key the cache
+lacks (20 builds and T counts each); peak RSS about 1.5 GiB (measured 1.51 GiB, dominated by the recount of the 51 078-CX general step)."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import pathlib
+import resource
+import sys
+import time
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+
+ENC, KIND = "lsh_j1", "step"
+STOP_FIELDS = ("stop", "reason", "streak", "sessions")
+METRIC_FIELDS = ("cx", "qubits", "n_rot", "t_fixed", "t_eps", "depth_ct")
+N_PAIRS = 20
+
+
+# ---------------------------------------------------------------------------------------------------- helpers (pure, unit tested)
+def sem(values) -> float:
+    """Standard error of the mean, sample standard deviation (ddof = 1) over sqrt(n)."""
+    n = len(values)
+    if n < 2:
+        raise ValueError("a standard error needs at least two values")
+    m = sum(values) / n
+    return math.sqrt(sum((x - m) ** 2 for x in values) / (n - 1)) / math.sqrt(n)
+
+
+def verdict_record(v, alpha: float, beta: float) -> dict:
+    """One verification entry from a verdict object (attribute access)."""
+    return {"alpha": float(alpha), "beta": float(beta), "ok": bool(v.ok and v.certified), "reason": v.reason,
+            "certified": bool(v.certified), "engine": v.engine, "method": v.method, "total_error": float(v.total_error),
+            "block_error": float(v.block_error), "dropped_total": float(v.dropped_total), "leak_amplitude": float(v.leak_amplitude),
+            "span_leak": float(v.span_leak), "gauss_residual": float(v.gauss_residual), "n_inputs": int(v.n_inputs),
+            "seconds": float(v.seconds)}
+
+
+def verdict_record_from_dict(d: dict, alpha: float, beta: float) -> dict:
+    """The same record from the stored verdict dict of an archive entry (`verdict_nominal`, `verdicts_alt[i]`)."""
+    return {"alpha": float(alpha), "beta": float(beta), "ok": bool(d["ok"] and d["certified"]), "reason": d["reason"],
+            "certified": bool(d["certified"]), "engine": d["engine"], "method": d["method"], "total_error": float(d["total_error"]),
+            "block_error": float(d["block_error"]), "dropped_total": float(d["dropped_total"]), "leak_amplitude": float(d["leak_amplitude"]),
+            "span_leak": float(d["span_leak"]), "gauss_residual": float(d["gauss_residual"]), "n_inputs": int(d["n_inputs"]),
+            "seconds": float(d["seconds"])}
+
+
+def metrics_record(m: dict) -> dict:
+    """The schema fields of a metrics dict (`compress.metrics.metrics`, or `Entry.metrics_raw`); KeyError if one is missing."""
+    return {k: int(m[k]) for k in METRIC_FIELDS}
+
+
+def check_pin(pin: dict, derived: dict) -> dict:
+    """The pin as read from its file; raises if it differs from the one re-derived from the M13 archive (stale pin)."""
+    if pin != derived:
+        diff = sorted(k for k in set(pin) | set(derived) if pin.get(k) != derived.get(k))
+        raise RuntimeError(f"the pin file differs from the rule of prompts/504 §2.4 applied to the M13 archive now (fields {diff}); "
+                           "M13 was reopened or the archive changed: Phase 1 must be repeated with a new pin")
+    return pin
+
+
+def check_stop(st: dict, round_files: list, hl: dict, allow_running: bool) -> dict:
+    """The stop record {reason, last_round, sessions, stop, streak, rounds} of the file; raises if stop.json is stale (round files, headline) or
+    the loop has not stopped."""
+    rounds = [x["round"] for x in st["rounds"]]
+    if rounds != sorted(round_files) or rounds != list(range(len(rounds))):
+        raise RuntimeError(f"stop.json lists rounds {rounds}, round files are {sorted(round_files)}: run "
+                           "`python -m su2plaq.j1.wrap.loop stop` first")
+    last = st["rounds"][-1]
+    if last["headline_id"] != hl["id"] or list(last["robust_key"]) != list(hl["robust_key"]):
+        raise RuntimeError(f"stop.json headline {last['headline_id']} {last['robust_key']} differs from the archive headline "
+                           f"{hl['id']} {list(hl['robust_key'])}: stale stop state (entries were added after the last round file?)")
+    if not st["stop"] and not allow_running:
+        raise RuntimeError("the loop has not ended by its stop rule (stop.json: stop false); use --allow-running for a dry run")
+    return {"reason": st["reason"], "last_round": int(rounds[-1]), "sessions": int(st["sessions"]), "stop": bool(st["stop"]),
+            "streak": int(st["streak"]), "rounds": len(rounds)}
+
+
+def round_history(st: dict) -> list:
+    """Headline per round: [{round, headline_id, robust_key, improved}] (the improvement trace of the loop)."""
+    return [{"round": x["round"], "headline_id": x["headline_id"], "robust_key": x["robust_key"], "improved": x["improved"]} for x in st["rounds"]]
+
+
+def general_block(step: dict, transcoder_cx: int | None = None) -> dict:
+    """The "before" row from results/j1/lsh/step.json (M14): counts of the general LSH step and its T-bar over the 20 pairs."""
+    if step.get("encoding") != ENC or step.get("kind") != KIND:
+        raise RuntimeError("results/j1/lsh/step.json is not the lsh_j1 step record")
+    lg, tb = step["metrics"]["logical"], step["metrics"]["t_bar"]
+    if len(tb["values"]) != N_PAIRS:
+        raise RuntimeError(f"step.json t_bar has {len(tb['values'])} values, expected {N_PAIRS}")
+    return {"cx": int(lg["cx"]), "t_fixed": int(lg["t_fixed"]), "n_rot": int(lg["n_rot"]), "qubits": int(lg["qubits"]), "t_bar": float(tb["mean"]),
+            "t_bar_sem": float(tb["sem"]), "t_nominal": step["metrics"]["t_1e-6"]["t_total"], "source": "results/j1/lsh/step.json",
+            "transcoder_cx": None if transcoder_cx is None else int(transcoder_cx)}
+
+
+def check_summary(summary: dict, pin: dict, seed_cx: int, head_cx: int, transcoder_cx: int) -> None:
+    """Identities of the report numbers (the ones of acceptance M15-G2), raised as errors before anything is written."""
+    if summary["core_cx"] != int(pin["robust_key"][0]):
+        raise RuntimeError("core_cx is not the CX of the pinned entry")
+    if seed_cx != summary["core_cx"] + 2 * transcoder_cx:
+        raise RuntimeError(f"seed CX {seed_cx} != core CX {summary['core_cx']} + 2 * {transcoder_cx} (the transcoder of results/j1/lsh/step.json)")
+    if head_cx > seed_cx:
+        raise RuntimeError(f"headline CX {head_cx} exceeds the seed's {seed_cx} (cannot happen: the seed is an archive entry)")
+    if head_cx < summary["core_cx"]:
+        raise RuntimeError(f"headline CX {head_cx} is below the pinned core's {summary['core_cx']}: a better spin-network circuit hides in an "
+                           "LSH program (prompts/504 §8: report to the coordinator, do not suppress)")
+
+
+def reductions(general: dict, head: dict) -> dict:
+    """Relative reductions of the headline against the M14 general circuit (1 - headline / general)."""
+    return {"cx_vs_general": 1 - head["metrics"]["cx"] / general["cx"], "t_bar_vs_general": 1 - head["t_mean"] / general["t_bar"]}
+
+
+def build_record(*, spec, prov: dict, pin: dict, hl: dict, head, best, seed, rob_head: dict, verification: list, verification_basis: str,
+                 head_metrics: dict, stop_block: dict, st: dict, general: dict, summary: dict, evaluator_sha256: str, shared_sha256: str,
+                 best_verified: bool, seed_verified: bool) -> dict:
+    """Assemble results/j1/lsh/compressed.json (the schema of prompts/504 §4) from already computed pieces; no I/O."""
+    t = [float(x) for x in rob_head["t_eps"]]
+    if len(t) != N_PAIRS:
+        raise RuntimeError(f"expected {N_PAIRS} measured T counts for the headline, got {len(t)}")
+    row = next(r for r in hl["ranking"] if r["id"] == head.id)
+    if head_metrics["cx"] != int(hl["robust_key"][0]) or head_metrics["qubits"] != int(hl["robust_key"][4]):
+        raise RuntimeError("the headline's nominal counts do not match its robust key (CX / qubits)")
+    srow = next(r for r in hl["ranking"] if r["id"] == seed.id)
+    if int(srow["robust_key"][0]) != int(seed.key[0]):
+        raise RuntimeError("the seed's robust CX differs from its archive CX")
+    H = {"id": head.id, "family": head.family, "round": int(head.round), "program_path": head.program_path, "program_sha256": head.program_sha256,
+         "robust_key": [int(x) for x in hl["robust_key"]], "t_mean": float(hl["t_mean"]), "t_mean_sem": sem(t), "metrics": head_metrics,
+         "t_eps_per_pair": [int(x) for x in rob_head["t_eps"]], "angle_linear": bool(row["angle_linear"]), "offset_class": row.get("offset_class"),
+         "core_calls": rob_head.get("core_calls"), "verification": verification, "verification_basis": verification_basis,
+         "synthesis": {"simulated": False, "bound": head_metrics["n_rot"] * spec.eps,
+                       "note": "the synthesised step is not simulated (docs/METHODS.md §14.7); bound N_rot * eps"}}
+    S = {"id": seed.id, "program_path": seed.program_path, "cx": int(seed.key[0]), "robust_key": [int(x) for x in srow["robust_key"]],
+         "t_mean": float(srow["t_mean"]), "qubits": int(srow["robust_key"][4]), "verified": bool(seed_verified)}
+    return {
+        "encoding": ENC, "kind": KIND, "jmax": 1.0, "provenance": prov, "core": pin,
+        "evaluator_sha256": evaluator_sha256, "shared_evaluator_sha256": shared_sha256, "angle_set_sha256": hl["angle_set_sha256"],
+        "spec_sha256": spec.sha256(), "params": {"alpha": spec.alpha, "beta": spec.beta, "eps": spec.eps},
+        "headline": H, "archive_best": {"id": best.id, "key": [int(x) for x in best.key], "verified": bool(best_verified)},
+        "seed": S, "summary": summary, "split_error_nominal": float(hl["split_error_nominal"]),
+        "stop": stop_block, "round_history": round_history(st), "general": general, "reduction": reductions(general, H),
+        "extra": {"note": "U_B is the ordered product over the 16 classes (docs/METHODS.md §14.3), not the exact exponential; every count is for that "
+                          "target. T-bar = mean of the measured T(1e-6) over the 20 locked angle pairs (angle_set_sha256); core_cx = CX of the "
+                          "pinned M13 entry (pin file), wrapped_cx = CX of the seed wrap-general = core + 2 transcoders, headline_cx = CX of the "
+                          "smallest robust key; native_gain_cx = wrapped - headline, overhead_cx = headline - core (docs/METHODS.md §14.13)."},
+    }
+
+
+# ---------------------------------------------------------------------------------------------------- refusal checks (pure, unit tested)
+def root_git_state(root) -> dict:
+    """{"git_commit", "git_dirty"} of the git tree at `root` (dirty = uncommitted tracked changes); git_dirty None if `root` is not in a git tree."""
+    from su2plaq.metrics.provenance import _git
+
+    commit = _git("rev-parse", "--short", "HEAD", cwd=root)
+    status = _git("status", "--porcelain", "--untracked-files=no", cwd=root)
+    return {"git_commit": commit if commit else "unknown", "git_dirty": bool(status) if status is not None else None}
+
+
+def check_clean(prov: dict, allow_dirty: bool) -> dict:
+    """Refuse a dirty (or unknown) tree unless `allow_dirty`; set provenance.gate_record = False for dirty-allowed and for dry runs."""
+    dirty = prov["git_dirty"]
+    if dirty is not False and not allow_dirty:
+        raise RuntimeError("the git tree under --root is " + ("dirty (uncommitted tracked changes)" if dirty else "not a git tree (state unknown)")
+                           + ": commit first, or pass --allow-dirty for a record that is NOT a gate record and must not be committed")
+    prov["gate_record"] = not (dirty is not False or prov.get("dry_run"))
+    if dirty is not False:
+        prov["dirty_allowed"] = True
+    return prov
+
+
+def check_loop_state(last_round: int, recorded_ids, arch_rows, attempt_rounds, index: dict) -> None:
+    """The archive and the attempts log must agree with the rounds recorded in stop.json: nothing from a later round, and the archive ids are exactly
+    the ids of the round files (`recorded_ids`).  arch_rows = [(entry id, round)], attempt_rounds = rounds of the attempts-log lines, index = the
+    parsed archive index.json."""
+    recorded, ids = set(recorded_ids), {i for i, _ in arch_rows}
+    late = sorted(i for i, r in arch_rows if r > last_round)
+    if late:
+        raise RuntimeError(f"archive entries {late} are from a round later than the last round {last_round} of stop.json: the loop is still running "
+                           "or stop.json is stale (run `python -m su2plaq.j1.wrap.loop stop`)")
+    if any(r > last_round for r in attempt_rounds):
+        raise RuntimeError(f"compress/attempts/lsh_j1.jsonl has attempts from round {max(attempt_rounds)}, later than the last round {last_round} "
+                           "of stop.json: the loop is still running or stop.json is stale")
+    if ids != recorded:
+        raise RuntimeError(f"archive entry ids differ from the round files: only in the archive {sorted(ids - recorded)}, "
+                           f"only in the round files {sorted(recorded - ids)}")
+    named = {index.get("best"), *(f.get("best") for f in index.get("families", {}).values()), *index.get("elites", {}).values()} - {None}
+    if index.get("n_entries") != len(ids) or not named <= ids:
+        raise RuntimeError(f"archive index.json (n_entries {index.get('n_entries')}, names {sorted(named - ids)} not in the entries) does not "
+                           f"match the {len(ids)} entry files")
+
+
+def check_entries_current(entries, evaluator_hash: str, spec_hash: str) -> None:
+    """Every archive entry must be valid and stamped with the CURRENT evaluator (= encoding) hash and spec hash (hash drift refuses)."""
+    for e in entries:
+        if not (e.valid and e.evaluator_sha256 == evaluator_hash == e.encoding_sha256 and e.spec_sha256 == spec_hash):
+            raise RuntimeError(f"archive entry {e.id} is invalid or stale (evaluator / spec hash differs from the current ones)")
+
+
+# ---------------------------------------------------------------------------------------------------- main
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", default=None, help="project root holding compress/ and results/ (default: this checkout)")
+    ap.add_argument("--allow-running", action="store_true", help="write although stop.json says the loop has not stopped (dry run)")
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="write although the git tree under --root is dirty (the record is then NOT a gate record: provenance.gate_record false)")
+    ap.add_argument("--reuse-archive-verdicts", action="store_true",
+                    help="verification entries and nominal metrics from the stored archive verdicts instead of a fresh evaluation (dry run)")
+    a = ap.parse_args(argv)
+    t_start = time.time()
+
+    from su2plaq.compress import archive as A
+    from su2plaq.compress import provenance as P
+    from su2plaq.compress import robust as RB
+    from su2plaq.metrics.provenance import provenance
+
+    # provenance FIRST (git_dirty is the state at the start of the run; nothing below writes before the end)
+    root = pathlib.Path(a.root).resolve() if a.root else pathlib.Path(__file__).resolve().parents[1]
+    rdir = root / "results" / "compress" / ENC
+    out_dir = root / "results" / "j1" / "lsh"
+    prov = provenance({"trial_seed": None, "angle_set": RB.ANGLE_SET_SEED, "generality": RB.GENERALITY_SEED})
+    prov.update(root_git_state(root))                                       # the tree under --root, not the checkout this script lives in
+    prov["command"] = ("tools/run-capped python scripts/m15_results.py" + (f" --root {a.root}" if a.root else "")
+                       + (" --allow-running" if a.allow_running else "") + (" --allow-dirty" if a.allow_dirty else "")
+                       + (" --reuse-archive-verdicts" if a.reuse_archive_verdicts else ""))
+    if a.allow_running or a.reuse_archive_verdicts:
+        prov["dry_run"] = True
+    check_clean(prov, a.allow_dirty)                                        # refuses a dirty tree before anything is read
+
+    from su2plaq.j1 import lsh_circuits as lc
+    from su2plaq.j1.wrap import core as CORE
+    from su2plaq.j1.wrap import evaluate as WE
+    from su2plaq.j1.wrap import loop as L
+    from su2plaq.j1.wrap import registry
+    from su2plaq.metrics.logical import logical_metrics
+
+    pin = CORE.pinned(root)
+    check_pin(pin, CORE.choose(root))
+    cfile = L.core_file(root)                                              # sha256 of the program file checked against the pin
+    sp = L.spec(KIND, None, root, cfile)
+    prov["seeds"]["trial_seed"] = sp.trial_seed
+
+    hl = L.headline(root=root)
+    if hl["unrankable"] or hl["id"] is None:
+        raise RuntimeError(f"unrankable archive entries: {hl['unrankable']}")
+    arch = A.Archive.load(ENC, root=root, n_alt=len(sp.alt_angles), strict=True)
+    h = registry.code_hash(ENC)
+    check_entries_current(arch.entries(), h, sp.sha256())
+    by = {e.id: e for e in arch.entries()}
+    best, head = arch.best(), by[hl["id"]]
+    assert hl["archive_best"] == best.id
+    seeds = [e for e in arch.entries() if e.family == L.SEED_FAMILY and e.program_path.endswith(f"{L.SEED_FAMILY}/{L.SEED_FILE}")]
+    if len(seeds) != 1:
+        raise RuntimeError(f"expected one archive entry for seed/{L.SEED_FILE}, found {[e.id for e in seeds]}")
+    seed = seeds[0]
+    rob = json.loads((rdir / "robust.json").read_text())["entries"]
+    st = json.loads((rdir / "stop.json").read_text())
+    round_files = sorted(int(f.stem.split("-")[1]) for f in rdir.glob("round-[0-9][0-9][0-9].json"))
+    stop_block = check_stop(st, round_files, hl, a.allow_running)
+    att = root / "compress" / "attempts" / f"{ENC}.jsonl"
+    attempt_rounds = [int(json.loads(x)["round"]) for x in att.read_text().splitlines() if x.strip()] if att.exists() else []
+    recorded_ids = [i for r in round_files for i in json.loads((rdir / f"round-{r:03d}.json").read_text())["entries"]]
+    index = json.loads((root / "compress" / "archive" / ENC / "index.json").read_text())
+    check_loop_state(stop_block["last_round"], recorded_ids, [(e.id, int(e.round)) for e in arch.entries()], attempt_rounds, index)
+
+    step = json.loads((out_dir / "step.json").read_text())
+    transcoder_cx = int(step["extra"]["transcoder"]["cx"])
+    general = general_block(step, transcoder_cx)
+    cx_live = int(logical_metrics(lc.build_step(*registry.info(ENC).nominal))["cx"])
+    if cx_live != general["cx"]:
+        raise RuntimeError(f"results/j1/lsh/step.json says {general['cx']} CX, build_step recounts {cx_live}: stale M14 record")
+    summary = L.summary_numbers(int(pin["robust_key"][0]), int(seed.key[0]), int(hl["robust_key"][0]))
+    check_summary(summary, pin, int(seed.key[0]), int(hl["robust_key"][0]), transcoder_cx)
+
+    pairs = [(sp.alpha, sp.beta), *[tuple(p) for p in sp.alt_angles]]
+
+    def verify(entry):
+        """(verification records, nominal metrics record)."""
+        if a.reuse_archive_verdicts:
+            ds = [entry.verdict_nominal, *entry.verdicts_alt]
+            return [verdict_record_from_dict(d, al, be) for d, (al, be) in zip(ds, pairs)], metrics_record(entry.metrics_raw)
+        r = WE.evaluate_program(root / entry.program_path, sp, "full", core=cfile)
+        if r.program_sha256 != entry.program_sha256:
+            raise RuntimeError(f"{entry.id}: program file differs from the archived sha256")
+        if r.verdict is None or len(r.verdicts_alt) != len(sp.alt_angles):
+            raise RuntimeError(f"{entry.id}: fresh evaluation returned no verdicts ({r.reason}: {r.message})")
+        print(f"fresh evaluation of {entry.id}: valid={r.valid} reason={r.reason} wall={r.wall_s:.0f} s", flush=True)
+        return [verdict_record(v, al, be) for v, (al, be) in zip([r.verdict, *r.verdicts_alt], pairs)], metrics_record(r.metrics)
+
+    basis = "archive_verdicts" if a.reuse_archive_verdicts else "fresh_full_evaluation"
+    ver_head, met_head = verify(head)
+    ver_best = ver_head if best.id == head.id else verify(best)[0]
+    seed_verified = bool(seed.valid and seed.verdict_nominal["ok"] and seed.verdict_nominal["certified"]
+                         and all(d["ok"] and d["certified"] for d in seed.verdicts_alt))
+    rec = build_record(spec=sp, prov=prov, pin=pin, hl=hl, head=head, best=best, seed=seed, rob_head=rob[head.id], verification=ver_head,
+                       verification_basis=basis, head_metrics=met_head, stop_block=stop_block, st=st, general=general, summary=summary,
+                       evaluator_sha256=h, shared_sha256=P.code_hash(), best_verified=all(v["ok"] for v in ver_best), seed_verified=seed_verified)
+    if not all(v["ok"] for v in ver_head):
+        raise RuntimeError("the headline failed its verification; nothing written")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "compressed.json").write_text(json.dumps(rec, indent=1, default=float) + "\n")
+    H, S = rec["headline"], rec["summary"]
+    print(f"headline {H['id']} ({H['family']}, round {H['round']}): {H['metrics']} Tbar={H['t_mean']:.1f}+-{H['t_mean_sem']:.1f} robust_key={H['robust_key']}")
+    print(f"summary {S}; general cx={rec['general']['cx']} Tbar={rec['general']['t_bar']:.1f}; reduction vs general "
+          f"cx {rec['reduction']['cx_vs_general']:.4f}, Tbar {rec['reduction']['t_bar_vs_general']:.4f}")
+    print(f"stop {rec['stop']}; split error {rec['split_error_nominal']:.4f}; core {pin['entry_id']} (is_m13_headline={pin['is_m13_headline']}); "
+          f"git_dirty={prov['git_dirty']}")
+    if not prov["gate_record"]:
+        print("WARNING: NOT a gate record (dirty tree and/or dry run); regenerate on a clean commit after the loop has stopped before committing")
+    print(f"wall {time.time() - t_start:.0f} s, peak RSS {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576:.2f} GiB")
+    return rec
+
+
+if __name__ == "__main__":
+    main()
