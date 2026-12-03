@@ -1,0 +1,131 @@
+bringing up nodes...
+bringing up nodes...
+
+....................................FFF..........                        [100%]
+=================================== FAILURES ===================================
+________________________ test_M16_R1_results_files[UE] _________________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+kind = 'UE', root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    @pytest.mark.parametrize("kind", ["UE", "UB", "step"])
+    def test_M16_R1_results_files(kind, root):
+        """results/j1/kslink/<kind>.json (written by scripts/m16_results.py): provenance with the git commit; nominal
+        parameters; the verdict (ok, certified, sparse; method "layered" with basis and core errors for UB and step,
+        "j_diagonal" for UE; total_error <= 1e-10 on 38 416 inner states, core on 650 codes); logical counts equal to a live
+        recount; T(1e-6) at the nominal pair; the basis change's own counts and error record; qubits with the outer register;
+        for 'step' the T-bar record; the split error at the nominal beta for 'UB' and 'step' ONLY (audit note N1 of
+        reports/audits/312: the electric layer has no split error); the statement that the circuit with the outer register was
+        not simulated."""
+        p = root / "results" / "j1" / "kslink" / f"{kind}.json"
+>       assert p.exists(), f"missing {p}"
+E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/results/j1/kslink/UE.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/digimonk/Projects/su2qc-encoding/results/j1/kslink/UE.json').exists
+
+tests/acceptance/m16/test_j1_kslink_metrics.py:68: AssertionError
+________________________ test_M16_R1_results_files[UB] _________________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+kind = 'UB', root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    @pytest.mark.parametrize("kind", ["UE", "UB", "step"])
+    def test_M16_R1_results_files(kind, root):
+        """results/j1/kslink/<kind>.json (written by scripts/m16_results.py): provenance with the git commit; nominal
+        parameters; the verdict (ok, certified, sparse; method "layered" with basis and core errors for UB and step,
+        "j_diagonal" for UE; total_error <= 1e-10 on 38 416 inner states, core on 650 codes); logical counts equal to a live
+        recount; T(1e-6) at the nominal pair; the basis change's own counts and error record; qubits with the outer register;
+        for 'step' the T-bar record; the split error at the nominal beta for 'UB' and 'step' ONLY (audit note N1 of
+        reports/audits/312: the electric layer has no split error); the statement that the circuit with the outer register was
+        not simulated."""
+        p = root / "results" / "j1" / "kslink" / f"{kind}.json"
+>       assert p.exists(), f"missing {p}"
+E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/results/j1/kslink/UB.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/digimonk/Projects/su2qc-encoding/results/j1/kslink/UB.json').exists
+
+tests/acceptance/m16/test_j1_kslink_metrics.py:68: AssertionError
+_______________________ test_M16_R1_results_files[step] ________________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+kind = 'step', root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    @pytest.mark.parametrize("kind", ["UE", "UB", "step"])
+    def test_M16_R1_results_files(kind, root):
+        """results/j1/kslink/<kind>.json (written by scripts/m16_results.py): provenance with the git commit; nominal
+        parameters; the verdict (ok, certified, sparse; method "layered" with basis and core errors for UB and step,
+        "j_diagonal" for UE; total_error <= 1e-10 on 38 416 inner states, core on 650 codes); logical counts equal to a live
+        recount; T(1e-6) at the nominal pair; the basis change's own counts and error record; qubits with the outer register;
+        for 'step' the T-bar record; the split error at the nominal beta for 'UB' and 'step' ONLY (audit note N1 of
+        reports/audits/312: the electric layer has no split error); the statement that the circuit with the outer register was
+        not simulated."""
+        p = root / "results" / "j1" / "kslink" / f"{kind}.json"
+>       assert p.exists(), f"missing {p}"
+E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/results/j1/kslink/step.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/digimonk/Projects/su2qc-encoding/results/j1/kslink/step.json').exists
+
+tests/acceptance/m16/test_j1_kslink_metrics.py:68: AssertionError
+=============================== warnings summary ===============================
+tests/acceptance/m16/test_j1_kslink_circuits.py: 60 warnings
+tests/acceptance/m16/test_j1_kslink_evaluator.py: 28 warnings
+  /home/digimonk/miniforge3/envs/coding/lib/python3.12/site-packages/mpmath/libmp/libintmath.py:75: DeprecationWarning: bitcount function is deprecated
+    warnings.warn("bitcount function is deprecated",
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_E1_electric_layer[0.91]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_E2_outer_electric_row
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_T1_basis_change_on_all_inner_codes
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_T2_inverse_and_outer_register
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_E1_electric_layer[0.37]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[3]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_W1_wrap_core
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[0]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[6]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[4]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[1]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[7]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[2]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[9]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[5]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[8]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[14]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[12]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[10]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[13]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[15]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B3_class_factor_direct[13]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B1_class_factor[11]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B3_class_factor_direct[15]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_S1_step[0]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_S3_closed_sector_analytic
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_S5_gauss_law_measured_on_evolved_open_flux_states[2]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B2_magnetic_layer[0.61]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_S4_step_direct_and_bound_is_honest[0]
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_B3_class_factor_direct[0]
+PASSED tests/acceptance/m16/test_j1_kslink_codec.py::test_M16_K3_layout
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_S2_skeleton_angles_and_outer_register
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_S5_gauss_law_measured_on_evolved_open_flux_states[1]
+PASSED tests/acceptance/m16/test_j1_kslink_codec.py::test_M16_H1_shared_hash_and_frozen_files_untouched
+PASSED tests/acceptance/m16/test_j1_kslink_circuits.py::test_M16_S5_gauss_law_measured_on_evolved_open_flux_states[0]
+PASSED tests/acceptance/m16/test_j1_kslink_evaluator.py::test_M16_V3_split_layers
+PASSED tests/acceptance/m16/test_j1_kslink_reference.py::test_M16_X1_frame_is_orthogonal_and_complete
+PASSED tests/acceptance/m16/test_j1_kslink_reference.py::test_M16_X2_plaquette_is_the_label_operator_in_the_frame
+PASSED tests/acceptance/m16/test_j1_kslink_reference.py::test_M16_X3_class_hamiltonians_lift_to_the_electric_basis
+PASSED tests/acceptance/m16/test_j1_kslink_reference.py::test_M16_X4_gauss_generators_are_spin_matrices_on_M
+PASSED tests/acceptance/m16/test_j1_kslink_codec.py::test_M16_K1_register_and_inner_codec
+PASSED tests/acceptance/m16/test_j1_kslink_codec.py::test_M16_K2_physical_vectors_obey_gauss_law
+PASSED tests/acceptance/m16/test_j1_kslink_evaluator.py::test_M16_V1_basis_change_error_is_an_upper_bound
+PASSED tests/acceptance/m16/test_j1_kslink_evaluator.py::test_M16_V4_evaluator_is_discriminating
+PASSED tests/acceptance/m16/test_j1_kslink_metrics.py::test_M16_M1_counts_bounded_by_spinnet_plus_two_basis_changes
+PASSED tests/acceptance/m16/test_j1_kslink_evaluator.py::test_M16_V2_basis_change_error_rejects_a_wrong_basis_change
+FAILED tests/acceptance/m16/test_j1_kslink_metrics.py::test_M16_R1_results_files[UE]
+FAILED tests/acceptance/m16/test_j1_kslink_metrics.py::test_M16_R1_results_files[UB]
+FAILED tests/acceptance/m16/test_j1_kslink_metrics.py::test_M16_R1_results_files[step]
+3 failed, 46 passed, 88 warnings in 146.46s (0:02:26)
+done

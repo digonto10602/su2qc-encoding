@@ -1,0 +1,132 @@
+{
+ "baseline_class0": {
+  "raised": false,
+  "ok": true,
+  "reason": "ok",
+  "total_error": 1.0044305971092775e-11,
+  "basis_error": 4.901639112838273e-12,
+  "core_error": 2.4102774541622917e-13,
+  "method": "layered",
+  "secs": 14.3
+ },
+ "N1_CG_sign_flip_consistent_Tprime": {
+  "raised": false,
+  "ok": false,
+  "reason": "error",
+  "total_error": 187.06148721744106,
+  "basis_error": 93.53074360872041,
+  "core_error": 2.4102774541622917e-13,
+  "method": "layered",
+  "secs": 15.2
+ },
+ "N1_direct_sim_phase_error": 1.4621638185008835e-13,
+ "N1b_basis_change_error_Tprime": 93.53074360872041,
+ "N1c_rz_angle_plus_1e-06": {
+  "raised": false,
+  "ok": false,
+  "reason": "error",
+  "total_error": 0.0001959668864631296,
+  "basis_error": 9.798344311105093e-05,
+  "core_error": 2.4102774541622917e-13,
+  "method": "layered",
+  "secs": 20.3
+ },
+ "N1c_rz_angle_plus_1e-08": {
+  "raised": false,
+  "ok": false,
+  "reason": "error",
+  "total_error": 1.959673340039472e-06,
+  "basis_error": 9.798365495058634e-07,
+  "core_error": 2.4102774541622917e-13,
+  "method": "layered",
+  "secs": 29.5
+ },
+ "N1c_rz_angle_plus_1e-10": {
+  "raised": false,
+  "ok": false,
+  "reason": "error",
+  "total_error": 1.9601239857859158e-08,
+  "basis_error": 9.800499415056871e-09,
+  "core_error": 2.4102774541622917e-13,
+  "method": "layered",
+  "secs": 27.0
+ },
+ "N2_class_beta_minus": {
+  "raised": false,
+  "ok": false,
+  "reason": "error",
+  "total_error": 1.8781987126480688,
+  "basis_error": 4.901639112838273e-12,
+  "core_error": 1.8781987126382655,
+  "method": "layered",
+  "secs": 18.2
+ },
+ "N2_step_beta_minus": {
+  "raised": false,
+  "ok": false,
+  "reason": "error",
+  "total_error": 1.9860052218787667,
+  "basis_error": 4.901639112838273e-12,
+  "core_error": 1.9860052218689634,
+  "method": "layered",
+  "secs": 13.2
+ },
+ "N2_step_alpha_minus": {
+  "raised": false,
+  "ok": false,
+  "reason": "error",
+  "total_error": 1.9958327791084496,
+  "basis_error": 4.901639112838273e-12,
+  "core_error": 1.9958327790986463,
+  "method": "layered",
+  "secs": 9.7
+ },
+ "baseline_step": {
+  "raised": false,
+  "ok": true,
+  "reason": "ok",
+  "total_error": 3.0568016641271915e-11,
+  "basis_error": 4.901639112838273e-12,
+  "core_error": 2.076473841559537e-11,
+  "method": "layered",
+  "secs": 10.2
+ },
+ "N3_T_C_T_instead_of_Tdag": {
+  "raised": true,
+  "error_type": "ValueError",
+  "msg": "split_layers: the circuit does not start with T and end with T^dagger",
+  "secs": 0.0
+ },
+ "N3_direct_sim_phase_error": 1.249999999999934,
+ "N4_z_on_kappa0_0_inside_core": {
+  "raised": true,
+  "error_type": "ValueError",
+  "msg": "split_layers: the middle layer touches a wire outside SN_WIRE and the scratch register",
+  "secs": 0.0
+ },
+ "N4_direct_sim_phase_error_kappa0_0": 1.632993161855339,
+ "N4_z_on_kappa2_1_inside_core": {
+  "raised": true,
+  "error_type": "ValueError",
+  "msg": "split_layers: the middle layer touches a wire outside SN_WIRE and the scratch register",
+  "secs": 0.0
+ },
+ "N4_direct_sim_phase_error_kappa2_1": 1.9999999999998659,
+ "N4_z_on_frame_f0_inside_core": {
+  "raised": true,
+  "error_type": "ValueError",
+  "msg": "split_layers: the middle layer touches a wire outside SN_WIRE and the scratch register",
+  "secs": 0.0
+ },
+ "N4_direct_sim_phase_error_frame_f0": 1.4621638185008835e-13,
+ "N5_global_phase_0.3_added(info)": {
+  "raised": false,
+  "ok": true,
+  "reason": "ok",
+  "total_error": 1.013939758364079e-11,
+  "basis_error": 4.901639112838273e-12,
+  "core_error": 3.361193579642444e-13,
+  "method": "layered",
+  "secs": 3.0
+ }
+}

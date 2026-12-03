@@ -224,3 +224,62 @@ def test_build_ue_and_builders():
     st = kc.build_step(0.37, 0.61)
     assert st.num_qubits <= 62 and [(r.name, r.size) for r in st.qregs][:2] == [("d", 24), ("f", 4)]
     assert kc.build_UB(0.61).num_qubits <= 62 and kc.build_class((0, 0, 0, 0), 0.61).num_qubits <= 62
+
+
+# ---------------------------------------------------------------------------------------------- evaluator (16.4)
+def test_frame_table_is_orthogonal_and_split_layers_form():
+    import scipy.sparse as sp
+    from su2plaq.j1 import kslink_circuits as kc
+    from su2plaq.j1 import kslink_evaluate as ke
+    from su2plaq.j1 import spinnet_circuits as sc
+    rr, rc, rv = ke.frame_table()
+    assert len(rr) == 344047 and len(np.unique(rr)) == 38416
+    row = np.unique(rr, return_inverse=True)[1]
+    T = sp.csr_matrix((rv, (row, rc)), shape=(38416, 38416))
+    assert abs(T @ T.T - sp.identity(38416)).max() <= 1e-12
+    core = sc.build_class((0, 0, 0, 0), 0.61)
+    qc = kc.wrap_core(core)
+    got = ke.split_layers(qc)
+    assert got.num_qubits == core.num_qubits and len(got.data) == len(core.data)
+    for bad in (kc.build_UE(0.37), kc.basis_change()):
+        with pytest.raises(ValueError):
+            ke.split_layers(bad)
+    cut = QuantumCircuit(*qc.qregs)
+    for inst in qc.data[:-1]:
+        cut.append(inst.operation, inst.qubits)
+    with pytest.raises(ValueError):
+        ke.split_layers(cut)
+    mid = QuantumCircuit(*qc.qregs)                      # a gate of C on an M wire (KAPPA_WIRE[0][0])
+    nT = len(kc.basis_change().data)
+    for i, inst in enumerate(qc.data):
+        if i == nT:
+            mid.z(kc.KAPPA_WIRE[0][0])
+        mid.append(inst.operation, inst.qubits)
+    with pytest.raises(ValueError):
+        ke.split_layers(mid)
+
+
+def test_evaluate_kslink_native_electric_layer_and_bad_target():
+    from su2plaq.j1 import kslink_circuits as kc
+    from su2plaq.j1 import kslink_evaluate as ke
+    from su2plaq.j1.exact import inner_target
+    V = inner_target("UE", alpha=0.37)
+    v = ke.evaluate_kslink(kc.build_UE(0.37), V)
+    assert v.ok and v.method == "j_diagonal" and v.basis_error == 0.0 and v.total_error == v.core_error <= 1e-10
+    assert v.gauss_bound == pytest.approx(4 * v.total_error, abs=1e-18) and v.n_inputs == 38416 and v.n_core_inputs == 650
+    assert not ke.evaluate_kslink(kc.build_UE(0.91), V).ok
+    with pytest.raises(ValueError):
+        ke.evaluate_kslink(kc.build_UE(0.37), np.eye(100, dtype=complex))
+    bad = kc.build_UE(0.37)
+    bad.z(1)                                              # diagonal gate on an m wire: neither form
+    with pytest.raises(ValueError):
+        ke.evaluate_kslink(bad, V)
+
+
+def test_basis_change_error_registers_refused():
+    from su2plaq.j1 import kslink_circuits as kc
+    from su2plaq.j1 import kslink_evaluate as ke
+    with pytest.raises(ValueError):
+        ke.basis_change_error(kc.basis_change(with_outer=True))
+    with pytest.raises(ValueError):
+        ke.basis_change_error(QuantumCircuit(QuantumRegister(24, "d")))

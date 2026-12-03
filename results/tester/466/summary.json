@@ -1,0 +1,299 @@
+{
+ "xcheck": {
+  "seed": 20261202,
+  "n_samples": 240,
+  "alpha": 0.37,
+  "beta": 0.61,
+  "colmax_vs_myCG": 3.202750202925394e-12,
+  "colmax_vs_myCG_bestphase": 3.2038291090814774e-12,
+  "phase_vs_myCG": "(0.9999999999999999-4.488261614226549e-14j)",
+  "opnorm_sampled_vs_myCG": 3.203829109081476e-12,
+  "colmax_vs_expm": 3.202685290660299e-12,
+  "colmax_vs_expm_bestphase": 3.203856436026257e-12,
+  "phase_vs_expm": "(1-4.494182803691229e-14j)",
+  "colmax_myCGtarget_vs_expm": 1.1004410959978254e-15,
+  "leak_outside_inner_codes": 0.0,
+  "dropped_total": 1.3975526563129032e-11,
+  "T_orth_err": 2.3314683517128287e-15,
+  "nnz_T": 344047,
+  "time_s": 94.49912548065186
+ },
+ "ownsim_step300": {
+  "circuit": "step",
+  "n": 300,
+  "seed": 20261203,
+  "own_vs_sparse_sim_max_col_diff": 3.197334139444617e-12,
+  "secs": 64.4997501373291,
+  "gates": 29309,
+  "max_support": 152,
+  "own_sim_vs_electric_expm_max_col_err": 6.24198150805748e-15,
+  "leak": 0.0
+ },
+ "ownsim_step": {
+  "circuit": "step",
+  "n": 8,
+  "seed": 12,
+  "own_vs_sparse_sim_max_col_diff": 2.651870260908499e-12,
+  "secs": 3.8470098972320557,
+  "gates": 29309,
+  "max_support": 35,
+  "own_sim_vs_electric_expm_max_col_err": 5.285607538365896e-15,
+  "leak": 0.0
+ },
+ "ownsim_T": {
+  "circuit": "T",
+  "n": 24,
+  "seed": 11,
+  "own_vs_sparse_sim_max_col_diff": 4.1632970205916624e-14,
+  "secs": 0.5828027725219727,
+  "gates": 536,
+  "max_support": 24
+ },
+ "recount": {
+  "step_nominal": {
+   "lm": {
+    "cx": 52518,
+    "n_rot": 175,
+    "t_fixed": 68472,
+    "depth": 91109
+   },
+   "qubits": 57,
+   "t_total": 79548,
+   "t_fixed": 68472,
+   "n_rot": 175
+  },
+  "T": {
+   "cx": 972,
+   "n_rot": 8,
+   "t_fixed": 1156,
+   "qubits": 41
+  },
+  "t_bar": {
+   "mean": 79448.4,
+   "sem": 15.0966012208395,
+   "n": 20,
+   "min": 79284,
+   "max": 79560,
+   "values": [
+    79504,
+    79406,
+    79480,
+    79370,
+    79344,
+    79472,
+    79506,
+    79460,
+    79418,
+    79472,
+    79394,
+    79284,
+    79498,
+    79460,
+    79524,
+    79512,
+    79560,
+    79412,
+    79478,
+    79414
+   ]
+  },
+  "secs": 82.15827202796936
+ },
+ "negctl": {
+  "baseline_class0": {
+   "raised": false,
+   "ok": true,
+   "reason": "ok",
+   "total_error": 1.0044305971092775e-11,
+   "basis_error": 4.901639112838273e-12,
+   "core_error": 2.4102774541622917e-13,
+   "method": "layered",
+   "secs": 14.3
+  },
+  "N1_CG_sign_flip_consistent_Tprime": {
+   "raised": false,
+   "ok": false,
+   "reason": "error",
+   "total_error": 187.06148721744106,
+   "basis_error": 93.53074360872041,
+   "core_error": 2.4102774541622917e-13,
+   "method": "layered",
+   "secs": 15.2
+  },
+  "N1_direct_sim_phase_error": 1.4621638185008835e-13,
+  "N1b_basis_change_error_Tprime": 93.53074360872041,
+  "N1c_rz_angle_plus_1e-06": {
+   "raised": false,
+   "ok": false,
+   "reason": "error",
+   "total_error": 0.0001959668864631296,
+   "basis_error": 9.798344311105093e-05,
+   "core_error": 2.4102774541622917e-13,
+   "method": "layered",
+   "secs": 20.3
+  },
+  "N1c_rz_angle_plus_1e-08": {
+   "raised": false,
+   "ok": false,
+   "reason": "error",
+   "total_error": 1.959673340039472e-06,
+   "basis_error": 9.798365495058634e-07,
+   "core_error": 2.4102774541622917e-13,
+   "method": "layered",
+   "secs": 29.5
+  },
+  "N1c_rz_angle_plus_1e-10": {
+   "raised": false,
+   "ok": false,
+   "reason": "error",
+   "total_error": 1.9601239857859158e-08,
+   "basis_error": 9.800499415056871e-09,
+   "core_error": 2.4102774541622917e-13,
+   "method": "layered",
+   "secs": 27.0
+  },
+  "N2_class_beta_minus": {
+   "raised": false,
+   "ok": false,
+   "reason": "error",
+   "total_error": 1.8781987126480688,
+   "basis_error": 4.901639112838273e-12,
+   "core_error": 1.8781987126382655,
+   "method": "layered",
+   "secs": 18.2
+  },
+  "N2_step_beta_minus": {
+   "raised": false,
+   "ok": false,
+   "reason": "error",
+   "total_error": 1.9860052218787667,
+   "basis_error": 4.901639112838273e-12,
+   "core_error": 1.9860052218689634,
+   "method": "layered",
+   "secs": 13.2
+  },
+  "N2_step_alpha_minus": {
+   "raised": false,
+   "ok": false,
+   "reason": "error",
+   "total_error": 1.9958327791084496,
+   "basis_error": 4.901639112838273e-12,
+   "core_error": 1.9958327790986463,
+   "method": "layered",
+   "secs": 9.7
+  },
+  "baseline_step": {
+   "raised": false,
+   "ok": true,
+   "reason": "ok",
+   "total_error": 3.0568016641271915e-11,
+   "basis_error": 4.901639112838273e-12,
+   "core_error": 2.076473841559537e-11,
+   "method": "layered",
+   "secs": 10.2
+  },
+  "N3_T_C_T_instead_of_Tdag": {
+   "raised": true,
+   "error_type": "ValueError",
+   "msg": "split_layers: the circuit does not start with T and end with T^dagger",
+   "secs": 0.0
+  },
+  "N3_direct_sim_phase_error": 1.249999999999934,
+  "N4_z_on_kappa0_0_inside_core": {
+   "raised": true,
+   "error_type": "ValueError",
+   "msg": "split_layers: the middle layer touches a wire outside SN_WIRE and the scratch register",
+   "secs": 0.0
+  },
+  "N4_direct_sim_phase_error_kappa0_0": 1.632993161855339,
+  "N4_z_on_kappa2_1_inside_core": {
+   "raised": true,
+   "error_type": "ValueError",
+   "msg": "split_layers: the middle layer touches a wire outside SN_WIRE and the scratch register",
+   "secs": 0.0
+  },
+  "N4_direct_sim_phase_error_kappa2_1": 1.9999999999998659,
+  "N4_z_on_frame_f0_inside_core": {
+   "raised": true,
+   "error_type": "ValueError",
+   "msg": "split_layers: the middle layer touches a wire outside SN_WIRE and the scratch register",
+   "secs": 0.0
+  },
+  "N4_direct_sim_phase_error_frame_f0": 1.4621638185008835e-13,
+  "N5_global_phase_0.3_added(info)": {
+   "raised": false,
+   "ok": true,
+   "reason": "ok",
+   "total_error": 1.013939758364079e-11,
+   "basis_error": 4.901639112838273e-12,
+   "core_error": 3.361193579642444e-13,
+   "method": "layered",
+   "secs": 3.0
+  }
+ },
+ "negctl2": {
+  "N1d_z_on_SNwire0(frame wire 0) consistent Tprime": {
+   "raised": false,
+   "ok": false,
+   "reason": "error",
+   "total_error": 108.00000000000335,
+   "basis_error": 54.000000000001556,
+   "core_error": 2.4102774541622917e-13,
+   "method": "layered",
+   "secs": 14.7
+  },
+  "N1d_z_on_SNwire8(frame wire 12) consistent Tprime": {
+   "raised": false,
+   "ok": false,
+   "reason": "error",
+   "total_error": 216.00000000001378,
+   "basis_error": 108.00000000000678,
+   "core_error": 2.4102774541622917e-13,
+   "method": "layered",
+   "secs": 17.5
+  },
+  "N1d_z_on_SNwire12(frame wire 22) consistent Tprime": {
+   "raised": false,
+   "ok": false,
+   "reason": "error",
+   "total_error": 241.4953415699807,
+   "basis_error": 120.74767078499023,
+   "core_error": 2.4102774541622917e-13,
+   "method": "layered",
+   "secs": 20.1
+  },
+  "N1d_0_sim": 1.8781987126380144,
+  "N1d_8_sim": 1.4621638185008835e-13,
+  "N1d_12_sim": 1.4621638185008835e-13
+ },
+ "frame_cmp": {
+  "cg_entries": 56,
+  "cg_maxdiff": 2.220446049250313e-16,
+  "frame_nnz_prod": 344047,
+  "frame_nnz_lock": 344047,
+  "frame_maxdiff": 8.881784197001252e-16
+ },
+ "basis_error": {
+  "error": 4.901639112838273e-12,
+  "block": 3.113817876922713e-12,
+  "off": 0.0,
+  "leak": 0.0,
+  "dropped": 1.7878212359155598e-12,
+  "frobenius": 7.62657979760891e-12,
+  "phase": "(1+2.14868857911935e-17j)",
+  "n_inputs": 38416,
+  "nnz": 344047
+ },
+ "meta": {
+  "commit": "1100ddc (+ uncommitted working tree)",
+  "seeds": {
+   "xcheck": 20261202,
+   "ownsim300": 20261203,
+   "ownsim8": 12,
+   "ownsimT": 11,
+   "negctl_keys": 7
+  },
+  "date": "2026-12-02",
+  "machine": "omnicommander"
+ }
+}
