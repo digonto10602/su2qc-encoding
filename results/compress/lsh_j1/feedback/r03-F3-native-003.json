@@ -1,0 +1,157 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.753640511049679e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.5044129697262636e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.473448021526522e-13,
+  "block_error": 2.8019248952315743e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 6.210562705993652,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.753640511049679e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.832859516235965e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.389225972126371e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.561590367565275e-13,
+   "block_error": 2.7126914867068996e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 6.319420099258423,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.832859516235965e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.759107826058523e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2027213318647867e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.413692433944391e-13,
+   "block_error": 3.4541539211413206e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 6.1819233894348145,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.759107826058523e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 978,
+  "t_fixed": 538,
+  "n_rot": 321,
+  "t_eps": 20760,
+  "t_estimate": {
+   "1e-06": 19732.10053225918,
+   "1e-10": 32528.1675537653
+  },
+  "t_measured": {
+   "1e-06": 20760,
+   "1e-10": 33676
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1388,
+  "depth_ct": 51283,
+  "qubits": 42,
+  "gates": {
+   "cx": 978,
+   "rz": 321,
+   "h": 286,
+   "t": 269,
+   "tdg": 269,
+   "x": 134,
+   "s": 24,
+   "sdg": 12,
+   "z": 12
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "program_sha256": "99b6df26db91f773d6cae9ac88bf46ab232f4eba3c4969967f15c85612309117",
+ "wall_s": 26.29950213432312,
+ "discoveries": [
+  "DISCOVERY: XOR-control AND gadget: H T CX(u) Tdg CX(v1)..CX(vk) T CX(u) Tdg H on t gives t ^= u (v1 ^ .. ^ vk) with 2 + k CX and 4 T (phase i^(AB) (-1)^(A t), A = v1 ^ .. ^ vk, B = u), so an AND on a 2-wire parity costs 4 CX instead of 5. Complete IDA* with it finds no N_p-reading site below 21 CX (none <= 19 proved; 20 open), no self-contained 3-AND site below 17 and no N_p-reading 3-AND (two-pass global-parity) site below 17: the 3-CX-gadget site optima were already optimal.",
+  "DISCOVERY: Depth of a wrap = max over core wires s of (pre finish time of s + core depth from s): the core's longest paths start on link 3 and link 2 (1282 and 1279 of its 1282 lowered layers) and the corner high bits enter it 168-848 layers late, so only how early pre finishes the link wires matters; Gauss-law sites whose N_n is final before they read N_p make all 8 chain layouts (root corner, direction) equal within 1 layer.",
+  "DISCOVERY: No 17-CX site 0 that leaves [X = 1] has two consecutive ANDs on one target (which would merge two gadgets into 6 T), and a clean ancilla held through the core (7-wire N_p-reading site, ancilla ending as a corner-spin function) gives no site <= 19 CX with 3-CX gadgets; with 15 ANDs the wrap T stays 120."
+ ],
+ "summary": "pinned core between an 83-CX transcoder and its inverse (978 CX, T_fixed 538) built for depth: a 17-CX, 3-AND self-contained site 0 that leaves [X_0 = 1] (closed by 3 taps, sum_c [Y_c = 1] = sum_c J_c mod 2) and three 21-CX N_p-reading sites taken from an exhaustive IDA* pool, chosen so that every site finishes its own N_n before it reads N_p (the Gauss-law chain no longer serialises the sites) and with the double-pass control of each AND gadget picked for depth: transcoder depth 56 instead of 79, whole-step lowered depth 1388 instead of 1434-1446; AND gadgets are written out as H T CX Tdg CX T CX Tdg H, stray phases removed by S/Z/Sdg (Z4 solve)."
+}
