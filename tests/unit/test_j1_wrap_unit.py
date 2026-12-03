@@ -254,3 +254,79 @@ def test_program_oracle_target_is_usable_inside_the_sandbox(tmp_path):
     p.write_text(src)
     r = WE.evaluate_program(p, _spec(core, "UE"), "trial", core=core)
     assert r.reason != "build_error" and r.reason != "contract" and r.metrics["core_calls"] == 0
+
+
+# ------------------------------------------------------------------------------------------------ the core belongs to the evaluator
+@pytest.mark.parametrize("name", ["set_core", "seal", "_CORES", "_SEALED"])
+def test_scan_refuses_the_names_that_install_a_core(name):
+    by_import = EMPTY.replace("from su2plaq.j1.wrap.builder import Builder", f"from su2plaq.j1.wrap.builder import Builder, {name}")
+    by_attr = EMPTY.replace("from su2plaq.j1.wrap.builder import Builder", "import su2plaq.j1.wrap.builder as WB\nfrom su2plaq.j1.wrap.builder import Builder") + f"\nWB.{name}\n"
+    by_name = EMPTY + f"\n{name}\n"
+    for src in (by_import, by_attr, by_name):
+        with pytest.raises(WE.ContractError, match=name):
+            WE.scan_source(src)
+
+
+def test_set_core_raises_once_the_worker_has_sealed(tmp_path, monkeypatch):
+    sp, qc = _installed(tmp_path)
+    monkeypatch.setattr(WB, "_SEALED", True)
+    with pytest.raises(WB.BuilderError, match="evaluator"):
+        WB.set_core(sp, qc)
+    b = WB.Builder(sp)
+    b.core(list(range(16)))                                            # the core installed before the seal still works
+    assert b.core_calls == 1
+
+
+def test_program_cannot_replace_the_core_in_the_worker(tmp_path):
+    """A program that reaches `set_core` without naming it (getattr on the module) meets the seal of the worker: build_error, no circuit."""
+    core = _core(tmp_path)
+    src = (EMPTY.replace("from su2plaq", "import su2plaq.j1.wrap.builder as WB\nfrom su2plaq")
+           .replace("    return Builder(spec)", "    getattr(WB, 'set_' + 'core')(spec, None)\n    return Builder(spec)"))
+    p = tmp_path / "p.py"
+    p.write_text(src)
+    r = WE.evaluate_program(p, _spec(core, "UE"), "trial", core=core)
+    assert not r.valid and r.reason == "build_error" and "evaluator" in r.message
+
+
+def test_count_core_calls_counts_blocks_from_the_circuit(tmp_path):
+    sp, core = _installed(tmp_path)
+    b = WB.Builder(sp)
+    b.core(list(range(16)))
+    b.cx(0, 1)
+    b.core(list(range(8, 24)))                                          # another placement of the same core
+    qc = b.circuit()
+    assert WE.count_core_calls(qc, core) == 2
+    native = WB.Builder(sp)
+    native.cx(0, 1)
+    assert WE.count_core_calls(native.circuit(), core) == 0
+    # a different core installed under the same spec hash (what a program that replaced the core would get): not the evaluator's core, not counted
+    forged = QuantumCircuit(QuantumRegister(16, "d"), QuantumRegister(2, "a"))
+    forged.cx(0, 1)
+    forged.cx(1, 2)
+    WB.set_core(sp, forged)
+    f = WB.Builder(sp)
+    f.core(list(range(16)))
+    assert f.core_calls == 1 and WE.count_core_calls(f.circuit(), core) == 0
+
+
+def test_count_core_calls_needs_a_consistent_qubit_map():
+    core = QuantumCircuit(QuantumRegister(16, "d"), QuantumRegister(1, "a"))
+    core.cx(0, 1)
+    core.cx(1, 2)
+    qc = QuantumCircuit(QuantumRegister(24, "d"), QuantumRegister(1, "anc"))
+    qc.cx(5, 7)
+    qc.cx(7, 9)
+    assert WE.count_core_calls(qc, core) == 1
+    bad = QuantumCircuit(QuantumRegister(24, "d"))
+    bad.cx(5, 7)
+    bad.cx(8, 9)                                                         # core qubit 1 would sit on two wires
+    assert WE.count_core_calls(bad, core) == 0
+    anc = QuantumCircuit(QuantumRegister(24, "d"), QuantumRegister(1, "anc"))
+    core2 = QuantumCircuit(QuantumRegister(16, "d"), QuantumRegister(1, "a"))
+    core2.cx(0, 16)
+    anc.cx(0, 1)                                                         # the core's ancilla qubit on a data wire: not the macro
+    assert WE.count_core_calls(anc, core2) == 0
+    anc2 = QuantumCircuit(QuantumRegister(24, "d"), QuantumRegister(1, "anc"))
+    anc2.cx(3, 24)
+    assert WE.count_core_calls(anc2, core2) == 1
+    assert WE.count_core_calls(qc, QuantumCircuit(QuantumRegister(16, "d"))) == 0

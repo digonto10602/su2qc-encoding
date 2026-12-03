@@ -1,0 +1,103 @@
+{
+ "gain every round to round 3 (running)": [
+  false,
+  null,
+  0,
+  0,
+  [
+   true,
+   true,
+   true,
+   true
+  ]
+ ],
+ "r0 seed, r1 no gain (running, streak1)": [
+  false,
+  null,
+  1,
+  0,
+  [
+   true,
+   false
+  ]
+ ],
+ "r0, r1 nogain, r2 nogain -> no_gain": [
+  true,
+  "no_gain",
+  2,
+  0,
+  [
+   true,
+   false,
+   false
+  ]
+ ],
+ "r0, r1 gain, r2 nogain, r3 gain (reset) running": [
+  false,
+  null,
+  0,
+  0,
+  [
+   true,
+   true,
+   false,
+   true
+  ]
+ ],
+ "gain through round 4 -> max_rounds": [
+  true,
+  "max_rounds",
+  0,
+  0,
+  [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ ],
+ "round 4 and nogain streak 2 -> precedence max_rounds": [
+  true,
+  "max_rounds",
+  2,
+  0,
+  [
+   true,
+   true,
+   true,
+   false,
+   false
+  ]
+ ],
+ "9 sessions running": [
+  false,
+  null,
+  0,
+  9,
+  [
+   true,
+   true
+  ]
+ ],
+ "10 sessions -> max_sessions": [
+  true,
+  "max_sessions",
+  0,
+  10,
+  [
+   true,
+   true
+  ]
+ ],
+ "round-0 attempts do not count as session": [
+  false,
+  null,
+  0,
+  1,
+  [
+   true,
+   true
+  ]
+ ]
+}

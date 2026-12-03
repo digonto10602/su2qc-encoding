@@ -10,12 +10,23 @@ from su2plaq.j1.wrap import registry
 
 N_CORE_DATA = 16
 _CORES: dict = {}       # spec sha256 -> the stripped core circuit (d[16] + ancillas), installed by the build worker
+_SEALED = False         # set by `seal()` in the build worker before the program is loaded
 
 
 def set_core(spec, qc) -> None:
-    """Install the stripped core circuit for `spec` (called by the build worker before `build(spec)`).  The key is the spec hash, which contains
-    the sha256 of the core program, kind, angles and class: a circuit is only ever used for the task it was built for."""
+    """Install the stripped core circuit for `spec`.  Called by the evaluator (the build worker, before `build(spec)`) only: in the worker it
+    is sealed afterwards, so a program cannot replace the pinned core; the static scan also refuses the names (evaluate.WRAP_FORBIDDEN).  The
+    key is the spec hash, which contains the sha256 of the core program, kind, angles and class.  Independently of both, the evaluator counts
+    the core calls of a circuit itself (`evaluate.count_core_calls`); nothing a program says about its core enters a record."""
+    if _SEALED:
+        raise BuilderError("the core is installed by the evaluator; a program may not install one")
     _CORES[spec.sha256()] = qc
+
+
+def seal() -> None:
+    """After this call `set_core` raises (build worker, once every core is installed and before the program is loaded)."""
+    global _SEALED
+    _SEALED = True
 
 
 class Builder(_Base):

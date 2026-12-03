@@ -1,0 +1,28 @@
+seed_round {'round': 0, 'n_valid': 1, 'n_invalid': 0, 'best_key': [504, 1040, 721, 25], 'entries': ['r00-seed-000']} 117.2 s
+{
+ "tmp": "/home/digimonk/Projects/su2qc-encoding/scratch/tester467/t467-ebu5mmg_",
+ "info": {
+  "round": 0,
+  "n_valid": 1,
+  "n_invalid": 0,
+  "best_key": [
+   504,
+   1040,
+   721,
+   25
+  ],
+  "entries": [
+   "r00-seed-000"
+  ]
+ },
+ "compress/programs/lsh_j1/seed/000-wrap-general.py": true,
+ "results/compress/lsh_j1/round-000.json": true,
+ "results/compress/lsh_j1/stop.json": true,
+ "compress/attempts/lsh_j1.jsonl": true,
+ "results/compress/lsh_j1/robust.json": false
+}
+['compress/archive/lsh_j1/entries/r00-seed-000.json', 'compress/archive/lsh_j1/index.json', 'compress/attempts/lsh_j1.jsonl', 'compress/programs/lsh_j1/seed/000-wrap-general.py', 'compress/programs/spinnet_j1/seed/000-general.py', 'compress/specs/lsh_j1-core.json', 'results/compress/lsh_j1/feedback/r00-seed-000.json', 'results/compress/lsh_j1/robust-UE.json', 'results/compress/lsh_j1/round-000.json', 'results/compress/lsh_j1/stop.json']
+{"streak": 0, "sessions": 0, "stop": false, "reason": null, "split_error_nominal": 0.6748252062433605, "written_utc": "2026-12-03T00:17:28Z"} [{'round': 0, 'headline_id': 'r00-seed-000', 'robust_key': [504, 20464, 0, 14170, 25], 'record': {'id': 'r00-seed-000', 'cx': 504, 't_sum': 20464, 'rho': 0, 'qubits': 25, 'n_rot': 8, 't_fixed': 520}, 'improved': True}]
+r00-seed-000 True (504, 1040, 721, 25) {'status': 'n_a', 'reason': 'no Lean checker at j_max = 1 (METHODS 14.9)'} True {'cx': 504, 't_fixed': 520, 'n_rot': 8, 't_eps': 1040, 't_estimate': {'1e-06': 998.3576456637802, '1e-10': 1317.262742772967}, 't_measured': {'1e-06': 1040, '1e-10': 1360}, 'synth_error_bound': 8e-06, 'depth': 546, 'depth_ct': 721, 'qubits': 25, 'gates': {'cx': 504, 't': 288, 'tdg': 232, 'h': 176, 'x': 48, 'rz': 8}, 'measured': True, 'core_calls': 1}
+core_calls 1 {'ok': True, 'total_error': 3.5755790287201755e-14, 'block_error': 6.370977849902624e-15, 'dropped_total': 2.938481243729913e-14, 'leak_amplitude': 0.0, 'span_leak': 0.0, 'gauss_residual': 0.0, 'certified': True, 'engine': 'sparse', 'method': 'inner_span', 'n_inputs': 650}
+round1 (copy of seed under F1; different family text? same bytes -> seen) {'round': 1, 'n_valid': 0, 'n_invalid': 0, 'best_key': [504, 1040, 721, 25], 'entries': []}

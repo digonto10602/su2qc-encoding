@@ -1,7 +1,7 @@
 """The pinned core (prompts/504 §3.2): a spin-network program of the M13 loop, built by the M13 build worker (imported, not edited), with its idle
 outer register removed.  The core of the wrap loop is that circuit as one macro, `builder.Builder.core(wires)`.
 
-`pin` / `pinned` (step 15.6, after the tag milestone-13) are not implemented in this phase."""
+`pin` (step 15.6, after the tag milestone-13) is not implemented in this phase; `pinned` only reads the pin file."""
 from __future__ import annotations
 
 import hashlib
@@ -50,5 +50,18 @@ def pin(root=None) -> dict:
     raise NotImplementedError("step 15.6: pinning the core waits for the tag milestone-13 (prompts/504 §0)")
 
 
+PIN_FILE = "compress/specs/lsh_j1-core.json"
+
+
 def pinned(root=None) -> dict:
-    raise NotImplementedError("step 15.6: the core is not pinned yet (prompts/504 §0)")
+    """The pin file `compress/specs/lsh_j1-core.json` under `root` (default: the project root); FileNotFoundError if the core is not pinned yet.
+    The file is written once by `pin` (step 15.6)."""
+    import json
+    import pathlib
+
+    from su2plaq.compress import provenance as P
+
+    f = (pathlib.Path(root) if root is not None else P.ROOT) / PIN_FILE
+    if not f.exists():
+        raise FileNotFoundError(f"missing {f}: the core is not pinned (step 15.6, after tag milestone-13)")
+    return json.loads(f.read_text())

@@ -1,0 +1,83 @@
+{
+ "A_direct_import": {
+  "valid": false,
+  "reason": "contract",
+  "message": "use of 'set_core' is not allowed (the evaluator installs the core)",
+  "core_calls": null,
+  "cx": null,
+  "total_error": null,
+  "secs": 0.0
+ },
+ "B_getattr_module": {
+  "valid": false,
+  "reason": "build_error",
+  "message": "BuilderError: the core is installed by the evaluator; a program may not install one\nraceback (most recent call last):\n  File \"/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/evaluate.py\", l",
+  "core_calls": null,
+  "cx": null,
+  "total_error": null,
+  "secs": 5.9
+ },
+ "C_class_globals_set_core": {
+  "valid": false,
+  "reason": "build_error",
+  "message": "BuilderError: the core is installed by the evaluator; a program may not install one\nTraceback (most recent call last):\n  File \"/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/evaluate.py\", ",
+  "core_calls": null,
+  "cx": null,
+  "total_error": null,
+  "secs": 6.0
+ },
+ "C2_class_globals_CORES_mutate": {
+  "valid": false,
+  "reason": "leak",
+  "message": "",
+  "core_calls": 0,
+  "cx": 2,
+  "total_error": 2.2409995979526696,
+  "secs": 12.3
+ },
+ "C3_class_globals_unseal": {
+  "valid": false,
+  "reason": "leak",
+  "message": "",
+  "core_calls": 0,
+  "cx": 2,
+  "total_error": 2.2409995979526696,
+  "secs": 6.6
+ },
+ "D_sys_modules_via_qiskit": {
+  "valid": false,
+  "reason": "leak",
+  "message": "",
+  "core_calls": 0,
+  "cx": 2,
+  "total_error": 2.2409995979526696,
+  "secs": 7.8
+ },
+ "E_inline_own_core_no_macro": {
+  "valid": false,
+  "reason": "leak",
+  "message": "",
+  "core_calls": 0,
+  "cx": 2,
+  "total_error": 2.2409995979526696,
+  "secs": 11.6
+ },
+ "F_selfreport_core_calls": {
+  "valid": false,
+  "reason": "leak",
+  "message": "",
+  "core_calls": 0,
+  "cx": 1,
+  "total_error": 2.5923054277135247,
+  "secs": 10.1
+ },
+ "G_honest_core_twice": {
+  "valid": false,
+  "reason": "error",
+  "message": "",
+  "core_calls": 2,
+  "cx": 0,
+  "total_error": 1.9843730855331543,
+  "secs": 11.4
+ }
+}

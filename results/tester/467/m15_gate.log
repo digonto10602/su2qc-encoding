@@ -1,0 +1,146 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/digimonk/Projects/su2qc-encoding
+configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0, cov-7.1.0, xdist-3.8.0
+created: 4/4 workers
+4 workers [4 items]
+
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+___________________________ test_M15_G4_before_after ___________________________
+[gw3] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    def test_M15_G4_before_after(root):
+        """The record carries the general circuit's counts (M14: 51 078 CX) for the before / after table; the headline is
+        below it."""
+>       check_g4(root)
+
+tests/acceptance/m15/test_j1_wrap_gate.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/acceptance/m15/test_j1_wrap_gate.py:149: in check_g4
+    d = _load(root, "results/j1/lsh/compressed.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+rel = 'results/j1/lsh/compressed.json'
+
+    def _load(root, rel):
+        p = root / rel
+>       assert p.exists(), f"missing {p}"
+E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/results/j1/lsh/compressed.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/digimonk/Projects/su2qc-encoding/results/j1/lsh/compressed.json').exists
+
+tests/acceptance/m15/test_j1_wrap_gate.py:32: AssertionError
+__________________________ test_M15_G3_second_engine ___________________________
+[gw2] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    def test_M15_G3_second_engine(root):
+        """12 seeded inner codes through the independent term simulator: error + leak + dropped <= 1e-10 (the exact-angle
+        rule; measured 7.6e-14 on the planner's prototype root with the round-2 core)."""
+>       check_g3(root)
+
+tests/acceptance/m15/test_j1_wrap_gate.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/acceptance/m15/test_j1_wrap_gate.py:123: in check_g3
+    pin, sp = _pin(root), _spec(root)
+              ^^^^^^^^^^
+tests/acceptance/m15/test_j1_wrap_gate.py:37: in _pin
+    return _load(root, "compress/specs/lsh_j1-core.json")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+rel = 'compress/specs/lsh_j1-core.json'
+
+    def _load(root, rel):
+        p = root / rel
+>       assert p.exists(), f"missing {p}"
+E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/compress/specs/lsh_j1-core.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/digimonk/Projects/su2qc-encoding/compress/specs/lsh_j1-core.json').exists
+
+tests/acceptance/m15/test_j1_wrap_gate.py:32: AssertionError
+_____________________________ test_M15_G1_core_pin _____________________________
+[gw0] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    def test_M15_G1_core_pin(root):
+        """The pin file names the M13 archive entry with the smallest robust key among the outer-blind entries (recomputed
+        here from the M13 archive and robust files), records whether that is the M13 headline, matches the program file and
+        the M13 evaluator hash byte for byte, and was made after the M13 gate (git tag milestone-13 exists)."""
+>       check_g1(root)
+
+tests/acceptance/m15/test_j1_wrap_gate.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/acceptance/m15/test_j1_wrap_gate.py:58: in check_g1
+    pin = _pin(root)
+          ^^^^^^^^^^
+tests/acceptance/m15/test_j1_wrap_gate.py:37: in _pin
+    return _load(root, "compress/specs/lsh_j1-core.json")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+rel = 'compress/specs/lsh_j1-core.json'
+
+    def _load(root, rel):
+        p = root / rel
+>       assert p.exists(), f"missing {p}"
+E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/compress/specs/lsh_j1-core.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/digimonk/Projects/su2qc-encoding/compress/specs/lsh_j1-core.json').exists
+
+tests/acceptance/m15/test_j1_wrap_gate.py:32: AssertionError
+________________ test_M15_G2_archive_summary_and_live_headline _________________
+[gw1] linux -- Python 3.12.16 /home/digimonk/miniforge3/envs/coding/bin/python
+
+root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+
+    def test_M15_G2_archive_summary_and_live_headline(root):
+        """Archive: every entry valid, stamped with the wrap hash and the spec hash (which contains the core hash), program
+        files present with their recorded sha256.  Headline = smallest robust key (CX, sum of T over the 20 locked angle
+        pairs, rho, sum of depth, qubits).  Summary identities: wrapped = core + 2 * 252 = the seed's CX; native gain =
+        wrapped - headline >= 0; overhead = headline - core.  The headline re-evaluated now: valid, one skeleton, exact at the
+        three angle pairs (total_error <= 1e-10 on the 650 inner codes, Gauss residual <= 1e-10), counts equal to the record.
+        Stop record within the budgets (4 rounds, 10 sessions).  Split error of the target quoted (0.675 at beta = 0.61)."""
+>       check_g2(root)
+
+tests/acceptance/m15/test_j1_wrap_gate.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/acceptance/m15/test_j1_wrap_gate.py:77: in check_g2
+    pin, sp = _pin(root), _spec(root)
+              ^^^^^^^^^^
+tests/acceptance/m15/test_j1_wrap_gate.py:37: in _pin
+    return _load(root, "compress/specs/lsh_j1-core.json")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/home/digimonk/Projects/su2qc-encoding')
+rel = 'compress/specs/lsh_j1-core.json'
+
+    def _load(root, rel):
+        p = root / rel
+>       assert p.exists(), f"missing {p}"
+E       AssertionError: missing /home/digimonk/Projects/su2qc-encoding/compress/specs/lsh_j1-core.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/digimonk/Projects/su2qc-encoding/compress/specs/lsh_j1-core.json').exists
+
+tests/acceptance/m15/test_j1_wrap_gate.py:32: AssertionError
+=========================== short test summary info ============================
+FAILED tests/acceptance/m15/test_j1_wrap_gate.py::test_M15_G4_before_after - ...
+FAILED tests/acceptance/m15/test_j1_wrap_gate.py::test_M15_G3_second_engine
+FAILED tests/acceptance/m15/test_j1_wrap_gate.py::test_M15_G1_core_pin - Asse...
+FAILED tests/acceptance/m15/test_j1_wrap_gate.py::test_M15_G2_archive_summary_and_live_headline
+============================== 4 failed in 1.31s ===============================

@@ -31,6 +31,7 @@ from su2plaq.j1.wrap.spec import WrapSpec
 ROOT = P.ROOT
 BUILD_TIMEOUT_S = 120.0
 ALLOWED_PROJECT_IMPORTS = {"su2plaq.j1.wrap.oracle", "su2plaq.j1.wrap.builder"}
+WRAP_FORBIDDEN = {"set_core", "seal", "_CORES", "_SEALED"}      # the evaluator installs and seals the pinned core; a program never names these
 ProgramResult, ContractError, skeleton = E.ProgramResult, E.ContractError, E.skeleton
 
 
@@ -53,15 +54,56 @@ def scan_source(source: str) -> dict:
             if node.level:
                 raise ContractError("relative imports are not allowed")
             mod = node.module or ""
+            for a in node.names:
+                if a.name in WRAP_FORBIDDEN:
+                    raise ContractError(f"use of {a.name!r} is not allowed (the evaluator installs the core)")
             names = [f"{mod}.{a.name}" for a in node.names] if mod == "su2plaq.j1.wrap" else [mod]
         for nm in names:
             if nm in ALLOWED_PROJECT_IMPORTS:
                 continue
             if nm.split(".")[0] not in E.ALLOWED_IMPORTS:
                 raise ContractError(f"import of {nm!r} is not allowed (allowed: numpy, qiskit, standard maths modules and {sorted(ALLOWED_PROJECT_IMPORTS)})")
-        if isinstance(node, ast.Name) and node.id in E.FORBIDDEN_NAMES:
+        if isinstance(node, ast.Name) and (node.id in E.FORBIDDEN_NAMES or node.id in WRAP_FORBIDDEN):
             raise ContractError(f"use of {node.id!r} is not allowed")
+        if isinstance(node, ast.Attribute) and node.attr in WRAP_FORBIDDEN:
+            raise ContractError(f"use of {node.attr!r} is not allowed (the evaluator installs the core)")
     return header
+
+
+def _ops(qc) -> list:
+    """[(name, params, qubit indices)] of a circuit without barriers."""
+    return [(i.operation.name, tuple(float(x) for x in i.operation.params), tuple(qc.find_bit(q).index for q in i.qubits)) for i in qc.data
+            if i.operation.name != "barrier"]
+
+
+def count_core_calls(qc, core, n_data: int = 24) -> int:
+    """How many times the gate sequence of `core` (the stripped core circuit: d[16] + ancillas) occurs in `qc` as a block of consecutive gates,
+    same names, same angles, one consistent injective qubit map (core data qubits on data wires of `qc`, core ancillas beyond them); blocks do not
+    overlap.  This is what `Builder.core` emits, counted by the evaluator from the circuit itself, never from anything the program reports: a program
+    that installed a different core, or that never calls the macro, has no block that matches the pinned one."""
+    want, ops = _ops(core), _ops(qc)
+    n = len(want)
+    if n == 0:
+        return 0
+    first = (want[0][0], want[0][1])
+
+    def block(i):
+        fwd, inv = {}, {}
+        for (name, par, qs), (name2, par2, qs2) in zip(ops[i:i + n], want):
+            if name != name2 or par != par2 or len(qs) != len(qs2):
+                return False
+            for a, b in zip(qs2, qs):
+                if (a < 16) != (b < n_data) or fwd.setdefault(a, b) != b or inv.setdefault(b, a) != a:
+                    return False
+        return True
+
+    count, i = 0, 0
+    while i + n <= len(ops):
+        if (ops[i][0], ops[i][1]) == first and block(i):
+            count, i = count + 1, i + n
+        else:
+            i += 1
+    return count
 
 
 def load_program(path):
@@ -149,7 +191,7 @@ def evaluate_circuit(qc, spec: WrapSpec, mode: str = "full", alt_circuits=None, 
 
 
 def build_circuits(source: bytes, specs: list, core_source: bytes, timeout: float = BUILD_TIMEOUT_S):
-    """Build the circuits of exactly `source` -> (circuits, discoveries per spec, core calls per spec).  The cores (one per spec: its kind, angles
+    """Build the circuits of exactly `source` -> (circuits, discoveries per spec, core calls per spec; the calls are counted by `count_core_calls`).  The cores (one per spec: its kind, angles
     and class) are built first by the M13 worker and stripped of the outer register; then the wrap worker runs the program with them installed.
     Failures of the core build raise CoreBuildError; failures of the program raise ContractError / RuntimeError / TimeoutExpired as in M13."""
     from qiskit import QuantumCircuit, qpy
@@ -185,9 +227,7 @@ def build_circuits(source: bytes, specs: list, core_source: bytes, timeout: floa
             raise RuntimeError("build worker returned the wrong number of circuits")
         disc = m.get("discoveries") if isinstance(m.get("discoveries"), list) else []
         disc = [[str(x)[:500] for x in lines][:SB.MAX_DISCOVERIES] if isinstance(lines, list) else [] for lines in disc]
-        calls = m.get("core_calls")
-        if not (isinstance(calls, list) and len(calls) == len(specs) and all(isinstance(c, int) and not isinstance(c, bool) for c in calls)):
-            raise RuntimeError("build worker wrote a malformed core_calls list")
+        calls = [count_core_calls(c, k, registry.get(sp.encoding).n_data) for c, k, sp in zip(circuits, cores, specs)]       # counted here, from the circuits and the evaluator's own cores
         return circuits, disc + [[] for _ in range(len(specs) - len(disc))], calls
 
 
@@ -256,19 +296,19 @@ def _worker(path, spec_json, corep, out, meta):
             registry.get(sp.encoding)
             oracle.labels(sp), oracle.codes(sp), oracle.core_codes(sp), oracle.corner_spins(sp)
         oracle.reference_transcoder()
+        WB.seal()                                                   # the pinned cores stay the evaluator's: set_core raises from here on
         E._install_audit_guard([outp, metap])
         mod = load_program(path)
-        circuits, discoveries, calls = [], [], []
+        circuits, discoveries = [], []
         for sp in specs:
             b = mod.build(sp)
             if type(b) is not WB.Builder:
                 raise ContractError("build(spec) must return a su2plaq.j1.wrap.builder.Builder")
             circuits.append(b.circuit())
             discoveries.append(list(b.discoveries))
-            calls.append(int(b.core_calls))
         with open(outp, "wb") as fh:
             qpy.dump(circuits, fh)
-        metap.write_text(json.dumps({"discoveries": discoveries, "core_calls": calls}))
+        metap.write_text(json.dumps({"discoveries": discoveries}))
     except ContractError as exc:
         metap.write_text(json.dumps({"error": str(exc), "kind": "contract"}))
     except BaseException as exc:   # noqa: BLE001 - the worker reports every failure of proposer code to the parent
