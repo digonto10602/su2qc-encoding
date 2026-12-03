@@ -1,0 +1,253 @@
+{
+ "round": 2,
+ "n_valid": 3,
+ "n_invalid": 0,
+ "best_key": [
+  984,
+  20760,
+  51441,
+  42
+ ],
+ "entries": [
+  "r02-F1-transcoder-002",
+  "r02-F2-relaxed-002",
+  "r02-F3-native-002"
+ ],
+ "encoding": "lsh_j1",
+ "kind": "step",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "a55f52d",
+  "git_dirty": true,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "trial_seed": 0
+  },
+  "timestamp_utc": "2026-12-03T13:51:47Z"
+ },
+ "evaluator_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76",
+ "encoding_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76",
+ "shared_evaluator_sha256": "99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "core_sha256": "676d5da7f83e109d50d1a16c755ebc1895bc0c47023a02873ef44e407f9d50f3",
+ "invalid": [],
+ "candidates": [
+  {
+   "label": "002-x-parity-cycle-break",
+   "id": "r02-F1-transcoder-002",
+   "family": "F1-transcoder",
+   "program_sha256": "252ca0db445e238f2f8dd3f802954224da63481b11625f019100e95546a90ddf",
+   "program_path": "compress/programs/lsh_j1/F1-transcoder/002-x-parity-cycle-break.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    984,
+    20760,
+    51453,
+    42
+   ],
+   "metrics": {
+    "cx": 984,
+    "t_fixed": 538,
+    "n_rot": 321,
+    "t_eps": 20760,
+    "t_estimate": {
+     "1e-06": 19732.10053225918,
+     "1e-10": 32528.1675537653
+    },
+    "t_measured": {
+     "1e-06": 20760,
+     "1e-10": 33676
+    },
+    "synth_error_bound": 0.000321,
+    "depth": 1558,
+    "depth_ct": 51453,
+    "qubits": 42,
+    "gates": {
+     "cx": 984,
+     "rz": 321,
+     "h": 286,
+     "t": 269,
+     "tdg": 269,
+     "x": 188,
+     "s": 42,
+     "sdg": 30,
+     "z": 6
+    },
+    "measured": true,
+    "core_calls": 1
+   },
+   "parent": "r01-F1-transcoder-001",
+   "verdict": {
+    "ok": true,
+    "total_error": 4.814769250769251e-13,
+    "block_error": 2.7700131976107107e-14,
+    "dropped_total": 4.5377679310081794e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 35.44524669647217
+  },
+  {
+   "label": "002-sum-y-parity-3tof-site",
+   "id": "r02-F2-relaxed-002",
+   "family": "F2-relaxed",
+   "program_sha256": "a805082bdb3fb2dd59ee4330823625e30f1d6206ffd97dd5e35c91426c17ef51",
+   "program_path": "compress/programs/lsh_j1/F2-relaxed/002-sum-y-parity-3tof-site.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    984,
+    20760,
+    51441,
+    42
+   ],
+   "metrics": {
+    "cx": 984,
+    "t_fixed": 538,
+    "n_rot": 321,
+    "t_eps": 20760,
+    "t_estimate": {
+     "1e-06": 19732.10053225918,
+     "1e-10": 32528.1675537653
+    },
+    "t_measured": {
+     "1e-06": 20760,
+     "1e-10": 33676
+    },
+    "synth_error_bound": 0.000321,
+    "depth": 1546,
+    "depth_ct": 51441,
+    "qubits": 42,
+    "gates": {
+     "cx": 984,
+     "rz": 321,
+     "h": 286,
+     "t": 269,
+     "tdg": 269,
+     "x": 180,
+     "s": 42,
+     "sdg": 30
+    },
+    "measured": true,
+    "core_calls": 1
+   },
+   "parent": "r01-F2-relaxed-001",
+   "verdict": {
+    "ok": true,
+    "total_error": 4.838073928285402e-13,
+    "block_error": 2.8033655960469653e-14,
+    "dropped_total": 4.557737368680706e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 18.993770122528076
+  },
+  {
+   "label": "002-z4-phase-free-21cx-sites",
+   "id": "r02-F3-native-002",
+   "family": "F3-native",
+   "program_sha256": "88242273039d15a63a887484b3384d7931163a8d37bad2345c847ca704884b2d",
+   "program_path": "compress/programs/lsh_j1/F3-native/002-z4-phase-free-21cx-sites.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    984,
+    20768,
+    51349,
+    42
+   ],
+   "metrics": {
+    "cx": 984,
+    "t_fixed": 546,
+    "n_rot": 321,
+    "t_eps": 20768,
+    "t_estimate": {
+     "1e-06": 19740.10053225918,
+     "1e-10": 32536.1675537653
+    },
+    "t_measured": {
+     "1e-06": 20768,
+     "1e-10": 33684
+    },
+    "synth_error_bound": 0.000321,
+    "depth": 1454,
+    "depth_ct": 51349,
+    "qubits": 42,
+    "gates": {
+     "cx": 984,
+     "rz": 321,
+     "h": 290,
+     "t": 273,
+     "tdg": 273,
+     "x": 160,
+     "s": 77,
+     "sdg": 65,
+     "z": 12
+    },
+    "measured": true,
+    "core_calls": 1
+   },
+   "parent": "r01-F3-native-001",
+   "verdict": {
+    "ok": true,
+    "total_error": 4.85282643936328e-13,
+    "block_error": 2.829023901220656e-14,
+    "dropped_total": 4.569924049241215e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 18.946077585220337
+  }
+ ],
+ "split_error": {
+  "beta": 0.61,
+  "value": 0.6748252062433605
+ },
+ "synthesis_verification": {
+  "ok": null,
+  "reason": "not simulated at j_max = 1 (METHODS 14.7); bound N_rot * eps",
+  "bound": 0.000321
+ },
+ "wall_s": 77.47873544692993,
+ "written_utc": "2026-12-03T13:51:51Z"
+}

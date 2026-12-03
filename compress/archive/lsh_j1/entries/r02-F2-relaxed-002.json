@@ -1,0 +1,193 @@
+{
+ "id": "r02-F2-relaxed-002",
+ "program_path": "compress/programs/lsh_j1/F2-relaxed/002-sum-y-parity-3tof-site.py",
+ "program_sha256": "a805082bdb3fb2dd59ee4330823625e30f1d6206ffd97dd5e35c91426c17ef51",
+ "parent": "r01-F2-relaxed-001",
+ "family": "F2-relaxed",
+ "round": 2,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  984,
+  20760,
+  51441,
+  42
+ ],
+ "cell": [
+  79,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 984,
+  "t_fixed": 538,
+  "n_rot": 321,
+  "t_eps": 20760,
+  "t_estimate": {
+   "1e-06": 19732.10053225918,
+   "1e-10": 32528.1675537653
+  },
+  "t_measured": {
+   "1e-06": 20760,
+   "1e-10": 33676
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1546,
+  "depth_ct": 51441,
+  "qubits": 42,
+  "gates": {
+   "cx": 984,
+   "rz": 321,
+   "h": 286,
+   "t": 269,
+   "tdg": 269,
+   "x": 180,
+   "s": 42,
+   "sdg": 30
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.838073928285402e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.51168108378967e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.557737368680706e-13,
+  "block_error": 2.8033655960469653e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 4.0764477252960205,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.838073928285402e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.920286468747305e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -0.9999999999999999,
+    6.4195309053209515e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.637186753182237e-13,
+   "block_error": 2.8309971556506807e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.0372865200042725,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.920286468747305e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.840127262606293e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2057160236761128e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.483809963529373e-13,
+   "block_error": 3.5631729907692085e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.019119024276733,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.840127262606293e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: On the 650 valid codes the span of the 24 LSH bits meets the span of (spin-network code, all functions of J_0..J_3) in 6 dimensions, not 5: sum_c [Y_c = 1] = sum_c Y_c = sum_c J_c (mod 2) is a corner-spin function. So the transcoder needs only 15 Toffoli steps, not 16: one site may keep [Y=1] (or [X=1]) on a garbage wire, needs only 3 Toffolis (17 CX, found by IDA* along the 3-step subspace paths with an exact last-layer table), and the other three sites XOR their own one-hot bit into that wire (3 CX); this also replaces the clearing CX of the first site (17 + 3 instead of 22 + 1).",
+  "DISCOVERY: A phase left by a bare or S-wrapped rccx needs no exactness condition if it lies in the Z/8-span of the wire values seen during pre plus functions of J: an exact Z/8 solve at emission time places S/Sdg/T on those wires (here only S/Sdg). Example: the per-site phase (-1)^([N_n=1][N_p=1]) equals i^(n1 - n2 + p1 - p2) times a corner-spin phase, so it costs no CX.",
+  "DISCOVERY: Search limits: a 2-CX gadget cannot give t ^= ab up to phases on any input set where all four (a, b) pairs occur, and numerical optimisation finds no 3-CX gadget for AND + CX (Peres-type) maps, so 3 CX per AND is the floor; the 3-Toffoli first site has no 16-CX circuit with <= 5 CX after its 2nd Toffoli, and the neighbour-reading site has no circuit <= 19 CX with <= 4 CX after its 3rd Toffoli (span-path IDA*, phases free)."
+ ],
+ "summary": "relaxed wrap at 86 CX per transcoder (pre + post 172, core 812): site 0 runs first with a 3-Toffoli, 17-CX circuit that keeps its one-hot [Y=1] bit as garbage; sites 1-3 read N_p(c) = N_n(c - 1) from the finished previous site (the 22-CX, 4-Toffoli site of r01-F1-transcoder-001); three CX from sites 1-3 (their one-hot [Y=1] or [X=1] while it sits on a wire) turn the site-0 garbage into a corner-spin function, because sum_c [Y_c=1] = sum_c J_c mod 2. Non-exact rccx phases are removed by S/Sdg on recorded wire values (0 CX, 0 extra T).",
+ "evaluator_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "git_commit": "a55f52d",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 18.993770122528076,
+ "written_utc": "2026-12-03T13:51:47Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000321
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76"
+}

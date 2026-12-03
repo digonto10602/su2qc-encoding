@@ -1,0 +1,194 @@
+{
+ "id": "r02-F3-native-002",
+ "program_path": "compress/programs/lsh_j1/F3-native/002-z4-phase-free-21cx-sites.py",
+ "program_sha256": "88242273039d15a63a887484b3384d7931163a8d37bad2345c847ca704884b2d",
+ "parent": "r01-F3-native-001",
+ "family": "F3-native",
+ "round": 2,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  984,
+  20768,
+  51349,
+  42
+ ],
+ "cell": [
+  79,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 984,
+  "t_fixed": 546,
+  "n_rot": 321,
+  "t_eps": 20768,
+  "t_estimate": {
+   "1e-06": 19740.10053225918,
+   "1e-10": 32536.1675537653
+  },
+  "t_measured": {
+   "1e-06": 20768,
+   "1e-10": 33684
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1454,
+  "depth_ct": 51349,
+  "qubits": 42,
+  "gates": {
+   "cx": 984,
+   "rz": 321,
+   "h": 290,
+   "t": 273,
+   "tdg": 273,
+   "x": 160,
+   "s": 77,
+   "sdg": 65,
+   "z": 12
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.85282643936328e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.531838447795405e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.569924049241215e-13,
+  "block_error": 2.829023901220656e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 4.0495765209198,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.85282643936328e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.92009493637882e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.362987729683464e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.6343900577160804e-13,
+   "block_error": 2.857048786627399e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.0512871742248535,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.92009493637882e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.839046039802532e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2015515648144285e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.481183184955647e-13,
+   "block_error": 3.578628548468844e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.0745885372161865,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.839046039802532e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: Relative phases of s.rccx.sdg gadgets cost no CX when they lie in the Z4 span of the wire values the circuit passes through (S, Z, Sdg on a value at the time it sits on a wire) plus functions of the corner spins; Z4 is strictly larger than GF(2): S(a) S(b) Sdg(a+b) = (-1)^{ab}.  Modulo the GF(2) span V, the reachable +-1 phases form a linear space (m(e) = (sum_k e_k h_k)/2 over the GF(2) kernel e is linear mod V), so the fix is plain linear algebra.",
+  "DISCOVERY: With phases free, any AND target is legal (no constancy condition on the target), which opens new site skeletons: a beam Dijkstra over the 4-AND subspace paths finds an N_p-reading site of 19 CX + 2 clearing CX = 21 (vs 22), whose residual phase is not in the GF(2) span but is in the Z4 span.",
+  "DISCOVERY: The sixth dimension of the global cap dim(S0 cap W) = 6 (why the global AND bound is 15, not 16) is G = sum_c [Y_c = 1] mod 2 = sum_c J_c mod 2, a linear function of the LSH bits that is a corner-spin function."
+ ],
+ "summary": "pinned core between an 86-CX transcoder and its inverse (984 CX in total, headline 994): site 0 takes the self-contained 23-CX site of r01-F3-native-001, sites 1-3 a new 21-CX N_p-reading site (4 rccx gadgets, 7 CX, 2 clearing CX from p2 and the site's own n2) whose gadgets are not exact Toffolis; all stray phases are removed for free by S, Sdg and Z gates on intermediate wire values, solved over Z4 at emission time.",
+ "evaluator_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "git_commit": "a55f52d",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 18.946077585220337,
+ "written_utc": "2026-12-03T13:51:47Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000321
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76"
+}

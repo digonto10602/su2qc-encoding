@@ -1,0 +1,193 @@
+{
+ "id": "r02-F1-transcoder-002",
+ "program_path": "compress/programs/lsh_j1/F1-transcoder/002-x-parity-cycle-break.py",
+ "program_sha256": "252ca0db445e238f2f8dd3f802954224da63481b11625f019100e95546a90ddf",
+ "parent": "r01-F1-transcoder-001",
+ "family": "F1-transcoder",
+ "round": 2,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  984,
+  20760,
+  51453,
+  42
+ ],
+ "cell": [
+  79,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 984,
+  "t_fixed": 538,
+  "n_rot": 321,
+  "t_eps": 20760,
+  "t_estimate": {
+   "1e-06": 19732.10053225918,
+   "1e-10": 32528.1675537653
+  },
+  "t_measured": {
+   "1e-06": 20760,
+   "1e-10": 33676
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1558,
+  "depth_ct": 51453,
+  "qubits": 42,
+  "gates": {
+   "cx": 984,
+   "rz": 321,
+   "h": 286,
+   "t": 269,
+   "tdg": 269,
+   "x": 188,
+   "s": 42,
+   "sdg": 30,
+   "z": 6
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.814769250769251e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.484246321893129e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.5377679310081794e-13,
+  "block_error": 2.7700131976107107e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 7.136547327041626,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.814769250769251e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.908274484769313e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.459960584669562e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.6244312503146967e-13,
+   "block_error": 2.8384323445461586e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.10558295249939,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.908274484769313e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.824440975250971e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2116488800192606e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.466908472608582e-13,
+   "block_error": 3.5753250264238964e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.170185089111328,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.824440975250971e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: On the 650 valid codes span(24 input bits) and span(spin-network bits, all corner-spin functions) meet in 6 dimensions, not 5: besides the constant and the link parities it holds sum_c [Y_c = 1] = sum_c J_c mod 2 (sum_c Y_c = sum_c J_c by the Gauss law), so 15 Toffolis suffice. A site that reads no neighbour then needs only 3 if it leaves [X = 1] (= [Y = 1] + [N_n = 1]) instead of an N_p bit: (N_n, floor J, 2J mod 2, [X = 1]) is injective on its 14 triples; 17 CX by a phase-tracked beam search.",
+  "DISCOVERY: Relaxing the sign of the s.rccx.sdg gadgets (fix by Z on any function a wire ever held) gives 21-CX Gauss-law sites, but their leftover sign is (-1)^([N_p >= 1][N_n >= 1]) modulo Z-fixable terms, whose sum around the plaquette is not a corner-spin function (only the one-hot [N = 1] products are), so each still needs a CZ: 22."
+ ],
+ "summary": "LSH -> spin-network transcoder at 86 CX instead of 91 (pre + post 172 instead of 182), with 15 Toffolis instead of 16: site 0 no longer breaks the Gauss-law cycle with a 25-CX two-pass circuit; it runs a 17-CX, 3-Toffoli circuit that reads no neighbour and leaves [X_0 = 1] on one wire. Sites 1-3 keep the parent's 22-CX Gauss-law circuit and each spends 1 CX to add a parity that it already holds mid-circuit ([X_1 = 1], [Y_2 = 1], [Y_3 = 1]) to that wire, which then holds sum_c J_c mod 2 plus functions of the J_c: corner-spin garbage that post = pre^-1 restores.",
+ "evaluator_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "git_commit": "a55f52d",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 35.44524669647217,
+ "written_utc": "2026-12-03T13:51:47Z",
+ "git_dirty": false,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000321
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76"
+}
