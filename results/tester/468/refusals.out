@@ -1,0 +1,6 @@
+A stop=false -> (1, 'RuntimeError: the loop has not ended by its stop rule (stop.json: stop false); use --allow-running for a dry run', False)
+A2 stop=false + --allow-running (dry run, reuse verdicts) -> (0, 'wall 6 s, peak RSS 0.19 GiB', True)
+B stale stop.json (last round missing) -> (1, 'RuntimeError: stop.json lists rounds [0, 1, 2, 3, 4, 5, 6], round files are [0, 1, 2, 3, 4, 5, 6, 7]: run `python -m su2plaq.j1.compress.loop stop-state` first', False)
+C headline mismatch -> (1, 'RuntimeError: stop.json headline r06-F2-expreg-006 [812, 411442, 0, 1022922, 50] differs from the archive headline r07-F3-valueflags-007 [812, 411442, 0, 1022922, 50]: stale stop state (entries were added after the last round file?)', False)
+D no external row -> (1, 'RuntimeError: round-000.json has no external qiskit_l3 row (prompts/501 step 13.8)', False)
+E tampered headline program (fresh evaluation) -> (1, 'RuntimeError: r07-F3-valueflags-007: program file differs from the archived sha256', False)

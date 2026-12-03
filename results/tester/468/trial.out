@@ -1,0 +1,10 @@
+fresh evaluation of r07-F3-valueflags-007: valid=True reason=ok wall=29 s
+headline r07-F3-valueflags-007 (F3-valueflags, round 7): cx=812 T_fixed=418 n_rot=321 qubits=50 Tbar=20572.1+-17.2 robust_key=[812, 411442, 0, 1022922, 50]
+  general         id=r00-seed-000 cx=50574 t_fixed=66160 n_rot=159 qubits=61 T_nom=76276 Tbar=76176.4 verified=True
+  general+polish  id=r00-seed-010 cx=42698 t_fixed=55680 n_rot=159 qubits=61 T_nom=65796 Tbar=65696.4 verified=True
+  qiskit_l3       id=None cx=45310 t_fixed=57702 n_rot=1289 qubits=61 T_nom=134777.3756575766 Tbar=None verified=True
+  global_best     id=r07-F3-valueflags-007 cx=812 t_fixed=418 n_rot=321 qubits=50 T_nom=20640 Tbar=20572.1 verified=True
+  headline        id=r07-F3-valueflags-007 cx=812 t_fixed=418 n_rot=321 qubits=50 T_nom=20640 Tbar=20572.1 verified=True
+reduction vs general: cx 0.9839, Tbar 0.7299; stop {'stop': True, 'reason': 'max_sessions', 'streak': 0, 'sessions': 20, 'rounds': 8}; split error 0.6748; git_dirty=False
+wall 35 s, peak RSS 1.39 GiB
+WRAP rc=0 wall=35.3s max_child_rss=1.39 GiB
