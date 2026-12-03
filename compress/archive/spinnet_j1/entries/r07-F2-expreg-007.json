@@ -1,0 +1,190 @@
+{
+ "id": "r07-F2-expreg-007",
+ "program_path": "compress/programs/spinnet_j1/F2-expreg/007-replaced-forever-nodes-himu.py",
+ "program_sha256": "a5b5ac6c14ddff50ae615a82a9028df16406349f77b573517a522b26a703bef5",
+ "parent": "r06-F2-expreg-006",
+ "family": "F2-expreg",
+ "round": 7,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  816,
+  20274,
+  50226,
+  49
+ ],
+ "cell": [
+  77,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 816,
+  "t_fixed": 424,
+  "n_rot": 315,
+  "t_eps": 20274,
+  "t_estimate": {
+   "1e-06": 19259.332298011344,
+   "1e-10": 31816.220496685575
+  },
+  "t_measured": {
+   "1e-06": 20274,
+   "1e-10": 32910
+  },
+  "synth_error_bound": 0.00031499999999999996,
+  "depth": 1280,
+  "depth_ct": 50226,
+  "qubits": 49,
+  "gates": {
+   "cx": 816,
+   "rz": 315,
+   "h": 228,
+   "t": 212,
+   "tdg": 212,
+   "x": 94,
+   "s": 13
+  },
+  "measured": true
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.403153567157539e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -0.7071067811865495,
+   -0.7071067811865458
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.1725885406787404e-13,
+  "block_error": 2.3056502647879843e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 6.089640855789185,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.403153567157539e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.4552807310956564e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -0.7071067811865521,
+    -0.7071067811865429
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.230579804625604e-13,
+   "block_error": 2.247009264700527e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.238226652145386,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.4552807310956564e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.408586740199887e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -0.7071067811865561,
+    -0.7071067811865389
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.105278674769933e-13,
+   "block_error": 3.033080654299542e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.23412013053894,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.408586740199887e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: F3-valueflags-006's forever-node placement does not transfer to F2-expreg-006 (828 vs 824 noise-free); re-placing all five nodes under the class-15 carries gives 818 with hi.mu (classes 9, 13 in K mode) and 819 without it, the descent then prefers releasing lo.lo after class 5's frame change and recomputing NOT c01 in class 15 over carrying lo.lo there (818 -> 817), while carrying mu.mu to class 15 stays (its release moves from the teardown to class 15's flag uncompute); paired random hook moves add one more (816).",
+  "DISCOVERY: once the forever-node hooks are searched, the Hungarian weight jitter that gave 3 CX on the parent gives nothing: over 1050 seeds at 0.1-0.7 x uniform on the 817 configuration and 600 seeds at 0.22 / 0.4 on the 816 one, the best realised count equals the noise-free one (817-822 and 816-817), so the earlier jitter gain came from near-tied matchings that the new placements no longer leave open."
+ ],
+ "summary": "parent r06-F2-expreg-006 (shared-parity frame with pivot h_b, forever corner nodes, Hungarian lifetime matching, generalised Z-string merges, CX-pair pass, carried pivot parity, class-15 index fed by forever nodes) with F3-valueflags-006's two forever-node changes ported and re-placed under the class-15 carries: (1) every forever corner node is computed and released at one of 99 hook points of the step (khook), (2) the new forever node hi.mu ([hi_0 = 0] AND [lo_1 xor h_b xor h_r = 1]) turns classes 9 and 13 from M into K mode; F3-006's placement as is costs 828 noise-free (parent 824), so the placements were searched again in this program (coordinate descent over compute/release hooks: 818), the class-15 share of lo.lo was dropped by the descent (lo.lo released after the class-5 frame change and NOT c01 recomputed by one rccx inside class 15, mu.mu still carried to class 15: 817), and a plateau walk over random paired hook moves gave 816; class-5 index walk on F3-valueflags-005's 11-term support (one rotation fewer); frames, stages, literal orders, gating plans and the hooks re-checked by coordinate descent at 816 (single frame-row additions checked at 817) without change; the matching weight jitter is switched off (1650 seeds give no matching below the noise-free count); within the evaluator's amplitude cap (sparse simulator offline); 816 CX, 307 walk rotations + 8 electric phases, T_fixed 424 (parent 821, 308 + 8, 418).",
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "git_commit": "ba0f258",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 33.16565752029419,
+ "written_utc": "2026-12-03T05:56:41Z",
+ "git_dirty": false,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.00031499999999999996
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082"
+}

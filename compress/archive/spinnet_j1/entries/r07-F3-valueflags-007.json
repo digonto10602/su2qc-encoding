@@ -1,0 +1,191 @@
+{
+ "id": "r07-F3-valueflags-007",
+ "program_path": "compress/programs/spinnet_j1/F3-valueflags/007-c15-carries-forever-nodes-to-step-end.py",
+ "program_sha256": "676d5da7f83e109d50d1a16c755ebc1895bc0c47023a02873ef44e407f9d50f3",
+ "parent": "r06-F3-valueflags-006",
+ "family": "F3-valueflags",
+ "round": 7,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  812,
+  20640,
+  51177,
+  50
+ ],
+ "cell": [
+  77,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 812,
+  "t_fixed": 418,
+  "n_rot": 321,
+  "t_eps": 20640,
+  "t_estimate": {
+   "1e-06": 19612.10053225918,
+   "1e-10": 32408.1675537653
+  },
+  "t_measured": {
+   "1e-06": 20640,
+   "1e-10": 33556
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1282,
+  "depth_ct": 51177,
+  "qubits": 50,
+  "gates": {
+   "cx": 812,
+   "rz": 321,
+   "h": 226,
+   "t": 209,
+   "tdg": 209,
+   "x": 94,
+   "s": 12
+  },
+  "measured": true
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.3316299563663985e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.571637504487588e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.1087709965379705e-13,
+  "block_error": 2.228589598284278e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 3.4920148849487305,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.3316299563663985e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.4145088020424633e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.456273888755693e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.1827795389778214e-13,
+   "block_error": 2.3172926306464183e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 3.5180554389953613,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.4145088020424633e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.340270198893325e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2084038547968364e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.040984631783682e-13,
+   "block_error": 2.992855671096427e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 3.4709761142730713,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.340270198893325e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: on F3-valueflags-006's placed forever nodes the F2-expreg-006 port is worth more than on F2 (827 -> 815 vs 830 -> 824 there before jitter) and its parts only pay together: h-form orientations alone 827 -> 827, the class-14 row 1 ^= row 3 with class 4's row move dropped alone 827 -> 830, both 815 (with row 2 ^= 9 kept: 821); the mu.mu carry needs the h-form (moving-bit form 839) and is CX-neutral here (T_fixed 428 -> 424), the lo.lo carry alone costs +7 (822) and both +1 (816) until the other nodes' releases are re-placed.",
+  "DISCOVERY: once lo.lo and mu.mu must live into class 15, the best placement keeps all five forever corner nodes alive to the end of the step (releases at hooks 95-96, i.e. after class 15's flag uncompute or in the final teardown), instead of in the M-mode frames of classes 7-14 that the parent used (816 -> 812 together with mu.lo computed at its first use in class 8's flag and class 9 on gating plan 3, +6 rotations); coordinate descent alone stops at 814, an iterated local search with 2-3 move kicks finds 812, and the qubit count rises 49 -> 50.",
+  "DISCOVERY: the matching-weight jitter that recovered 3 CX on F2-expreg-006 recovers nothing here: over 400 jittered matchings at 814 and 300 at 812 the lowered count is never below the noise-free matching (812: 135 of 300 equal, the rest 813-816), so the tie structure of the Hungarian matching depends on the configuration and the jitter must be re-checked after every structural change."
+ ],
+ "summary": "parent r06-F3-valueflags-006 (shared-parity frame with pivot h_b, forever corner nodes at free hook points incl. hi.mu, Hungarian lifetime matching with generalised junctions, CX-pair pass, carried pivot parity) with r06-F2-expreg-006's class-15 index from forever nodes ported: orientations written as the step invariants o_c = h_p xor h_n, d01 taken from the forever mu.mu node and NOT c01 = lo.lo xor J0 xor J1 from the forever lo.lo node (one CX into lo.lo, undone after the walk), both kept alive into class 15, and F2-006's frame re-tune (class 14: row 1 ^= row 3 instead of 2 ^= 9; class 4 without its row move): 827 -> 815 (mu.mu only) / 816 (both); the placement search (coordinate descent over the 99 hook points per node incl. the class-15 share choice {none, lo.lo, mu.mu, both} and release points, class knobs, 240 added frame-row moves per class, iterated local search with 1-3 move kicks) then keeps every forever node alive to the end of the step (lo.lo 2-95, lo.mu 3-96, mu.lo first use-95, mu.mu 8-95, hi.mu 32-95; mu.lo is now computed at its first use inside class 8's flag, after the A/B nodes, instead of right after class 8's frame change) and switches class 9 to gating plan 3: 816 -> 814 -> 812 CX; seed jitter of the matching weights (0.22 and 0.4 x uniform, 150-200 seeds each) never goes below the noise-free matching, so it is off (RELABEL_NOISE = 0); 812 CX, 313 walk rotations + 8 electric phases, T_fixed 418, 50 qubits (parent 827, 305 + 8, 430, 49).",
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "git_commit": "ba0f258",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 15.012402057647705,
+ "written_utc": "2026-12-03T05:56:41Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000321
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082"
+}
