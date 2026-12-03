@@ -1,0 +1,118 @@
+{
+ "round": 0,
+ "n_valid": 1,
+ "n_invalid": 0,
+ "best_key": [
+  1316,
+  21160,
+  51720,
+  42
+ ],
+ "entries": [
+  "r00-seed-000"
+ ],
+ "encoding": "lsh_j1",
+ "kind": "step",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "7c97a90",
+  "git_dirty": false,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "trial_seed": 0
+  },
+  "timestamp_utc": "2026-12-03T09:35:22Z"
+ },
+ "evaluator_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76",
+ "encoding_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76",
+ "shared_evaluator_sha256": "99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "core_sha256": "676d5da7f83e109d50d1a16c755ebc1895bc0c47023a02873ef44e407f9d50f3",
+ "invalid": [],
+ "candidates": [
+  {
+   "label": "wrap-general",
+   "id": "r00-seed-000",
+   "family": "seed",
+   "program_sha256": "2422382ad78e56a8b2e8f7b894535cd1fa58a21953f38d1625ad7fed57143a95",
+   "program_path": "compress/programs/lsh_j1/seed/000-wrap-general.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    1316,
+    21160,
+    51720,
+    42
+   ],
+   "metrics": {
+    "cx": 1316,
+    "t_fixed": 938,
+    "n_rot": 321,
+    "t_eps": 21160,
+    "t_estimate": {
+     "1e-06": 20132.10053225918,
+     "1e-10": 32928.1675537653
+    },
+    "t_measured": {
+     "1e-06": 21160,
+     "1e-10": 34076
+    },
+    "synth_error_bound": 0.000321,
+    "depth": 1827,
+    "depth_ct": 51720,
+    "qubits": 42,
+    "gates": {
+     "cx": 1316,
+     "t": 497,
+     "tdg": 441,
+     "h": 402,
+     "rz": 321,
+     "x": 142,
+     "s": 12
+    },
+    "measured": true,
+    "core_calls": 1
+   },
+   "parent": null,
+   "verdict": {
+    "ok": true,
+    "total_error": 4.705729789411241e-13,
+    "block_error": 2.8203822442001945e-14,
+    "dropped_total": 4.423691564991222e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 35.671147108078
+  }
+ ],
+ "split_error": {
+  "beta": 0.61,
+  "value": 0.6748252062433605
+ },
+ "synthesis_verification": {
+  "ok": null,
+  "reason": "not simulated at j_max = 1 (METHODS 14.7); bound N_rot * eps",
+  "bound": 0.000321
+ },
+ "wall_s": 39.820592164993286,
+ "written_utc": "2026-12-03T09:35:26Z"
+}

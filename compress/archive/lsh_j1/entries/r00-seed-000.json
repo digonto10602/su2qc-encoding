@@ -1,0 +1,188 @@
+{
+ "id": "r00-seed-000",
+ "program_path": "compress/programs/lsh_j1/seed/000-wrap-general.py",
+ "program_sha256": "2422382ad78e56a8b2e8f7b894535cd1fa58a21953f38d1625ad7fed57143a95",
+ "parent": null,
+ "family": "seed",
+ "round": 0,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  1316,
+  21160,
+  51720,
+  42
+ ],
+ "cell": [
+  82,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 1316,
+  "t_fixed": 938,
+  "n_rot": 321,
+  "t_eps": 21160,
+  "t_estimate": {
+   "1e-06": 20132.10053225918,
+   "1e-10": 32928.1675537653
+  },
+  "t_measured": {
+   "1e-06": 21160,
+   "1e-10": 34076
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1827,
+  "depth_ct": 51720,
+  "qubits": 42,
+  "gates": {
+   "cx": 1316,
+   "t": 497,
+   "tdg": 441,
+   "h": 402,
+   "rz": 321,
+   "x": 142,
+   "s": 12
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.705729789411241e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -0.9999999999999999,
+   2.5137565676195356e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.423691564991222e-13,
+  "block_error": 2.8203822442001945e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 7.33134126663208,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.705729789411241e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.763927080361559e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -0.9999999999999999,
+    6.365047792037971e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.4792682247891005e-13,
+   "block_error": 2.8465885557245847e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 3.9989469051361084,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.763927080361559e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.68913321238721e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2001676672254609e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.332341243429569e-13,
+   "block_error": 3.56791968957642e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.1236467361450195,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.68913321238721e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [],
+ "summary": "the pinned spin-network core between the M14 transcoder and its inverse (reference wrap): per site three in-place additions of thermometer-coded loop numbers, one comparison bit on one ancilla, then eight CX that clear the duplicated link bits.",
+ "evaluator_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "git_commit": "7c97a90",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 35.671147108078,
+ "written_utc": "2026-12-03T09:35:22Z",
+ "git_dirty": false,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000321
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76"
+}

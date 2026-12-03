@@ -1,0 +1,151 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.705729789411241e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -0.9999999999999999,
+   2.5137565676195356e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.423691564991222e-13,
+  "block_error": 2.8203822442001945e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 7.33134126663208,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.705729789411241e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.763927080361559e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -0.9999999999999999,
+    6.365047792037971e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.4792682247891005e-13,
+   "block_error": 2.8465885557245847e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 3.9989469051361084,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.763927080361559e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.68913321238721e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2001676672254609e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.332341243429569e-13,
+   "block_error": 3.56791968957642e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.1236467361450195,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.68913321238721e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 1316,
+  "t_fixed": 938,
+  "n_rot": 321,
+  "t_eps": 21160,
+  "t_estimate": {
+   "1e-06": 20132.10053225918,
+   "1e-10": 32928.1675537653
+  },
+  "t_measured": {
+   "1e-06": 21160,
+   "1e-10": 34076
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1827,
+  "depth_ct": 51720,
+  "qubits": 42,
+  "gates": {
+   "cx": 1316,
+   "t": 497,
+   "tdg": 441,
+   "h": 402,
+   "rz": 321,
+   "x": 142,
+   "s": 12
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "program_sha256": "2422382ad78e56a8b2e8f7b894535cd1fa58a21953f38d1625ad7fed57143a95",
+ "wall_s": 35.671147108078,
+ "discoveries": [],
+ "summary": "the pinned spin-network core between the M14 transcoder and its inverse (reference wrap): per site three in-place additions of thermometer-coded loop numbers, one comparison bit on one ancilla, then eight CX that clear the duplicated link bits."
+}
