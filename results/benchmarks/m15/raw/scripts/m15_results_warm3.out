@@ -1,0 +1,6 @@
+fresh evaluation of r04-F2-relaxed-004: valid=True reason=ok wall=35 s
+headline r04-F2-relaxed-004 (F2-relaxed, round 4): {'cx': 978, 'qubits': 42, 'n_rot': 321, 't_fixed': 538, 't_eps': 20760, 'depth_ct': 51276} Tbar=20692.1+-17.2 robust_key=[978, 413842, 0, 1024825, 42]
+summary {'core_cx': 812, 'wrapped_cx': 1316, 'headline_cx': 978, 'native_gain_cx': 338, 'overhead_cx': 166}; general cx=51078 Tbar=76696.4; reduction vs general cx 0.9809, Tbar 0.7302
+stop {'reason': 'max_rounds', 'last_round': 4, 'sessions': 10, 'stop': True, 'streak': 1, 'rounds': 5}; split error 0.6748; core r07-F3-valueflags-007 (is_m13_headline=True); git_dirty=False
+wall 43 s, peak RSS 1.49 GiB
+SCRIPTRESULT {"script": "scripts/m15_results.py", "rc": 0, "wall_s": 43.376526568987174, "rss_mb": 1528.14453125, "rss_children_mb": 270.2578125, "cgroup_peak_mb": 1486.98828125, "load_start": "2.47 3.57 4.04"}

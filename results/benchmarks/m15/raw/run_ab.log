@@ -1,0 +1,145 @@
+17:44:30 AB old j1 build rep1 load 2.47 2.95 4.17
+17:44:38 AB new j1 build rep1 load 2.55 2.96 4.16
+17:44:46 AB old j1 exact rep1 load 2.77 2.99 4.16
+17:45:23 AB new j1 exact rep1 load 3.31 3.10 4.15
+17:45:59 AB old j1 eval_UB rep1 load 2.94 3.04 4.09
+17:46:28 AB new j1 eval_UB rep1 load 2.85 3.01 4.05
+17:46:56 AB old j1 eval_step rep1 load 3.22 3.08 4.04
+17:47:26 AB new j1 eval_step rep1 load 5.02 3.50 4.14
+17:47:55 AB old j1 eval_UE rep1 load 4.75 3.56 4.14
+17:48:00 AB new j1 eval_UE rep1 load 4.87 3.62 4.16
+17:48:06 AB old j1 physical_step rep1 load 4.80 3.63 4.16
+17:48:39 AB new j1 physical_step rep1 load 4.80 3.75 4.18
+17:49:11 AB old m13cli full rep1 load 4.62 3.82 4.19
+valid: ok  [full, kind step, 35.7 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+alternate angles: ok=True err=3.41e-13, ok=True err=5.34e-13; skeleton_equal=True
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 20640, depth_CT 51177, qubits 50
+17:49:47 AB new m13cli full rep1 load 4.16 3.79 4.16
+valid: ok  [full, kind step, 36.0 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+alternate angles: ok=True err=3.41e-13, ok=True err=5.34e-13; skeleton_equal=True
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 20640, depth_CT 51177, qubits 50
+17:50:24 AB old m13cli trial rep1 load 3.54 3.67 4.11
+valid: ok  [trial, kind step, 17.3 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 19612.10053225918 (estimate), depth_CT 1282, qubits 50
+17:50:41 AB new m13cli trial rep1 load 3.47 3.65 4.09
+valid: ok  [trial, kind step, 17.8 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 19612.10053225918 (estimate), depth_CT 1282, qubits 50
+17:50:59 AB old m14 lsh build rep1 load 3.60 3.67 4.09
+17:51:05 AB new m14 lsh build rep1 load 3.90 3.73 4.10
+17:51:11 AB old m14 lsh eval_UE rep1 load 3.99 3.75 4.11
+17:51:19 AB new m14 lsh eval_UE rep1 load 4.15 3.79 4.12
+17:51:27 AB old m14 lsh eval_UB rep1 load 4.28 3.83 4.13
+17:52:13 AB new m14 lsh eval_UB rep1 load 4.11 3.86 4.13
+17:52:59 AB old m14 lsh eval_step rep1 load 3.77 3.80 4.09
+17:53:46 AB new m14 lsh eval_step rep1 load 3.48 3.71 4.04
+17:54:33 AB old m16 ks build rep1 load 4.06 3.83 4.07
+17:54:37 AB new m16 ks build rep1 load 4.14 3.85 4.07
+17:54:40 AB old m16 ks basis_error rep1 load 4.14 3.85 4.07
+17:54:47 AB new m16 ks basis_error rep1 load 3.96 3.82 4.06
+17:54:55 AB old m16 ks eval_UE rep1 load 4.20 3.88 4.08
+17:55:08 AB new m16 ks eval_UE rep1 load 4.37 3.93 4.09
+17:55:21 AB old m16 ks eval_UB rep1 load 4.81 4.05 4.13
+17:56:05 AB new m16 ks eval_UB rep1 load 5.36 4.29 4.21
+17:56:49 AB old m16 ks eval_step rep1 load 4.08 4.12 4.16
+17:57:30 AB new m16 ks eval_step rep1 load 3.40 3.93 4.09
+17:58:12 AB new j1 build rep2 load 3.61 3.91 4.07
+17:58:20 AB old j1 build rep2 load 3.72 3.93 4.08
+17:58:28 AB new j1 exact rep2 load 3.76 3.93 4.08
+17:59:03 AB old j1 exact rep2 load 4.36 4.05 4.11
+17:59:38 AB new j1 eval_UB rep2 load 4.61 4.14 4.14
+18:00:07 AB old j1 eval_UB rep2 load 4.82 4.24 4.18
+18:00:36 AB new j1 eval_step rep2 load 5.21 4.40 4.23
+18:01:05 AB old j1 eval_step rep2 load 4.74 4.36 4.22
+18:01:34 AB new j1 eval_UE rep2 load 4.02 4.21 4.18
+18:01:39 AB old j1 eval_UE rep2 load 4.01 4.21 4.18
+18:01:44 AB new j1 physical_step rep2 load 3.93 4.19 4.17
+18:02:17 AB old j1 physical_step rep2 load 4.16 4.22 4.18
+18:02:51 AB new m13cli full rep2 load 4.19 4.22 4.18
+valid: ok  [full, kind step, 37.4 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+alternate angles: ok=True err=3.41e-13, ok=True err=5.34e-13; skeleton_equal=True
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 20640, depth_CT 51177, qubits 50
+18:03:28 AB old m13cli full rep2 load 4.33 4.25 4.19
+valid: ok  [full, kind step, 36.7 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+alternate angles: ok=True err=3.41e-13, ok=True err=5.34e-13; skeleton_equal=True
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 20640, depth_CT 51177, qubits 50
+18:04:05 AB new m13cli trial rep2 load 4.58 4.31 4.21
+valid: ok  [trial, kind step, 17.4 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 19612.10053225918 (estimate), depth_CT 1282, qubits 50
+18:04:23 AB old m13cli trial rep2 load 4.47 4.30 4.21
+valid: ok  [trial, kind step, 17.4 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 19612.10053225918 (estimate), depth_CT 1282, qubits 50
+18:04:41 AB new m14 lsh build rep2 load 4.22 4.26 4.20
+18:04:47 AB old m14 lsh build rep2 load 4.13 4.24 4.19
+18:04:53 AB new m14 lsh eval_UE rep2 load 4.04 4.22 4.19
+18:05:01 AB old m14 lsh eval_UE rep2 load 4.04 4.21 4.18
+18:05:08 AB new m14 lsh eval_UB rep2 load 3.95 4.19 4.18
+18:05:55 AB old m14 lsh eval_UB rep2 load 4.30 4.24 4.20
+18:06:41 AB new m14 lsh eval_step rep2 load 4.70 4.32 4.22
+18:07:28 AB old m14 lsh eval_step rep2 load 5.33 4.54 4.30
+18:08:14 AB new m16 ks build rep2 load 5.41 4.67 4.36
+18:08:18 AB old m16 ks build rep2 load 5.46 4.69 4.37
+18:08:22 AB new m16 ks basis_error rep2 load 5.34 4.68 4.37
+18:08:29 AB old m16 ks basis_error rep2 load 5.32 4.69 4.37
+18:08:36 AB new m16 ks eval_UE rep2 load 5.19 4.68 4.37
+18:08:50 AB old m16 ks eval_UE rep2 load 4.92 4.64 4.36
+18:09:03 AB new m16 ks eval_UB rep2 load 4.71 4.61 4.35
+18:09:47 AB old m16 ks eval_UB rep2 load 4.32 4.52 4.34
+18:10:31 AB new m16 ks eval_step rep2 load 4.65 4.58 4.37
+18:11:15 AB old m16 ks eval_step rep2 load 4.40 4.52 4.36
+18:12:00 AB old j1 build rep3 load 4.07 4.41 4.33
+18:12:08 AB new j1 build rep3 load 3.98 4.38 4.32
+18:12:16 AB old j1 exact rep3 load 3.91 4.35 4.31
+18:12:52 AB new j1 exact rep3 load 4.55 4.46 4.35
+18:13:27 AB old j1 eval_UB rep3 load 4.75 4.53 4.37
+18:13:56 AB new j1 eval_UB rep3 load 4.79 4.56 4.39
+18:14:25 AB old j1 eval_step rep3 load 4.83 4.59 4.40
+18:14:54 AB new j1 eval_step rep3 load 4.89 4.63 4.42
+18:15:23 AB old j1 eval_UE rep3 load 4.57 4.59 4.41
+18:15:29 AB new j1 eval_UE rep3 load 4.61 4.59 4.42
+18:15:34 AB old j1 physical_step rep3 load 4.48 4.57 4.41
+18:16:07 AB new j1 physical_step rep3 load 4.35 4.52 4.40
+18:16:39 AB old m13cli full rep3 load 4.22 4.47 4.39
+valid: ok  [full, kind step, 32.7 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+alternate angles: ok=True err=3.41e-13, ok=True err=5.34e-13; skeleton_equal=True
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 20640, depth_CT 51177, qubits 50
+18:17:12 AB new m13cli full rep3 load 4.16 4.42 4.37
+valid: ok  [full, kind step, 33.5 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+alternate angles: ok=True err=3.41e-13, ok=True err=5.34e-13; skeleton_equal=True
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 20640, depth_CT 51177, qubits 50
+18:17:46 AB old m13cli trial rep3 load 4.45 4.48 4.39
+valid: ok  [trial, kind step, 16.2 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 19612.10053225918 (estimate), depth_CT 1282, qubits 50
+18:18:02 AB new m13cli trial rep3 load 4.28 4.44 4.38
+valid: ok  [trial, kind step, 16.2 s]  sha256 676d5da7f83e
+total_error 4.332e-13 (block 2.229e-14, pruning 4.109e-13, leak 0.000e+00, span 0.000e+00), gauss 0.000e+00, method inner_span, inputs 650
+metrics: CX 812, T_fixed 418, N_rot 321, T_eps 19612.10053225918 (estimate), depth_CT 1282, qubits 50
+18:18:19 AB old m14 lsh build rep3 load 4.37 4.45 4.38
+18:18:24 AB new m14 lsh build rep3 load 4.26 4.43 4.38
+18:18:30 AB old m14 lsh eval_UE rep3 load 4.24 4.42 4.37
+18:18:38 AB new m14 lsh eval_UE rep3 load 4.21 4.41 4.37
+18:18:45 AB old m14 lsh eval_UB rep3 load 4.19 4.40 4.37
+18:19:31 AB new m14 lsh eval_UB rep3 load 3.75 4.26 4.32
+18:20:16 AB old m14 lsh eval_step rep3 load 3.68 4.16 4.28
+18:21:01 AB new m14 lsh eval_step rep3 load 3.63 4.09 4.25
+18:21:47 AB old m16 ks build rep3 load 3.06 3.86 4.16
+18:21:51 AB new m16 ks build rep3 load 3.06 3.86 4.16
+18:21:54 AB old m16 ks basis_error rep3 load 3.05 3.84 4.16
+18:22:01 AB new m16 ks basis_error rep3 load 3.12 3.83 4.15
+18:22:08 AB old m16 ks eval_UE rep3 load 3.19 3.83 4.15
+18:22:20 AB new m16 ks eval_UE rep3 load 3.39 3.86 4.15
+18:22:33 AB old m16 ks eval_UB rep3 load 3.37 3.83 4.14
+18:23:16 AB new m16 ks eval_UB rep3 load 3.26 3.74 4.09
+18:23:58 AB old m16 ks eval_step rep3 load 3.04 3.63 4.04
+18:24:40 AB new m16 ks eval_step rep3 load 2.47 3.40 3.94
+DONE 18:25:21
