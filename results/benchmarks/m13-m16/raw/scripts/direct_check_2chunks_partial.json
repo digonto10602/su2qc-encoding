@@ -1,0 +1,103 @@
+{
+ "encoding": "kslink_j1",
+ "kind": "step_direct_check",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "c421018",
+  "git_dirty": false,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "svds_v0": 20261203
+  },
+  "timestamp_utc": "2026-12-03T09:07:40Z",
+  "command": "tools/run-capped python scripts/m16_direct_check.py --jobs 1 --chunks 0,6 --root /home/digimonk/Projects/su2qc-encoding/scratch/309-out",
+  "machine": "omnicommander"
+ },
+ "params": {
+  "alpha": 0.37,
+  "beta": 0.61,
+  "chunk": 2048,
+  "n_chunks": 19,
+  "step_json_commit": "c421018",
+  "circuit_sha256": "fd5873d167d7550bccfeb816a3e4428a788c44a76eb5b753bc5779fd5c6921fa",
+  "cache_format": "m16-direct-v1"
+ },
+ "complete": false,
+ "note": "CROSS-CHECK, not a certificate: the quadrature sum of the simulator's dropped bounds is above tol_err; the layered verdict of step.json is unchanged.  Reference = T_ref^T (V (x) 1_M) T_ref with V = inner_target('step').",
+ "result": {
+  "error": 3.3568385902210915e-12,
+  "error_svds": 3.3568005777922434e-12,
+  "error_chunk_max": 3.3568385902210915e-12,
+  "error_chunk_quadrature": 4.641537879859349e-12,
+  "error_frobenius": 1.4204569664863e-10,
+  "leak": 0.0,
+  "leak_max_column": 0.0,
+  "dropped_quadrature": 5.693929616426729e-11,
+  "phase": [
+   1.0,
+   2.025535626698674e-15
+  ],
+  "n_inputs": 4096
+ },
+ "checks": {
+  "tol": 1e-10,
+  "error_plus_leak": 3.3568385902210915e-12,
+  "error_plus_leak_le_tol": true,
+  "error_le_layered_total_error": true,
+  "layered_total_error": 3.0568016641271915e-11
+ },
+ "resources": {
+  "chunk_wall_s": [
+   101.69800686836243,
+   165.60119152069092
+  ],
+  "core_seconds_total": 267.29919838905334,
+  "peak_rss_gib_max": 0.2999000549316406,
+  "assembly_wall_s": 8.081542730331421,
+  "this_invocation_wall_s": 287.73117852211,
+  "jobs": 1
+ },
+ "chunks": [
+  {
+   "start": 0,
+   "stop": 2048,
+   "error_2norm": 3.20554341249213e-12,
+   "error_frobenius": 1.0432347535468184e-10,
+   "leak_frobenius": 0.0,
+   "leak_max_column": 0.0,
+   "dropped_total": 3.868158992986724e-11,
+   "n_amps": 65521,
+   "wall_s": 101.69800686836243,
+   "peak_rss_gib": 0.2999000549316406,
+   "key": "28f3706cbb33b4dd3ffccbfc",
+   "simulated_at_commit": "c421018",
+   "simulated_dirty": false,
+   "simulated_utc": "2026-12-03T09:04:41Z"
+  },
+  {
+   "start": 12288,
+   "stop": 14336,
+   "error_2norm": 3.3568385902210915e-12,
+   "error_frobenius": 9.640328016367342e-11,
+   "leak_frobenius": 0.0,
+   "leak_max_column": 0.0,
+   "dropped_total": 4.1782987544929536e-11,
+   "n_amps": 43702,
+   "wall_s": 165.60119152069092,
+   "peak_rss_gib": 0.2865753173828125,
+   "key": "df488d01304e4d088c560664",
+   "simulated_at_commit": "c421018",
+   "simulated_dirty": false,
+   "simulated_utc": "2026-12-03T09:07:31Z"
+  }
+ ]
+}
