@@ -178,6 +178,8 @@ def split_layers(qc) -> QuantumCircuit:
         raise ValueError("split_layers: registers d[24] and f[4] required")
     wires = [qc.find_bit(q).index for q in regs["d"]] + [qc.find_bit(q).index for q in regs["f"]] \
         + ([qc.find_bit(q).index for q in regs["a"]] if "a" in regs else [])
+    if len(wires) < ks.N_DATA + ks.N_FRAME + kc.N_ANC_T:
+        raise ValueError(f"split_layers: the scratch register a must have at least {kc.N_ANC_T} qubits (the basis change needs them)")
 
     def want(ops):
         return [(op[0], tuple(wires[w] for w in (op[2:] if op[0] == "rz" else op[1:])), ((float(op[1]),) if op[0] == "rz" else ()))
@@ -220,10 +222,15 @@ def _j_diagonal_core(qc):
 def evaluate_kslink(qc, target, *, tol_err: float = 1e-10, tol_gauss: float | None = None, prune_fraction: float | None = None,
                     cap: int = 5_000_000) -> LayeredVerdict:
     """Verdict of `qc` on all 38 416 inner electric states against T_ref^T (target (x) 1_M) T_ref (see the module docstring).
-    ValueError: `target` is not 650 x 650, or `qc` is neither T^dagger C T nor a diagonal circuit on the j fields."""
+    ValueError: `target` is not 650 x 650 or changes a corner spin J_c (the composition bound needs C to map the frame codes
+    into themselves, i.e. a J_c-diagonal V), or `qc` is neither T^dagger C T (with at least 13 scratch qubits) nor a diagonal
+    circuit on the j fields."""
     V = np.asarray(target, dtype=np.complex128)
     if V.shape != (650, 650):
         raise ValueError(f"target must be 650x650, got {V.shape}")
+    J = np.array([lab[1] for lab in SpinNetJ1().inner_labels()], dtype=float)
+    if np.any(np.abs(V)[np.any(J[:, None, :] != J[None, :, :], axis=2)] > 0):
+        raise ValueError("evaluate_kslink: the target changes a corner spin J_c; the layered bound requires a J_c-diagonal target")
     core = _j_diagonal_core(qc)
     if core is not None:
         method, eb, extra = "j_diagonal", 0.0, {}

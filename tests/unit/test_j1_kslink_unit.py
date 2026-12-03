@@ -283,3 +283,43 @@ def test_basis_change_error_registers_refused():
         ke.basis_change_error(kc.basis_change(with_outer=True))
     with pytest.raises(ValueError):
         ke.basis_change_error(QuantumCircuit(QuantumRegister(24, "d")))
+
+
+def test_evaluate_kslink_refuses_a_target_that_changes_a_corner_spin():
+    """Audit N3 (reports/audits/315): the layered bound needs V to conserve every corner spin J_c; otherwise ValueError."""
+    from su2plaq.j1 import kslink_circuits as kc
+    from su2plaq.j1 import kslink_evaluate as ke
+    from su2plaq.j1.exact import inner_target
+    from su2plaq.j1.spinnet import SpinNetJ1
+    labels = SpinNetJ1().inner_labels()
+    V = inner_target("UE", alpha=0.37)
+    other = next(i for i, lab in enumerate(labels) if lab[1] != labels[0][1])
+    swapped = np.array(V)
+    swapped[[0, other]] = swapped[[other, 0]]            # row permutation: now maps a label to one with other J vector
+    with pytest.raises(ValueError, match="corner spin"):
+        ke.evaluate_kslink(kc.build_UE(0.37), swapped)
+    mixed = np.array(V)
+    mixed[0, other] = 1e-3                               # a single small off-block entry is enough
+    with pytest.raises(ValueError, match="corner spin"):
+        ke.evaluate_kslink(kc.build_step(0.37, 0.61), mixed)
+    same_j = next(i for i, lab in enumerate(labels) if i != 0 and lab[1] == labels[0][1])
+    ok = np.array(V)
+    ok[0, same_j] = 1e-3                                 # inside a J block: accepted (and merely a wrong target)
+    assert not ke.evaluate_kslink(kc.build_UE(0.37), ok).ok
+
+
+def test_short_scratch_register_is_a_value_error_not_an_index_error():
+    """Audit N4: fewer than 13 scratch qubits (the basis change needs 13) -> ValueError in split_layers / evaluate_kslink."""
+    from su2plaq.j1 import kslink_circuits as kc
+    from su2plaq.j1 import kslink_evaluate as ke
+    from su2plaq.j1.exact import inner_target
+    short = QuantumCircuit(QuantumRegister(24, "d"), QuantumRegister(4, "f"), QuantumRegister(5, "a"))
+    short.cx(0, 28)
+    with pytest.raises(ValueError, match="scratch"):
+        ke.split_layers(short)
+    with pytest.raises(ValueError, match="scratch"):
+        ke.evaluate_kslink(short, inner_target("UE", alpha=0.37))
+    none = QuantumCircuit(QuantumRegister(24, "d"), QuantumRegister(4, "f"))
+    with pytest.raises(ValueError, match="scratch"):
+        ke.split_layers(none)
+    assert ke.split_layers(kc.wrap_core(__import__("su2plaq.j1.spinnet_circuits", fromlist=["x"]).build_class((0, 0, 0, 0), 0.61))).num_qubits >= 16
