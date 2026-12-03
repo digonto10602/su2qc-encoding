@@ -1,0 +1,245 @@
+{
+ "round": 5,
+ "n_valid": 3,
+ "n_invalid": 0,
+ "best_key": [
+  840,
+  20226,
+  50074,
+  48
+ ],
+ "entries": [
+  "r05-F2-expreg-005",
+  "r05-F3-valueflags-005",
+  "r05-F4-sharedparity-002"
+ ],
+ "encoding": "spinnet_j1",
+ "kind": "step",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "5bf090e",
+  "git_dirty": true,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "trial_seed": 0
+  },
+  "timestamp_utc": "2026-12-03T02:32:42Z"
+ },
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "shared_evaluator_sha256": "99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "invalid": [],
+ "candidates": [
+  {
+   "label": "005-carried-pivot-parity-shared-frame",
+   "id": "r05-F2-expreg-005",
+   "family": "F2-expreg",
+   "program_sha256": "d97794118778a3ee8515458252b54d2f9e81e2d1cdeaf1cd1934cef3827b7db9",
+   "program_path": "compress/programs/spinnet_j1/F2-expreg/005-carried-pivot-parity-shared-frame.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    840,
+    20226,
+    50074,
+    48
+   ],
+   "metrics": {
+    "cx": 840,
+    "t_fixed": 432,
+    "n_rot": 314,
+    "t_eps": 20226,
+    "t_estimate": {
+     "1e-06": 19207.53759230337,
+     "1e-10": 31724.562653838955
+    },
+    "t_measured": {
+     "1e-06": 20226,
+     "1e-10": 32812
+    },
+    "synth_error_bound": 0.000314,
+    "depth": 1294,
+    "depth_ct": 50074,
+    "qubits": 48,
+    "gates": {
+     "cx": 840,
+     "rz": 314,
+     "h": 226,
+     "t": 216,
+     "tdg": 216,
+     "x": 92,
+     "s": 12
+    },
+    "measured": true
+   },
+   "parent": "r04-F2-expreg-004",
+   "verdict": {
+    "ok": true,
+    "total_error": 4.168973429385979e-13,
+    "block_error": 2.294617461609384e-14,
+    "dropped_total": 3.939511683225041e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 47.93744111061096
+  },
+  {
+   "label": "005-lifetime-matched-shared-parity",
+   "id": "r05-F3-valueflags-005",
+   "family": "F3-valueflags",
+   "program_sha256": "1785c27db909e638a16d8d2bdd621178fc591505d6e9ba7f5a80c31ed9a96242",
+   "program_path": "compress/programs/spinnet_j1/F3-valueflags/005-lifetime-matched-shared-parity.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    859,
+    19782,
+    49017,
+    47
+   ],
+   "metrics": {
+    "cx": 859,
+    "t_fixed": 440,
+    "n_rot": 307,
+    "t_eps": 19782,
+    "t_estimate": {
+     "1e-06": 18796.974652347566,
+     "1e-10": 31034.957753912608
+    },
+    "t_measured": {
+     "1e-06": 19782,
+     "1e-10": 32078
+    },
+    "synth_error_bound": 0.000307,
+    "depth": 1320,
+    "depth_ct": 49017,
+    "qubits": 47,
+    "gates": {
+     "cx": 859,
+     "rz": 307,
+     "h": 230,
+     "t": 220,
+     "tdg": 220,
+     "x": 88,
+     "s": 10
+    },
+    "measured": true
+   },
+   "parent": "r04-F4-sharedparity-001",
+   "verdict": {
+    "ok": true,
+    "total_error": 4.570434851780969e-13,
+    "block_error": 2.334110243043934e-14,
+    "dropped_total": 4.3370238274765757e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 33.650925397872925
+  },
+  {
+   "label": "002-generalised-junctions-shared-c15-carries",
+   "id": "r05-F4-sharedparity-002",
+   "family": "F4-sharedparity",
+   "program_sha256": "43202bd735c545d499f66ff63557b0688654a2b71a7bff230bf12bd5f0b0e376",
+   "program_path": "compress/programs/spinnet_j1/F4-sharedparity/002-generalised-junctions-shared-c15-carries.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    848,
+    20366,
+    50619,
+    50
+   ],
+   "metrics": {
+    "cx": 848,
+    "t_fixed": 444,
+    "n_rot": 316,
+    "t_eps": 20366,
+    "t_estimate": {
+     "1e-06": 19339.127003719317,
+     "1e-10": 31935.878339532195
+    },
+    "t_measured": {
+     "1e-06": 20366,
+     "1e-10": 33004
+    },
+    "synth_error_bound": 0.000316,
+    "depth": 1320,
+    "depth_ct": 50619,
+    "qubits": 50,
+    "gates": {
+     "cx": 848,
+     "rz": 316,
+     "h": 242,
+     "t": 222,
+     "tdg": 222,
+     "x": 88,
+     "s": 12
+    },
+    "measured": true
+   },
+   "parent": "r04-F4-sharedparity-001",
+   "verdict": {
+    "ok": true,
+    "total_error": 3.9081337091062005e-13,
+    "block_error": 2.425826301597719e-14,
+    "dropped_total": 3.6655510789464287e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 39.17854642868042
+  }
+ ],
+ "external": [],
+ "split_error": {
+  "beta": 0.61,
+  "value": 0.6748252062433605
+ },
+ "synthesis_verification": {
+  "ok": null,
+  "reason": "not simulated at j_max = 1 (METHODS 14.7); bound N_rot * eps",
+  "bound": 0.000314
+ },
+ "wall_s": 125.01655006408691,
+ "written_utc": "2026-12-03T02:32:46Z"
+}

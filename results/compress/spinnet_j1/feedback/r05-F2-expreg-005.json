@@ -1,0 +1,154 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.168973429385979e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.503623508992821e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 3.939511683225041e-13,
+  "block_error": 2.294617461609384e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 8.213876724243164,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.168973429385979e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.368057390492735e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.498846657412022e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.134674387927658e-13,
+   "block_error": 2.333830025650774e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 7.7201313972473145,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.368057390492735e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.026649064675739e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2129380796454625e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 4.718990029530323e-13,
+   "block_error": 3.0765903514541496e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 8.20703911781311,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.026649064675739e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 840,
+  "t_fixed": 432,
+  "n_rot": 314,
+  "t_eps": 20226,
+  "t_estimate": {
+   "1e-06": 19207.53759230337,
+   "1e-10": 31724.562653838955
+  },
+  "t_measured": {
+   "1e-06": 20226,
+   "1e-10": 32812
+  },
+  "synth_error_bound": 0.000314,
+  "depth": 1294,
+  "depth_ct": 50074,
+  "qubits": 48,
+  "gates": {
+   "cx": 840,
+   "rz": 314,
+   "h": 226,
+   "t": 216,
+   "tdg": 216,
+   "x": 92,
+   "s": 12
+  },
+  "measured": true
+ },
+ "program_sha256": "d97794118778a3ee8515458252b54d2f9e81e2d1cdeaf1cd1934cef3827b7db9",
+ "wall_s": 47.93744111061096,
+ "discoveries": [
+  "DISCOVERY: a class walk need not return its pivot parity: H_p CX(S,p) H_p = CZ(S,p), and in the shared-parity frame the pivot h_b is only ever a control between two walks while the u-rows and corner bits in S are at most CX-shuffled, so CZ(S,p) commutes to the next walk as CZ(S',p) (S' the Z-string of S, a Z on p for a sign or p in S') and that walk starts its closed cycle at any node from parity S' and may itself stop at a data node; a DP over (start node, direction, carried set) of the 16 cycles drops one edge at 11 of 15 boundaries (walk CX 310 -> 299, step 851 -> 840 CX).",
+  "DISCOVERY: F4-sharedparity-001 with F2-expreg-004's lifetime matching is unsimulable as is (869 CX): the matched long windows and the peephole H H cancellations between consecutive lifetimes on one wire hold up to 14 ancillas in the Hadamard basis at once (650 * 2^14 > 5e6 amplitudes); keeping the open count at 12 by restoring the H H pair at the gap over the peak, non-merging gaps first, costs 0-1 CX.",
+  "DISCOVERY: after H H and T+ T cancel, an uncompute/recompute pair on one wire leaves t ^= o(e) xor o'(s) for its two outer controls, so they need not be one qubit returned unchanged: carrying both values as Z-strings through the frame CX, the difference sits on at most one data qubit for many pairs whose literal qubit the frame changed; counting these in the matching and role choice (gain 2 / 1) and replacing any two CX onto one target by one CX where their XOR is a single qubit (or by nothing) are worth 4 and 10 CX here (840 -> 844 / 850 when either is switched off; 861 without both and the walk carry)."
+ ],
+ "summary": "parent r04-F2-expreg-004 (lifetime matching by Hungarian assignment, opposite-polarity merges, sandwich pass, class-15 don't-care walk) moved onto F4-sharedparity-001's step-long shared-parity frame (pivot h_b = d[0] xor d[8] for all 16 classes, invariant corner literals, forever corner nodes, now prepared from whatever frame is current so their compute and uncompute may sit in different class frames) and the class-15 index of F3-valueflags-004 (carries c01, c23 raw, no bit-2 AND: 36 terms in 36 CX); four new lowering steps: (1) the evaluator's amplitude budget (5e6 over 650 codes) is kept by capping the qubits held in the Hadamard basis at 12, splitting the window over the peak at a non-merging gap first (F4 + the lifetime matching as is keeps 14 open: unsimulable); (2) generalized merges: the outer controls of an uncompute/recompute pair may be different data qubits whose values, carried as Z-strings through the CX-only frame transitions, differ by at most one qubit (matching and role choice count gain 2 / 1); (3) a CX-pair pass replaces two CX onto one target (nothing but X on it in between) by one CX where their XOR sits on one qubit, or by nothing; (4) walks do not return their pivot parity: H_p CX(S,p) H_p = CZ(S,p) is carried to the next class walk, which starts from it at the best node of its own cycle (DP over start node, direction and carried set: 310 -> 299 walk CX); frames, stages, literal orders and gating plans re-tuned by coordinate descent under the new cost (incl. paired frame-row moves on consecutive classes); 840 CX, 306 walk rotations + 8 electric phases (parent 957 CX, 311 + 8)."
+}

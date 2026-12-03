@@ -1,0 +1,154 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 3.9081337091062005e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.5508388228667036e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 3.6655510789464287e-13,
+  "block_error": 2.425826301597719e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 10.688166856765747,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 3.9081337091062005e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.2684003945302403e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -0.9999999999999999,
+    6.417677509799181e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.0302959238889893e-13,
+   "block_error": 2.3810447064125115e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 11.08098554611206,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.2684003945302403e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 4.538799143128384e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2090430381879474e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 4.2165317010566293e-13,
+   "block_error": 3.2226744207175464e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 10.717559576034546,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 4.538799143128384e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 848,
+  "t_fixed": 444,
+  "n_rot": 316,
+  "t_eps": 20366,
+  "t_estimate": {
+   "1e-06": 19339.127003719317,
+   "1e-10": 31935.878339532195
+  },
+  "t_measured": {
+   "1e-06": 20366,
+   "1e-10": 33004
+  },
+  "synth_error_bound": 0.000316,
+  "depth": 1320,
+  "depth_ct": 50619,
+  "qubits": 50,
+  "gates": {
+   "cx": 848,
+   "rz": 316,
+   "h": 242,
+   "t": 222,
+   "tdg": 222,
+   "x": 88,
+   "s": 12
+  },
+  "measured": true
+ },
+ "program_sha256": "43202bd735c545d499f66ff63557b0688654a2b71a7bff230bf12bd5f0b0e376",
+ "wall_s": 39.17854642868042,
+ "discoveries": [
+  "DISCOVERY: a merged uncompute/recompute junction needs only that Z_a of the first outer control, pushed through the gates in between (CX, X, diagonal, AND controls), equal Z_b of the second outer up to one extra Z_x: then the junction is T CX(x,t) X^flip T+ (1 CX; 0 CX and S X or nothing when no Z_x is left), so different control qubits holding the same value also merge; on F4's frame with lifetime matching this gives 46 merged pairs (12 opposite polarity, 3 with one extra qubit): the port alone takes 911 -> 869 CX, the generalised junctions 4 more.",
+  "DISCOVERY: the evaluator's sparse simulation stores about 650 x 2^w amplitudes (cap 5e6) where w counts qubits in the H basis in program order (or in its DAG schedule), and the peephole cancellation H.H then T+.T across an idle ancilla gap leaves that wire in |+> for the whole gap: with long-range lifetime merges the lowered step reaches 9.8-15.4M amplitudes (unsimulable, 'measured' w = 14-15); blocking only the cancellations over gaps longer than 10 gates that cover a point of maximal width brings it to 3.9M at T_fixed 444 instead of 430 and costs no CX.",
+  "DISCOVERY: with orientations written as the step invariants o_c = h_p xor h_n, every class-15 index carry is a corner-only invariant: d01 = y0 y1 equals the forever mu.mu node (classes 1, 5, 10, 14) on all 650 codes and NOT c01 = lo.lo xor J0 xor J1 (one CX into the lo.lo node of classes 0, 4, undone after the walk), so keeping both nodes alive into class 15 drops two of its six index AND pairs while F3-valueflags-004's 36-term support still fits (h-forms alone 867 -> 862 CX, mu.mu -> 859, lo.lo one more net, as it loses its class-4 merge); with the moving-bit forms the mu.mu index has 124 instead of 104 patterns and needs a 43-term support."
+ ],
+ "summary": "parent r04-F4-sharedparity-001 (shared-parity frame, forever corner nodes, A/B literal tree, region-masked walks) with F2-expreg-004's lowering ported and generalised: ancilla lifetimes re-assigned by a Hungarian matching of AND uncomputes to later computes; a junction T CX(a,t) X^na T+ H [M] H T CX(b,t) X^nb T+ is merged whenever Z_a propagated through M equals Z_b times at most one other Z (different controls holding the same value merge for free, a one-qubit difference costs T CX(x,t) T+, opposite polarity S X); CX sandwich pass; H-H cancellation over an idle ancilla gap blocked only where it would push the evaluator's sparse-simulation width past 13 wires; class 15 with raw carries c01, c23 (F3-valueflags-004's 36-term support), orientations in step-invariant form h_p xor h_n and the carries taken from the forever corner nodes (d01 = mu.mu, NOT c01 = lo.lo xor J0 xor J1) kept alive from classes 4 and 14; class 14 through the gated multiplexor with a linear pre-CX; knobs re-tuned by coordinate descent and pair moves under the simulation cap: 848 CX, 308 walk rotations + 8 electric phases (parent 911 CX, 301 + 8)."
+}

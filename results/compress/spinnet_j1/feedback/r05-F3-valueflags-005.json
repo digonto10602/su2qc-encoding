@@ -1,0 +1,154 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.570434851780969e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   2.542473475167471e-15,
+   0.9999999999999999
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.3370238274765757e-13,
+  "block_error": 2.334110243043934e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 11.098625659942627,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.570434851780969e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.5173110308389763e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    6.4729646774034794e-15,
+    0.9999999999999999
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.2872224887212376e-13,
+   "block_error": 2.3008854211773884e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 8.677906036376953,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.5173110308389763e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.65482272293633e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.2083019667876317e-14,
+    1.0
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.347667505038754e-13,
+   "block_error": 3.07155217897576e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 8.907747268676758,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.65482272293633e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 859,
+  "t_fixed": 440,
+  "n_rot": 307,
+  "t_eps": 19782,
+  "t_estimate": {
+   "1e-06": 18796.974652347566,
+   "1e-10": 31034.957753912608
+  },
+  "t_measured": {
+   "1e-06": 19782,
+   "1e-10": 32078
+  },
+  "synth_error_bound": 0.000307,
+  "depth": 1320,
+  "depth_ct": 49017,
+  "qubits": 47,
+  "gates": {
+   "cx": 859,
+   "rz": 307,
+   "h": 230,
+   "t": 220,
+   "tdg": 220,
+   "x": 88,
+   "s": 10
+  },
+  "measured": true
+ },
+ "program_sha256": "1785c27db909e638a16d8d2bdd621178fc591505d6e9ba7f5a80c31ed9a96242",
+ "wall_s": 33.650925397872925,
+ "discoveries": [
+  "DISCOVERY: F2-expreg-004's lifetime matching transfers to F4's shared-parity datapath almost unchanged and is worth more there (911 -> 869 CX, F2: 961 -> 957): the forever corner nodes and the step-long pivot keep many AND controls unchanged across classes, so 36-41 uncompute/recompute pairs merge (F4-001: 47 merged CX in total); but cancelling the H H at every same-wire junction afterwards leaves up to 14 ancillas superposed at once and 650 x 2^14 amplitudes exceed the evaluator's 5e6 cap (\"unsimulable\", not wrong): keeping H H where the cancellation would push the number of open wires above 12 costs only T_fixed (444 -> 430-448) and no CX.",
+  "DISCOVERY: a merge only needs M Z_o M^dag = Z_o' for the gate run M between the two ANDs, not o' = o: allowing the outer control to move to another wire adds 2 merges (-2 CX); a value-aware version (o at the uncompute equal to o' at the recompute on all reachable codes, walk-free windows) and Hungarian weights that credit a fully cancelling pair with 6 CX add nothing, and every candidate edge is already satisfied by the role choice, so further merges need new shared controls, not a better matching.",
+  "DISCOVERY: tried and dropped: a lazy data frame (data CX deferred until a row is read, partial catch-up keeping the unread rows) gives +30 CX against per-class set_frame; feeding c01, c23 (or d01, d23) to the walk instead of XOR-ing them into the bit-1 wire w (w2) saves 4 recipe CX but the best annealed class-15 tour in the new basis is 40 CX (vs 36), and annealed supports for the 8- and 16-pair index walks equal the gated multiplexors (9-18 terms at 10-18 CX)."
+ ],
+ "summary": "F4-sharedparity-001's shared-parity datapath (one step-long frame with pivot h_b, invariant corner literals, forever corner-literal AND nodes, region-masked index walks) lowered with F2-expreg-004's Hungarian re-assignment of ancilla lifetimes to wires (uncompute/recompute ANDs merged across classes, opposite-polarity merges), generalised so that a merged pair's outer control may sit on different wires at its two ends (the CX gates in between carry Z_o to Z_o'), with an open-wire budget: an unmerged H H junction on one wire is kept whenever cancelling it would leave more than 12 wires superposed at once (the exact sparse simulator branches on every such wire); F3-004's class-15 index with the raw pair carries c01, c23 instead of the bit-2 AND (36-term walk); literal orders, frame rows, gating plans and dropped literals re-tuned by coordinate descent plus iterated local search under the new cost (class 4: gated plan 3 instead of the dropped link literal, 6 rotations fewer); class-5 walk on an 11-term support; angles = beta x least-squares Walsh weights of the oracle couplings, U_E fitted to the oracle energies."
+}
