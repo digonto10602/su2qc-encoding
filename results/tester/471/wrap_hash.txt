@@ -1,0 +1,58 @@
+def evaluator_files(name: str) -> list[pathlib.Path]:
+    """Everything that decides a verdict or a metric of a wrap: the files of the M13 hash of the core encoding (the core is built and judged
+    by that code), the wrapped encoding's own files and the wrap modules, without repeats.  A listed file that does not exist is an error (a typo
+    must not silently shrink a hash)."""
+    i = info(name)
+    own = [_SRC / f for f in i.evaluator_files] + [_HERE / f for f in WRAP_FILES]
+    missing = [str(f) for f in own if not f.exists()]
+    if missing:
+        raise FileNotFoundError(f"evaluator files of {name!r} missing: {missing}")
+    out: list[pathlib.Path] = []
+    for f in list(_m13.evaluator_files(i.core_encoding)) + own:
+        f = pathlib.Path(f).resolve()
+        if f not in out:
+            out.append(f)
+    return out
+
+38
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/compress/builder.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/compress/evaluate.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/compress/metrics.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/compress/synth.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/compress/passes.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/compress/archive.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/compress/spec.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/compress/oracle.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/evaluate/evaluator.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/evaluate/sparse_sim.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/evaluate/aer_check.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/metrics/logical.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/metrics/cliffordt.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/encodings/base.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/encodings/twelve.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/exact/operators.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/exact/physical.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/su2/algebra.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/su2/wigner.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/geometry.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/encodings/registry.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/exact/spinnet.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/exact.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/spinnet.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/evaluate.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/compress/registry.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/compress/spec.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/compress/builder.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/compress/oracle.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/compress/evaluate.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/lsh.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/lsh/operators.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/registry.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/spec.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/core.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/builder.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/oracle.py
+/home/digimonk/Projects/su2qc-encoding/src/su2plaq/j1/wrap/evaluate.py
+core.py in files: True
+hash 8b88a5f05cf1e87fe31b42280b8e8c0502dae538320a3cbdd00ce8ab6149bd76
+hash at plan (provenance) 99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37

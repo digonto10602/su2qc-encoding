@@ -1,0 +1,76 @@
+{
+ "round": 0,
+ "n_valid": 1,
+ "n_invalid": 0,
+ "best_key": null,
+ "entries": [
+  "r00-seed-000"
+ ],
+ "dry_run": true,
+ "candidates": [
+  {
+   "label": "wrap-general",
+   "id": "r00-seed-000",
+   "family": "seed",
+   "program_sha256": "2422382ad78e56a8b2e8f7b894535cd1fa58a21953f38d1625ad7fed57143a95",
+   "program_path": "compress/programs/lsh_j1/seed/000-wrap-general.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    1316,
+    21160,
+    51720,
+    42
+   ],
+   "metrics": {
+    "cx": 1316,
+    "t_fixed": 938,
+    "n_rot": 321,
+    "t_eps": 21160,
+    "t_estimate": {
+     "1e-06": 20132.10053225918,
+     "1e-10": 32928.1675537653
+    },
+    "t_measured": {
+     "1e-06": 21160,
+     "1e-10": 34076
+    },
+    "synth_error_bound": 0.000321,
+    "depth": 1827,
+    "depth_ct": 51720,
+    "qubits": 42,
+    "gates": {
+     "cx": 1316,
+     "t": 497,
+     "tdg": 441,
+     "h": 402,
+     "rz": 321,
+     "x": 142,
+     "s": 12
+    },
+    "measured": true,
+    "core_calls": 1
+   },
+   "parent": null,
+   "verdict": {
+    "ok": true,
+    "total_error": 4.705729789411241e-13,
+    "block_error": 2.8203822442001945e-14,
+    "dropped_total": 4.423691564991222e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 60.94944930076599
+  }
+ ]
+}

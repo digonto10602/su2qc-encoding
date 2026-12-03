@@ -89,8 +89,95 @@ def test_strip_outer_keeps_phase_angles_and_refuses_outer_use():
             WC.strip_outer(bad)
     with pytest.raises(ValueError):
         WC.strip_outer(QuantumCircuit(QuantumRegister(15, "d")))
-    with pytest.raises(NotImplementedError):                          # step 15.6 is not part of this phase
-        WC.pin()
+
+
+# ------------------------------------------------------------------------------------------------ pin (step 15.6), synthetic M13 archive
+def _m13_root(tmp_path, rows, hash_=None):
+    """A root with a synthetic M13 archive: rows = [(id, robust_key, outer_bits_read)]; program text is the id."""
+    import json
+
+    h = hash_ or m13_registry.code_hash("spinnet_j1")
+    ent = tmp_path / "compress" / "archive" / "spinnet_j1" / "entries"
+    prog = tmp_path / "compress" / "programs" / "spinnet_j1"
+    ent.mkdir(parents=True)
+    prog.mkdir(parents=True)
+    rob = {"evaluator_sha256": h, "entries": {}}
+    for eid, key, outer in rows:
+        text = f"# program {eid}\n".encode()
+        (prog / f"{eid}.py").write_bytes(text)
+        sha = hashlib.sha256(text).hexdigest()
+        (ent / f"{eid}.json").write_text(json.dumps({"id": eid, "valid": True, "program_path": f"compress/programs/spinnet_j1/{eid}.py", "program_sha256": sha,
+                                                      "evaluator_sha256": h, "verdict_nominal": {"outer_bits_read": outer}}))
+        rob["entries"][eid] = {"program_sha256": sha, "robust_key": None if key is None else list(key)}
+    (tmp_path / "results" / "compress" / "spinnet_j1").mkdir(parents=True)
+    (tmp_path / "results" / "compress" / "spinnet_j1" / "robust.json").write_text(json.dumps(rob))
+    return tmp_path
+
+
+def test_pin_chooses_smallest_outer_blind_key_and_flags_the_headline(tmp_path):
+    root = _m13_root(tmp_path, [("a", (900, 5, 0, 7, 40), 0), ("b", (800, 9, 0, 9, 40), 3), ("c", (900, 4, 0, 8, 41), 0), ("e", (10, 1, 0, 1, 1), 0)])
+    rec = WC.pin(root, require_tag=False)
+    assert rec["entry_id"] == "e" and rec["robust_key"] == [10, 1, 0, 1, 1] and rec["is_m13_headline"] is True and rec["m13_headline_id"] == "e"
+    assert WC.pinned(root) == rec
+
+
+def test_pin_skips_outer_readers_and_unranked_entries_and_reports_non_headline(tmp_path):
+    root = _m13_root(tmp_path, [("a", (900, 5, 0, 7, 40), 0), ("b", (800, 9, 0, 9, 40), 3), ("c", (900, 4, 0, 8, 41), 0), ("u", None, 0)])
+    rec = WC.pin(root, require_tag=False)
+    assert rec["entry_id"] == "c" and rec["robust_key"] == [900, 4, 0, 8, 41]          # 'b' is smaller but reads outer bits; 'u' has no key
+    assert rec["m13_headline_id"] == "b" and rec["is_m13_headline"] is False and rec["outer_bits_read"] == 0
+    assert rec["program_path"] == "compress/programs/spinnet_j1/c.py" and rec["program_sha256"] == WC.sha256((root / rec["program_path"]).read_bytes())
+    assert rec["m13_evaluator_sha256"] == m13_registry.code_hash("spinnet_j1")
+
+
+def test_pin_ties_are_broken_by_id_and_field_set_is_exact(tmp_path):
+    import json
+
+    root = _m13_root(tmp_path, [("z", (5, 5, 0, 5, 5), 0), ("m", (5, 5, 0, 5, 5), 0)])
+    rec = WC.pin(root, require_tag=False)
+    assert rec["entry_id"] == "m" and tuple(rec) == WC.PIN_FIELDS
+    assert set(json.loads((root / WC.PIN_FILE).read_text())) == set(WC.PIN_FIELDS) and (root / WC.PIN_FILE).read_text().endswith("\n")
+    assert rec["encoding"] == "lsh_j1" and rec["core_encoding"] == "spinnet_j1" and rec["m13_tag"] == "milestone-13"
+
+
+def test_pin_refuses_to_overwrite(tmp_path):
+    root = _m13_root(tmp_path, [("a", (1, 1, 0, 1, 1), 0)])
+    first = WC.pin(root, require_tag=False)
+    text = (root / WC.PIN_FILE).read_text()
+    with pytest.raises(FileExistsError):
+        WC.pin(root, require_tag=False)
+    assert (root / WC.PIN_FILE).read_text() == text and WC.pinned(root) == first
+
+
+def test_pin_refusals_without_tag_without_blind_entry_and_on_stale_data(tmp_path):
+    import json
+
+    root = _m13_root(tmp_path / "r1", [("a", (1, 1, 0, 1, 1), 0)])
+    with pytest.raises(RuntimeError):                                  # no git tag milestone-13 in a plain directory
+        WC.pin(root)
+    assert not (root / WC.PIN_FILE).exists()
+    root = _m13_root(tmp_path / "r2", [("a", (1, 1, 0, 1, 1), 2)])
+    with pytest.raises(ValueError, match="outer-blind"):
+        WC.pin(root, require_tag=False)
+    root = _m13_root(tmp_path / "r3", [("a", (1, 1, 0, 1, 1), 0)], hash_="0" * 64)
+    with pytest.raises(ValueError, match="stale|current"):
+        WC.pin(root, require_tag=False)
+    root = _m13_root(tmp_path / "r4", [("a", (1, 1, 0, 1, 1), 0)])
+    (root / "compress/programs/spinnet_j1/a.py").write_text("# changed\n")
+    with pytest.raises(ValueError, match="sha256"):
+        WC.pin(root, require_tag=False)
+    root = _m13_root(tmp_path / "r5", [("a", (1, 1, 0, 1, 1), 0)])
+    (root / "compress/archive/spinnet_j1/entries/a.json").write_text(json.dumps({"valid": False}))
+    with pytest.raises(ValueError, match="invalid"):
+        WC.pin(root, require_tag=False)
+    assert not any((r / WC.PIN_FILE).exists() for r in (tmp_path / "r1", tmp_path / "r2", tmp_path / "r3", tmp_path / "r4", tmp_path / "r5"))
+
+
+def test_pinned_missing_file_and_pin_missing_archive(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        WC.pinned(tmp_path)
+    with pytest.raises(FileNotFoundError):
+        WC.pin(tmp_path, require_tag=False)
 
 
 def test_core_sha256():

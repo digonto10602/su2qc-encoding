@@ -290,9 +290,11 @@ def test_register_and_spec_text_numbers_come_from_the_code():
         WRD.register_text(type("S", (), {"encoding": "spinnet_j1"})())
 
 
-def test_cli_pin_is_not_available_before_the_gate_and_headline_text(tmp_path, capsys):
-    with pytest.raises(NotImplementedError):
-        L.main(["pin"])
+def test_cli_pin_refuses_without_the_m13_archive_and_brief_text(tmp_path, capsys):
+    # always with --root on an empty directory: a bare `pin` would write the real pin file of the project
+    with pytest.raises((RuntimeError, FileNotFoundError)):             # no git tag milestone-13 there / no archive
+        L.main(["pin", "--root", str(tmp_path)])
+    assert not (tmp_path / "compress" / "specs" / "lsh_j1-core.json").exists()
     _root_with_core(tmp_path)
     _archive(tmp_path, [("r00-seed-000", "seed", 0, 1532, 21936)])
     assert L.main(["brief", "1", "F1", "--root", str(tmp_path)]) == 0
