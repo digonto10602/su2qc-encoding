@@ -1,0 +1,192 @@
+{
+ "id": "r06-F3-valueflags-006",
+ "program_path": "compress/programs/spinnet_j1/F3-valueflags/006-placed-forever-nodes-himu-node.py",
+ "program_sha256": "730110f13ec127df7e1647e27a318749a7612a93076da505daa12b8f827f01e2",
+ "parent": "r05-F2-expreg-005",
+ "family": "F3-valueflags",
+ "round": 6,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  827,
+  20174,
+  49929,
+  49
+ ],
+ "cell": [
+  77,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 827,
+  "t_fixed": 436,
+  "n_rot": 313,
+  "t_eps": 20174,
+  "t_estimate": {
+   "1e-06": 19151.7428865954,
+   "1e-10": 31628.904810992335
+  },
+  "t_measured": {
+   "1e-06": 20174,
+   "1e-10": 32710
+  },
+  "synth_error_bound": 0.00031299999999999996,
+  "depth": 1269,
+  "depth_ct": 49929,
+  "qubits": 49,
+  "gates": {
+   "cx": 827,
+   "rz": 313,
+   "h": 228,
+   "t": 218,
+   "tdg": 218,
+   "x": 96,
+   "s": 12,
+   "z": 2
+  },
+  "measured": true
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.61496344493041e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.5191184392457043e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.384194008842211e-13,
+  "block_error": 2.307694360881997e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 14.849288702011108,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.61496344493041e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.6049187136058144e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.42015968007927e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.3766234059098824e-13,
+   "block_error": 2.282953076959322e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 18.05738067626953,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.6049187136058144e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.712182527442431e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2069998537740527e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.406476251831476e-13,
+   "block_error": 3.05706275610956e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 18.620338201522827,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.712182527442431e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: a forever corner node need not die at its last use: moving the release of lo.lo from class 4 to 7 and of lo.mu from class 6 to 13 (no new gates, same AND count) puts their uncompute in frames whose M-mode rows hold the literal forms and beside ANDs with a common control, data-target CX 139 -> 131 and step 840 -> 831; finer hook points inside a class (after flag / after stage) add nothing, and a global frame-row change (GADJ) costs +34..+53 CX before re-tuning.",
+  "DISCOVERY: a new forever node pays where it removes per-class frame rows: with hi.mu ([hi_0 = 0] AND [lo_1 xor h_b xor h_r = 1], literals prepared once in class 5's frame, released after class 13) classes 9 and 13 leave M mode, which XORs the link-b literal into the hi_0 row and o_1 into the corner-1 row and undoes both in every class; data-target CX 131 -> 125 against +2 AND CX, 831 -> 827 (9 alone 830, 13 alone 834); the same move for mu.hi (classes 3, 7: 832) and hi.hi (11, 15 after dropping class 15's link-b frame tweak: 830) does not pay.",
+  "DISCOVERY: checked against the oracle: no two of the 16 class Hamiltonians commute (all 120 pairs, support overlaps 1-32 codes), so no factor of U_B can be reordered or regrouped; the e-flag 'all four orientations equal' of the 32-pair classes and class 15 is class-dependent in the moving-bit form o_c = h_p xor h_n xor s_p xor s_n (one node per class pair 7/13, 11/14 and 15, never fewer ANDs than fv AND literal), and dropping a forever node into the walk index (raw) costs +4..+16 CX."
+ ],
+ "summary": "headline r05-F2-expreg-005 (step-long shared-parity frame with pivot h_b, forever corner-literal AND nodes, lifetime-matched merged ANDs with generalised junctions, CX-pair pass, pivot parity carried between walks) with two structural changes to the forever nodes: (1) free lifetimes: every forever corner node is computed and released at one of 99 hook points of the step (per class: before the A/B teardown, before and after the frame change, after the flag, after the stage, after the flag uncompute; three in the final teardown) instead of at its first and last use, chosen by coordinate descent on the lowered CX: lo.lo lives over classes 0-7 (was 0-4), lo.mu over 0-13 (was 2-6), mu.lo to the frame change of class 15, so their uncomputes land where M-mode frame rows already hold the mixed-corner literal lo_c xor h_p xor h_n and next to ANDs that share a control (840 -> 831 CX); (2) a new forever node hi.mu ([hi_0 = 0] AND [lo_1 xor h_b xor h_r = 1]) computed in the frame of class 5 and released after class 13, which turns classes 9 and 13 from the XOR-merged M mode (link-b literal XORed into the hi_0 row, o_1 into the corner-1 row, set and undone in every class) into the K mode (flag = B AND link-b literal AND node) and removes those frame rows (831 -> 827 CX); class-5 index walk on F3-valueflags-005's 11-term support (one rotation fewer); frames, stages, gating plans and literal orders as the parent (coordinate descent with the new knobs, single and paired frame-row moves finds nothing further); 827 CX, 305 walk rotations + 8 electric phases, 49 qubits.",
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "git_commit": "40b085b",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 60.482933044433594,
+ "written_utc": "2026-12-03T04:19:52Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.00031299999999999996
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082"
+}

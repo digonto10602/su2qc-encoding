@@ -1,0 +1,154 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.0115784947392545e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -0.9999999999999999,
+   2.490008025340586e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 3.782460631059957e-13,
+  "block_error": 2.291178636792974e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 13.633805274963379,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.0115784947392545e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.2932322967034625e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.4515748754876264e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.0723408189532223e-13,
+   "block_error": 2.208914777502402e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 13.893543720245361,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.2932322967034625e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 4.781814067195368e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2102241660470629e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 4.4788381764848016e-13,
+   "block_error": 3.0297589071056627e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 16.50130033493042,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 4.781814067195368e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 821,
+  "t_fixed": 418,
+  "n_rot": 316,
+  "t_eps": 20324,
+  "t_estimate": {
+   "1e-06": 19313.127003719317,
+   "1e-10": 31909.878339532195
+  },
+  "t_measured": {
+   "1e-06": 20324,
+   "1e-10": 33010
+  },
+  "synth_error_bound": 0.000316,
+  "depth": 1281,
+  "depth_ct": 50379,
+  "qubits": 49,
+  "gates": {
+   "cx": 821,
+   "rz": 316,
+   "h": 226,
+   "t": 209,
+   "tdg": 209,
+   "x": 92,
+   "s": 12
+  },
+  "measured": true
+ },
+ "program_sha256": "6c5b353200cbaa99de035468af1cb648c904f76536171a9d1769eef3aaaa6ff1",
+ "wall_s": 74.32570934295654,
+ "discoveries": [
+  "DISCOVERY: on F2-expreg-005's lowering, F4-sharedparity-002's class-15 forever-node carries transfer at their full value (h-form orientations alone 840 -> 836, mu.mu node 832, lo.lo node 834, both 830 CX), F3-valueflags-004's 36-term class-15 support stays the best tour for the new 104-pattern index (400 annealed supports find no 34), and feeding the lo.lo node raw instead of NOT c01 breaks the index (it no longer determines the coupling), so the CX into lo.lo is needed.",
+  "DISCOVERY: the lowered CX count is sensitive to ties in the Hungarian lifetime matching: jittering the gains by 0.15-0.5 x uniform gives 827-834 CX over 750 seeds before and 821-826 over 300 seeds after the re-tune (noise-free 830 / 824; the same seeds are best in every configuration), while ban-one-edge local search from the best matching, random role-choice orders and generalised gains on ancilla outer controls give no further CX: the jitter recovers 3 CX the plain matching misses (830 -> 827, 824 -> 821), no search here found more.",
+  "DISCOVERY: the 12-open-wire proxy for the evaluator's 5e6-amplitude cap is not exact late in the step: the class walks leave each input in a superposition of its pair partners (after the full step 2.56 codes per input on average, at most 8), so the stored amplitudes are about sum over inputs of support x 2^open; both 827-CX matchings with T_fixed 420 that were tried (before the re-tune) cancel one more H H pair and overflow at gate 1455-1458 although the proxy count stays at 12, while those with T_fixed 422 simulate."
+ ],
+ "summary": "parent r05-F2-expreg-005 (shared-parity frame with pivot h_b, forever corner nodes, Hungarian lifetime matching, generalised Z-string merges, CX-pair pass, carried pivot parity between walks) with F4-sharedparity-002's class-15 index from forever nodes: orientations written as the step invariants o_c = h_p xor h_n, the carry d01 = y0 y1 taken from the forever mu.mu node (classes 1, 5, 10, 14) and NOT c01 = lo.lo xor J0 xor J1 from the forever lo.lo node (classes 0, 4; one CX in, undone after the walk), both kept alive into class 15 (two of its six index AND pairs dropped, F3-valueflags-004's 36-term support still exact): 840 -> 830 CX; re-tuned by coordinate descent (class-14 frame row 1 ^= row 3 instead of 2 ^= 9, class-4 frame without its row adjustment: 824 CX, +2 rotations); then the Hungarian matching weights jittered by a fixed seed (0.22 x uniform, whole step only): among near-equal matchings the realised lowered count varies 821-826, the chosen one gives 821 CX and stays inside the evaluator's amplitude cap (checked with the sparse simulator offline); F4's generalised junction (Z_a through the window = Z_b up to one Z_x) and F3's cross-wire merges are already realised by the parent's post-lowering CX-pair pass, and extending the matching gains to ancilla outer controls adds nothing; 821 CX, 308 walk rotations + 8 electric phases, T_fixed 418 (parent 840, 306 + 8, 432)."
+}

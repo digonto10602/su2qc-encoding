@@ -1,0 +1,182 @@
+{
+ "round": 6,
+ "n_valid": 2,
+ "n_invalid": 0,
+ "best_key": [
+  821,
+  20324,
+  50379,
+  49
+ ],
+ "entries": [
+  "r06-F2-expreg-006",
+  "r06-F3-valueflags-006"
+ ],
+ "encoding": "spinnet_j1",
+ "kind": "step",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "40b085b",
+  "git_dirty": true,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "trial_seed": 0
+  },
+  "timestamp_utc": "2026-12-03T04:19:52Z"
+ },
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "shared_evaluator_sha256": "99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "invalid": [],
+ "candidates": [
+  {
+   "label": "006-c15-forever-carries-jittered-matching",
+   "id": "r06-F2-expreg-006",
+   "family": "F2-expreg",
+   "program_sha256": "6c5b353200cbaa99de035468af1cb648c904f76536171a9d1769eef3aaaa6ff1",
+   "program_path": "compress/programs/spinnet_j1/F2-expreg/006-c15-forever-carries-jittered-matching.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    821,
+    20324,
+    50379,
+    49
+   ],
+   "metrics": {
+    "cx": 821,
+    "t_fixed": 418,
+    "n_rot": 316,
+    "t_eps": 20324,
+    "t_estimate": {
+     "1e-06": 19313.127003719317,
+     "1e-10": 31909.878339532195
+    },
+    "t_measured": {
+     "1e-06": 20324,
+     "1e-10": 33010
+    },
+    "synth_error_bound": 0.000316,
+    "depth": 1281,
+    "depth_ct": 50379,
+    "qubits": 49,
+    "gates": {
+     "cx": 821,
+     "rz": 316,
+     "h": 226,
+     "t": 209,
+     "tdg": 209,
+     "x": 92,
+     "s": 12
+    },
+    "measured": true
+   },
+   "parent": "r05-F2-expreg-005",
+   "verdict": {
+    "ok": true,
+    "total_error": 4.0115784947392545e-13,
+    "block_error": 2.291178636792974e-14,
+    "dropped_total": 3.782460631059957e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 74.32570934295654
+  },
+  {
+   "label": "006-placed-forever-nodes-himu-node",
+   "id": "r06-F3-valueflags-006",
+   "family": "F3-valueflags",
+   "program_sha256": "730110f13ec127df7e1647e27a318749a7612a93076da505daa12b8f827f01e2",
+   "program_path": "compress/programs/spinnet_j1/F3-valueflags/006-placed-forever-nodes-himu-node.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    827,
+    20174,
+    49929,
+    49
+   ],
+   "metrics": {
+    "cx": 827,
+    "t_fixed": 436,
+    "n_rot": 313,
+    "t_eps": 20174,
+    "t_estimate": {
+     "1e-06": 19151.7428865954,
+     "1e-10": 31628.904810992335
+    },
+    "t_measured": {
+     "1e-06": 20174,
+     "1e-10": 32710
+    },
+    "synth_error_bound": 0.00031299999999999996,
+    "depth": 1269,
+    "depth_ct": 49929,
+    "qubits": 49,
+    "gates": {
+     "cx": 827,
+     "rz": 313,
+     "h": 228,
+     "t": 218,
+     "tdg": 218,
+     "x": 96,
+     "s": 12,
+     "z": 2
+    },
+    "measured": true
+   },
+   "parent": "r05-F2-expreg-005",
+   "verdict": {
+    "ok": true,
+    "total_error": 4.61496344493041e-13,
+    "block_error": 2.307694360881997e-14,
+    "dropped_total": 4.384194008842211e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 60.482933044433594
+  }
+ ],
+ "external": [],
+ "split_error": {
+  "beta": 0.61,
+  "value": 0.6748252062433605
+ },
+ "synthesis_verification": {
+  "ok": null,
+  "reason": "not simulated at j_max = 1 (METHODS 14.7); bound N_rot * eps",
+  "bound": 0.000316
+ },
+ "wall_s": 142.82094430923462,
+ "written_utc": "2026-12-03T04:20:00Z"
+}
