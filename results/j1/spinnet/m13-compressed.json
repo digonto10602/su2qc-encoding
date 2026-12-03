@@ -1,0 +1,377 @@
+{
+ "encoding": "spinnet_j1",
+ "kind": "step",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "80493cc",
+  "git_dirty": false,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "trial_seed": 0,
+   "angle_set": 20261107,
+   "generality": 20261110
+  },
+  "timestamp_utc": "2026-12-03T06:09:30Z",
+  "command": "tools/run-capped python scripts/m13_results.py"
+ },
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "shared_evaluator_sha256": "99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37",
+ "angle_set_sha256": "769caec1c2738356f2e5a4f51adc1d286ce3bb585c034c7a98950df701e3cbb2",
+ "params": {
+  "alpha": 0.37,
+  "beta": 0.61,
+  "eps": 1e-06
+ },
+ "headline": {
+  "id": "r07-F3-valueflags-007",
+  "family": "F3-valueflags",
+  "round": 7,
+  "program_path": "compress/programs/spinnet_j1/F3-valueflags/007-c15-carries-forever-nodes-to-step-end.py",
+  "program_sha256": "676d5da7f83e109d50d1a16c755ebc1895bc0c47023a02873ef44e407f9d50f3",
+  "robust_key": [
+   812,
+   411442,
+   0,
+   1022922,
+   50
+  ],
+  "t_bar": 20572.1,
+  "t_bar_sem": 17.223897107767083,
+  "cx": 812,
+  "t_fixed": 418,
+  "n_rot": 321,
+  "qubits": 50,
+  "t_nominal": 20640,
+  "angle_linear": true,
+  "offset_class": "linear",
+  "t_eps_per_pair": [
+   20558,
+   20634,
+   20550,
+   20630,
+   20540,
+   20580,
+   20664,
+   20528,
+   20580,
+   20638,
+   20358,
+   20574,
+   20396,
+   20582,
+   20614,
+   20640,
+   20604,
+   20638,
+   20578,
+   20556
+  ],
+  "verification": [
+   {
+    "alpha": 0.37,
+    "beta": 0.61,
+    "ok": true,
+    "reason": "ok",
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "total_error": 4.3316299563663985e-13,
+    "block_error": 2.228589598284278e-14,
+    "dropped_total": 4.1087709965379705e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "n_inputs": 650,
+    "seconds": 5.3025805950164795
+   },
+   {
+    "alpha": 0.91,
+    "beta": 0.23,
+    "ok": true,
+    "reason": "ok",
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "total_error": 3.4145088020424633e-13,
+    "block_error": 2.3172926306464183e-14,
+    "dropped_total": 3.1827795389778214e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "n_inputs": 650,
+    "seconds": 3.636061906814575
+   },
+   {
+    "alpha": 1.7,
+    "beta": 1.0,
+    "ok": true,
+    "reason": "ok",
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "total_error": 5.340270198893325e-13,
+    "block_error": 2.992855671096427e-14,
+    "dropped_total": 5.040984631783682e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "n_inputs": 650,
+    "seconds": 3.5732133388519287
+   }
+  ],
+  "verification_basis": "fresh_full_evaluation",
+  "synthesis": {
+   "simulated": false,
+   "bound": 0.000321,
+   "note": "the synthesised step is not simulated (docs/METHODS.md \u00a714.7); bound N_rot * eps"
+  }
+ },
+ "archive_best": {
+  "id": "r07-F3-valueflags-007",
+  "key": [
+   812,
+   20640,
+   51177,
+   50
+  ]
+ },
+ "table": [
+  {
+   "label": "general",
+   "id": "r00-seed-000",
+   "archived": true,
+   "verified": true,
+   "verified_by": "archive_entry",
+   "cx": 50574,
+   "t_fixed": 66160,
+   "n_rot": 159,
+   "qubits": 61,
+   "t_nominal": 76276,
+   "t_nominal_kind": "measured",
+   "t_bar": 76176.4,
+   "family": "seed",
+   "round": 0,
+   "robust_key": [
+    50574,
+    1523528,
+    0,
+    1770836,
+    61
+   ],
+   "angle_linear": true
+  },
+  {
+   "label": "general+polish",
+   "id": "r00-seed-010",
+   "archived": true,
+   "verified": true,
+   "verified_by": "archive_entry",
+   "cx": 42698,
+   "t_fixed": 55680,
+   "n_rot": 159,
+   "qubits": 61,
+   "t_nominal": 65796,
+   "t_nominal_kind": "measured",
+   "t_bar": 65696.4,
+   "family": "seed",
+   "round": 0,
+   "robust_key": [
+    42698,
+    1313928,
+    0,
+    1508836,
+    61
+   ],
+   "angle_linear": true
+  },
+  {
+   "label": "qiskit_l3",
+   "id": null,
+   "archived": false,
+   "verified": true,
+   "verified_by": "external_verdict",
+   "cx": 45310,
+   "t_fixed": 57702,
+   "n_rot": 1289,
+   "qubits": 61,
+   "t_nominal": 134777.3756575766,
+   "t_nominal_kind": "estimate",
+   "t_bar": null,
+   "reason": "ok",
+   "total_error": 3.5746879162760666e-11,
+   "wall_s": 967.7512707710266,
+   "window": 32,
+   "seed": 12345
+  },
+  {
+   "label": "global_best",
+   "id": "r07-F3-valueflags-007",
+   "archived": true,
+   "verified": true,
+   "verified_by": "fresh_full_evaluation",
+   "cx": 812,
+   "t_fixed": 418,
+   "n_rot": 321,
+   "qubits": 50,
+   "t_nominal": 20640,
+   "t_nominal_kind": "measured",
+   "t_bar": 20572.1,
+   "family": "F3-valueflags",
+   "round": 7,
+   "robust_key": [
+    812,
+    411442,
+    0,
+    1022922,
+    50
+   ],
+   "angle_linear": true
+  },
+  {
+   "label": "headline",
+   "id": "r07-F3-valueflags-007",
+   "archived": true,
+   "verified": true,
+   "verified_by": "fresh_full_evaluation",
+   "cx": 812,
+   "t_fixed": 418,
+   "n_rot": 321,
+   "qubits": 50,
+   "t_nominal": 20640,
+   "t_nominal_kind": "measured",
+   "t_bar": 20572.1,
+   "family": "F3-valueflags",
+   "round": 7,
+   "robust_key": [
+    812,
+    411442,
+    0,
+    1022922,
+    50
+   ],
+   "angle_linear": true
+  }
+ ],
+ "stop": {
+  "stop": true,
+  "reason": "max_sessions",
+  "streak": 0,
+  "sessions": 20,
+  "rounds": 8
+ },
+ "reduction": {
+  "cx_vs_general": 0.9839443192154071,
+  "t_bar_vs_general": 0.729941294154095
+ },
+ "extra": {
+  "split_error_nominal": 0.6748252062433605,
+  "round_history": [
+   {
+    "round": 0,
+    "headline_id": "r00-seed-010",
+    "robust_key": [
+     42698,
+     1313928,
+     0,
+     1508836,
+     61
+    ],
+    "improved": true
+   },
+   {
+    "round": 1,
+    "headline_id": "r01-F1-flagmux-001",
+    "robust_key": [
+     1094,
+     598978,
+     0,
+     1494923,
+     40
+    ],
+    "improved": true
+   },
+   {
+    "round": 2,
+    "headline_id": "r02-F2-expreg-002",
+    "robust_key": [
+     1028,
+     427194,
+     0,
+     1049532,
+     45
+    ],
+    "improved": true
+   },
+   {
+    "round": 3,
+    "headline_id": "r03-F2-expreg-003",
+    "robust_key": [
+     973,
+     420072,
+     0,
+     1045063,
+     45
+    ],
+    "improved": true
+   },
+   {
+    "round": 4,
+    "headline_id": "r04-F4-sharedparity-001",
+    "robust_key": [
+     911,
+     397450,
+     0,
+     987529,
+     45
+    ],
+    "improved": true
+   },
+   {
+    "round": 5,
+    "headline_id": "r05-F2-expreg-005",
+    "robust_key": [
+     840,
+     402790,
+     0,
+     999489,
+     48
+    ],
+    "improved": true
+   },
+   {
+    "round": 6,
+    "headline_id": "r06-F2-expreg-006",
+    "robust_key": [
+     821,
+     405134,
+     0,
+     1006604,
+     49
+    ],
+    "improved": true
+   },
+   {
+    "round": 7,
+    "headline_id": "r07-F3-valueflags-007",
+    "robust_key": [
+     812,
+     411442,
+     0,
+     1022922,
+     50
+    ],
+    "improved": true
+   }
+  ],
+  "note": "U_B is the ordered product over the 16 classes (docs/METHODS.md \u00a714.3), not the exact exponential; every count is for that target. T-bar = mean of the measured T(1e-6) over the 20 locked angle pairs (angle_set_sha256), standard error with ddof 1; the qiskit_l3 row has an estimated T and no T-bar (external comparison, prompts/501 D1)."
+ }
+}
