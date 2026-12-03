@@ -1,0 +1,190 @@
+{
+ "id": "r04-F3-valueflags-004",
+ "program_path": "compress/programs/spinnet_j1/F3-valueflags/004-carry-index-adjusted-frames.py",
+ "program_sha256": "fdd2e11c3d2b34c140a3490fde48983babea97be77cad2b232f3afe5045c9834",
+ "parent": "r03-F3-valueflags-003",
+ "family": "F3-valueflags",
+ "round": 4,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  971,
+  21404,
+  53185,
+  44
+ ],
+ "cell": [
+  79,
+  115
+ ],
+ "metrics_raw": {
+  "cx": 971,
+  "t_fixed": 486,
+  "n_rot": 332,
+  "t_eps": 21404,
+  "t_estimate": {
+   "1e-06": 20337.842295046878,
+   "1e-10": 33572.40382507813
+  },
+  "t_measured": {
+   "1e-06": 21404,
+   "1e-10": 34798
+  },
+  "synth_error_bound": 0.000332,
+  "depth": 1592,
+  "depth_ct": 53185,
+  "qubits": 44,
+  "gates": {
+   "cx": 971,
+   "rz": 332,
+   "t": 243,
+   "tdg": 243,
+   "h": 218,
+   "x": 132
+  },
+  "measured": true
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.1102266975695656e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   0.9999999999999999,
+   -2.5771658112566164e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 3.882524201946661e-13,
+  "block_error": 2.2770249562290426e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 0.6418869495391846,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.1102266975695656e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.316989858534732e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    -6.501941209266294e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.0802051781388997e-13,
+   "block_error": 2.3678468039583233e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.6515488624572754,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.316989858534732e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.147394635230102e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    -1.2109363997156624e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 4.836015730820937e-13,
+   "block_error": 3.113789044091655e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 0.6387424468994141,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.147394635230102e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: the class-15 AND z = c01 AND c23 (bit 2 of popcount(J), needed only to tell J = 1111 from J = 0000 when two corner orientations are 1) is redundant once the bit-1 carries c01, c23 enter the walk index raw: the 10-bit index (f, e, o0, parity J, bit 1 of popcount(J), c01, c23, bit 1 of popcount(J xor o), d01, d23) has 109 valid patterns and an annealed support of 36 terms in a 36-CX tour (was 30 terms in 32 CX), so one AND (6 CX) costs only 4 walk CX (net -2, +6 rotations); keeping the cross ANDs raw instead of XOR-combining them into the popcount bits gives tours of 44 / 44 / 58 CX (w raw / w2 raw / both) against 4 / 4 / 8 CX saved, and a basis-switching DP on the 36-tour finds no cheaper switch point, while removing any further class-15 AND (e, d01, d23 or a cross term) leaves >= 108 patterns and greedy supports of 69-75 terms.",
+  "DISCOVERY: F3-003's value-aware merges and F2-003's frame-row adjustments (row 13 ^= row 0 in class 4, 7 ^= 2 in class 12, 10 ^= 8 in class 14) compose (976 -> 973 CX), and lowering every rccx explicitly lets T/T+ and H-H cancel between consecutive ANDs on one target (T_fixed 608 -> 494 at equal CX); on that circuit a single-move coordinate descent over frames, chain orders, stages, dropped literals, flex modes and any added frame-row adjustment, and annealing over the same moves, find nothing below 973, the m4 head merges cannot become m3 by an equal-length BFS re-synthesis of their pure-CX windows, and dropping the e AND of the 32-pair index or the fv AND of the 16-pair index needs 38-term (vs 28) and 32-term (vs 20) supports.",
+  "DISCOVERY: a relative-phase 3-control AND (rc3x) for the X chains does not pay: a merged rc3x uncompute/recompute pair with a shared outer control still carries the outer blocks H T CX(o) T+ H at both ends, 10 CX, exactly the rccx chain's uncompute (3) + merged head (4) + recompute (3), so an X boundary stays at 16 CX (977 CX with rc3x in all X chains); an affine literal y common to two consecutive classes (y AND n1 = n2 in both) exists only at the B and A boundaries, with weight 5 and 3 frame rows away from each class frame."
+ ],
+ "summary": "r03-F3-003's value-aware merged AND pairs on F2-002's per-class frames, shared literal flag tree and region-masked index stages, plus F2-003's three frame-row adjustments (classes 4, 12, 14) and its explicit relative-phase AND lowering (H T CX T+ CX T CX T+ H, negated controls as X on the target, T/T+ and H-H cancelled between consecutive ANDs on one ancilla: T_fixed 608 -> 486), and a class-15 index without the bit-2 AND of popcount(J): the carries c01 = J0 J1 and c23 = J2 J3 (temporaries of bit 1) enter the walk index raw, telling J = 1111 from J = 0000 and enlarging the don't-care set, the support re-annealed to 36 terms in a 36-CX tour (971 CX); angles = beta x least-squares Walsh weights of the oracle couplings, U_E fitted to the oracle energies.",
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "git_commit": "866ff71",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 5.882995128631592,
+ "written_utc": "2026-12-03T00:49:58Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000332
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082"
+}

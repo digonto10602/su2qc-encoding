@@ -1,23 +1,27 @@
 {
  "encoding": "spinnet_j1",
- "n_entries": 11,
+ "n_entries": 14,
  "families": {
   "F1-flagmux": {
    "best": "r03-F1-flagmux-003"
   },
   "F2-expreg": {
-   "best": "r03-F2-expreg-003"
+   "best": "r04-F2-expreg-004"
   },
   "F3-valueflags": {
-   "best": "r03-F3-valueflags-003"
+   "best": "r04-F3-valueflags-004"
+  },
+  "F4-sharedparity": {
+   "best": "r04-F4-sharedparity-001"
   },
   "seed": {
    "best": "r00-seed-010"
   }
  },
  "elites": {
-  "79,114": "r03-F2-expreg-003",
-  "79,115": "r03-F1-flagmux-003",
+  "78,114": "r04-F4-sharedparity-001",
+  "79,114": "r04-F2-expreg-004",
+  "79,115": "r04-F3-valueflags-004",
   "80,115": "r02-F2-expreg-002",
   "80,118": "r02-F1-flagmux-002",
   "80,119": "r01-F1-flagmux-001",
@@ -26,6 +30,6 @@
   "123,128": "r00-seed-010",
   "125,129": "r00-seed-000"
  },
- "best": "r03-F2-expreg-003",
- "written_utc": "2026-12-02T23:34:14Z"
+ "best": "r04-F4-sharedparity-001",
+ "written_utc": "2026-12-03T00:49:58Z"
 }

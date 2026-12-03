@@ -1,0 +1,191 @@
+{
+ "id": "r04-F2-expreg-004",
+ "program_path": "compress/programs/spinnet_j1/F2-expreg/004-lifetime-matched-merges.py",
+ "program_sha256": "24c15b61d06009bc9ad3e919a169f0fb2fee74f3245ceb3c5bdcc25d1a54df35",
+ "parent": "r02-F2-expreg-002",
+ "family": "F2-expreg",
+ "round": 4,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  957,
+  20532,
+  50954,
+  45
+ ],
+ "cell": [
+  79,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 957,
+  "t_fixed": 484,
+  "n_rot": 319,
+  "t_eps": 20532,
+  "t_estimate": {
+   "1e-06": 19558.511120843235,
+   "1e-10": 32274.85186807206
+  },
+  "t_measured": {
+   "1e-06": 20532,
+   "1e-10": 33442
+  },
+  "synth_error_bound": 0.000319,
+  "depth": 1569,
+  "depth_ct": 50954,
+  "qubits": 45,
+  "gates": {
+   "cx": 957,
+   "rz": 319,
+   "t": 242,
+   "tdg": 242,
+   "h": 224,
+   "x": 134,
+   "s": 3
+  },
+  "measured": true
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.4793923007792154e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -0.7071067811865457,
+   0.7071067811865493
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.2521028423412704e-13,
+  "block_error": 2.2728945843794517e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 2.970750093460083,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.4793923007792154e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.4414649528547855e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -0.7071067811865429,
+    0.7071067811865521
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.208812210337492e-13,
+   "block_error": 2.326527425172939e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 1.1188504695892334,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.4414649528547855e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.650915610122829e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -0.707106781186539,
+    0.7071067811865561
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.34777056768451e-13,
+   "block_error": 3.031450424383189e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 1.1026697158813477,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.650915610122829e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: AND merges are not tied to the ancilla numbering: splitting the gate list into ancilla lifetimes (clean before and after on the 650 emulated codes) and re-assigning them to wires by a maximum-gain matching of lifetime ends to later starts (gain 2 per shared control returned unchanged, 3 when the merged m-part sits on one qubit) raises the merged uncompute/recompute pairs from 12 to 18, three of them 365-716 gates apart (an idle wire whose outer control is a corner bit untouched by every frame in between); rc3x leaves then no longer pay.",
+  "DISCOVERY: a common outer control with opposite polarity in the two ANDs (o vs NOT o) still merges: the junction CX(o,t) X(t) T+ H H T CX(o,t) T+ reduces to T X T+ = S X up to a global phase, so the pair costs 4 CX and 4 T with no condition on m, m' (2 more merges here, 961 -> 957 together with re-tuned frames).",
+  "DISCOVERY: the class-1 frame candidate 15 (instead of 10) gives the gated multiplexor a 7-term smaller f-part (16 -> 9 rotations) at 1 CX less; on F3-003's annealed support the class-15 walk takes 30 terms in 32 CX; value-aware m-part re-expression (m xor m' matched only where the outer is 1) finds nothing beyond the exact-form matches."
+ ],
+ "summary": "parent r03-F2-expreg-003 (per-class CX frames, three-level literal flag tree, region-masked sparse Walsh walks, relative-phase ANDs lowered as H T CX(o) T+ CX(m) T CX(o) T+ H with boundary merges) with a new lowering: ancilla lifetimes are re-assigned to wires by a maximum-gain matching (Hungarian) of AND uncomputes to later AND computes that share a control returned unchanged in between, so merges also happen between non-adjacent chain levels and across classes; a shared outer control entering with opposite polarity still merges (junction T X T+ = S X, 4 CX); a CX(a,t) M CX(a,t) sandwich pass; the class-15 walk on F3-003's 30-term don't-care support; frames, literal orders and frame rows re-tuned by coordinate descent under the new cost (class 1 frame: 7 fewer rotations); 957 CX, 311 walk rotations + 8 electric phases (parent 973 CX, 319 + 8).",
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "git_commit": "866ff71",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 24.601958513259888,
+ "written_utc": "2026-12-03T00:49:58Z",
+ "git_dirty": false,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000319
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082"
+}

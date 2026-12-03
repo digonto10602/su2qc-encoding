@@ -1,0 +1,190 @@
+{
+ "id": "r04-F4-sharedparity-001",
+ "program_path": "compress/programs/spinnet_j1/F4-sharedparity/001-shared-parity-frame-forever-corner-nodes.py",
+ "program_sha256": "00d769b14b95c301fdd17cf3777a7e609ea2b30bfaa239056ded3488b4b3b0ec",
+ "parent": null,
+ "family": "F4-sharedparity",
+ "round": 4,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  911,
+  19924,
+  49457,
+  45
+ ],
+ "cell": [
+  78,
+  114
+ ],
+ "metrics_raw": {
+  "cx": 911,
+  "t_fixed": 482,
+  "n_rot": 309,
+  "t_eps": 19924,
+  "t_estimate": {
+   "1e-06": 18958.564063763508,
+   "1e-10": 31276.27343960585
+  },
+  "t_measured": {
+   "1e-06": 19924,
+   "1e-10": 32346
+  },
+  "synth_error_bound": 0.000309,
+  "depth": 1446,
+  "depth_ct": 49457,
+  "qubits": 45,
+  "gates": {
+   "cx": 911,
+   "rz": 309,
+   "t": 241,
+   "tdg": 241,
+   "h": 220,
+   "x": 74
+  },
+  "measured": true
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.1114115229975356e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   1.0,
+   -2.600924977730531e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 3.8811775339462567e-13,
+  "block_error": 2.3023398905127905e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 1.831313133239746,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.1114115229975356e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.302596279658878e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    -6.526693300353291e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.084176379015067e-13,
+   "block_error": 2.1841990064381103e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 1.7098791599273682,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.302596279658878e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 4.942626901466973e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    1.0,
+    -1.2045938776384498e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 4.63229756792873e-13,
+   "block_error": 3.103293335382436e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 1.7172138690948486,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 4.942626901466973e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: h_l = d[l] xor d[8+l] = [j_l = 1/2] flips under every move of every class (each class moves one bit of every link), so the corner bits and the parities h_l xor h_l' span an 11-dimensional register invariant for the whole step and o_c = h_p xor h_n is a pair coordinate of every class; on the class region the mixed-corner literal is lo_c xor h_p xor h_n = 1 for both mixed types, so all 12 corner literals are global invariants and a step-long frame with pivot h_b differs between classes only in the literal rows of the toggled links: frame CX 143 -> 108 (pre-merge) against F2-expreg-003.",
+  "DISCOVERY: flag cost against the AND-of-literals tree: ANDs of invariant corner literals commute with every class move, so the c0.c1 products (7 distinct over 16 classes) live across non-adjacent classes; 4 such nodes replace the three-literal X level of 10 classes and the flag needs 47 chain + 4 node AND pairs (51 pairs, 322 CX pre-merge with the node CX) instead of 58 (348); fewer than 2 X-level ANDs per class is blocked: a kept-alive L_b AND K node flips on exactly the K = 1 pairs of each opposite-s_b class, so keeping it needs a pivot-controlled AND (>= 6 CX) per intermediate class, more than recomputing it, and an XOR-updated single flag needs the same ANDs.",
+  "DISCOVERY: in the shared frame the coordinate descent moves link b's literal into the walk index for classes 0,1,4,5 (flag = B AND K; the K-node switch 0->1 and 4->5 merges at 4 CX), turns the class-14/15 row of link l into d[11] xor h_b (cheaper class-15 index and teardown) and finds 47 merged CX (F2-expreg-003: 28); stage + walk (528 CX pre-merge) is now the largest block, the flag tree (322) second."
+ ],
+ "summary": "shared-parity datapath: one step-long data frame whose pivot is h_b = d[0] xor d[8] (= [j_b = 1/2], flipped by every move of every class) for all 16 classes, rows u_l = h_l xor h_b and the corner bits invariant under every move, link-literal rows d[8+l] / d[l] changed only when s_l toggles; corner literals written in invariant form (lo_c = 0, hi_c = 0, lo_c xor h_p xor h_n = 1 for both mixed types), so the AND of the two link-b corner literals is a forever node computed once and shared by non-adjacent classes (lo.lo: 0,4; lo.mu: 2,6; mu.lo: 8,12; mu.mu: 1,5,10,14) and the class flag is B AND L_b AND K (classes 0,1,4,5: B AND K with L_b in the walk index); A/B literal tree with XOR merges, region-masked index walks and merged relative-phase AND lowering adapted from F2-expreg-003; frame tweaks, stages, literal orders by coordinate descent, walk supports annealed; U_E fitted from oracle.electric_energies.",
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "git_commit": "866ff71",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 10.21861457824707,
+ "written_utc": "2026-12-03T00:49:58Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000309
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082"
+}

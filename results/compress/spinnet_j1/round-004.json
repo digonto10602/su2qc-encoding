@@ -1,0 +1,243 @@
+{
+ "round": 4,
+ "n_valid": 3,
+ "n_invalid": 0,
+ "best_key": [
+  911,
+  19924,
+  49457,
+  45
+ ],
+ "entries": [
+  "r04-F2-expreg-004",
+  "r04-F3-valueflags-004",
+  "r04-F4-sharedparity-001"
+ ],
+ "encoding": "spinnet_j1",
+ "kind": "step",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "866ff71",
+  "git_dirty": true,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "trial_seed": 0
+  },
+  "timestamp_utc": "2026-12-03T00:49:58Z"
+ },
+ "evaluator_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "encoding_sha256": "e5412ae996aa8434551b71d4cfa2a906695be19a484969acad7855c95dd94082",
+ "shared_evaluator_sha256": "99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37",
+ "spec_sha256": "038dfdef13f6b685e3a6a7ca2b9cab48385860325be6876f805c4757ba5fa0b8",
+ "invalid": [],
+ "candidates": [
+  {
+   "label": "004-lifetime-matched-merges",
+   "id": "r04-F2-expreg-004",
+   "family": "F2-expreg",
+   "program_sha256": "24c15b61d06009bc9ad3e919a169f0fb2fee74f3245ceb3c5bdcc25d1a54df35",
+   "program_path": "compress/programs/spinnet_j1/F2-expreg/004-lifetime-matched-merges.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    957,
+    20532,
+    50954,
+    45
+   ],
+   "metrics": {
+    "cx": 957,
+    "t_fixed": 484,
+    "n_rot": 319,
+    "t_eps": 20532,
+    "t_estimate": {
+     "1e-06": 19558.511120843235,
+     "1e-10": 32274.85186807206
+    },
+    "t_measured": {
+     "1e-06": 20532,
+     "1e-10": 33442
+    },
+    "synth_error_bound": 0.000319,
+    "depth": 1569,
+    "depth_ct": 50954,
+    "qubits": 45,
+    "gates": {
+     "cx": 957,
+     "rz": 319,
+     "t": 242,
+     "tdg": 242,
+     "h": 224,
+     "x": 134,
+     "s": 3
+    },
+    "measured": true
+   },
+   "parent": "r02-F2-expreg-002",
+   "verdict": {
+    "ok": true,
+    "total_error": 4.4793923007792154e-13,
+    "block_error": 2.2728945843794517e-14,
+    "dropped_total": 4.2521028423412704e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 24.601958513259888
+  },
+  {
+   "label": "004-carry-index-adjusted-frames",
+   "id": "r04-F3-valueflags-004",
+   "family": "F3-valueflags",
+   "program_sha256": "fdd2e11c3d2b34c140a3490fde48983babea97be77cad2b232f3afe5045c9834",
+   "program_path": "compress/programs/spinnet_j1/F3-valueflags/004-carry-index-adjusted-frames.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    971,
+    21404,
+    53185,
+    44
+   ],
+   "metrics": {
+    "cx": 971,
+    "t_fixed": 486,
+    "n_rot": 332,
+    "t_eps": 21404,
+    "t_estimate": {
+     "1e-06": 20337.842295046878,
+     "1e-10": 33572.40382507813
+    },
+    "t_measured": {
+     "1e-06": 21404,
+     "1e-10": 34798
+    },
+    "synth_error_bound": 0.000332,
+    "depth": 1592,
+    "depth_ct": 53185,
+    "qubits": 44,
+    "gates": {
+     "cx": 971,
+     "rz": 332,
+     "t": 243,
+     "tdg": 243,
+     "h": 218,
+     "x": 132
+    },
+    "measured": true
+   },
+   "parent": "r03-F3-valueflags-003",
+   "verdict": {
+    "ok": true,
+    "total_error": 4.1102266975695656e-13,
+    "block_error": 2.2770249562290426e-14,
+    "dropped_total": 3.882524201946661e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 5.882995128631592
+  },
+  {
+   "label": "001-shared-parity-frame-forever-corner-nodes",
+   "id": "r04-F4-sharedparity-001",
+   "family": "F4-sharedparity",
+   "program_sha256": "00d769b14b95c301fdd17cf3777a7e609ea2b30bfaa239056ded3488b4b3b0ec",
+   "program_path": "compress/programs/spinnet_j1/F4-sharedparity/001-shared-parity-frame-forever-corner-nodes.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    911,
+    19924,
+    49457,
+    45
+   ],
+   "metrics": {
+    "cx": 911,
+    "t_fixed": 482,
+    "n_rot": 309,
+    "t_eps": 19924,
+    "t_estimate": {
+     "1e-06": 18958.564063763508,
+     "1e-10": 31276.27343960585
+    },
+    "t_measured": {
+     "1e-06": 19924,
+     "1e-10": 32346
+    },
+    "synth_error_bound": 0.000309,
+    "depth": 1446,
+    "depth_ct": 49457,
+    "qubits": 45,
+    "gates": {
+     "cx": 911,
+     "rz": 309,
+     "t": 241,
+     "tdg": 241,
+     "h": 220,
+     "x": 74
+    },
+    "measured": true
+   },
+   "parent": null,
+   "verdict": {
+    "ok": true,
+    "total_error": 4.1114115229975356e-13,
+    "block_error": 2.3023398905127905e-14,
+    "dropped_total": 3.8811775339462567e-13,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 0.0,
+    "certified": true,
+    "engine": "sparse",
+    "method": "inner_span",
+    "n_inputs": 650
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 10.21861457824707
+  }
+ ],
+ "external": [],
+ "split_error": {
+  "beta": 0.61,
+  "value": 0.6748252062433605
+ },
+ "synthesis_verification": {
+  "ok": null,
+  "reason": "not simulated at j_max = 1 (METHODS 14.7); bound N_rot * eps",
+  "bound": 0.000309
+ },
+ "wall_s": 45.19690656661987,
+ "written_utc": "2026-12-03T00:50:03Z"
+}
