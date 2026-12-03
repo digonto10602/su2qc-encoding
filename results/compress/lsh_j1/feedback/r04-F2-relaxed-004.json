@@ -1,0 +1,157 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "75e32743b07d55a4122c65fe90b853a95fab61e50a5d71547f7f295c388250b2",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.75004834212799e-13,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.4684221236824836e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 0.0,
+  "method": "inner_span",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 4.469820924966039e-13,
+  "block_error": 2.802274171619517e-14,
+  "leak_amplitude": 0.0,
+  "seconds": 7.745907545089722,
+  "n_inputs": 650,
+  "span_leak": 0.0,
+  "total_error": 4.75004834212799e-13,
+  "failing_inputs": [],
+  "extra": {
+   "gauss": "label_space",
+   "prune_fraction": 0.5
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.831818078009841e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.382767812742358e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.556300483118788e-13,
+   "block_error": 2.7551759489105303e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.9647440910339355,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 3.831818078009841e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 5.753776004702633e-13,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2049470520883346e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 0.0,
+   "method": "inner_span",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 5.399142395700555e-13,
+   "block_error": 3.5463360900207785e-14,
+   "leak_amplitude": 0.0,
+   "seconds": 4.696300029754639,
+   "n_inputs": 650,
+   "span_leak": 0.0,
+   "total_error": 5.753776004702633e-13,
+   "failing_inputs": [],
+   "extra": {
+    "gauss": "label_space",
+    "prune_fraction": 0.5
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 978,
+  "t_fixed": 538,
+  "n_rot": 321,
+  "t_eps": 20760,
+  "t_estimate": {
+   "1e-06": 19732.10053225918,
+   "1e-10": 32528.1675537653
+  },
+  "t_measured": {
+   "1e-06": 20760,
+   "1e-10": 33676
+  },
+  "synth_error_bound": 0.000321,
+  "depth": 1379,
+  "depth_ct": 51276,
+  "qubits": 42,
+  "gates": {
+   "cx": 978,
+   "rz": 321,
+   "h": 286,
+   "t": 269,
+   "tdg": 269,
+   "x": 134,
+   "s": 26,
+   "sdg": 14,
+   "z": 10
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "program_sha256": "f1717f06e0db9cb0d73efb5b1d5e847b23090377981d4bd5eafea9cc9e680bec",
+ "wall_s": 38.791236877441406,
+ "discoveries": [
+  "DISCOVERY: The 1-CX conversion of the 20-CX site cannot be absorbed: exhaustive span-path IDA* (4 ANDs, all 8 wires writable, tap value required, parallel 8-thread run of the round-3 search) finds no ([N>=1],[N=1])-in -> thermometer-out site <= 21 CX and no ([N>=1],[N=1])-in -> ([N>=1],[N=1])-out site <= 20 CX (21 only by converting first), and a self-contained 3-AND site writing ([N>=1],[N=1]) needs 17 CX like the thermometer one; so every chain of these sites costs 17 + 3 x 21 + 3 taps = 83 CX per transcoder, and 978 is the floor of the 4-AND-per-site + taps skeleton.",
+  "DISCOVERY: Lowered depth profile of the pinned core (prepend / append 400 X on one wire): longest path from the input of link lo/hi 0..3 = 1250, 1262, 1279, 1282 (both bits), corner lo 1257-1268, corner hi 882-1115; into the output of every link and corner wire 1249-1282 (post-side slack <= 33 everywhere). The wrap depth is ~1282 + the pre finish + post start of the critical wires, and in the Gauss-law transcoder those are the link-high and non-root corner wires (pre finish 50-56 of 56 in r03-F3-native-003), which stay busy as gadget / CX controls after their last write, not by the write itself.",
+  "DISCOVERY: Op order alone is worth layers at fixed CX/T: annealing over commuting adjacent swaps inside each site, the double-pass control of each 1-control AND gadget, root corner and chain direction lowers the r03-F3-native-003 transcoder pair from 1388 to 1379 lowered layers (all 8 layouts were equal within 1 layer before re-ordering; after it the root sits on corner 3)."
+ ],
+ "summary": "pinned core between two 83-CX transcoders (978 CX, T_fixed 538) = the r03-F3-native-003 Gauss-law construction (17-CX self-contained 3-AND root site leaving [X=1], three 21-CX N_p-reading sites that finish their own N_n before the read, 3 taps for sum_c [Y_c=1] = sum_c J_c mod 2) with per-site op orders, double-pass gadget controls, root corner and chain direction re-chosen by an annealed search on the lowered depth (commuting op swaps only, every candidate re-verified classically, Z4 phase fix, CX 978 and T_fixed 538 kept): whole-step lowered depth 1379 instead of 1388; the F2 lead (absorb the 1-CX ([N>=1],[N=1]) -> thermometer conversion into the next site) is closed by exhaustive search."
+}
