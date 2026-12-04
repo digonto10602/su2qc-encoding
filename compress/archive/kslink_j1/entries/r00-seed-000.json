@@ -1,0 +1,223 @@
+{
+ "id": "r00-seed-000",
+ "program_path": "compress/programs/kslink_j1/seed/000-wrap-general.py",
+ "program_sha256": "dc99309c79e553a48a0512860b736b30596df0b01850426fe2b3ad2a4ba19057",
+ "parent": null,
+ "family": "seed",
+ "round": 0,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  2756,
+  23912,
+  56366,
+  46
+ ],
+ "cell": [
+  91,
+  116
+ ],
+ "metrics_raw": {
+  "cx": 2756,
+  "t_fixed": 2730,
+  "n_rot": 337,
+  "t_eps": 23912,
+  "t_estimate": {
+   "1e-06": 22880.81582358674,
+   "1e-10": 36314.693039311234
+  },
+  "t_measured": {
+   "1e-06": 23912,
+   "1e-10": 37500
+  },
+  "synth_error_bound": 0.000337,
+  "depth": 4023,
+  "depth_ct": 56366,
+  "qubits": 46,
+  "gates": {
+   "cx": 2756,
+   "t": 1409,
+   "h": 1362,
+   "tdg": 1321,
+   "x": 382,
+   "rz": 337,
+   "s": 44,
+   "z": 32,
+   "sdg": 32
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 4.613428449469206e-12,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.5233342462634502e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 1.8453713797876824e-11,
+  "method": "composition",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 3.605263538354552e-12,
+  "block_error": 5.750019154780141e-13,
+  "leak_amplitude": 0.0,
+  "seconds": 16.520823001861572,
+  "n_inputs": 38416,
+  "span_leak": 0.0,
+  "total_error": 4.613428449469206e-12,
+  "failing_inputs": [],
+  "extra": {
+   "core_error": 4.3316299563663985e-13,
+   "leak_pre": 0.0,
+   "leak_post": 0.0,
+   "dropped_pre": 1.7878212359155598e-12,
+   "dropped_post": 1.8174423024389922e-12,
+   "frobenius": 1.529117461539215e-11,
+   "schur": 5.750019154780141e-13,
+   "n_core_inputs": 650,
+   "gauss": "bound_4x_total_error",
+   "prune_fraction": 0.5,
+   "n_mid": 38416,
+   "n_rest": 625,
+   "core_seconds": 6.420424699783325
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 4.2393020939778755e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.4035246209349535e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 1.6957208375911502e-11,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.605263538354552e-12,
+   "block_error": 2.9258767541907723e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 19.198009967803955,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 4.2393020939778755e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 3.4145088020424633e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 1.7878212359155598e-12,
+    "dropped_post": 1.8174423024389922e-12,
+    "frobenius": 1.5292079784300333e-11,
+    "schur": 2.9258767541907723e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 6.53028678894043
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 4.721016211662668e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.204537214801973e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 1.888406484665067e-11,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 3.605263538354552e-12,
+   "block_error": 5.817256534187836e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 20.94447946548462,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 4.721016211662668e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 5.340270198893325e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 1.7878212359155598e-12,
+    "dropped_post": 1.8174423024389922e-12,
+    "frobenius": 1.5287066796252732e-11,
+    "schur": 5.817256534187836e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 7.137138843536377
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [],
+ "summary": "the pinned spin-network core between the M16 basis change (Clebsch-Gordan transform at the four corners: adder, slot index, controlled rotations, frame code; 243 CX per corner) and its gate-for-gate inverse (reference wrap).",
+ "evaluator_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12",
+ "spec_sha256": "6e941f75e307978dd16b0e64eec4981c338d4ece6d0c3603b6a71f9cb0c43f11",
+ "git_commit": "97218b1",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 101.59716439247131,
+ "written_utc": "2026-12-04T02:29:47Z",
+ "git_dirty": false,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000337
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12"
+}

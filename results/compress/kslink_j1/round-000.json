@@ -1,0 +1,120 @@
+{
+ "round": 0,
+ "n_valid": 1,
+ "n_invalid": 0,
+ "best_key": [
+  2756,
+  23912,
+  56366,
+  46
+ ],
+ "entries": [
+  "r00-seed-000"
+ ],
+ "encoding": "kslink_j1",
+ "kind": "step",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "97218b1",
+  "git_dirty": false,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "trial_seed": 0
+  },
+  "timestamp_utc": "2026-12-04T02:29:47Z"
+ },
+ "evaluator_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12",
+ "encoding_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12",
+ "shared_evaluator_sha256": "99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37",
+ "spec_sha256": "6e941f75e307978dd16b0e64eec4981c338d4ece6d0c3603b6a71f9cb0c43f11",
+ "core_sha256": "676d5da7f83e109d50d1a16c755ebc1895bc0c47023a02873ef44e407f9d50f3",
+ "invalid": [],
+ "candidates": [
+  {
+   "label": "wrap-general",
+   "id": "r00-seed-000",
+   "family": "seed",
+   "program_sha256": "dc99309c79e553a48a0512860b736b30596df0b01850426fe2b3ad2a4ba19057",
+   "program_path": "compress/programs/kslink_j1/seed/000-wrap-general.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    2756,
+    23912,
+    56366,
+    46
+   ],
+   "metrics": {
+    "cx": 2756,
+    "t_fixed": 2730,
+    "n_rot": 337,
+    "t_eps": 23912,
+    "t_estimate": {
+     "1e-06": 22880.81582358674,
+     "1e-10": 36314.693039311234
+    },
+    "t_measured": {
+     "1e-06": 23912,
+     "1e-10": 37500
+    },
+    "synth_error_bound": 0.000337,
+    "depth": 4023,
+    "depth_ct": 56366,
+    "qubits": 46,
+    "gates": {
+     "cx": 2756,
+     "t": 1409,
+     "h": 1362,
+     "tdg": 1321,
+     "x": 382,
+     "rz": 337,
+     "s": 44,
+     "z": 32,
+     "sdg": 32
+    },
+    "measured": true,
+    "core_calls": 1
+   },
+   "parent": null,
+   "verdict": {
+    "ok": true,
+    "total_error": 4.613428449469206e-12,
+    "block_error": 5.750019154780141e-13,
+    "dropped_total": 3.605263538354552e-12,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 1.8453713797876824e-11,
+    "certified": true,
+    "engine": "sparse",
+    "method": "composition",
+    "n_inputs": 38416
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 101.59716439247131
+  }
+ ],
+ "split_error": {
+  "beta": 0.61,
+  "value": 0.6748252062433605
+ },
+ "synthesis_verification": {
+  "ok": null,
+  "reason": "not simulated at j_max = 1 (METHODS 14.7); bound N_rot * eps",
+  "bound": 0.000337
+ },
+ "wall_s": 108.31277632713318,
+ "written_utc": "2026-12-04T02:29:54Z"
+}
