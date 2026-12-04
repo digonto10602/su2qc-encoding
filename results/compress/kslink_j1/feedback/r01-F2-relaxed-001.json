@@ -1,0 +1,190 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "6e941f75e307978dd16b0e64eec4981c338d4ece6d0c3603b6a71f9cb0c43f11",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 3.5051680523237064e-12,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.563814182440971e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 1.4020672209294826e-11,
+  "method": "composition",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 2.6749965251223155e-12,
+  "block_error": 3.970085315647508e-13,
+  "leak_amplitude": 0.0,
+  "seconds": 21.03034806251526,
+  "n_inputs": 38416,
+  "span_leak": 0.0,
+  "total_error": 3.5051680523237064e-12,
+  "failing_inputs": [],
+  "extra": {
+   "core_error": 4.3316299563663985e-13,
+   "leak_pre": 0.0,
+   "leak_post": 0.0,
+   "dropped_pre": 1.3401639204831373e-12,
+   "dropped_post": 1.3348326046391782e-12,
+   "frobenius": 1.0426844168465071e-11,
+   "schur": 3.970085315647508e-13,
+   "n_core_inputs": 650,
+   "gauss": "bound_4x_total_error",
+   "prune_fraction": 0.5,
+   "n_mid": 38416,
+   "n_rest": 625,
+   "core_seconds": 15.725871324539185
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.2185848272614687e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.451796533657835e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 1.2874339309045875e-11,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 2.6749965251223155e-12,
+   "block_error": 2.0213742193490676e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 15.855060338973999,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 3.2185848272614687e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 3.4145088020424633e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 1.3401639204831373e-12,
+    "dropped_post": 1.3348326046391782e-12,
+    "frobenius": 1.0427864464045533e-11,
+    "schur": 2.0213742193490676e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 10.238743543624878
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.610299720133718e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2090109669655963e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 1.4441198880534873e-11,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 2.6749965251223155e-12,
+   "block_error": 4.012761751220702e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 16.938441038131714,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 3.610299720133718e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 5.340270198893325e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 1.3401639204831373e-12,
+    "dropped_post": 1.3348326046391782e-12,
+    "frobenius": 1.042498473202531e-11,
+    "schur": 4.012761751220702e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 12.560626983642578
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 2020,
+  "t_fixed": 1642,
+  "n_rot": 337,
+  "t_eps": 22824,
+  "t_estimate": {
+   "1e-06": 21792.81582358674,
+   "1e-10": 35226.693039311234
+  },
+  "t_measured": {
+   "1e-06": 22824,
+   "1e-10": 36412
+  },
+  "synth_error_bound": 0.000337,
+  "depth": 3509,
+  "depth_ct": 55848,
+  "qubits": 46,
+  "gates": {
+   "cx": 2020,
+   "h": 978,
+   "t": 833,
+   "tdg": 809,
+   "x": 382,
+   "rz": 337,
+   "s": 124,
+   "sdg": 112,
+   "z": 32
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "program_sha256": "649903c6fa38a7fd6bebd2159bdccc06f4c022f8e40a5a7e03abe331d7b21248",
+ "wall_s": 64.3602888584137,
+ "discoveries": [
+  "DISCOVERY: the frame code needs no new ANDs: [floor J_max >= 1] = t2 xor (y_p xor y_n) with t2 = x_p x_n [y_p = y_n] and B = t2 y_p; uncompute only the M-dependent rotation flags before kappa = n - delta overwrites N1, N2 and keep the class flags live through the code step.",
+  "DISCOVERY: slot-index flags with n binary on (N1, N2, Z): L1 = [lo >= 1] = Z ^ N2 ^ (~x_n N1) ^ (N2 y_n ~N1) and L2 = [lo = 2] = Z ^ N2 ((~y_n N1) ^ ~x_n); applying L2 as cx(Z) + ccx(N2, u) needs no L2 ancilla.",
+  "DISCOVERY: s.rccx(q0,q1,t).sdg is an exact 3-CX Toffoli whenever (q0=1,q1=0) implies t=0 on the reachable states (complement the target if needed); it fails for P1 ^= N2 u in the slot stage (the -1 of rccx lands on a link-spin-dependent branch), so that one stays a 6-CX ccx."
+ ],
+ "summary": "reference-structured wrap (Clebsch-Gordan frame with kappa = J - M garbage, gate-for-gate inverse as post, J,M-dependent signs left free) with a 151-CX instead of 243-CX corner: 8 of the 11 ccx become exact 3-CX Toffolis and 3 vanish, slot-index predicates from 3 ANDs + 1 Toffoli instead of 11 ANDs, controlled-controlled H as R_y(pi/4) CCZ R_y(-pi/4), t2 = q xor t1 in place, frame code read off the still-live class flags."
+}

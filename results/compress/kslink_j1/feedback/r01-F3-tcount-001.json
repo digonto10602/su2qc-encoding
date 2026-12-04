@@ -1,0 +1,190 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "6e941f75e307978dd16b0e64eec4981c338d4ece6d0c3603b6a71f9cb0c43f11",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 2.5482462003355894e-12,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.5725420626186626e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 1.0192984801342357e-11,
+  "method": "composition",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 1.7882873699223081e-12,
+  "block_error": 3.267958347766413e-13,
+  "leak_amplitude": 0.0,
+  "seconds": 18.111113786697388,
+  "n_inputs": 38416,
+  "span_leak": 0.0,
+  "total_error": 2.5482462003355894e-12,
+  "failing_inputs": [],
+  "extra": {
+   "core_error": 4.3316299563663985e-13,
+   "leak_pre": 0.0,
+   "leak_post": 0.0,
+   "dropped_pre": 8.93557477377812e-13,
+   "dropped_post": 8.94729892544496e-13,
+   "frobenius": 8.435872629695694e-12,
+   "schur": 3.267958347766413e-13,
+   "n_core_inputs": 650,
+   "gauss": "bound_4x_total_error",
+   "prune_fraction": 0.5,
+   "n_mid": 38416,
+   "n_rest": 625,
+   "core_seconds": 15.725871324539185
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.296761558677399e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -0.9999999999999999,
+    6.467011665165919e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 9.187046234709596e-12,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.7882873699223081e-12,
+   "block_error": 1.670233085508445e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 17.34371781349182,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 2.296761558677399e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 3.4145088020424633e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 8.93557477377812e-13,
+    "dropped_post": 8.94729892544496e-13,
+    "frobenius": 8.411485553545662e-12,
+    "schur": 1.670233085508445e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 10.238743543624878
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.6495186568021738e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -0.9999999999999999,
+    1.2101301992993966e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 1.0598074627208695e-11,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.7882873699223081e-12,
+   "block_error": 3.2720426699053327e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 13.40360140800476,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 2.6495186568021738e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 5.340270198893325e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 8.93557477377812e-13,
+    "dropped_post": 8.94729892544496e-13,
+    "frobenius": 8.404795988372486e-12,
+    "schur": 3.2720426699053327e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 12.560626983642578
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 1804,
+  "t_fixed": 1298,
+  "n_rot": 337,
+  "t_eps": 22480,
+  "t_estimate": {
+   "1e-06": 21448.81582358674,
+   "1e-10": 34882.693039311234
+  },
+  "t_measured": {
+   "1e-06": 22480,
+   "1e-10": 36068
+  },
+  "synth_error_bound": 0.000337,
+  "depth": 2657,
+  "depth_ct": 55000,
+  "qubits": 46,
+  "gates": {
+   "cx": 1804,
+   "h": 850,
+   "t": 649,
+   "tdg": 649,
+   "rz": 337,
+   "x": 286,
+   "s": 124,
+   "sdg": 112,
+   "z": 40
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "program_sha256": "258212741d8cc921daa8024d6d319e66c4908a693704e685675de57deadbf24f",
+ "wall_s": 59.599780797958374,
+ "discoveries": [
+  "DISCOVERY: Within a corner transform, every flag-controlled operation can use the slot-index invariant \"P2 = 1 only in the 3x3 block (j_p=j_n=1, n=2)\": then F3 and not P2 = F3 + P2, the 3x3 block's Hadamard is ch(P2, P1) and its Ry control is fT + P2 (both linear), so the block needs 3 AND gadgets instead of 2 ANDs + a computed-flag sandwich.",
+  "DISCOVERY: A value XORed into a target that is never read again (P1 ^= [lo = 2], P1 ^= floor(J_max) >= 1) needs no scratch and no uncompute: an AND gadget straight into the target plus a Z4 phase fix (S/Z/CZ solved on the classical states at that point) is exact; a fix that is a function of the link spins j_p, j_n only can be moved to wherever those wires hold the right combination (here it costs 1 CZ instead of 2).",
+  "DISCOVERY: Thermometer k_p turned one-hot (P1 ^= P2) makes the slot-index step one exact AND + 2 CX (P2 ^= L1 not P1; P1 ^= P2; P1 ^= L1), and L1 = [n > 2 j_n] restricted to k_p != 1 is N2 + b2 (N2 + [n=3]) + Z, which fits in place on the frame wire Z."
+ ],
+ "summary": "reference wrap with a rewritten corner transform (124 instead of 243 CX, 110 instead of 289 T per corner, same 2 constant CG rotations): exact s.rccx.sdg / XOR-control AND gadgets with emission-checked phase fixes, flags re-derived on the valid codes (one AND each where possible), in-place and carried intermediates (L1 on the frame wire, [j_p=j_n=1] kept from the rotation stage into the frame code), F3-block reordered so its Hadamard is a single ch and its rotation control is linear, and the two Hadamards merged into one Ry(pi/4) sandwich."
+}
