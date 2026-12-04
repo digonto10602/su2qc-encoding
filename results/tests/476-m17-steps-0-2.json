@@ -1,0 +1,7 @@
+{"commit":"30a18e2","report":"reports/tests/476-m17-steps-0-2.md","date":"2026-12-03","prompt":"prompts/505","mode":"step","machine":"omnicommander","seeds":"fixed by the locked tests (no stochastic check added by the tester)",
+ "collect":{"acceptance_tests":647,"lock":"LOCK OK","acceptance_check":"PASS (acceptance-v27)"},
+ "acceptance_m17_compose":{"fast_not_slow":{"passed":17,"failed":0,"wall_s":192,"max_single_process_rss_gib":0.46,"workers":4},
+   "slow":{"V1[15]":{"passed":true,"s":47.8},"V6":{"passed":true,"s":125.0},"wall_s":125.7,"max_single_process_rss_gib":0.42,"workers":2},
+   "per_test_s":{"V1[0]":53.0,"V2":56.0,"V4":43.6,"V5":39.5,"V7":6.4,"C1":3.1,"V3_max":80.2,"V3_min":24.9}},
+ "unit":{"compose_unit":{"passed":16,"failed":0,"wall_s":21},"full_unit":{"passed":1538,"failed":0,"wall_s":509,"max_single_process_rss_gib":6.6,"workers":8}},
+ "corner_spin_check":{"UE":0.0,"UB":0.0,"step_nominal":0.0,"step_alt":0.0,"max_abs_offblock":"exactly 0.0 for all real targets","1e-18_junk":"refused (strict > 0)"}}
