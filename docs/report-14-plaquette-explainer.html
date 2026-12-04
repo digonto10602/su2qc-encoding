@@ -72,6 +72,12 @@ dd{margin:0 0 8px}
 .figs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin:16px 0}
 .figs div{border-top:1px solid var(--line);padding-top:8px}
 .figs small{display:block;color:var(--mute);font-size:13px}
+.wth th.n{white-space:normal}
+.sw{display:inline-block;width:22px;height:7px;border-radius:4px}
+.hl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:10px}
+.hl>div{border-left:4px solid var(--line);padding:2px 0 2px 14px}
+.hl h4{margin:0 0 2px;font-size:15px;font-weight:600}
+.hl p{font-size:15px;margin:.2em 0}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
 </style>
@@ -79,7 +85,7 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <header class="band strip">
  <div class="wrap">
   <h1>SU(2) plaquette encodings</h1>
-  <p>Five ways to store one SU(2) plaquette on qubits, the circuits for one time step in each, and how an AI-driven search cut their cost. Everything here is at $j_{\max}=\tfrac12$. The next phase, $j_{\max}=1$, has started. Report 14, 2026-12-02, branch <code>merge-desktop-tracks</code> at <code>8b000a3</code>. Every number has its source in brackets.</p>
+  <p>Five ways to store one SU(2) plaquette on qubits, the circuits for one time step in each, and how an AI-driven search cut their cost. Sections 1 to 7 are at $j_{\max}=\tfrac12$; section 8 gives the results at $j_{\max}=1$ for the three Kogut&ndash;Susskind encodings. Report 14, updated 2026-12-04; the $j_{\max}=1$ numbers are drawn by the page from one data block taken from commit <code data-m18="git"></code>. Every number has its source in brackets.</p>
  </div>
 </header>
 
@@ -97,8 +103,8 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
      <li><span class="tag done">done</span> All milestones M0–M11 at $j_{\max}=\tfrac12$ are tagged; the last is <code>milestone-11</code>.</li>
      <li><span class="tag done">done</span> Five encodings built, checked exactly and compressed. Headline (best-found) circuits, in CX gates: twelve-qubit 111, spin network 31, LSH 68, rishon 216, fuzzy 131.</li>
      <li><span class="tag done">done</span> 31-page paper and 5-page short paper (the short one has not had its own review), Report 13 study guide.</li>
-     <li><span class="tag wait">not pushed</span> About 10 commits on <code>merge-desktop-tracks</code> are ahead of <code>origin/master</code> (<code>1086649</code>). Pushing needs your approval.</li>
-     <li><span class="tag run">started today</span> $j_{\max}=1$. A planner agent is researching what $j_{\max}=1$ means for each encoding, counting states, and writing the plan (<code>prompts/500</code>) and locked tests (<code>tests/acceptance/m12</code>).</li>
+     <li><span class="tag done">done</span> Milestones M12&ndash;M17 ($j_{\max}=1$: spin network, LSH and KS link basis, each as a general circuit and then compressed) are done and tagged (<code>milestone-12</code> to <code>milestone-17</code>, local tags).</li>
+     <li><span class="tag done">done</span> $j_{\max}=1$ headline circuits, in CX gates: KS link basis <span class="k" data-m18="kslink_j1.headline_cx"></span>, spin network <span class="k" data-m18="spinnet_j1.headline_cx"></span>, LSH <span class="k" data-m18="lsh_j1.headline_cx"></span>. Rishon and fuzzy have no $j_{\max}$ and are unchanged. Section 8 has the table, the chart and the limits; <a href="report-15-jmax1-cross-encoding.md">Report 15</a> has all the detail.</li>
     </ul>
     <div class="figs">
      <div><span class="big">433</span><small>physical states at $j_{\max}=\tfrac12$ (KS)</small></div>
@@ -215,7 +221,7 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <section class="band">
  <div class="wrap">
   <h2>6. Where the savings came from: physics or generic optimisation</h2>
-  <p>Each row follows one circuit from the general version (right end) to the headline (left end), on a log scale of CX count. <span style="color:var(--amb);font-weight:600">Amber</span> steps are generic optimisation, which knows nothing about the physics: Qiskit's level-3 transpiler, deterministic clean-up passes, or swapping Toffolis for cheaper relative-phase Toffolis. <span style="color:var(--grn);font-weight:600">Green</span> steps use a fact about this Hamiltonian or Gauss's law. <span style="color:var(--cob);font-weight:600">Cobalt</span> steps are search rounds that mixed both.</p>
+  <p>Each row follows one circuit from the general version (left end, more CX) to the headline (right end, fewer CX), on a log scale of CX count. <span style="color:var(--amb);font-weight:600">Amber</span> steps are generic optimisation, which knows nothing about the physics: Qiskit's level-3 transpiler, deterministic clean-up passes, or swapping Toffolis for cheaper relative-phase Toffolis. <span style="color:var(--grn);font-weight:600">Green</span> steps use a fact about this Hamiltonian or Gauss's law. <span style="color:var(--cob);font-weight:600">Cobalt</span> steps are search rounds that mixed both.</p>
   <div class="panel"><div class="stage" id="stage"></div></div>
   <p class="note">Seed values come from <code>compress/archive/&lt;encoding&gt;/entries/r00-seed-*.json</code> (key[0] = CX). The general→headline values come from Report 11 Tables 1a–1b. The physics/generic labels are my reading of the proposers' explanations, which independent sessions confirmed for exactness and counts but not for reasoning.</p>
 
@@ -280,28 +286,66 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
  </div>
 </section>
 
-<section class="band">
- <div class="wrap grid2">
-  <div>
-   <h2>8. Next: $j_{\max}=1$</h2>
-   <p>Each link now has the spin-1 states as well: $1+4+9=14$ states instead of 5, and the plaquette has 65 250 physical states instead of 433 [METHODS §4]. Three things change:</p>
-   <ul>
-    <li><b>Corners get richer.</b> With spins up to 1, two links can couple to $J\in\{0,1,2\}$, so a corner can hold up to three singlets. The spin-network corner label needs more than one bit.</li>
-    <li><b>The plaquette is no longer a simple pairing.</b> $U$ now steps $0\leftrightarrow\tfrac12\leftrightarrow1$, so $H_B$ connects chains of states, not just pairs. Its matrix elements involve more $6j$ symbols.</li>
-    <li><b>$H_E$ has two phases</b>, $\tfrac34$ and $2$, so $U_E$ needs two rotations per link.</li>
-   </ul>
-   <p>The KS encodings (link basis, spin network, LSH) generalise directly. Rishon and fuzzy are different models whose link space is fixed by their construction. Whether a standard "$j_{\max}=1$ version" of them exists is being researched now. If none does, I will ask you before choosing one.</p>
+<section class="band" id="jmax1">
+ <div class="wrap">
+  <h2>8. $j_{\max}=1$: results</h2>
+  <div class="grid2">
+   <div>
+    <p>Each link now has the spin-1 states as well: $1+4+9=14$ states instead of 5, and the plaquette has <span data-m18="states_one"></span> physical states instead of <span data-m18="states_half"></span> [METHODS §4]. Three things change:</p>
+    <ul>
+     <li><b>Corners get richer.</b> With spins up to 1, two links can couple to $J\in\{0,1,2\}$, so a corner can hold up to three singlets. The spin-network corner label needs more than one bit.</li>
+     <li><b>The plaquette is no longer a simple pairing.</b> $U$ now steps $0\leftrightarrow\tfrac12\leftrightarrow1$, so $H_B$ connects chains of states, not just pairs. Its matrix elements involve more $6j$ symbols.</li>
+     <li><b>$H_E$ has two phases</b>, $\tfrac34$ and $2$, so $U_E$ needs two rotations per link.</li>
+    </ul>
+    <p>The KS encodings (KS link basis, spin network, LSH) generalise directly, and all three were built, checked on every physical input and compressed. Rishon and fuzzy are different models whose link space is fixed by their construction, so they have no $j_{\max}$ (see the end of this section).</p>
+   </div>
+   <div>
+    <h3 style="margin-top:0">How we got here</h3>
+    <ol>
+     <li><span class="tag done">done</span> M12, M13: spin-network step as a general circuit, then compressed.</li>
+     <li><span class="tag done">done</span> M14, M15: LSH step, then compressed.</li>
+     <li><span class="tag done">done</span> M16, M17: KS link basis step, then compressed.</li>
+     <li><span class="tag done">done</span> M18: one cross-encoding comparison (<a href="report-15-jmax1-cross-encoding.md">Report 15</a>) and this page. Every circuit was simulated exactly on every physical input, as at $j_{\max}=\tfrac12$.</li>
+    </ol>
+   </div>
   </div>
-  <div>
-   <h3 style="margin-top:0">Plan of work (physics loop)</h3>
-   <ol>
-    <li><span class="tag run">running</span> Planner: definitions with sources, state counts, feasibility against the 11 GiB job cap, the plan <code>prompts/500</code>, locked tests <code>tests/acceptance/m12</code>.</li>
-    <li><span class="tag wait">next</span> Lock the tests, then the builder writes the $j_{\max}=1$ states, Hamiltonian and evaluator, checked by the tester.</li>
-    <li><span class="tag wait">then</span> General circuits per encoding, KS link basis first, then spin network and LSH, each checked exactly on all physical states.</li>
-    <li><span class="tag wait">then</span> Audit, then the compression loop per encoding, with the same evaluator rules and cost key as at $j_{\max}=\tfrac12$.</li>
-   </ol>
-   <p class="note">This page will be updated as the $j_{\max}=1$ milestones finish.</p>
+
+  <h3>CX from the general circuit to the headline</h3>
+  <p>Each line follows one circuit from the general version (left end, more CX) to the headline (right end, fewer CX), on a log scale. Grey is the step from the general circuit to the <em>seed</em>, the first circuit of the search (round 0); cobalt is the search itself. Hollow dots are the general circuit and the seed, the filled dot is the headline. The data block keeps no seed value at $j_{\max}=\tfrac12$, so those lines are one lighter segment.</p>
+  <div class="panel"><div class="stage" id="stage2" style="min-height:480px"></div>
+   <div class="legend" style="margin-top:8px"><span><i class="sw" style="background:var(--mute)"></i>general to seed</span><span><i class="sw" style="background:var(--cob)"></i>seed to headline (search)</span><span><i class="sw" style="background:var(--cob);opacity:.45"></i>$j_{\max}=\tfrac12$: general to headline</span></div></div>
+  <p class="note">All values come from the data block of this page (<code>j1_report.html_data</code>, written by <code>scripts/m18_results.py --html</code>). The block is a subset of <code>results/j1/crosscheck/gate-table.json</code>.</p>
+
+  <h3>The numbers</h3>
+  <div class="scroll"><table class="wth">
+   <thead><tr><th>Encoding</th><th class="n">$j_{\max}=\tfrac12$ headline CX</th><th class="n">$j_{\max}=1$ general CX</th><th class="n">$j_{\max}=1$ headline CX = core + wrap</th><th class="n">$\bar T$ (headline)</th><th class="n">qubits acted on</th><th class="n">pairs accepted of 20</th></tr></thead>
+   <tbody id="j1tab"></tbody></table></div>
+  <p class="note"><b>Core + wrap</b> is explained in the next paragraph. $\bar T$ is the mean over 20 fixed angle pairs of the T count at $\varepsilon=10^{-6}$ per rotation. <b>Pairs accepted</b> counts how many of those 20 pairs the project simulator could check; the others are <em>declined</em> (see the limits below).</p>
+
+  <h3>One search, two wraps</h3>
+  <p>All three headlines contain the same spin-network circuit, <span class="k" data-m18="spinnet_j1.core_cx"></span> CX, found by one search: the LSH circuit adds <span class="k" data-m18="lsh_j1.wrap_cx"></span> CX of basis change around it and the KS link basis adds <span class="k" data-m18="kslink_j1.wrap_cx"></span> CX. So the differences between the rows are the price of the basis change, not three independent designs.</p>
+
+  <h3>What the larger truncation buys</h3>
+  <p>Take the <em>closed sector</em> (all outer links at spin 0) of the isolated plaquette and ask how far its lowest energy is from the untruncated value (a Mathieu equation, so exact). The error is in the units of $H$.</p>
+  <div class="scroll"><table>
+   <thead><tr><th>coupling $g^2$</th><th class="n">error at $j_{\max}=\tfrac12$</th><th class="n">error at $j_{\max}=1$</th><th class="n">smaller by a factor</th></tr></thead>
+   <tbody id="j1err"></tbody></table></div>
+  <p>The price is the cost: the best-found spin-network step goes from <span class="k" data-m18="spinnet_j1.half.headline_cx"></span> to <span class="k" data-m18="spinnet_j1.headline_cx"></span> CX. At weak coupling even $j_{\max}=1$ is still far from converged; at strong coupling $j_{\max}=\tfrac12$ is already close. This is one isolated plaquette; nothing follows from it about the continuum limit.</p>
+  <p>The other price is the <em>split error</em>. At $j_{\max}=1$ the magnetic layer is a product of 16 exact class factors, not $e^{-i\beta H_B}$ itself, and its distance from the exponential (largest singular value) is <span id="j1split"></span>. At $j_{\max}=\tfrac12$ the layer is exact.</p>
+
+  <h3>Honest limits</h3>
+  <p>The full list (C01 to C16) is in section 4 of <a href="report-15-jmax1-cross-encoding.md">Report 15</a>. The ones that matter most for reading this page:</p>
+  <div class="hl">
+   <div><h4>C01: class product</h4><p>Every $j_{\max}=1$ count is for the 16-class product, not for $e^{-i\beta H_B}$; the growth from $j_{\max}=\tfrac12$ compares an exact layer with a product formula, so it is not a like-for-like scaling law.</p></div>
+   <div><h4>C02: shared core</h4><p>The three headlines are one search and two wraps, not three independent searches.</p></div>
+   <div><h4>C03: declined pairs</h4><p>The project simulator stores a limited number of amplitudes and declines any circuit above it; it never accepts one. At the 20 angle pairs used for $\bar T$ it declines the pairs that the last column of the table does not count as accepted, and a second, independent engine covers those pairs in a locked test. The search itself verified three angle pairs.</p></div>
+   <div><h4>C06: CX bought with T</h4><p>For the KS link basis the CX-first headline has $\bar T=$ <span data-m18="kslink_j1.headline_t_avg" data-fmt="t"></span>, more than the lower-T entry of the same archive (<code data-m18="kslink_j1.t_first.entry"></code>, <span data-m18="kslink_j1.t_first.cx"></span> CX, $\bar T=$ <span data-m18="kslink_j1.t_first.t_bar" data-fmt="t"></span>): CX was bought with T, as in section 7. Which one to quote is your decision.</p></div>
+   <div><h4>C08: T counts are bounded, not simulated</h4><p>T counts assume every rotation is replaced by a Clifford+T word of error $10^{-6}$. Those words are not simulated; they are within the synthesis bound of the verified exact-angle circuits.</p></div>
+   <div><h4>C16: best found</h4><p>Every headline is the best circuit found, not a proven optimum; each loop stopped on a round or session limit.</p></div>
   </div>
+
+  <h3>Rishon and fuzzy</h3>
+  <p>They have no $j_{\max}$: their link spaces are 6- and 16-dimensional by construction, not truncations of KS. So there is no $j_{\max}=1$ row for them, and their rows in the table and in section 7 are unchanged.</p>
  </div>
 </section>
 
@@ -318,6 +362,9 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
    <dt>Walsh series / Gray-code walk</dt><dd>Writing a diagonal phase as a sum of bit-parity terms, then applying them with a sequence of CX toggles that changes one parity at a time.</dd>
    <dt>MAP-Elites</dt><dd>A search archive that keeps the best solution in each cell of a feature grid, here (CX, T), so that different trade-offs survive (arXiv:1504.04909).</dd>
    <dt>Headline <span class="note">(project label)</span></dt><dd>The valid archive entry with the smallest robust key; the circuit quoted in reports.</dd>
+   <dt>Class product / split error <span class="note">(project label)</span></dt><dd>At $j_{\max}=1$ the magnetic layer is not $e^{-i\beta H_B}$ itself but the ordered product of 16 factors, one per class of transitions, each exact. The distance between that product and the exact exponential (its largest singular value) is the <em>split error</em>; it is reported next to every count. At $j_{\max}=\tfrac12$ the layer is exact.</dd>
+   <dt>Core / wrap <span class="note">(project label)</span></dt><dd>The <em>core</em> is the spin-network magnetic circuit that all three $j_{\max}=1$ headlines contain. The <em>wrap</em> is the basis change around it (nothing for the spin network itself). Headline CX = core + wrap.</dd>
+   <dt>Declined</dt><dd>The project simulator refuses to check a circuit whose state would need more amplitudes than its budget. Such an angle pair is counted as <em>declined</em>, never as accepted; a second engine checks it separately.</dd>
    <dt>Transcoder <span class="note">(project label)</span></dt><dd>The LSH block that rewrites loop-number bits into spin-network bits.</dd>
   </dl>
  </div>
@@ -363,7 +410,7 @@ const col={g:"var(--amb)",p:"var(--grn)",m:"var(--cob)"};
 const st=document.getElementById('stage');
 const draw=()=>{const W=st.clientWidth,H=st.clientHeight,narrow=W<560;const ml=narrow?84:120,mr=24,mt=34,mb=36;const x=v=>ml+(Math.log10(20000)-Math.log10(v))/(Math.log10(20000)-Math.log10(8))*(W-ml-mr);const rh=(H-mt-mb)/R.length;let s='';
  [10,30,100,300,1000,3000,10000].forEach(t=>{if(narrow&&(t===30||t===300||t===3000))return;s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${mt-8}" y2="${H-mb}" stroke="var(--line)"/><text x="${x(t)}" y="${H-mb+18}" text-anchor="middle" class="tk">${t>=1000?t/1000+'k':t}</text>`});
- s+=`<text x="${W-mr}" y="${mt-16}" text-anchor="end" class="tk">← fewer CX (log scale)</text>`;
+ s+=`<text x="${W-mr}" y="${mt-16}" text-anchor="end" class="tk">fewer CX (log scale) →</text>`;
  R.forEach((r,i)=>{const y=mt+rh*i+rh/2;s+=`<text x="8" y="${y+5}" class="rn">${r.n}</text>`;
   for(let k=1;k<r.s.length;k++){const [a]=r.s[k-1],[b,kind,lab]=r.s[k];if(a!==b){s+=`<line x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}" stroke="${col[kind]}" stroke-width="7" stroke-linecap="round"/>`;if(!narrow||kind==='p')s+=`<text x="${(x(a)+x(b))/2}" y="${y-12}" text-anchor="middle" class="sl" fill="${col[kind]}">${lab}</text>`}}
   r.s.forEach(([v,kind],k)=>{const last=k===r.s.length-1;s+=`<circle cx="${x(v)}" cy="${y}" r="${last?7:4.5}" fill="${last?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>`});
@@ -371,5 +418,195 @@ const draw=()=>{const W=st.clientWidth,H=st.clientHeight,narrow=W<560;const ml=n
  const ly=H-8;s+=`<g class="tk"><circle cx="${ml}" cy="${ly-4}" r="5" fill="var(--amb)"/><text x="${ml+10}" y="${ly}">generic</text><circle cx="${ml+90}" cy="${ly-4}" r="5" fill="var(--grn)"/><text x="${ml+100}" y="${ly}">physics</text><circle cx="${ml+180}" cy="${ly-4}" r="5" fill="var(--cob)"/><text x="${ml+190}" y="${ly}">search loop (mixed)</text></g>`;
  st.innerHTML=`<svg role="img" aria-label="CX count from general circuit to headline for each encoding, split by generic and physics-based steps"><style>.tk{fill:var(--mute);font:13px Inter,sans-serif}.rn{fill:var(--ink);font:600 14px Inter,sans-serif}.sl{font:500 13px Inter,sans-serif}.vl{fill:var(--ink);font:700 14px Inter,sans-serif}.vg{fill:var(--mute);font:13px Inter,sans-serif}text{paint-order:stroke;stroke:var(--card);stroke-width:4px}</style>${s}</svg>`};
 const ro=new ResizeObserver(draw);ro.observe(st);
+}
+</script>
+<script type="application/json" id="m18-data">
+{
+ "schema": "j1-html-1",
+ "git_commit": "5b95b74",
+ "headline_rule": "cx_first",
+ "states": {
+  "half": 433,
+  "one": 65250
+ },
+ "rows": [
+  {
+   "encoding": "kslink_j1",
+   "label": "KS link basis",
+   "block": "A",
+   "status": "final",
+   "half": {
+    "encoding": "twelve",
+    "general_cx": 294,
+    "headline_cx": 111,
+    "headline_t_avg": 927.4
+   },
+   "j1": {
+    "general_cx": 52518,
+    "general_t_avg": 79448.4,
+    "entry": "r04-F1-transcoder-004",
+    "headline_cx": 1548,
+    "headline_t_avg": 28140.1,
+    "qubits_active": 46,
+    "core_cx": 812,
+    "wrap_cx": 736,
+    "seed_cx": 2756,
+    "t_first": {
+     "entry": "r02-F3-tcount-002",
+     "cx": 1748,
+     "t_bar": 22372.1
+    },
+    "robust_pairs_ok": 19,
+    "total_error_max": 3.7601039932874346e-12
+   }
+  },
+  {
+   "encoding": "spinnet_j1",
+   "label": "spin network",
+   "block": "A",
+   "status": "final",
+   "half": {
+    "encoding": "spinnet",
+    "general_cx": 54,
+    "headline_cx": 31,
+    "headline_t_avg": 1092.0
+   },
+   "j1": {
+    "general_cx": 50574,
+    "general_t_avg": 76176.4,
+    "entry": "r07-F3-valueflags-007",
+    "headline_cx": 812,
+    "headline_t_avg": 20572.1,
+    "qubits_active": 34,
+    "core_cx": 812,
+    "wrap_cx": 0,
+    "seed_cx": 42698,
+    "t_first": {
+     "entry": "r01-F2-expreg-001",
+     "cx": 1254,
+     "t_bar": 14581.8
+    },
+    "robust_pairs_ok": 19,
+    "total_error_max": 5.340270198893325e-13
+   }
+  },
+  {
+   "encoding": "lsh_j1",
+   "label": "loop-string-hadron",
+   "block": "A",
+   "status": "final",
+   "half": {
+    "encoding": "lsh",
+    "general_cx": 94,
+    "headline_cx": 68,
+    "headline_t_avg": 1417.4
+   },
+   "j1": {
+    "general_cx": 51078,
+    "general_t_avg": 76696.4,
+    "entry": "r04-F2-relaxed-004",
+    "headline_cx": 978,
+    "headline_t_avg": 20692.1,
+    "qubits_active": 42,
+    "core_cx": 812,
+    "wrap_cx": 166,
+    "seed_cx": 1316,
+    "t_first": {
+     "entry": "r04-F2-relaxed-004",
+     "cx": 978,
+     "t_bar": 20692.1
+    },
+    "robust_pairs_ok": 19,
+    "total_error_max": 5.753776004702633e-13
+   }
+  },
+  {
+   "encoding": "rishon",
+   "label": "rishon",
+   "block": "B",
+   "status": "not applicable: the model has no j_max (prompts/500 \u00a71; decided by Digonto 2026-12-02)",
+   "half": {
+    "encoding": "rishon",
+    "general_cx": 10134,
+    "headline_cx": 216,
+    "headline_t_avg": 829.8
+   },
+   "j1": null
+  },
+  {
+   "encoding": "fuzzy",
+   "label": "fuzzy",
+   "block": "C",
+   "status": "not applicable: the model has no j_max (prompts/500 \u00a71; decided by Digonto 2026-12-02)",
+   "half": {
+    "encoding": "fuzzy",
+    "general_cx": 1862,
+    "headline_cx": 131,
+    "headline_t_avg": 3149.6
+   },
+   "j1": null
+  }
+ ],
+ "split_error_by_beta": {
+  "0.61": 0.6748252062433605,
+  "0.23": 0.10452718330019237,
+  "1.0": 1.4652577198078036
+ },
+ "closed_e0_error": {
+  "0.5": {
+   "half": 1.6879761908948558,
+   "one": 0.46330240831558367
+  },
+  "1.0": {
+   "half": 0.28076278158016876,
+   "one": 0.023605037038445742
+  },
+  "2.0": {
+   "half": 0.010504105469840874,
+   "one": 8.521718033632775e-05
+  }
+ }
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('m18-data').textContent);
+const sp=s=>s.replace(/,/g,' ');
+const I=n=>sp(n.toLocaleString('en'));
+const F=(n,d)=>sp(n.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d}));
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const E=x=>{if(x>=0.01)return x.toPrecision(3);const [m,e]=x.toExponential(2).split('e');return m+'×10'+String(parseInt(e,10)).split('').map(c=>SUP[c]).join('')};
+const V={git:D.git_commit,states_half:D.states.half,states_one:D.states.one};
+const flat=(p,o)=>{for(const k in o){const v=o[k];if(v!==null&&typeof v==='object')flat(p+k+'.',v);else V[p+k]=v}};
+D.rows.forEach(r=>{if(r.j1){flat(r.encoding+'.',r.j1);flat(r.encoding+'.half.',r.half)}});
+document.querySelectorAll('[data-m18]').forEach(el=>{const v=V[el.dataset.m18];if(v===undefined)throw new Error('m18-data has no '+el.dataset.m18);
+ el.textContent=el.dataset.fmt==='t'?F(v,1):el.dataset.fmt==='e'?E(v):typeof v==='number'?I(v):v});
+
+// table of results
+document.getElementById('j1tab').innerHTML=D.rows.map(r=>{const j=r.j1,h=r.half;
+ if(!j)return `<tr><td>${r.label}<div class="note">block ${r.block}</div></td><td class="n">${I(h.headline_cx)}</td><td colspan="5" class="note">${r.status.replace(/^not applicable:\s*/,'')}</td></tr>`;
+ return `<tr><td>${r.label}<div class="note"><code>${j.entry}</code></div></td><td class="n">${I(h.headline_cx)}</td><td class="n">${I(j.general_cx)}</td><td class="n"><b>${I(j.headline_cx)}</b> = ${I(j.core_cx)} + ${I(j.wrap_cx)}</td><td class="n">${F(j.headline_t_avg,1)}</td><td class="n">${I(j.qubits_active)}</td><td class="n">${j.robust_pairs_ok} of 20</td></tr>`}).join('');
+
+// truncation error and split error
+document.getElementById('j1err').innerHTML=Object.keys(D.closed_e0_error).map(g=>{const e=D.closed_e0_error[g];return `<tr><td>${g}</td><td class="n">${E(e.half)}</td><td class="n">${E(e.one)}</td><td class="n">${F(e.half/e.one,1)}</td></tr>`}).join('');
+document.getElementById('j1split').textContent=Object.keys(D.split_error_by_beta).map(b=>`${E(D.split_error_by_beta[b])} at β = ${b}`).join(', ');
+
+// chart: general -> seed -> headline, both truncations
+const st=document.getElementById('stage2');
+const G=D.rows.filter(r=>r.j1);
+const draw2=()=>{const W=st.clientWidth,H=st.clientHeight,narrow=W<560;const ml=narrow?50:64,mr=narrow?34:44,mt=30,mb=30;
+ const x=v=>ml+(5-Math.log10(v))/4*(W-ml-mr);const gh=(H-mt-mb)/G.length;let s='';
+ [10,30,100,300,1000,3000,10000,30000,100000].forEach(tk=>{if(narrow&&(tk===30||tk===300||tk===3000||tk===30000))return;s+=`<line x1="${x(tk)}" x2="${x(tk)}" y1="${mt-8}" y2="${H-mb}" stroke="var(--line)"/><text x="${x(tk)}" y="${H-mb+18}" text-anchor="middle" class="tk">${tk>=1000?tk/1000+'k':tk}</text>`});
+ s+=`<text x="${W-mr}" y="${mt-14}" text-anchor="end" class="tk">fewer CX →</text>`;
+ const seg=(a,b,y,c,o)=>`<line x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}" stroke="${c}" stroke-opacity="${o}" stroke-width="7" stroke-linecap="round"/>`;
+ const dot=(v,y,last)=>`<circle cx="${x(v)}" cy="${y}" r="${last?7:4.5}" fill="${last?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>`;
+ G.forEach((r,i)=>{const y0=mt+gh*i,yh=y0+gh*0.42,yo=y0+gh*0.80,h=r.half,j=r.j1;
+  s+=`<text x="8" y="${y0+14}" class="rn">${r.label}</text><text x="8" y="${yh+4}" class="tk">j=½</text><text x="8" y="${yo+4}" class="tk">j=1</text>`;
+  s+=seg(h.general_cx,h.headline_cx,yh,'var(--cob)',.45)+dot(h.general_cx,yh,false)+dot(h.headline_cx,yh,true);
+  s+=`<text x="${x(h.general_cx)}" y="${yh-12}" text-anchor="middle" class="vg">${I(h.general_cx)}</text><text x="${x(h.headline_cx)+12}" y="${yh+5}" class="vl">${I(h.headline_cx)}</text>`;
+  s+=seg(j.general_cx,j.seed_cx,yo,'var(--mute)',1)+seg(j.seed_cx,j.headline_cx,yo,'var(--cob)',1)+dot(j.general_cx,yo,false)+dot(j.seed_cx,yo,false)+dot(j.headline_cx,yo,true);
+  s+=`<text x="${x(j.general_cx)}" y="${yo-12}" text-anchor="middle" class="vg">${I(j.general_cx)}</text><text x="${x(j.seed_cx)}" y="${yo+22}" text-anchor="middle" class="vg">${I(j.seed_cx)}</text><text x="${x(j.headline_cx)+12}" y="${yo+5}" class="vl">${I(j.headline_cx)}</text>`});
+ st.innerHTML=`<svg role="img" aria-label="CX count from the general circuit to the seed to the headline, for each of three encodings at j_max one half and one, on a log scale"><style>.tk{fill:var(--mute);font:13px Inter,sans-serif}.rn{fill:var(--ink);font:600 14px Inter,sans-serif}.vl{fill:var(--ink);font:700 14px Inter,sans-serif}.vg{fill:var(--mute);font:13px Inter,sans-serif}text{paint-order:stroke;stroke:var(--card);stroke-width:4px}</style>${s}</svg>`};
+new ResizeObserver(draw2).observe(st);
 }
 </script>
