@@ -1,0 +1,232 @@
+{
+ "provenance": {
+  "commit_new": "33ba620",
+  "old": "milestone-15 = 63544be",
+  "date": "2026-12-04",
+  "machine": "omnicommander i7-12700KF 20 logical CPUs 31 GiB, governor powersave, python 3.12",
+  "env": "OMP/OPENBLAS/MKL_NUM_THREADS=1, PYTHONHASHSEED=20261104, taskset -c 2, tools/run-capped",
+  "params": {
+   "alpha": 0.37,
+   "beta": 0.61,
+   "eps": 1e-06,
+   "tol_err": 1e-10
+  },
+  "seed": "none stochastic is timed; PYTHONHASHSEED=20261104",
+  "command": "results/benchmarks/m17/scripts/run_m17.sh; run_ab.sh; summarize_m17.py; summarize_ab.py",
+  "report": "reports/benchmarks/311-*"
+ },
+ "wrap_seed": {
+  "wall_s": {
+   "median": 83.11319527900196,
+   "min": 82.96857695799554,
+   "max": 83.56077979100519,
+   "n": 3,
+   "values": [
+    82.96857695799554,
+    83.56077979100519,
+    83.11319527900196
+   ]
+  },
+  "rss_child_mb": {
+   "median": 1522.06640625,
+   "min": 1517.28515625,
+   "max": 1539.359375,
+   "n": 3,
+   "values": [
+    1539.359375,
+    1517.28515625,
+    1522.06640625
+   ]
+  },
+  "cgroup_peak_mb": {
+   "median": 1473.99609375,
+   "min": 1469.140625,
+   "max": 1494.546875,
+   "n": 3,
+   "values": [
+    1494.546875,
+    1469.140625,
+    1473.99609375
+   ]
+  },
+  "rc": [
+   0,
+   0,
+   0
+  ],
+  "load_start": [
+   "1.32 1.12 2.09",
+   "1.66 1.41 2.01",
+   "1.86 1.61 1.97"
+  ],
+  "stdout_last": "valid: ok  [full, kind step, 82.7 s]  sha256 dc99309c79e5\ntotal_error 4.613e-12 (block 5.750e-13, pruning 3.605e-12, leak 0.000e+00, span 0.000e+00), gauss 1.845e-11, method composition, inputs 38416\nalternate angles: ok=True err=4.24e-12, ok=True err=4.72e-12; skeleton_equal=True\nmetrics: CX 2756, T_fixed 2730, N_rot 337, T_eps 23912, depth_CT 56366, qubits 46, core calls 1\n"
+ },
+ "wrap_F1-transcoder": {
+  "wall_s": {
+   "median": 71.12267517999862,
+   "min": 71.08375579598942,
+   "max": 71.39166754600592,
+   "n": 3,
+   "values": [
+    71.12267517999862,
+    71.08375579598942,
+    71.39166754600592
+   ]
+  },
+  "rss_child_mb": {
+   "median": 1547.7109375,
+   "min": 1525.80078125,
+   "max": 1548.484375,
+   "n": 3,
+   "values": [
+    1548.484375,
+    1525.80078125,
+    1547.7109375
+   ]
+  },
+  "cgroup_peak_mb": {
+   "median": 1500.046875,
+   "min": 1479.11328125,
+   "max": 1500.5078125,
+   "n": 3,
+   "values": [
+    1500.5078125,
+    1479.11328125,
+    1500.046875
+   ]
+  },
+  "rc": [
+   0,
+   0,
+   0
+  ],
+  "load_start": [
+   "1.84 1.33 2.08",
+   "1.71 1.49 1.99",
+   "1.84 1.67 1.96"
+  ],
+  "stdout_last": "valid: ok  [full, kind step, 71.0 s]  sha256 7859af14f5ca\ntotal_error 3.659e-12 (block 3.796e-13, pruning 2.847e-12, leak 0.000e+00, span 0.000e+00), gauss 1.464e-11, method composition, inputs 38416\nalternate angles: ok=True err=3.38e-12, ok=True err=3.76e-12; skeleton_equal=True\nmetrics: CX 1548, T_fixed 1042, N_rot 433, T_eps 28208, depth_CT 59596, qubits 46, core calls 1\n"
+ },
+ "compose": {
+  "import": {
+   "median": 0.25735649198759347,
+   "min": 0.2569749600079376,
+   "max": 0.25931492302333936,
+   "n": 3,
+   "values": [
+    0.25735649198759347,
+    0.25931492302333936,
+    0.2569749600079376
+   ]
+  },
+  "build_circuits": {
+   "median": 6.752802975999657,
+   "min": 6.749499253986869,
+   "max": 6.761589888978051,
+   "n": 3,
+   "values": [
+    6.761589888978051,
+    6.749499253986869,
+    6.752802975999657
+   ]
+  },
+  "oracle_target": {
+   "median": 5.448455873003695,
+   "min": 5.440988756017759,
+   "max": 5.4839600089762826,
+   "n": 3,
+   "values": [
+    5.4839600089762826,
+    5.440988756017759,
+    5.448455873003695
+   ]
+  },
+  "core_verdict": {
+   "median": 6.277542108000489,
+   "min": 6.261636203998933,
+   "max": 6.292906492977636,
+   "n": 3,
+   "values": [
+    6.261636203998933,
+    6.292906492977636,
+    6.277542108000489
+   ]
+  },
+  "evaluate_wrap_given_cv": {
+   "median": 11.34684351598844,
+   "min": 11.313907894975273,
+   "max": 11.35647217501537,
+   "n": 3,
+   "values": [
+    11.35647217501537,
+    11.313907894975273,
+    11.34684351598844
+   ]
+  },
+  "evaluate_wrap_given_cv_2nd": {
+   "median": 9.759030092973262,
+   "min": 9.70400944899302,
+   "max": 9.78475784699549,
+   "n": 3,
+   "values": [
+    9.759030092973262,
+    9.70400944899302,
+    9.78475784699549
+   ]
+  },
+  "evaluate_wrap_cvNone_incl_core": {
+   "median": 16.005591624998488,
+   "min": 15.964071713009616,
+   "max": 16.022981505986536,
+   "n": 3,
+   "values": [
+    16.022981505986536,
+    16.005591624998488,
+    15.964071713009616
+   ]
+  },
+  "rss_mb": {
+   "median": 1521.2578125,
+   "min": 1517.671875,
+   "max": 1525.4921875,
+   "n": 3,
+   "values": [
+    1525.4921875,
+    1521.2578125,
+    1517.671875
+   ]
+  },
+  "cgroup_peak_mb": {
+   "median": 1471.66015625,
+   "min": 1461.91796875,
+   "max": 1472.40625,
+   "n": 3,
+   "values": [
+    1471.66015625,
+    1472.40625,
+    1461.91796875
+   ]
+  },
+  "verdicts": [
+   3.659311296085248e-12,
+   3.659311296085248e-12,
+   3.659311296085248e-12
+  ],
+  "load_start": [
+   "1.63 1.36 2.04",
+   "1.80 1.55 1.97",
+   "1.47 1.60 1.91"
+  ],
+  "verdict_seconds_given_cv": {
+   "median": 11.34566593170166,
+   "min": 11.312654972076416,
+   "max": 11.355083465576172,
+   "n": 3,
+   "values": [
+    11.355083465576172,
+    11.312654972076416,
+    11.34566593170166
+   ]
+  }
+ }
+}
