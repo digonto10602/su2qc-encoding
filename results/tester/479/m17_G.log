@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/digimonk/Projects/su2qc-encoding
+configfile: pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0, cov-7.1.0, xdist-3.8.0
+collected 42 items / 37 deselected / 5 selected
+
+tests/acceptance/m17/test_j1_kswrap_gate.py .....                        [100%]
+
+=============================== warnings summary ===============================
+tests/acceptance/m17/test_j1_kswrap_gate.py::test_M17_G3_second_engine
+tests/acceptance/m17/test_j1_kswrap_gate.py::test_M17_G3_second_engine
+tests/acceptance/m17/test_j1_kswrap_gate.py::test_M17_G3_second_engine
+tests/acceptance/m17/test_j1_kswrap_gate.py::test_M17_G3_second_engine
+tests/acceptance/m17/test_j1_kswrap_gate.py::test_M17_G3_second_engine
+tests/acceptance/m17/test_j1_kswrap_gate.py::test_M17_G3_second_engine
+tests/acceptance/m17/test_j1_kswrap_gate.py::test_M17_G3_second_engine
+tests/acceptance/m17/test_j1_kswrap_gate.py::test_M17_G3_second_engine
+  /home/digimonk/miniforge3/envs/coding/lib/python3.12/site-packages/mpmath/libmp/libintmath.py:75: DeprecationWarning: bitcount function is deprecated
+    warnings.warn("bitcount function is deprecated",
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========== 5 passed, 37 deselected, 8 warnings in 88.52s (0:01:28) ============
