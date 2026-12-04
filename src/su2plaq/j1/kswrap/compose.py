@@ -115,6 +115,13 @@ def _data_covered(blocks, core) -> bool:
     return "d" in regs and len(regs["d"]) == N_CORE_DATA and all(q in blocks[0][1] for q in regs["d"])
 
 
+def uses_core(qc, core) -> bool:
+    """True iff `evaluate_wrap` judges `qc` by composition: exactly one core block that touches all 16 core data qubits (more than one block is a
+    ValueError there; here False)."""
+    blocks = [] if core is None else find_core_blocks(qc, core)
+    return len(blocks) == 1 and _data_covered(blocks, core)
+
+
 def split_wrap(qc, core) -> dict:
     """{"pre", "post": circuits on all qubits of `qc` (instructions before / after the block; `pre` carries the global phase of `qc`),
     "wires": the 16 circuit qubits of the core's data qubits, "ancilla": sorted circuit qubits of the core's ancillas, "start", "stop":
