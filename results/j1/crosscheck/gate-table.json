@@ -1,0 +1,1324 @@
+{
+ "schema": "j1-gate-table-1",
+ "headline_rule": "cx_first",
+ "unit": "first-order step U_B(beta) U_E(alpha) on the inner links at the nominal angles (0.37, 0.61); U_B = ordered product over the 16 classes; T at eps = 1e-6 per rotation (pygridsynth); T_avg = mean over the 20 locked angle pairs; headline = smallest robust key (CX first); T-first = the same with the first two key components exchanged",
+ "rows": [
+  {
+   "encoding": "kslink_j1",
+   "label": "KS link basis",
+   "block": "A",
+   "model": "Kogut-Susskind, j_max = 1",
+   "status": "final",
+   "n_physical_states": 65250,
+   "general": {
+    "qubits": 57,
+    "ancilla": 33,
+    "data_qubits": 24,
+    "cx": 52518,
+    "n_rot": 175,
+    "t_fixed": 68472,
+    "t_1e6": 79548,
+    "t_bar": 79448.4,
+    "t_bar_sem": 15.0966012208395,
+    "method": "layered",
+    "n_inputs": 38416,
+    "total_error": 3.0568016641271915e-11,
+    "synthesis_bound": 0.000175,
+    "wrapper": "basis_change",
+    "wrapper_cx": 972,
+    "split_error_nominal": 0.6748252062433605,
+    "gauss_bound": 1.2227206656508766e-10,
+    "tol_gauss": 1e-10,
+    "source": "results/j1/kslink/step.json"
+   },
+   "headline": {
+    "entry": "r04-F1-transcoder-004",
+    "family": "F1-transcoder",
+    "round": 4,
+    "qubits": 46,
+    "qubits_active": 46,
+    "cx": 1548,
+    "n_rot": 433,
+    "t_fixed": 1042,
+    "t_nominal": 28208,
+    "t_bar": 28140.1,
+    "t_bar_sem": 17.223897107767083,
+    "robust_key": [
+     1548,
+     562802,
+     0,
+     1191368,
+     46
+    ],
+    "angle_rule": "linear_or_constant",
+    "n_const": 128,
+    "lean": "n_a",
+    "method": "composition",
+    "n_inputs": 38416,
+    "total_error_max": 3.7601039932874346e-12,
+    "gauss_residual_max": 1.5040415973149738e-11,
+    "outer_bits_read": 0,
+    "verified_pairs": [
+     [
+      0.37,
+      0.61
+     ],
+     [
+      0.91,
+      0.23
+     ],
+     [
+      1.7,
+      1.0
+     ]
+    ],
+    "synthesis_bound": 0.00043299999999999995,
+    "core_entry": "r07-F3-valueflags-007",
+    "core_cx": 812,
+    "wrap_cx": 736,
+    "program_path": "compress/programs/kslink_j1/F1-transcoder/004-split-3x3-mux-parallel-walk-cg92.py",
+    "program_sha256": "7859af14f5ca31b12c681c4c1bb0019b9fd216d11138ef3de826e60c63af096b",
+    "stop": {
+     "reason": "max_rounds",
+     "sessions": 10,
+     "rounds": 5
+    },
+    "source": "results/j1/kslink/compressed.json"
+   },
+   "seed": {
+    "label": "general basis change around the pinned core",
+    "entry": "r00-seed-000",
+    "cx": 2756,
+    "t_bar": 23844.1,
+    "qubits": 46
+   },
+   "t_first": {
+    "entry": "r02-F3-tcount-002",
+    "cx": 1748,
+    "t_bar": 22372.1,
+    "n_rot": 337,
+    "t_fixed": 1258,
+    "qubits": 46,
+    "is_headline": false
+   },
+   "pareto": [
+    {
+     "entry": "r04-F1-transcoder-004",
+     "cx": 1548,
+     "t_bar": 28140.1,
+     "n_rot": 433,
+     "t_fixed": 1042,
+     "qubits": 46,
+     "is_headline": true
+    },
+    {
+     "entry": "r03-F2-relaxed-003",
+     "cx": 1660,
+     "t_bar": 27260.1,
+     "n_rot": 417,
+     "t_fixed": 1122,
+     "qubits": 46,
+     "is_headline": false
+    },
+    {
+     "entry": "r02-F1-transcoder-002",
+     "cx": 1716,
+     "t_bar": 22388.1,
+     "n_rot": 337,
+     "t_fixed": 1242,
+     "qubits": 46,
+     "is_headline": false
+    },
+    {
+     "entry": "r02-F3-tcount-002",
+     "cx": 1748,
+     "t_bar": 22372.1,
+     "n_rot": 337,
+     "t_fixed": 1258,
+     "qubits": 46,
+     "is_headline": false
+    }
+   ],
+   "reduction": {
+    "cx": 0.970524391637153,
+    "t_bar": 0.6458065864133198
+   },
+   "verification": {
+    "general": {
+     "method": "layered",
+     "n_inputs": 38416,
+     "total_error": 3.0568016641271915e-11
+    },
+    "headline": [
+     {
+      "alpha": 0.37,
+      "beta": 0.61,
+      "ok": true,
+      "certified": true,
+      "method": "composition",
+      "n_inputs": 38416,
+      "total_error": 3.659311296085248e-12,
+      "block_error": 3.7957181941714485e-13,
+      "dropped_total": 2.846576481031463e-12,
+      "leak_amplitude": 0.0,
+      "gauss_residual": 1.4637245184340993e-11
+     },
+     {
+      "alpha": 0.91,
+      "beta": 0.23,
+      "ok": true,
+      "certified": true,
+      "method": "composition",
+      "n_inputs": 38416,
+      "total_error": 3.3833196332365144e-12,
+      "block_error": 1.952922720008047e-13,
+      "dropped_total": 2.846576481031463e-12,
+      "leak_amplitude": 0.0,
+      "gauss_residual": 1.3533278532946058e-11
+     },
+     {
+      "alpha": 1.7,
+      "beta": 1.0,
+      "ok": true,
+      "certified": true,
+      "method": "composition",
+      "n_inputs": 38416,
+      "total_error": 3.7601039932874346e-12,
+      "block_error": 3.795004923666393e-13,
+      "dropped_total": 2.846576481031463e-12,
+      "leak_amplitude": 0.0,
+      "gauss_residual": 1.5040415973149738e-11
+     }
+    ],
+    "robust_pairs": {
+     "n_ok": 19,
+     "declined": [
+      9
+     ],
+     "max_total_error": 3.800246814404374e-12
+    },
+    "direct": {
+     "general": {
+      "n_inputs": 38416,
+      "error": 3.4198227240941825e-12,
+      "leak": 0.0,
+      "dropped_quadrature": 1.8358364716057353e-10
+     },
+     "headline": {
+      "n_inputs": 38416,
+      "error": 7.820644592416001e-14,
+      "leak": 0.0,
+      "dropped_quadrature": 6.603936049534192e-12
+     }
+    }
+   },
+   "half": {
+    "encoding": "twelve",
+    "model": "Kogut-Susskind, j_max = 1/2",
+    "n_physical_states": 433,
+    "general": {
+     "qubits": 34,
+     "cx": 294,
+     "n_rot": 10,
+     "t_fixed": 312,
+     "t_1e6": 952
+    },
+    "headline": {
+     "entry": "r05-F2-005",
+     "qubits": 31,
+     "cx": 111,
+     "t_nominal": 912,
+     "t_mean": 927.4,
+     "lean": "certified"
+    },
+    "t_first": {
+     "entry": "r00-seed-001",
+     "cx": 162,
+     "t_mean": 666.6
+    },
+    "source": "results/crosscheck/gate-table.json"
+   },
+   "growth": {
+    "states": 150.69284064665126,
+    "cx_general": 178.6326530612245,
+    "t_general": 83.55882352941177,
+    "cx_headline": 13.945945945945946,
+    "t_bar_headline": 30.34300194091007
+   }
+  },
+  {
+   "encoding": "spinnet_j1",
+   "label": "spin network",
+   "block": "A",
+   "model": "Kogut-Susskind, j_max = 1",
+   "status": "final",
+   "n_physical_states": 65250,
+   "general": {
+    "qubits": 45,
+    "ancilla": 29,
+    "data_qubits": 16,
+    "cx": 50574,
+    "n_rot": 159,
+    "t_fixed": 66160,
+    "t_1e6": 76276,
+    "t_bar": 76176.4,
+    "t_bar_sem": 15.0966012208395,
+    "method": "inner_span",
+    "n_inputs": 650,
+    "total_error": 2.076473841559537e-11,
+    "synthesis_bound": 0.000159,
+    "wrapper": null,
+    "wrapper_cx": null,
+    "split_error_nominal": 0.6748252062433605,
+    "gauss_bound": null,
+    "tol_gauss": 1e-10,
+    "source": "results/j1/spinnet/step.json"
+   },
+   "headline": {
+    "entry": "r07-F3-valueflags-007",
+    "family": "F3-valueflags",
+    "round": 7,
+    "qubits": 50,
+    "qubits_active": 34,
+    "cx": 812,
+    "n_rot": 321,
+    "t_fixed": 418,
+    "t_nominal": 20640,
+    "t_bar": 20572.1,
+    "t_bar_sem": 17.223897107767083,
+    "robust_key": [
+     812,
+     411442,
+     0,
+     1022922,
+     50
+    ],
+    "angle_rule": "linear",
+    "n_const": 0,
+    "lean": "n_a",
+    "method": "inner_span",
+    "n_inputs": 650,
+    "total_error_max": 5.340270198893325e-13,
+    "gauss_residual_max": 0.0,
+    "outer_bits_read": 0,
+    "verified_pairs": [
+     [
+      0.37,
+      0.61
+     ],
+     [
+      0.91,
+      0.23
+     ],
+     [
+      1.7,
+      1.0
+     ]
+    ],
+    "synthesis_bound": 0.000321,
+    "core_entry": null,
+    "core_cx": 812,
+    "wrap_cx": 0,
+    "program_path": "compress/programs/spinnet_j1/F3-valueflags/007-c15-carries-forever-nodes-to-step-end.py",
+    "program_sha256": "676d5da7f83e109d50d1a16c755ebc1895bc0c47023a02873ef44e407f9d50f3",
+    "stop": {
+     "reason": "max_sessions",
+     "sessions": 20,
+     "rounds": 8
+    },
+    "source": "results/j1/spinnet/m13-compressed.json"
+   },
+   "seed": {
+    "label": "general circuit after the fixed clean-up passes",
+    "entry": "r00-seed-010",
+    "cx": 42698,
+    "t_bar": 65696.4,
+    "qubits": 61
+   },
+   "t_first": {
+    "entry": "r01-F2-expreg-001",
+    "cx": 1254,
+    "t_bar": 14581.8,
+    "n_rot": 215,
+    "t_fixed": 1088,
+    "qubits": 54,
+    "is_headline": false
+   },
+   "pareto": [
+    {
+     "entry": "r07-F3-valueflags-007",
+     "cx": 812,
+     "t_bar": 20572.1,
+     "n_rot": 321,
+     "t_fixed": 418,
+     "qubits": 50,
+     "is_headline": true
+    },
+    {
+     "entry": "r07-F2-expreg-007",
+     "cx": 816,
+     "t_bar": 20200.1,
+     "n_rot": 315,
+     "t_fixed": 424,
+     "qubits": 49,
+     "is_headline": false
+    },
+    {
+     "entry": "r06-F3-valueflags-006",
+     "cx": 827,
+     "t_bar": 20080.9,
+     "n_rot": 313,
+     "t_fixed": 436,
+     "qubits": 49,
+     "is_headline": false
+    },
+    {
+     "entry": "r05-F3-valueflags-005",
+     "cx": 859,
+     "t_bar": 19714.0,
+     "n_rot": 307,
+     "t_fixed": 440,
+     "qubits": 47,
+     "is_headline": false
+    },
+    {
+     "entry": "r01-F2-expreg-001",
+     "cx": 1254,
+     "t_bar": 14581.8,
+     "n_rot": 215,
+     "t_fixed": 1088,
+     "qubits": 54,
+     "is_headline": false
+    }
+   ],
+   "reduction": {
+    "cx": 0.9839443192154071,
+    "t_bar": 0.729941294154095
+   },
+   "verification": {
+    "general": {
+     "method": "inner_span",
+     "n_inputs": 650,
+     "total_error": 2.076473841559537e-11
+    },
+    "headline": [
+     {
+      "alpha": 0.37,
+      "beta": 0.61,
+      "ok": true,
+      "certified": true,
+      "method": "inner_span",
+      "n_inputs": 650,
+      "total_error": 4.3316299563663985e-13,
+      "block_error": 2.228589598284278e-14,
+      "dropped_total": 4.1087709965379705e-13,
+      "leak_amplitude": 0.0,
+      "gauss_residual": 0.0
+     },
+     {
+      "alpha": 0.91,
+      "beta": 0.23,
+      "ok": true,
+      "certified": true,
+      "method": "inner_span",
+      "n_inputs": 650,
+      "total_error": 3.4145088020424633e-13,
+      "block_error": 2.3172926306464183e-14,
+      "dropped_total": 3.1827795389778214e-13,
+      "leak_amplitude": 0.0,
+      "gauss_residual": 0.0
+     },
+     {
+      "alpha": 1.7,
+      "beta": 1.0,
+      "ok": true,
+      "certified": true,
+      "method": "inner_span",
+      "n_inputs": 650,
+      "total_error": 5.340270198893325e-13,
+      "block_error": 2.992855671096427e-14,
+      "dropped_total": 5.040984631783682e-13,
+      "leak_amplitude": 0.0,
+      "gauss_residual": 0.0
+     }
+    ],
+    "robust_pairs": {
+     "n_ok": 19,
+     "declined": [
+      9
+     ],
+     "max_total_error": 5.827787744405e-13
+    }
+   },
+   "half": {
+    "encoding": "spinnet",
+    "model": "Kogut-Susskind, j_max = 1/2",
+    "n_physical_states": 433,
+    "general": {
+     "qubits": 15,
+     "cx": 54,
+     "n_rot": 8,
+     "t_fixed": 56,
+     "t_1e6": 566
+    },
+    "headline": {
+     "entry": "r02-F1-002",
+     "qubits": 17,
+     "cx": 31,
+     "t_nominal": 1086,
+     "t_mean": 1092.0,
+     "lean": "certified"
+    },
+    "t_first": {
+     "entry": "r01-F5-001",
+     "cx": 46,
+     "t_mean": 486.7
+    },
+    "source": "results/crosscheck/gate-table.json"
+   },
+   "growth": {
+    "states": 150.69284064665126,
+    "cx_general": 936.5555555555555,
+    "t_general": 134.76325088339223,
+    "cx_headline": 26.193548387096776,
+    "t_bar_headline": 18.838919413919413
+   }
+  },
+  {
+   "encoding": "lsh_j1",
+   "label": "loop-string-hadron",
+   "block": "A",
+   "model": "Kogut-Susskind, j_max = 1",
+   "status": "final",
+   "n_physical_states": 65250,
+   "general": {
+    "qubits": 53,
+    "ancilla": 29,
+    "data_qubits": 24,
+    "cx": 51078,
+    "n_rot": 159,
+    "t_fixed": 66680,
+    "t_1e6": 76796,
+    "t_bar": 76696.4,
+    "t_bar_sem": 15.0966012208395,
+    "method": "inner_span",
+    "n_inputs": 650,
+    "total_error": 2.064339477903899e-11,
+    "synthesis_bound": 0.000159,
+    "wrapper": "transcoder",
+    "wrapper_cx": 252,
+    "split_error_nominal": 0.6748252062433605,
+    "gauss_bound": null,
+    "tol_gauss": 1e-10,
+    "source": "results/j1/lsh/step.json"
+   },
+   "headline": {
+    "entry": "r04-F2-relaxed-004",
+    "family": "F2-relaxed",
+    "round": 4,
+    "qubits": 42,
+    "qubits_active": 42,
+    "cx": 978,
+    "n_rot": 321,
+    "t_fixed": 538,
+    "t_nominal": 20760,
+    "t_bar": 20692.1,
+    "t_bar_sem": 17.223897107767083,
+    "robust_key": [
+     978,
+     413842,
+     0,
+     1024825,
+     42
+    ],
+    "angle_rule": "linear",
+    "n_const": 0,
+    "lean": "n_a",
+    "method": "inner_span",
+    "n_inputs": 650,
+    "total_error_max": 5.753776004702633e-13,
+    "gauss_residual_max": 0.0,
+    "outer_bits_read": 0,
+    "verified_pairs": [
+     [
+      0.37,
+      0.61
+     ],
+     [
+      0.91,
+      0.23
+     ],
+     [
+      1.7,
+      1.0
+     ]
+    ],
+    "synthesis_bound": 0.000321,
+    "core_entry": "r07-F3-valueflags-007",
+    "core_cx": 812,
+    "wrap_cx": 166,
+    "program_path": "compress/programs/lsh_j1/F2-relaxed/004-reordered-gauss-sites-depth.py",
+    "program_sha256": "f1717f06e0db9cb0d73efb5b1d5e847b23090377981d4bd5eafea9cc9e680bec",
+    "stop": {
+     "reason": "max_rounds",
+     "sessions": 10,
+     "rounds": 5
+    },
+    "source": "results/j1/lsh/compressed.json"
+   },
+   "seed": {
+    "label": "general basis change around the pinned core",
+    "entry": "r00-seed-000",
+    "cx": 1316,
+    "t_bar": 21092.1,
+    "qubits": 42
+   },
+   "t_first": {
+    "entry": "r04-F2-relaxed-004",
+    "cx": 978,
+    "t_bar": 20692.1,
+    "n_rot": 321,
+    "t_fixed": 538,
+    "qubits": 42,
+    "is_headline": true
+   },
+   "pareto": [
+    {
+     "entry": "r04-F2-relaxed-004",
+     "cx": 978,
+     "t_bar": 20692.1,
+     "n_rot": 321,
+     "t_fixed": 538,
+     "qubits": 42,
+     "is_headline": true
+    }
+   ],
+   "reduction": {
+    "cx": 0.980852813344297,
+    "t_bar": 0.7302076759795766
+   },
+   "verification": {
+    "general": {
+     "method": "inner_span",
+     "n_inputs": 650,
+     "total_error": 2.064339477903899e-11
+    },
+    "headline": [
+     {
+      "alpha": 0.37,
+      "beta": 0.61,
+      "ok": true,
+      "certified": true,
+      "method": "inner_span",
+      "n_inputs": 650,
+      "total_error": 4.75004834212799e-13,
+      "block_error": 2.802274171619517e-14,
+      "dropped_total": 4.469820924966039e-13,
+      "leak_amplitude": 0.0,
+      "gauss_residual": 0.0
+     },
+     {
+      "alpha": 0.91,
+      "beta": 0.23,
+      "ok": true,
+      "certified": true,
+      "method": "inner_span",
+      "n_inputs": 650,
+      "total_error": 3.831818078009841e-13,
+      "block_error": 2.7551759489105303e-14,
+      "dropped_total": 3.556300483118788e-13,
+      "leak_amplitude": 0.0,
+      "gauss_residual": 0.0
+     },
+     {
+      "alpha": 1.7,
+      "beta": 1.0,
+      "ok": true,
+      "certified": true,
+      "method": "inner_span",
+      "n_inputs": 650,
+      "total_error": 5.753776004702633e-13,
+      "block_error": 3.5463360900207785e-14,
+      "dropped_total": 5.399142395700555e-13,
+      "leak_amplitude": 0.0,
+      "gauss_residual": 0.0
+     }
+    ],
+    "robust_pairs": {
+     "n_ok": 19,
+     "declined": [
+      9
+     ],
+     "max_total_error": 6.172021478069587e-13
+    }
+   },
+   "half": {
+    "encoding": "lsh",
+    "model": "Kogut-Susskind, j_max = 1/2",
+    "n_physical_states": 433,
+    "general": {
+     "qubits": 19,
+     "cx": 94,
+     "n_rot": 8,
+     "t_fixed": 88,
+     "t_1e6": 598
+    },
+    "headline": {
+     "entry": "r05-F3-005",
+     "qubits": 24,
+     "cx": 68,
+     "t_nominal": 1396,
+     "t_mean": 1417.4,
+     "lean": "certified"
+    },
+    "t_first": {
+     "entry": "r00-seed-002",
+     "cx": 84,
+     "t_mean": 585.1
+    },
+    "source": "results/crosscheck/gate-table.json"
+   },
+   "growth": {
+    "states": 150.69284064665126,
+    "cx_general": 543.3829787234042,
+    "t_general": 128.42140468227424,
+    "cx_headline": 14.382352941176471,
+    "t_bar_headline": 14.598631296740509
+   }
+  },
+  {
+   "encoding": "rishon",
+   "label": "rishon",
+   "block": "B",
+   "model": "SU(2) quantum link model + det term",
+   "status": "not applicable: the model has no j_max (prompts/500 \u00a71; decided by Digonto 2026-12-02)",
+   "n_physical_states": null,
+   "general": null,
+   "headline": null,
+   "seed": null,
+   "t_first": null,
+   "pareto": null,
+   "reduction": null,
+   "verification": null,
+   "half": {
+    "encoding": "rishon",
+    "model": "SU(2) quantum link model + det term",
+    "n_physical_states": 38432,
+    "general": {
+     "qubits": 26,
+     "cx": 10134,
+     "n_rot": 174,
+     "t_fixed": 10218,
+     "t_1e6": 21146
+    },
+    "headline": {
+     "entry": "r06-F3-006",
+     "qubits": 52,
+     "cx": 216,
+     "t_nominal": 832,
+     "t_mean": 829.8,
+     "lean": "certified"
+    },
+    "t_first": {
+     "entry": "r06-F1-006",
+     "cx": 218,
+     "t_mean": 829.2
+    },
+    "source": "results/crosscheck/gate-table.json",
+    "headline_with_det": {
+     "cx": 248,
+     "t_nominal": 1328
+    }
+   },
+   "growth": null
+  },
+  {
+   "encoding": "fuzzy",
+   "label": "fuzzy",
+   "block": "C",
+   "model": "fuzzy gauge theory, K1 + r K2, r = 1",
+   "status": "not applicable: the model has no j_max (prompts/500 \u00a71; decided by Digonto 2026-12-02)",
+   "n_physical_states": null,
+   "general": null,
+   "headline": null,
+   "seed": null,
+   "t_first": null,
+   "pareto": null,
+   "reduction": null,
+   "verification": null,
+   "half": {
+    "encoding": "fuzzy",
+    "model": "fuzzy gauge theory, K1 + r K2, r = 1",
+    "n_physical_states": 101197218,
+    "general": {
+     "qubits": 23,
+     "cx": 1862,
+     "n_rot": 56,
+     "t_fixed": 1826,
+     "t_1e6": 5398
+    },
+    "headline": {
+     "entry": "fuzzy_ub:r10-F1-010 + 4 x fuzzy_link:r02-F2-001",
+     "qubits": null,
+     "cx": 131,
+     "t_nominal": 3214,
+     "t_mean": 3149.6,
+     "lean": null
+    },
+    "t_first": {
+     "entry": "fuzzy_ub:r13-F3-013 + 4 x fuzzy_link:r02-F2-001",
+     "cx": 137,
+     "t_mean": 3035.2
+    },
+    "source": "results/crosscheck/gate-table.json"
+   },
+   "growth": null
+  }
+ ],
+ "external": {
+  "spinnet_j1": {
+   "label": "qiskit_l3",
+   "cx": 45310,
+   "t_fixed": 57702,
+   "n_rot": 1289,
+   "t_nominal": 134777.3756575766,
+   "t_nominal_kind": "estimate",
+   "total_error": 3.5746879162760666e-11,
+   "archived": false
+  }
+ },
+ "sources": [
+  {
+   "path": "results/j1/kslink/step.json",
+   "sha256": "d6302a7be1fc948744ae1e70e336a022b091766e4d8ec0697332f656ad04cbd6",
+   "recorded_commit": "8a2065c",
+   "recorded_dirty": false,
+   "resolved_commit": "8a2065c",
+   "command": "tools/run-capped python scripts/m16_results.py",
+   "file_commit": "866ff71"
+  },
+  {
+   "path": "results/j1/spinnet/step.json",
+   "sha256": "e1ddb92c1592a6aa9772396f7e9696e8ce1d9ac2c5d013a2dec4fb4479e68411",
+   "recorded_commit": "484d3c8",
+   "recorded_dirty": false,
+   "resolved_commit": "d251d16",
+   "command": "tools/run-capped python scripts/m12_results.py",
+   "file_commit": "bbd754a"
+  },
+  {
+   "path": "results/j1/lsh/step.json",
+   "sha256": "0863a859db1d6dc2b99d060b6b3acbb9cebb0bfe14b329f77277693748c6bcc6",
+   "recorded_commit": "e3361a9",
+   "recorded_dirty": false,
+   "resolved_commit": "b3f7bca",
+   "command": "tools/run-capped python scripts/m14_results.py",
+   "file_commit": "5ff4807"
+  },
+  {
+   "path": "results/j1/kslink/compressed.json",
+   "sha256": "821afbf378abbf08d420a0f75d5aada1d597b67c31a72609b6ed765fcecab678",
+   "recorded_commit": "ba5e0a0",
+   "recorded_dirty": false,
+   "resolved_commit": "ba5e0a0",
+   "command": "tools/run-capped python scripts/m17_results.py",
+   "file_commit": "929227f"
+  },
+  {
+   "path": "results/j1/spinnet/m13-compressed.json",
+   "sha256": "0093208da107d06afdef99dc1080ccd1ee3fe4e913e20476225116232379e836",
+   "recorded_commit": "80493cc",
+   "recorded_dirty": false,
+   "resolved_commit": "80493cc",
+   "command": "tools/run-capped python scripts/m13_results.py",
+   "file_commit": "c7850ab"
+  },
+  {
+   "path": "results/j1/lsh/compressed.json",
+   "sha256": "99f3c745453170bf024c2f935d57493e81cb1de06f3eac988eeaebd8ccd75c2f",
+   "recorded_commit": "75f605b",
+   "recorded_dirty": false,
+   "resolved_commit": "75f605b",
+   "command": "tools/run-capped python scripts/m15_results.py",
+   "file_commit": "c235b7a"
+  },
+  {
+   "path": "results/compress/kslink_j1/robust.json",
+   "sha256": "4e85eebf15551cc769bf88a819483a382ed6529496bffca7609007347852f255",
+   "recorded_commit": null,
+   "recorded_dirty": null,
+   "resolved_commit": null,
+   "command": null,
+   "file_commit": "ba5e0a0"
+  },
+  {
+   "path": "results/compress/spinnet_j1/robust.json",
+   "sha256": "a9026e193fb22033dc1ee979ab23a2b775e8ac8bceb8b7f7e617c8bfe0e20cf1",
+   "recorded_commit": null,
+   "recorded_dirty": null,
+   "resolved_commit": null,
+   "command": null,
+   "file_commit": "ca01a74"
+  },
+  {
+   "path": "results/compress/lsh_j1/robust.json",
+   "sha256": "17e7107bc3f999c27dec9f7ce427e04c3cc8fb66c8941a7a443fb7d3bfde7b80",
+   "recorded_commit": null,
+   "recorded_dirty": null,
+   "resolved_commit": null,
+   "command": null,
+   "file_commit": "75f605b"
+  },
+  {
+   "path": "results/j1/kslink/direct_check.json",
+   "sha256": "cd76372449be9b478b122d4081275ee97831bf3a54558f5aadd607f2a29bb1b8",
+   "recorded_commit": "c20181f",
+   "recorded_dirty": false,
+   "resolved_commit": "c20181f",
+   "command": "tools/run-capped python scripts/m16_direct_check.py",
+   "file_commit": "c421018"
+  },
+  {
+   "path": "results/j1/kslink/compressed_direct_check.json",
+   "sha256": "9e94a03d165147619690d95fbb1ad88e6c774256fec2586f6aaf2efd191a9c37",
+   "recorded_commit": "929227f",
+   "recorded_dirty": false,
+   "resolved_commit": "929227f",
+   "command": "tools/run-capped python scripts/m17_direct_check.py",
+   "file_commit": "fd418a1"
+  },
+  {
+   "path": "results/crosscheck/gate-table.json",
+   "sha256": "437b888f75be446ec5d07b945a55ff8cc00497823a261ad004274159eef364c5",
+   "recorded_commit": "328e071",
+   "recorded_dirty": false,
+   "resolved_commit": "328e071",
+   "command": "python scripts/m11_results.py",
+   "file_commit": "f469d31"
+  },
+  {
+   "path": "results/j1/crosscheck/robust-pairs.json",
+   "sha256": "7c7129aea8238c37e28213291712324599d8fe345d7d06e16e920136039d8903",
+   "recorded_commit": "5b95b74",
+   "recorded_dirty": false,
+   "resolved_commit": "5b95b74",
+   "command": "python scripts/m18_results.py",
+   "file_commit": ""
+  },
+  {
+   "path": "results/j1/crosscheck/truncation.json",
+   "sha256": "de0af25583bb4698fe90ceaf3df6b5141ffc06bfa4ccfe679d2958952fe64356",
+   "recorded_commit": "5b95b74",
+   "recorded_dirty": false,
+   "resolved_commit": "5b95b74",
+   "command": "python scripts/m18_results.py",
+   "file_commit": ""
+  }
+ ],
+ "caveats": [
+  {
+   "id": "C01-class-product",
+   "sources": [
+    "docs/METHODS.md \u00a714.3",
+    "results/j1/spinnet/step.json",
+    "reports/audits/312-m12-jmax1.md"
+   ],
+   "numbers": {
+    "split_error_by_beta": {
+     "0.61": 0.6748252062433605,
+     "0.23": 0.10452718330019237,
+     "1.0": 1.4652577198078036
+    },
+    "n_classes": 16
+   }
+  },
+  {
+   "id": "C02-shared-core",
+   "sources": [
+    "results/j1/lsh/compressed.json",
+    "results/j1/kslink/compressed.json",
+    "reports/audits/314-m14-lsh-jmax1.md (N6)"
+   ],
+   "numbers": {
+    "core_entry": "r07-F3-valueflags-007",
+    "core_cx": 812,
+    "wrap_cx": {
+     "lsh_j1": 166,
+     "kslink_j1": 736
+    },
+    "general_wrapper_cx": {
+     "lsh_j1": 252,
+     "kslink_j1": 972
+    },
+    "general_wrapper_share": {
+     "lsh_j1": 0.009867261834840832,
+     "kslink_j1": 0.03701588026962185
+    },
+    "same_core": true
+   }
+  },
+  {
+   "id": "C03-simulator-limit",
+   "sources": [
+    "results/j1/crosscheck/robust-pairs.json",
+    "reports/audits/313-m13-spinnet-j1-compression.md (N1)",
+    "tests/acceptance/m18/test_j1_report_gate.py::test_M18_V2_declined_pairs_second_engine"
+   ],
+   "numbers": {
+    "support_cap": 5000000,
+    "n_pairs": 20,
+    "n_ok": {
+     "kslink_j1": 19,
+     "spinnet_j1": 19,
+     "lsh_j1": 19
+    },
+    "declined": {
+     "kslink_j1": [
+      [
+       9,
+       1.0723488492846547,
+       1.1817170306277758,
+       "core:unsimulable"
+      ]
+     ],
+     "spinnet_j1": [
+      [
+       9,
+       1.0723488492846547,
+       1.1817170306277758,
+       "unsimulable"
+      ]
+     ],
+     "lsh_j1": [
+      [
+       9,
+       1.0723488492846547,
+       1.1817170306277758,
+       "unsimulable"
+      ]
+     ]
+    },
+    "max_total_error": {
+     "kslink_j1": 3.800246814404374e-12,
+     "spinnet_j1": 5.827787744405e-13,
+     "lsh_j1": 6.172021478069587e-13
+    },
+    "largest_beta_accepted": 1.0782523899176797
+   }
+  },
+  {
+   "id": "C04-lsh-masks",
+   "sources": [
+    "reports/audits/314-m14-lsh-jmax1.md (N1)",
+    "reports/audits/316-m15-lsh-compression.md (N4)",
+    "docs/METHODS.md \u00a714.11(f)"
+   ],
+   "numbers": {
+    "block_error_max": 3.5463360900207785e-14,
+    "n_inputs": 650
+   }
+  },
+  {
+   "id": "C05-gauss",
+   "sources": [
+    "results/j1/kslink/step.json",
+    "results/j1/kslink/compressed.json",
+    "reports/audits/315-m16-kslink-jmax1.md (N1)",
+    "reports/audits/317-m17-kslink-compression.md (N6)",
+    "docs/METHODS.md \u00a714.12(d), \u00a714.14(d)"
+   ],
+   "numbers": {
+    "factor": 4.0,
+    "general_bound": 1.2227206656508766e-10,
+    "tol_gauss": 1e-10,
+    "general_bound_above_tol": true,
+    "headline_bound_max": 1.5040415973149738e-11,
+    "headline_leak": 0.0
+   }
+  },
+  {
+   "id": "C06-tbar-above-seed",
+   "sources": [
+    "results/j1/kslink/compressed.json",
+    "results/compress/kslink_j1/robust.json",
+    "reports/audits/317-m17-kslink-compression.md (\u00a74.6, N2, N3)"
+   ],
+   "numbers": {
+    "headline": {
+     "entry": "r04-F1-transcoder-004",
+     "cx": 1548,
+     "t_bar": 28140.1,
+     "t_fixed": 1042,
+     "n_rot": 433
+    },
+    "seed": {
+     "entry": "r00-seed-000",
+     "cx": 2756,
+     "t_bar": 23844.1,
+     "t_fixed": 2730,
+     "n_rot": 337
+    },
+    "t_bar_headline_over_seed": 0.18017035660813363,
+    "rotations": {
+     "linear": 321,
+     "constant_synthesised": 112,
+     "constant_exact": 16
+    },
+    "t_lean": {
+     "entry": "r02-F3-tcount-002",
+     "cx": 1748,
+     "t_bar": 22372.1,
+     "n_rot": 337,
+     "t_bar_vs_seed": -0.06173434937783351,
+     "t_bar_vs_headline": -0.20497439596874212,
+     "cx_vs_headline": 0.12919896640826867
+    }
+   }
+  },
+  {
+   "id": "C07-direct-check",
+   "sources": [
+    "results/j1/kslink/compressed_direct_check.json",
+    "results/j1/kslink/direct_check.json",
+    "reports/audits/317-m17-kslink-compression.md (\u00a74.3, N4)",
+    "tests/acceptance/m17/test_j1_kswrap_gate.py::test_M17_G3_second_engine"
+   ],
+   "numbers": {
+    "headline": {
+     "n_inputs": 38416,
+     "error": 7.820644592416001e-14,
+     "error_schur": 5.389166945085247e-13,
+     "leak": 0.0,
+     "dropped_quadrature": 6.603936049534192e-12,
+     "certificate": true
+    },
+    "general": {
+     "n_inputs": 38416,
+     "error": 3.4198227240941825e-12,
+     "leak": 0.0,
+     "dropped_quadrature": 1.8358364716057353e-10,
+     "certificate": false
+    },
+    "shared_with_composition": [
+     "T_ref (frame table)",
+     "V (inner_target)",
+     "sparse simulator"
+    ],
+    "second_engine_codes": 12
+   }
+  },
+  {
+   "id": "C08-synthesis-bound",
+   "sources": [
+    "docs/METHODS.md \u00a714.7",
+    "reports/audits/314-m14-lsh-jmax1.md (N5)"
+   ],
+   "numbers": {
+    "eps": 1e-06,
+    "general": {
+     "kslink_j1": 0.000175,
+     "spinnet_j1": 0.000159,
+     "lsh_j1": 0.000159
+    },
+    "headline": {
+     "kslink_j1": 0.00043299999999999995,
+     "spinnet_j1": 0.000321,
+     "lsh_j1": 0.000321
+    },
+    "simulated": false
+   }
+  },
+  {
+   "id": "C09-pruning",
+   "sources": [
+    "results/j1/spinnet/step.json",
+    "results/j1/kslink/compressed.json",
+    "reports/audits/315-m16-kslink-jmax1.md (N5)",
+    "reports/audits/317-m17-kslink-compression.md (N1)"
+   ],
+   "numbers": {
+    "general_share": 0.8452198238319877,
+    "headline_share": 0.7778995146099613,
+    "second_order_term": 2.62392598766055e-24
+   }
+  },
+  {
+   "id": "C10-qubit-counts",
+   "sources": [
+    "results/j1/spinnet/m13-compressed.json",
+    "docs/METHODS.md \u00a714.10"
+   ],
+   "numbers": {
+    "qubits": {
+     "kslink_j1": 46,
+     "spinnet_j1": 50,
+     "lsh_j1": 42
+    },
+    "qubits_active": {
+     "kslink_j1": 46,
+     "spinnet_j1": 34,
+     "lsh_j1": 42
+    },
+    "idle": {
+     "kslink_j1": 0,
+     "spinnet_j1": 16,
+     "lsh_j1": 0
+    }
+   }
+  },
+  {
+   "id": "C11-provenance",
+   "sources": [
+    "notes/commit-map-2026-12-02.txt",
+    "reports/audits/314-m14-lsh-jmax1.md (N3)",
+    "reports/audits/313-m13-spinnet-j1-compression.md (N4)",
+    "reports/audits/317-m17-kslink-compression.md (N5)",
+    "reports/audits/315-m16-kslink-jmax1.md (N6)"
+   ],
+   "numbers": {
+    "remapped": [
+     [
+      "results/j1/spinnet/step.json",
+      "484d3c8",
+      "d251d16"
+     ],
+     [
+      "results/j1/lsh/step.json",
+      "e3361a9",
+      "b3f7bca"
+     ]
+    ],
+    "dirty_round_files": {
+     "kslink_j1": 4,
+     "spinnet_j1": 7,
+     "lsh_j1": 4
+    },
+    "numpy_recorded": [
+     "2.5.4"
+    ]
+   }
+  },
+  {
+   "id": "C12-no-lean",
+   "sources": [
+    "docs/METHODS.md \u00a714.9"
+   ],
+   "numbers": {
+    "lean_j1": {
+     "kslink_j1": "n_a",
+     "spinnet_j1": "n_a",
+     "lsh_j1": "n_a"
+    },
+    "lean_half": {
+     "twelve": "certified",
+     "spinnet": "certified",
+     "lsh": "certified"
+    }
+   }
+  },
+  {
+   "id": "C13-lineage",
+   "sources": [
+    "reports/audits/313-m13-spinnet-j1-compression.md (N3)",
+    "reports/audits/316-m15-lsh-compression.md (N5)"
+   ],
+   "numbers": {
+    "kslink_j1": [
+     "r04-F1-transcoder-004",
+     "r03-F1-transcoder-003",
+     "r02-F2-relaxed-002",
+     "r01-F2-relaxed-001"
+    ],
+    "spinnet_j1": [
+     "r07-F3-valueflags-007",
+     "r06-F3-valueflags-006",
+     "r05-F2-expreg-005",
+     "r04-F2-expreg-004",
+     "r02-F2-expreg-002",
+     "r01-F2-expreg-001"
+    ],
+    "lsh_j1": [
+     "r04-F2-relaxed-004",
+     "r03-F3-native-003",
+     "r02-F3-native-002",
+     "r01-F3-native-001"
+    ]
+   }
+  },
+  {
+   "id": "C14-not-applicable",
+   "sources": [
+    "prompts/500-jmax1-plan.md \u00a71, \u00a79 (Q4, Q5)",
+    "notes/STATUS.md (decisions of 2026-12-02)"
+   ],
+   "numbers": {
+    "rows": [
+     "rishon",
+     "fuzzy"
+    ]
+   }
+  },
+  {
+   "id": "C15-t-first-core",
+   "sources": [
+    "results/compress/spinnet_j1/robust.json"
+   ],
+   "numbers": {
+    "core_t_first": {
+     "entry": "r01-F2-expreg-001",
+     "cx": 1254,
+     "t_bar": 14581.8
+    },
+    "pinned_core": {
+     "entry": "r07-F3-valueflags-007",
+     "cx": 812,
+     "t_bar": 20572.1
+    },
+    "wrapped": false
+   }
+  },
+  {
+   "id": "C16-best-found",
+   "sources": [
+    "results/j1/kslink/compressed.json",
+    "results/j1/spinnet/m13-compressed.json",
+    "results/j1/lsh/compressed.json"
+   ],
+   "numbers": {
+    "kslink_j1": {
+     "reason": "max_rounds",
+     "sessions": 10,
+     "rounds": 5
+    },
+    "spinnet_j1": {
+     "reason": "max_sessions",
+     "sessions": 20,
+     "rounds": 8
+    },
+    "lsh_j1": {
+     "reason": "max_rounds",
+     "sessions": 10,
+     "rounds": 5
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "git_commit": "5b95b74",
+  "git_dirty": false,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {},
+  "timestamp_utc": "2026-12-04T13:21:44Z",
+  "root": "/home/digimonk/Projects/su2qc-encoding",
+  "command": "python scripts/m18_results.py"
+ }
+}
