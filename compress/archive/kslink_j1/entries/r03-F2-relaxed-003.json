@@ -1,0 +1,226 @@
+{
+ "id": "r03-F2-relaxed-003",
+ "program_path": "compress/programs/kslink_j1/F2-relaxed/003-marked-3x3-pairs-106cx.py",
+ "program_sha256": "097a5fcd3a06c1b70cb7465c6e4564780d2aad0b404a1f1fdd9a07e600b2d192",
+ "parent": "r02-F2-relaxed-002",
+ "family": "F2-relaxed",
+ "round": 3,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  1660,
+  27328,
+  68024,
+  46
+ ],
+ "cell": [
+  85,
+  117
+ ],
+ "metrics_raw": {
+  "cx": 1660,
+  "t_fixed": 1122,
+  "n_rot": 417,
+  "t_eps": 27328,
+  "t_estimate": {
+   "1e-06": 26056.392280224543,
+   "1e-10": 42679.3204670409
+  },
+  "t_measured": {
+   "1e-06": 27328,
+   "1e-10": 44116
+  },
+  "synth_error_bound": 0.000417,
+  "depth": 3169,
+  "depth_ct": 68024,
+  "qubits": 46,
+  "gates": {
+   "cx": 1660,
+   "h": 1122,
+   "t": 545,
+   "tdg": 545,
+   "rz": 449,
+   "s": 252,
+   "sdg": 240,
+   "x": 174,
+   "z": 48
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 2.762773984745249e-12,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.56965685802074e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 1.1051095938980996e-11,
+  "method": "composition",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 1.9216763518473292e-12,
+  "block_error": 4.0793463726127954e-13,
+  "leak_amplitude": 0.0,
+  "seconds": 11.734738111495972,
+  "n_inputs": 38416,
+  "span_leak": 0.0,
+  "total_error": 2.762773984745249e-12,
+  "failing_inputs": [],
+  "extra": {
+   "core_error": 4.3316299563663985e-13,
+   "leak_pre": 0.0,
+   "leak_post": 0.0,
+   "dropped_pre": 9.557337041140356e-13,
+   "dropped_post": 9.659426477332936e-13,
+   "frobenius": 1.0672061619058164e-11,
+   "schur": 4.0793463726127954e-13,
+   "n_core_inputs": 650,
+   "gauss": "bound_4x_total_error",
+   "prune_fraction": 0.5,
+   "n_mid": 38416,
+   "n_rest": 625,
+   "core_seconds": 7.8127875328063965
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.472401098961487e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.451324908187852e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 9.889604395845948e-12,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.9216763518473292e-12,
+   "block_error": 2.0927386690991124e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 11.827131271362305,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 2.472401098961487e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 3.4145088020424633e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 9.557337041140356e-13,
+    "dropped_post": 9.659426477332936e-13,
+    "frobenius": 1.0673695020887878e-11,
+    "schur": 2.0927386690991124e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 7.6854143142700195
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.862517780537953e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2087967273814357e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 1.1450071122151812e-11,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.9216763518473292e-12,
+   "block_error": 4.068144088012913e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 11.70824408531189,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 2.862517780537953e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 5.340270198893325e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 9.557337041140356e-13,
+    "dropped_post": 9.659426477332936e-13,
+    "frobenius": 1.0668548341066348e-11,
+    "schur": 4.068144088012913e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 7.7252819538116455
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: Inside the 3x3 CG block an AND move P2 ^= F3 not(P1) makes P2 the exact indicator of the pair to be rotated (P2 = 0 on every other sector), so a controlled reflection R_y(a) Z needs only R_y(a/2) cz(P2, P1) R_y(-a/2): the Hadamard-type step costs 2 T and 1 CZ instead of four 3pi/8 rotations, and the phi step 2 rz instead of 4; the -1 that s.rccx.sdg leaves on (q0 = 1, q1 = 0, t = 1) is chosen by the control order and cancels the column signs that the multiplexor's global Z puts on slots 1, 2.",
+  "DISCOVERY: For the P1 multiplexor (angle = (pi/8) k + (phi/4) d per Walsh mask, exact mod 4 pi) a rotation-free mask needs k even and d = 0; the phi part needs a 4-mask flat (the phi-pair indicator T1 (n0 + n1) is a product) and the pi/2 part an odd-k flat for [H-pair] = (X + T1) n0, two distinct 2-flats share at most 2 masks, so at least 6 rotations; solving the congruences over Z/32 (Smith-type elimination, k = 8 terms free as Z gates on the mask wires) found no fit below 10 on (X, T1, N1, N2, a2, b1) at the 16-CZ walk, and 8 only with T = [n = 3] added at 22-26 CZ."
+ ],
+ "summary": "r02-F2-relaxed-002 with a rotation-light 3x3 block: the two doubly controlled R_y of the j_p = j_n = 1, n = 2 block (8 non-Clifford rz, 13 CX) become AND-moves that put each 2-state stage of the block on P1 with the single marker P2 (P2 = 1 only inside the block), so its Hadamard step is ry(-pi/4) cz(P2, P1) ry(pi/4) (2 T, no synthesis) and its Clebsch-Gordan step is ry(-t) cz(P2, P1) ry(t), t = (pi - phi)/2 (2 rz); 3 exact Toffolis + 2 CZ = 11 CX, 12 instead of 18 synthesised rotations per corner, 106 CX per corner (1660 total, 417 rotations).",
+ "evaluator_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12",
+ "spec_sha256": "6e941f75e307978dd16b0e64eec4981c338d4ece6d0c3603b6a71f9cb0c43f11",
+ "git_commit": "2f141b7",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 44.215373039245605,
+ "written_utc": "2026-12-04T07:38:53Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.000417
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12"
+}

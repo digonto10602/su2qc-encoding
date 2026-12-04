@@ -1,0 +1,254 @@
+{
+ "round": 3,
+ "n_valid": 3,
+ "n_invalid": 0,
+ "best_key": [
+  1548,
+  28208,
+  60768,
+  46
+ ],
+ "entries": [
+  "r03-F1-transcoder-003",
+  "r03-F2-relaxed-003",
+  "r03-F3-tcount-003"
+ ],
+ "encoding": "kslink_j1",
+ "kind": "step",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "2f141b7",
+  "git_dirty": true,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "trial_seed": 0
+  },
+  "timestamp_utc": "2026-12-04T07:38:53Z"
+ },
+ "evaluator_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12",
+ "encoding_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12",
+ "shared_evaluator_sha256": "99663fa6cd2550d91f7a52c7aad6097840177cb3b13bff2b06f92a70e02b3e37",
+ "spec_sha256": "6e941f75e307978dd16b0e64eec4981c338d4ece6d0c3603b6a71f9cb0c43f11",
+ "core_sha256": "676d5da7f83e109d50d1a16c755ebc1895bc0c47023a02873ef44e407f9d50f3",
+ "invalid": [],
+ "candidates": [
+  {
+   "label": "003-onetoffoli-slot-3x3-onehot-cg92",
+   "id": "r03-F1-transcoder-003",
+   "family": "F1-transcoder",
+   "program_sha256": "3d73972e799b4e291a876926683975845313931540b5dc152d4a079cca2acaea",
+   "program_path": "compress/programs/kslink_j1/F1-transcoder/003-onetoffoli-slot-3x3-onehot-cg92.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    1548,
+    28208,
+    60768,
+    46
+   ],
+   "metrics": {
+    "cx": 1548,
+    "t_fixed": 1042,
+    "n_rot": 433,
+    "t_eps": 28208,
+    "t_estimate": {
+     "1e-06": 26933.107571552104,
+     "1e-10": 44193.84595258684
+    },
+    "t_measured": {
+     "1e-06": 28208,
+     "1e-10": 45588
+    },
+    "synth_error_bound": 0.00043299999999999995,
+    "depth": 2187,
+    "depth_ct": 60768,
+    "qubits": 46,
+    "gates": {
+     "cx": 1548,
+     "h": 1122,
+     "t": 513,
+     "tdg": 513,
+     "rz": 449,
+     "s": 248,
+     "sdg": 236,
+     "x": 174,
+     "z": 48
+    },
+    "measured": true,
+    "core_calls": 1
+   },
+   "parent": "r02-F2-relaxed-002",
+   "verdict": {
+    "ok": true,
+    "total_error": 3.687641887039517e-12,
+    "block_error": 3.747199946687453e-13,
+    "dropped_total": 2.8797588967341322e-12,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 1.475056754815807e-11,
+    "certified": true,
+    "engine": "sparse",
+    "method": "composition",
+    "n_inputs": 38416
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 85.98019862174988
+  },
+  {
+   "label": "003-marked-3x3-pairs-106cx",
+   "id": "r03-F2-relaxed-003",
+   "family": "F2-relaxed",
+   "program_sha256": "097a5fcd3a06c1b70cb7465c6e4564780d2aad0b404a1f1fdd9a07e600b2d192",
+   "program_path": "compress/programs/kslink_j1/F2-relaxed/003-marked-3x3-pairs-106cx.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    1660,
+    27328,
+    68024,
+    46
+   ],
+   "metrics": {
+    "cx": 1660,
+    "t_fixed": 1122,
+    "n_rot": 417,
+    "t_eps": 27328,
+    "t_estimate": {
+     "1e-06": 26056.392280224543,
+     "1e-10": 42679.3204670409
+    },
+    "t_measured": {
+     "1e-06": 27328,
+     "1e-10": 44116
+    },
+    "synth_error_bound": 0.000417,
+    "depth": 3169,
+    "depth_ct": 68024,
+    "qubits": 46,
+    "gates": {
+     "cx": 1660,
+     "h": 1122,
+     "t": 545,
+     "tdg": 545,
+     "rz": 449,
+     "s": 252,
+     "sdg": 240,
+     "x": 174,
+     "z": 48
+    },
+    "measured": true,
+    "core_calls": 1
+   },
+   "parent": "r02-F2-relaxed-002",
+   "verdict": {
+    "ok": true,
+    "total_error": 2.762773984745249e-12,
+    "block_error": 4.0793463726127954e-13,
+    "dropped_total": 1.9216763518473292e-12,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 1.1051095938980996e-11,
+    "certified": true,
+    "engine": "sparse",
+    "method": "composition",
+    "n_inputs": 38416
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 44.215373039245605
+  },
+  {
+   "label": "003-absorb-lo2-flip-into-ry-walk",
+   "id": "r03-F3-tcount-003",
+   "family": "F3-tcount",
+   "program_sha256": "4f49dda8561eb27bf291fc6e7e8c31891e65202d7598d1a2fd7c319c284e75a5",
+   "program_path": "compress/programs/kslink_j1/F3-tcount/003-absorb-lo2-flip-into-ry-walk.py",
+   "valid": true,
+   "reason": "ok",
+   "key": [
+    1652,
+    29216,
+    61870,
+    46
+   ],
+   "metrics": {
+    "cx": 1652,
+    "t_fixed": 1058,
+    "n_rot": 449,
+    "t_eps": 29216,
+    "t_estimate": {
+     "1e-06": 27905.82286287966,
+     "1e-10": 45804.37143813277
+    },
+    "t_measured": {
+     "1e-06": 29216,
+     "1e-10": 47236
+    },
+    "synth_error_bound": 0.00044899999999999996,
+    "depth": 2579,
+    "depth_ct": 61870,
+    "qubits": 46,
+    "gates": {
+     "cx": 1652,
+     "h": 1330,
+     "t": 529,
+     "tdg": 529,
+     "rz": 449,
+     "s": 312,
+     "sdg": 300,
+     "x": 142,
+     "z": 64
+    },
+    "measured": true,
+    "core_calls": 1
+   },
+   "parent": "r02-F2-relaxed-002",
+   "verdict": {
+    "ok": true,
+    "total_error": 3.6093566871223424e-12,
+    "block_error": 4.737216510235637e-13,
+    "dropped_total": 2.702472040462139e-12,
+    "leak_amplitude": 0.0,
+    "span_leak": 0.0,
+    "gauss_residual": 1.443742674848937e-11,
+    "certified": true,
+    "engine": "sparse",
+    "method": "composition",
+    "n_inputs": 38416
+   },
+   "alt_ok": [
+    true,
+    true
+   ],
+   "skeleton_equal": true,
+   "wall_s": 48.885416984558105
+  }
+ ],
+ "split_error": {
+  "beta": 0.61,
+  "value": 0.6748252062433605
+ },
+ "synthesis_verification": {
+  "ok": null,
+  "reason": "not simulated at j_max = 1 (METHODS 14.7); bound N_rot * eps",
+  "bound": 0.00043299999999999995
+ },
+ "wall_s": 183.66840147972107,
+ "written_utc": "2026-12-04T07:38:57Z"
+}
