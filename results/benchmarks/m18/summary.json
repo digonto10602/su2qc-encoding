@@ -1,0 +1,358 @@
+{
+ "commit": "dbd4f21",
+ "baseline_report": "reports/benchmarks/311-m17-kslink-j1.md (commit 33ba620)",
+ "machine": "omnicommander i7-12700KF 20 logical CPUs 31 GiB no GPU kernel 7.2.15, python 3.12, OMP/OPENBLAS/MKL=1, PYTHONHASHSEED=20261104, taskset -c 2 for timed single-thread jobs",
+ "candidate_full_seed": {
+  "wall_s": {
+   "n": 3,
+   "median": 84.9693987860228,
+   "min": 83.18555895899772,
+   "max": 85.85542245401302,
+   "values": [
+    83.18555895899772,
+    85.85542245401302,
+    84.9693987860228
+   ]
+  },
+  "rss_child_mb": {
+   "n": 3,
+   "median": 1535.02734375,
+   "min": 1534.44921875,
+   "max": 1537.1953125,
+   "values": [
+    1537.1953125,
+    1535.02734375,
+    1534.44921875
+   ]
+  },
+  "cgroup_peak_mb": {
+   "n": 3,
+   "median": 1486.90625,
+   "min": 1486.69921875,
+   "max": 1512.43359375,
+   "values": [
+    1512.43359375,
+    1486.90625,
+    1486.69921875
+   ]
+  },
+  "rc": [
+   0,
+   0,
+   0
+  ],
+  "load_start": [
+   "0.74 1.25 1.73",
+   "2.00 1.50 1.73",
+   "1.71 1.64 1.74"
+  ]
+ },
+ "candidate_full_F1-transcoder": {
+  "wall_s": {
+   "n": 3,
+   "median": 73.5723657309718,
+   "min": 72.63948244298808,
+   "max": 73.84602775599342,
+   "values": [
+    72.63948244298808,
+    73.84602775599342,
+    73.5723657309718
+   ]
+  },
+  "rss_child_mb": {
+   "n": 3,
+   "median": 1531.41015625,
+   "min": 1530.87109375,
+   "max": 1541.51171875,
+   "values": [
+    1531.41015625,
+    1530.87109375,
+    1541.51171875
+   ]
+  },
+  "cgroup_peak_mb": {
+   "n": 3,
+   "median": 1485.50390625,
+   "min": 1483.59375,
+   "max": 1497.0546875,
+   "values": [
+    1485.50390625,
+    1483.59375,
+    1497.0546875
+   ]
+  },
+  "rc": [
+   0,
+   0,
+   0
+  ],
+  "load_start": [
+   "1.20 1.29 1.70",
+   "1.86 1.60 1.74",
+   "2.67 1.91 1.82"
+  ]
+ },
+ "compose": {
+  "import": {
+   "n": 3,
+   "median": 0.2580089250113815,
+   "min": 0.25626592300250195,
+   "max": 0.2748112349945586,
+   "values": [
+    0.2580089250113815,
+    0.2748112349945586,
+    0.25626592300250195
+   ]
+  },
+  "build_circuits": {
+   "n": 3,
+   "median": 6.827878283977043,
+   "min": 6.820875054021599,
+   "max": 6.890144628996495,
+   "values": [
+    6.827878283977043,
+    6.890144628996495,
+    6.820875054021599
+   ]
+  },
+  "oracle_target": {
+   "n": 3,
+   "median": 5.495189926994499,
+   "min": 5.483090613997774,
+   "max": 5.505867277999641,
+   "values": [
+    5.505867277999641,
+    5.483090613997774,
+    5.495189926994499
+   ]
+  },
+  "core_verdict": {
+   "n": 3,
+   "median": 6.297626918996684,
+   "min": 6.277326313982485,
+   "max": 6.380417988984846,
+   "values": [
+    6.297626918996684,
+    6.380417988984846,
+    6.277326313982485
+   ]
+  },
+  "evaluate_wrap_given_cv": {
+   "n": 3,
+   "median": 11.646647935995134,
+   "min": 11.346881700999802,
+   "max": 11.686733713984722,
+   "values": [
+    11.686733713984722,
+    11.646647935995134,
+    11.346881700999802
+   ]
+  },
+  "evaluate_wrap_given_cv_2nd": {
+   "n": 3,
+   "median": 10.08183268699213,
+   "min": 9.855466348002665,
+   "max": 10.26704826997593,
+   "values": [
+    10.08183268699213,
+    10.26704826997593,
+    9.855466348002665
+   ]
+  },
+  "evaluate_wrap_cvNone_incl_core": {
+   "n": 3,
+   "median": 16.44042772401008,
+   "min": 16.187736682972172,
+   "max": 16.690369440999348,
+   "values": [
+    16.44042772401008,
+    16.690369440999348,
+    16.187736682972172
+   ]
+  },
+  "rss_mb": {
+   "n": 3,
+   "median": 1511.4609375,
+   "min": 1509.97265625,
+   "max": 1525.79296875,
+   "values": [
+    1509.97265625,
+    1525.79296875,
+    1511.4609375
+   ]
+  },
+  "cgroup_peak_mb": {
+   "n": 3,
+   "median": 1456.28515625,
+   "min": 1455.875,
+   "max": 1472.73828125,
+   "values": [
+    1455.875,
+    1472.73828125,
+    1456.28515625
+   ]
+  },
+  "verdict": {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.659311296085248e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 1.4637245184340993e-11,
+   "method": "composition",
+   "engine": "sparse",
+   "seconds": 11.685923099517822,
+   "n_inputs": 38416,
+   "dropped_total": 2.846576481031463e-12,
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "block_error": 3.7957181941714485e-13,
+   "leak_amplitude": 0.0,
+   "span_leak": 0.0,
+   "total_error": 3.659311296085248e-12
+  },
+  "load_start": [
+   "1.43 1.36 1.70",
+   "1.98 1.66 1.75",
+   "2.00 1.91 1.83"
+  ]
+ },
+ "m18_full": {
+  "wall_s": [
+   833.4241133930045
+  ],
+  "rss_child_mb": [
+   1966.1640625
+  ],
+  "cgroup_peak_mb": [
+   1927.40625
+  ],
+  "rc": [
+   0
+  ],
+  "load_start": [
+   "1.82 1.86 1.82"
+  ],
+  "stdout_tail": "robust-pairs.json {'kslink_j1': (19, [9]), 'spinnet_j1': (19, [9]), 'lsh_j1': (19, [9])}\ngate-table.json: kslink_j1   final\ngate-table.json: spinnet_j1  final\ngate-table.json: lsh_j1      final\ngate-table.json: rishon      not applicable: the model has no j_max (prompts/500 \u00a71; decided by Digonto 2026-12-02)\ngate-table.json: fuzzy       not applicable: the model has no j_max (prompts/500 \u00a71; decided by Digonto 2026-12-02)\nwrote ['/home/digimonk/Projects/su2qc-encoding/scratch/wt18/results/j1/crosscheck/growth.pdf', '/home/digimonk/Projects/su2qc-encoding/scratch/wt18/results/j1/crosscheck/tradeoff.pdf', '/home/digimonk/Projects/su2qc-encoding/scratch/wt18/results/j1/crosscheck/truncation.pdf'] and /home/digimonk/Projects/su2qc-encoding/scratch/wt18/results/j1/crosscheck/tables.md\n",
+  "stderr": ""
+ },
+ "m18_skip": {
+  "wall_s": [
+   21.665692817012314
+  ],
+  "rss_child_mb": [
+   242.9453125
+  ],
+  "cgroup_peak_mb": [
+   303.13671875
+  ],
+  "rc": [
+   0
+  ],
+  "load_start": [
+   "1.67 1.71 1.77"
+  ],
+  "stdout_tail": "gate-table.json: kslink_j1   final\ngate-table.json: spinnet_j1  final\ngate-table.json: lsh_j1      final\ngate-table.json: rishon      not applicable: the model has no j_max (prompts/500 \u00a71; decided by Digonto 2026-12-02)\ngate-table.json: fuzzy       not applicable: the model has no j_max (prompts/500 \u00a71; decided by Digonto 2026-12-02)\nwrote ['/home/digimonk/Projects/su2qc-encoding/scratch/wt18/results/j1/crosscheck/growth.pdf', '/home/digimonk/Projects/su2qc-encoding/scratch/wt18/results/j1/crosscheck/tradeoff.pdf', '/home/digimonk/Projects/su2qc-encoding/scratch/wt18/results/j1/crosscheck/truncation.pdf'] and /home/digimonk/Projects/su2qc-encoding/scratch/wt18/results/j1/crosscheck/tables.md\n",
+  "stderr": ""
+ },
+ "m18_embed": {
+  "wall_s": [
+   0.07408946400391869,
+   0.06554708801559173,
+   0.06347127602202818
+  ],
+  "rss_child_mb": [
+   35.484375,
+   35.27734375,
+   35.2265625
+  ],
+  "cgroup_peak_mb": [
+   22.60546875,
+   22.3359375,
+   22.609375
+  ],
+  "rc": [
+   0,
+   0,
+   0
+  ],
+  "load_start": [
+   "1.82 1.86 1.82",
+   "1.48 1.66 1.75",
+   "1.48 1.66 1.75"
+  ],
+  "stdout_tail": "embed docs/report-15-jmax1-cross-encoding.md False\nembed docs/report-14-plaquette-explainer.html False\n",
+  "stderr": ""
+ },
+ "m18_accept": {
+  "wall_s": [
+   25.294475542992586
+  ],
+  "rss_child_mb": [
+   291.3984375
+  ],
+  "cgroup_peak_mb": [
+   6691.6875
+  ],
+  "rc": [
+   0
+  ],
+  "load_start": [
+   "1.48 1.66 1.75"
+  ],
+  "stdout_tail": "bringing up nodes...\nbringing up nodes...\n\n.....................                                                    [100%]\n21 passed in 25.08s\n",
+  "stderr": ""
+ },
+ "ab_control_headline_full": {
+  "note": "interleaved ctl(33ba620)/new(dbd4f21), headline candidate --full, taskset -c 2",
+  "ctl": {
+   "wall_s": [
+    71.1252094139927,
+    71.2062122800271,
+    71.08188949900796
+   ],
+   "median": 71.1252094139927,
+   "rss_child_mb": [
+    1525.515625,
+    1518.17578125,
+    1524.8125
+   ],
+   "load_start": [
+    "1.08 1.45 1.66",
+    "1.67 1.53 1.66",
+    "1.45 1.45 1.61"
+   ]
+  },
+  "new": {
+   "wall_s": [
+    71.13243379900814,
+    71.15710036200471,
+    71.31048195701442
+   ],
+   "median": 71.15710036200471,
+   "rss_child_mb": [
+    1534.171875,
+    1531.7734375,
+    1549.09375
+   ],
+   "load_start": [
+    "1.45 1.48 1.65",
+    "1.27 1.43 1.61",
+    "1.76 1.55 1.63"
+   ]
+  },
+  "ratio_new_over_ctl_median": 1.0004483775622561
+ },
+ "recorded_311": {
+  "headline_full_s": 71.1,
+  "seed_full_s": 83.1,
+  "compose_given_cv_s": 11.35,
+  "compose_with_core_s": 16.01,
+  "headline_rss_mb": 1548,
+  "m18_results_ref_s": 826
+ },
+ "date": "2026-12-04",
+ "seed_note": "no randomness in timed jobs; PYTHONHASHSEED=20261104"
+}
