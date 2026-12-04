@@ -1,0 +1,227 @@
+{
+ "id": "r02-F2-relaxed-002",
+ "program_path": "compress/programs/kslink_j1/F2-relaxed/002-reflection-ucr-corner-108cx.py",
+ "program_sha256": "9f8152765d9efe7a06a35625a0ab78df169184d143eeb6641cbb4694b9ded8e0",
+ "parent": "r01-F2-relaxed-001",
+ "family": "F2-relaxed",
+ "round": 2,
+ "valid": true,
+ "reason": "ok",
+ "key": [
+  1676,
+  30192,
+  74468,
+  46
+ ],
+ "cell": [
+  85,
+  119
+ ],
+ "metrics_raw": {
+  "cx": 1676,
+  "t_fixed": 1042,
+  "n_rot": 465,
+  "t_eps": 30192,
+  "t_estimate": {
+   "1e-06": 28846.53815420722,
+   "1e-10": 47382.89692367871
+  },
+  "t_measured": {
+   "1e-06": 30192,
+   "1e-10": 48868
+  },
+  "synth_error_bound": 0.00046499999999999997,
+  "depth": 3521,
+  "depth_ct": 74468,
+  "qubits": 46,
+  "gates": {
+   "cx": 1676,
+   "h": 1250,
+   "t": 513,
+   "tdg": 513,
+   "rz": 481,
+   "s": 268,
+   "sdg": 256,
+   "x": 142,
+   "z": 48
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "metrics_polished": null,
+ "verdict_nominal": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 2.7738479175374232e-12,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.5777812915297997e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 1.1095391670149693e-11,
+  "method": "composition",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 1.9087738721904653e-12,
+  "block_error": 4.319110497103184e-13,
+  "leak_amplitude": 0.0,
+  "seconds": 12.087038516998291,
+  "n_inputs": 38416,
+  "span_leak": 0.0,
+  "total_error": 2.7738479175374232e-12,
+  "failing_inputs": [],
+  "extra": {
+   "core_error": 4.3316299563663985e-13,
+   "leak_pre": 0.0,
+   "leak_post": 0.0,
+   "dropped_pre": 9.454535918723677e-13,
+   "dropped_post": 9.633202803180976e-13,
+   "frobenius": 1.1350460108356867e-11,
+   "schur": 4.319110497103184e-13,
+   "n_core_inputs": 650,
+   "gauss": "bound_4x_total_error",
+   "prune_fraction": 0.5,
+   "n_mid": 38416,
+   "n_rest": 625,
+   "core_seconds": 7.5426342487335205
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.4721130850113183e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.457599775672423e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 9.888452340045273e-12,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.9087738721904653e-12,
+   "block_error": 2.218883326166065e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 12.077106952667236,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 2.4721130850113183e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 3.4145088020424633e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 9.454535918723677e-13,
+    "dropped_post": 9.633202803180976e-13,
+    "frobenius": 1.1351588098109264e-11,
+    "schur": 2.218883326166065e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 8.032772064208984
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 2.8726494343041105e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2100672746005529e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 1.1490597737216442e-11,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 1.9087738721904653e-12,
+   "block_error": 4.2984854222431256e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 11.987588167190552,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 2.8726494343041105e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 5.340270198893325e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 9.454535918723677e-13,
+    "dropped_post": 9.633202803180976e-13,
+    "frobenius": 1.1347195031003579e-11,
+    "schur": 4.2984854222431256e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 7.328533887863159
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "discoveries": [
+  "DISCOVERY: In the slot basis with the left-end signs applied, every two-state Clebsch-Gordan sector of a j <= 1 corner is a reflection [[c, s], [s, -c]] = R_y(theta) Z with theta in {pi/2, phi, pi - phi}; one unconditional Z plus a uniformly controlled R_y replaces all sector flags (K, FT, FH, FB), and an angle of -pi on single-state sectors (a classical X with the right sign) can absorb part of a preceding classical correction (here the j_n = 0 slot-index gadget, 3 CX).",
+  "DISCOVERY: The relaxed (Schur) frame does not remove the frame-code stage: (delta, n) is link-dependent, so kappa = J - M must be formed from link data before the core; kappa = n - delta (5 CX) stayed the cheapest, and garbage = gamma(M) on the F bits only moves cost into the code stage.",
+  "DISCOVERY: A multiplexed R_y over 5-6 binary flags is a sparse Walsh-fit problem: minimise support by exact enumeration/MILP (here 9-11 terms), then order the terms by a Gray-type walk; merging an extra control (P2 of the 3x3 block) into the same multiplexor cost more (20 CZ) than two separate small ones (14 + 4)."
+ ],
+ "summary": "relaxed-frame corner transform at 108 CX (F3's 124): the four 2-state rotation blocks become ONE multiplexed R_y on P1 after a global Z (every 2x2 CG block is a reflection R_y(theta) Z), its angle a sparse 11-term Walsh series over the live link flags (X = a1 b1, T1 = X (a2+b2), N1, N2, a2, b1) walked with 16 CZ; theta = -pi on the j_n = 0 sectors absorbs the j_n = 0 branch of the slot index; the 3x3 block is two doubly controlled R_y (4 CZ each) plus one AND move; frame code keeps kappa = n - delta and reads [floor J_max >= 1] = X + u + T1 (3 CX) from the live flags.",
+ "evaluator_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12",
+ "spec_sha256": "6e941f75e307978dd16b0e64eec4981c338d4ece6d0c3603b6a71f9cb0c43f11",
+ "git_commit": "30a9c8b",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "qiskit": "2.5.2",
+  "qiskit_aer": "0.17.2",
+  "pygridsynth": "1.2.0"
+ },
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "machine": "omnicommander x86_64 cpus=20",
+ "wall_s": 45.0627326965332,
+ "written_utc": "2026-12-04T06:04:18Z",
+ "git_dirty": true,
+ "synthesis": {
+  "measured": true,
+  "synth_error_bound": 0.00046499999999999997
+ },
+ "lean": {
+  "status": "n_a",
+  "reason": "no Lean checker at j_max = 1 (METHODS 14.9)"
+ },
+ "mode": "full",
+ "encoding_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12"
+}
