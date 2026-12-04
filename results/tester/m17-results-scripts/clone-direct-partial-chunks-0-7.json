@@ -1,0 +1,124 @@
+{
+ "encoding": "kslink_j1",
+ "kind": "compressed_step_direct_check",
+ "jmax": 1.0,
+ "provenance": {
+  "git_commit": "5d808e3",
+  "git_dirty": false,
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "qiskit": "2.5.2",
+   "qiskit_aer": "0.17.2",
+   "pygridsynth": "1.2.0"
+  },
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu_count": 20,
+  "seeds": {
+   "svds_v0": 20261204
+  },
+  "timestamp_utc": "2026-12-04T08:09:02Z",
+  "command": "tools/run-capped python scripts/m17_direct_check.py --chunks 0,7 --root /home/digimonk/Projects/su2qc-encoding/scratch/tester-m17clone",
+  "machine": "omnicommander",
+  "gate_record": false
+ },
+ "complete": false,
+ "certificate": true,
+ "note": "Direct whole-step simulation of the headline on all inner codes, no core / pre / post split, reference of scripts/m16_direct_check.py (T_ref^T (V (x) 1_M) T_ref).  certificate = error_schur + leak + dropped_quadrature <= tol (then a second certificate; otherwise a cross-check).  error = ARPACK largest singular value of E (estimate from below, clamped into the rigorous bracket).",
+ "params": {
+  "alpha": 0.37,
+  "beta": 0.61,
+  "headline_id": "r03-F1-transcoder-003",
+  "program_sha256": "3d73972e799b4e291a876926683975845313931540b5dc152d4a079cca2acaea",
+  "program_path": "compress/programs/kslink_j1/F1-transcoder/003-onetoffoli-slot-3x3-onehot-cg92.py",
+  "core_program_sha256": "676d5da7f83e109d50d1a16c755ebc1895bc0c47023a02873ef44e407f9d50f3",
+  "core_entry_id": "r07-F3-valueflags-007",
+  "evaluator_sha256": "079a1d72a9f2ab3209d335ccabcb85bb0d50d8b6fc150e5cf1891ac5a1696b12",
+  "spec_sha256": "6e941f75e307978dd16b0e64eec4981c338d4ece6d0c3603b6a71f9cb0c43f11",
+  "cx": 1548,
+  "qubits": 46,
+  "core_calls": 1,
+  "compressed_json_commit": "5d808e3",
+  "compressed_json_gate_record": true,
+  "circuit_sha256": "d2f60ff9d104da1541dd8158cb02c0b14c809ab7426b85c67e26306a61583fdb",
+  "chunk": 2048,
+  "sub_batch": 32,
+  "n_chunks": 19,
+  "cache_format": "m17-direct-v1"
+ },
+ "result": {
+  "n_inputs": 4096,
+  "error": 7.604910119121476e-14,
+  "error_schur": 3.295961134670642e-13,
+  "error_frobenius": 4.557968859300752e-12,
+  "leak": 0.0,
+  "dropped_quadrature": 2.1722558327574087e-12,
+  "phase": [
+   -1.0,
+   3.591662404298687e-15
+  ],
+  "error_svds": 7.604024628371301e-14,
+  "error_chunk_max": 7.604910119121476e-14,
+  "error_chunk_quadrature": 1.0747636054027612e-13,
+  "leak_max_column": 0.0
+ },
+ "checks": {
+  "tol": 1e-10,
+  "error_plus_leak": 3.295961134670642e-13,
+  "error_plus_leak_le_tol": true,
+  "headline_total_error": 3.687641887039517e-12,
+  "error_le_composition_bound": true
+ },
+ "resources": {
+  "chunk_wall_s": [
+   71.30581641197205,
+   126.78607058525085
+  ],
+  "core_seconds_total": 198.0918869972229,
+  "peak_rss_gib_max": 1.0308952331542969,
+  "assembly_wall_s": 5.708324193954468,
+  "this_invocation_wall_s": 147.948260307312,
+  "jobs": 2
+ },
+ "chunks": [
+  {
+   "start": 0,
+   "stop": 2048,
+   "error_2norm": 7.604910119121476e-14,
+   "error_frobenius": 3.2086573089127086e-12,
+   "error_schur": 2.4272808942969203e-13,
+   "leak_frobenius": 0.0,
+   "leak_max_column": 0.0,
+   "dropped_total": 1.4970708093442642e-12,
+   "n_amps": 65251,
+   "n_sub_batches": 64,
+   "sub_batch_min": 32,
+   "wall_s": 71.30581641197205,
+   "peak_rss_gib": 0.5814857482910156,
+   "key": "bd5adba11913dcac3524b115",
+   "simulated_at_commit": "fa51174",
+   "simulated_dirty": false,
+   "simulated_utc": "2026-12-04T08:10:28Z"
+  },
+  {
+   "start": 14336,
+   "stop": 16384,
+   "error_2norm": 7.594539013654348e-14,
+   "error_frobenius": 3.237220782757403e-12,
+   "error_schur": 1.662978458006133e-13,
+   "leak_frobenius": 0.0,
+   "leak_max_column": 0.0,
+   "dropped_total": 1.5739994900754869e-12,
+   "n_amps": 25983,
+   "n_sub_batches": 64,
+   "sub_batch_min": 32,
+   "wall_s": 126.78607058525085,
+   "peak_rss_gib": 1.0308952331542969,
+   "key": "05de37a1f1cdc5037ca89810",
+   "simulated_at_commit": "fa51174",
+   "simulated_dirty": false,
+   "simulated_utc": "2026-12-04T08:11:24Z"
+  }
+ ]
+}
