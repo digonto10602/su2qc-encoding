@@ -1,0 +1,189 @@
+{
+ "valid": true,
+ "reason": "ok",
+ "mode": "full",
+ "message": "",
+ "spec_sha256": "6e941f75e307978dd16b0e64eec4981c338d4ece6d0c3603b6a71f9cb0c43f11",
+ "seeds": {
+  "trial_seed": 0,
+  "transpiler_logical": 20261104,
+  "clifford_t_pass_manager": 12345,
+  "gridsynth": 0
+ },
+ "verdict": {
+  "ok": true,
+  "reason": "ok",
+  "op_norm_error": 3.659311296085248e-12,
+  "max_leak": 0.0,
+  "dirty_ancilla": 0.0,
+  "phase": [
+   -1.0,
+   2.554434930062061e-15
+  ],
+  "outer_bits_read": 0,
+  "n_blocks": 1,
+  "gauss_residual": 1.4637245184340993e-11,
+  "method": "composition",
+  "engine": "sparse",
+  "engine_accuracy": 0.0,
+  "certified": true,
+  "tolerances": {
+   "tol_err": 1e-10,
+   "tol_gauss": 1e-10
+  },
+  "dropped_total": 2.846576481031463e-12,
+  "block_error": 3.7957181941714485e-13,
+  "leak_amplitude": 0.0,
+  "seconds": 12.515064001083374,
+  "n_inputs": 38416,
+  "span_leak": 0.0,
+  "total_error": 3.659311296085248e-12,
+  "failing_inputs": [],
+  "extra": {
+   "core_error": 4.3316299563663985e-13,
+   "leak_pre": 0.0,
+   "leak_post": 0.0,
+   "dropped_pre": 1.3844352632856731e-12,
+   "dropped_post": 1.46214121774579e-12,
+   "frobenius": 9.819919403127105e-12,
+   "schur": 3.7957181941714485e-13,
+   "n_core_inputs": 650,
+   "gauss": "bound_4x_total_error",
+   "prune_fraction": 0.5,
+   "n_mid": 38416,
+   "n_rest": 625,
+   "core_seconds": 6.188531398773193
+  }
+ },
+ "verdicts_alt": [
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.3833196332365144e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    6.437629277843824e-15
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 1.3533278532946058e-11,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 2.846576481031463e-12,
+   "block_error": 1.952922720008047e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 10.784488677978516,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 3.3833196332365144e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 3.4145088020424633e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 1.3844352632856731e-12,
+    "dropped_post": 1.46214121774579e-12,
+    "frobenius": 9.821454012109522e-12,
+    "schur": 1.952922720008047e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 6.583147764205933
+   }
+  },
+  {
+   "ok": true,
+   "reason": "ok",
+   "op_norm_error": 3.7601039932874346e-12,
+   "max_leak": 0.0,
+   "dirty_ancilla": 0.0,
+   "phase": [
+    -1.0,
+    1.2073225453697881e-14
+   ],
+   "outer_bits_read": 0,
+   "n_blocks": 1,
+   "gauss_residual": 1.5040415973149738e-11,
+   "method": "composition",
+   "engine": "sparse",
+   "engine_accuracy": 0.0,
+   "certified": true,
+   "tolerances": {
+    "tol_err": 1e-10,
+    "tol_gauss": 1e-10
+   },
+   "dropped_total": 2.846576481031463e-12,
+   "block_error": 3.795004923666393e-13,
+   "leak_amplitude": 0.0,
+   "seconds": 10.357393264770508,
+   "n_inputs": 38416,
+   "span_leak": 0.0,
+   "total_error": 3.7601039932874346e-12,
+   "failing_inputs": [],
+   "extra": {
+    "core_error": 5.340270198893325e-13,
+    "leak_pre": 0.0,
+    "leak_post": 0.0,
+    "dropped_pre": 1.3844352632856731e-12,
+    "dropped_post": 1.46214121774579e-12,
+    "frobenius": 9.817314456138875e-12,
+    "schur": 3.795004923666393e-13,
+    "n_core_inputs": 650,
+    "gauss": "bound_4x_total_error",
+    "prune_fraction": 0.5,
+    "n_mid": 38416,
+    "n_rest": 625,
+    "core_seconds": 6.678421497344971
+   }
+  }
+ ],
+ "skeleton_equal": true,
+ "metrics": {
+  "cx": 1548,
+  "t_fixed": 1042,
+  "n_rot": 433,
+  "t_eps": 28208,
+  "t_estimate": {
+   "1e-06": 26933.107571552104,
+   "1e-10": 44193.84595258684
+  },
+  "t_measured": {
+   "1e-06": 28208,
+   "1e-10": 45588
+  },
+  "synth_error_bound": 0.00043299999999999995,
+  "depth": 2251,
+  "depth_ct": 59596,
+  "qubits": 46,
+  "gates": {
+   "cx": 1548,
+   "h": 1122,
+   "t": 513,
+   "tdg": 513,
+   "rz": 449,
+   "s": 248,
+   "sdg": 236,
+   "x": 174,
+   "z": 48
+  },
+  "measured": true,
+  "core_calls": 1
+ },
+ "program_sha256": "7859af14f5ca31b12c681c4c1bb0019b9fd216d11138ef3de826e60c63af096b",
+ "wall_s": 77.636483669281,
+ "discoveries": [
+  "DISCOVERY: The 3x3 block cannot drop to 2 rotations at equal CX: a 2-rotation (marked) phi step needs a single-parity marker that is 1 exactly on the pair, and the only parities of the block-only wires are P2 and F3 + P2, so J = 2 and J = 0 leave on a P1 pair; a meet-in-the-middle search over cx/Toffoli on (P1, P2, N1, N2, Z, Y) shows the 10-CX kappa + floor-J stage exists only for the codes J2 = 00, J1 = 10 (J0 = 01 or 11), every other block output code needs >= 11 CX (the P2-marked codes >= 12), so the marked block costs >= 21 CX against 20.",
+  "DISCOVERY: The main R_y multiplexor needs 10 non-Clifford rotations on (X, T1, n0, n1, a2, b1) even with all 64 masks allowed (Z/32 elimination with component signs, greedy over the 16 feasible phi cosets): mod 8 the odd masks must realise g = [2-state sector] = X n0 + T1 n1, which is no single product of affine forms on the 27 contexts (any 12 available wires), and the mod-16 cubic terms forbid putting the phi-pair odd part on the phi coset; W = [n = 2 mod 4] admits 9 rotations but its support needs a 28-CZ walk."
+ ],
+ "summary": "r03-F1-transcoder-003 (1548 CX, 92-CX corner, 14 synthesised rotations per corner) with the 3x3 block's doubly controlled R_y split around the main walk: the block's Clifford/Toffoli prefix (ch, cx, Toffoli, ch; it acts only on j_p = j_n = 1, n = 2 states, where the main multiplexor is the identity) moves in front of the main R_y walk, and the 4-rotation multiplexor over (F3, P1) is walked 0 -> F3 -> F3+P1 -> P1 -> 0 so its first two rotations touch only (P2, F3) and run in parallel with the 10-rotation walk on P1; same gates, CX, T and rotations, shorter Clifford+T critical path."
+}
