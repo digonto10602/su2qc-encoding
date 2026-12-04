@@ -293,7 +293,7 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
    <div>
     <p>Each link now has the spin-1 states as well: $1+4+9=14$ states instead of 5, and the plaquette has <span data-m18="states_one"></span> physical states instead of <span data-m18="states_half"></span> [METHODS §4]. Three things change:</p>
     <ul>
-     <li><b>Corners get richer.</b> With spins up to 1, two links can couple to $J\in\{0,1,2\}$, so a corner can hold up to three singlets. The spin-network corner label needs more than one bit.</li>
+     <li><b>Corners get richer.</b> With spins up to 1, two spin-1 links can couple to $J\in\{0,1,2\}$ (in general two links with spins up to 1 give $J\in\{0,\tfrac12,1,\tfrac32,2\}$, and the two link spins fix whether $2J$ is even or odd), so a corner can hold up to three singlets. The spin-network corner label needs more than one bit.</li>
      <li><b>The plaquette is no longer a simple pairing.</b> $U$ now steps $0\leftrightarrow\tfrac12\leftrightarrow1$, so $H_B$ connects chains of states, not just pairs. Its matrix elements involve more $6j$ symbols.</li>
      <li><b>$H_E$ has two phases</b>, $\tfrac34$ and $2$, so $U_E$ needs two rotations per link.</li>
     </ul>
@@ -305,7 +305,7 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
      <li><span class="tag done">done</span> M12, M13: spin-network step as a general circuit, then compressed.</li>
      <li><span class="tag done">done</span> M14, M15: LSH step, then compressed.</li>
      <li><span class="tag done">done</span> M16, M17: KS link basis step, then compressed.</li>
-     <li><span class="tag done">done</span> M18: one cross-encoding comparison (<a href="report-15-jmax1-cross-encoding.md">Report 15</a>) and this page. Every circuit was simulated exactly on every physical input, as at $j_{\max}=\tfrac12$.</li>
+     <li><span class="tag done">done</span> M18: one cross-encoding comparison (<a href="report-15-jmax1-cross-encoding.md">Report 15</a>) and this page. Every headline was verified on every physical input at three angle pairs, as at $j_{\max}=\tfrac12$; the Clifford+T versions behind the T counts are bounded, not simulated, and one of the cost pairs is declined (see the limits below).</li>
     </ol>
    </div>
   </div>
@@ -338,8 +338,8 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
   <div class="hl">
    <div><h4>C01: class product</h4><p>Every $j_{\max}=1$ count is for the 16-class product, not for $e^{-i\beta H_B}$; the growth from $j_{\max}=\tfrac12$ compares an exact layer with a product formula, so it is not a like-for-like scaling law.</p></div>
    <div><h4>C02: shared core</h4><p>The three headlines are one search and two wraps, not three independent searches.</p></div>
-   <div><h4>C03: declined pairs</h4><p>The project simulator stores a limited number of amplitudes and declines any circuit above it; it never accepts one. At the 20 angle pairs used for $\bar T$ it declines the pairs that the last column of the table does not count as accepted, and a second, independent engine covers those pairs in a locked test. The search itself verified three angle pairs.</p></div>
-   <div><h4>C06: CX bought with T</h4><p>For the KS link basis the CX-first headline has $\bar T=$ <span data-m18="kslink_j1.headline_t_avg" data-fmt="t"></span>, more than the lower-T entry of the same archive (<code data-m18="kslink_j1.t_first.entry"></code>, <span data-m18="kslink_j1.t_first.cx"></span> CX, $\bar T=$ <span data-m18="kslink_j1.t_first.t_bar" data-fmt="t"></span>): CX was bought with T, as in section 7. Which one to quote is your decision.</p></div>
+   <div><h4>C03: declined pairs</h4><p>The project simulator stores a limited number of amplitudes and declines any circuit above it; it never accepts one. At the 20 angle pairs used for $\bar T$ it declines the pairs that the last column of the table does not count as accepted, and a second, independent engine checks those pairs in a locked test: on all inner codes for the spin network and LSH, but only on a seeded sample of codes for the KS link basis, which is a spot check, not a certificate (Report 15, note on C03). The search itself verified three angle pairs. Because the amplitude cap was part of every check, the search could only keep circuits this simulator can check; each headline is the best such circuit found.</p></div>
+   <div><h4>C06: CX bought with T</h4><p>For the KS link basis the CX-first headline has $\bar T=$ <span data-m18="kslink_j1.headline_t_avg" data-fmt="t"></span>, more than the lower-T entry of the same archive (<code data-m18="kslink_j1.t_first.entry"></code>, <span data-m18="kslink_j1.t_first.cx"></span> CX, $\bar T=$ <span data-m18="kslink_j1.t_first.t_bar" data-fmt="t"></span>): CX was bought with T, as in section 7. Its $\bar T$ is also higher than that of the seed its loop started from (Report 15, C06). Which one to quote is your decision.</p></div>
    <div><h4>C08: T counts are bounded, not simulated</h4><p>T counts assume every rotation is replaced by a Clifford+T word of error $10^{-6}$. Those words are not simulated; they are within the synthesis bound of the verified exact-angle circuits.</p></div>
    <div><h4>C16: best found</h4><p>Every headline is the best circuit found, not a proven optimum; each loop stopped on a round or session limit.</p></div>
   </div>
@@ -363,8 +363,8 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
    <dt>MAP-Elites</dt><dd>A search archive that keeps the best solution in each cell of a feature grid, here (CX, T), so that different trade-offs survive (arXiv:1504.04909).</dd>
    <dt>Headline <span class="note">(project label)</span></dt><dd>The valid archive entry with the smallest robust key; the circuit quoted in reports.</dd>
    <dt>Class product / split error <span class="note">(project label)</span></dt><dd>At $j_{\max}=1$ the magnetic layer is not $e^{-i\beta H_B}$ itself but the ordered product of 16 factors, one per class of transitions, each exact. The distance between that product and the exact exponential (its largest singular value) is the <em>split error</em>; it is reported next to every count. At $j_{\max}=\tfrac12$ the layer is exact.</dd>
-   <dt>Core / wrap <span class="note">(project label)</span></dt><dd>The <em>core</em> is the spin-network magnetic circuit that all three $j_{\max}=1$ headlines contain. The <em>wrap</em> is the basis change around it (nothing for the spin network itself). Headline CX = core + wrap.</dd>
-   <dt>Declined</dt><dd>The project simulator refuses to check a circuit whose state would need more amplitudes than its budget. Such an angle pair is counted as <em>declined</em>, never as accepted; a second engine checks it separately.</dd>
+   <dt>Core / wrap <span class="note">(project label)</span></dt><dd>The <em>core</em> is the compressed spin-network step $U_B(\beta)U_E(\alpha)$ (electric phases and the 16-class magnetic layer) that all three $j_{\max}=1$ headlines contain. The <em>wrap</em> is the basis change around it (nothing for the spin network itself). Headline CX = core + wrap.</dd>
+   <dt>Declined</dt><dd>The project simulator refuses to check a circuit whose state would need more amplitudes than its budget. Such an angle pair is counted as <em>declined</em>, never as accepted; a second engine checks it separately, on all inner codes for the spin network and LSH and on a seeded sample of codes (a spot check) for the KS link basis.</dd>
    <dt>Transcoder <span class="note">(project label)</span></dt><dd>The LSH block that rewrites loop-number bits into spin-network bits.</dd>
   </dl>
  </div>

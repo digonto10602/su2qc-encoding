@@ -143,3 +143,54 @@ The new code computes what METHODS §14.15 says, and the physics is right:
 - the 60 robust-pair verdicts come from each loop's own evaluator.
 
 The tables and caveat numbers are generated and traceable. What fails the gate is prose. Report 15 states a Hamiltonian with half the project's magnetic coupling (N1). The page's short caveats for C03 and C06 drop the facts that make those caveats matter (N2). C03 counts a 12-code spot check as coverage for the KS-link row (N3). N1 and N2 are pure prose edits. N3 option (a) is prose too. After the edits, D1 and H1 should be re-run, since the report and page text change (blocks and data untouched).
+
+## Re-check (2026-12-04, after reports/fixes/003-m18-audit-318-prose.md)
+
+- Tree: `57ed62b` + uncommitted edits of `docs/report-15-jmax1-cross-encoding.md` and `docs/report-14-plaquette-explainer.html` (`git diff --stat`: 46 and 12 lines). No code, block or data element changed. The generator is untouched; `git diff` shows no hunk between `m18:begin` / `m18:end` markers or inside `m18-data`.
+- Locked tests on the edited tree: `tools/pytest-safe -n 2 -q -m "not slow" tests/acceptance/m18 -k "D1 or H1 or R1 or G1"` → 4 passed (9 s).
+
+### Re-check verdict: PASS WITH NOTES
+
+| Note | Status | Evidence |
+|---|---|---|
+| N1 (blocking) Hamiltonian | **FIXED** | Report line 11–13 now gives $H=\tfrac{g^2}{2}H_E+\tfrac1{g^2}H_B$, $H_B=-({\rm Tr}U_P+{\rm Tr}U_P^\dagger)$. This equals METHODS §2 and the code. It says the standard $\tfrac1{2g^2}$ form changes only the angle map, and that Table 4 and the Mathieu term use the written form. The Mathieu term now states $q=-16/g^4$ for this form against $-8/g^4$ in Bauer et al., which is consistent with my derivation above. |
+| N2 (blocking) page C03, C06 | **FIXED** | Page line 341: C03 now says the cap was part of every check, so each headline is the best circuit found that the simulator can check (audit 313 N1(b)). Page line 342: C06 now says the headline's $\bar T$ is above its loop's seed (audit 317 N2). No number was typed into the HTML (H1 green). |
+| N3 (blocking) "covered" | **FIXED (option a)** | See the detail after this table. |
+| N4 §3.5 LSH / KS lines | FIXED | LSH line 3 now describes the headline's 4-T relative-phase AND gadgets with XOR controls and the Z4 phase fix, and cites `r03-F3-native-003` and `r02-F3-native-002`. KS line 3 gives $\tfrac\pi8k+\tfrac\varphi4d$ mod $4\pi$, the $\mathbb Z/32$ elimination and the mixed-integer frame sets. This matches `compress/discoveries/kslink_j1.md` (r03-F2, r03-F3) and the program's `PHI` (`cos(φ/2)=√(2/3)`, program line 15). |
+| N5 round counts | FIXED in prose | Note "C16, round counts" after the block, and §2 "8 rounds counting the seed round 0". |
+| N6 plan parameters | FIXED with one wrong section number | See R1. |
+| N7 literature | FIXED as far as checkable offline | See the citations paragraph below. |
+| N8 inner electric layer | FIXED | Terms: $U_E(\alpha)=e^{-i\alpha H_E^{\rm inner}}$, and the outer electric energy commutes with the step (METHODS §2). |
+| N9 over-claims | FIXED | Report line 126: "at the angle pairs of the 'pairs verified' column … its target (the class-product step, caveat C01, not $e^{-i\beta H_B}$)". Page line 308: "Every headline was verified on every physical input at three angle pairs … Clifford+T versions … bounded, not simulated, and one of the cost pairs is declined". |
+| N10 glossary core | FIXED | Page line 366: "the compressed spin-network step $U_B(\beta)U_E(\alpha)$ (electric phases and the 16-class magnetic layer)". |
+| N11 corner couplings | FIXED | Page line 296 now restricts $J\in\{0,1,2\}$ to two spin-1 links and gives the general set $\{0,\tfrac12,1,\tfrac32,2\}$ with the parity of $2J$ fixed by the link spins. |
+| N12 wrap rule | FIXED | Terms (*Corner spin*, *Core / wrap*) and §2 now add "for the KS link basis also … magnetic labels that every class conserves" and "sufficient, not necessary". The necessary-and-sufficient connected-component form is quoted. It is present in METHODS §14.13(c) ("iff θ and g are constant on every group of labels connected by non-zero entries of V"), as cited. |
+| N15 class order | FIXED | Note "C01, class order" after the block cites METHODS §14.3 and audit 312 N6(b). |
+| N13 (code), N14 (numpy / `CLAUDE.md`) | OPEN, left to the coordinator as stated | No result depends on them. |
+
+**N3 in detail.**
+- Report line 46 (§2) now reads "on all 650 inner codes for the spin network and LSH, but only on 12 seeded codes of 38 416 for the KS link basis, which is a spot check (METHODS §14.15(e))".
+- Terms *Second engine* says the same.
+- A hand-written note "C03, what the second engine covers" follows the generated caveats block. It says the generated C03 sentence "is too strong for the KS link basis" and gives the indirect argument.
+- I checked the core-hash claim in that argument: `robust-pairs.json` `records.kslink_j1.core_program_sha256 == records.spinnet_j1.program_sha256` is `True`, and the same holds for `lsh_j1`.
+- Page C03 (line 341) and the glossary entry *Declined* (line 367) now say "seeded sample … spot check, not a certificate".
+- The generated C03 sentence itself is unchanged. That is acceptable because the qualifying note sits directly under it in §4. Fold the qualifier into `_caveat_text` at the next planned re-render.
+
+**Citations (N7).**
+- Jiang, Klco, Di Matteo for arXiv:2506.10945 (Sec. II.1, Eq. (7)) matches `reports/research/404-jmax1-m13-m14-compression-lsh.md:22` and METHODS §14.3.
+- DLMF §28.2 (Eqs. 28.2.1, 28.2.28), Bauer, D'Andrea, Freytsis, Grabowska arXiv:2307.11829 App. B Eqs. (B5)–(B7), Ligterink, Walet, Bishop arXiv:hep-lat/0001028, and Horn–Johnson 2nd ed. Thm 4.3.28 match METHODS §14.15 word for word.
+- Research 404 does not contain these four. The report's sentence "taken from `docs/METHODS.md` §2, §14.3, §14.15 and `reports/research/404`" is still accurate as a joint attribution.
+- None of these was checked online, in this audit or by the fixer, and the report says so. That includes the exact DLMF equation number of the symmetry $b_{2n}(-q)=b_{2n}(q)$.
+- The attributions are consistent with my own knowledge of the authors and topics.
+
+**New prose numbers.**
+- I scanned every new token outside the blocks. Result numbers: 650, 38 416, 12 (`caveats.C07.numbers.second_engine_codes`), 112 and 16 (`caveats.C06.numbers.rotations`), and 19 and pair 9 (`robust-pairs.json`) are all in the three JSON files.
+- Plan parameters now carry a plan section: `PRUNE_FRACTION_J1` = 0.5 cites prompts/500 §6 T2 and §9 Q2, which is correct (prompts/500:186, :218). The three two-qubit fields and four frame qubits cite prompts/503 §2 and §9 Q1/Q2, which is correct (prompts/503:18, :160–161). "about 14 min, 1.9 GB" cites prompts/506 §0 and §9, which is correct.
+- Method descriptions cite the discovery or program file they come from: $\tfrac\pi8k+\tfrac\varphi4d$, $\mathbb Z/32$, $4\pi$, $\cos(\varphi/2)=\sqrt{2/3}$.
+
+### New notes from the re-check (non-blocking)
+
+- **R1 — wrong section number.** Report line 223 (decisions table, prompts/504 row) cites "prompts/504 §3 item 6" for the stop rule (4 rounds / 2 without gain / 10 sessions). In `prompts/504` that rule is item 6 of **§2** "Decisions taken in this plan" (`prompts/504*.md:26,32`); §3 is "Method". Fix: "§2 item 6".
+- **R2 — C03 note rests on a formula-derived split.** The note's indirect argument for KS pair 9 says the wrap has only angle-independent rotations. It relies on the C06 split (112 constant + 16 exact), which `j1_report.py:386-387` computes by formula (N13(b)). The note also cites audit 317 N3, which measured the split directly, so the claim is supported. If N13(b) is fixed later, re-read this note.
+
+**Conclusion.** The three blocking issues are fixed. The fixes are prose only and keep the generated blocks and the page's data element byte-identical, so D1, H1, R1 and G1 stay green. **Re-check verdict: PASS WITH NOTES** (open: R1, R2, N13, N14).

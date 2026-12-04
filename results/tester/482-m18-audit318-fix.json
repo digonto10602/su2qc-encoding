@@ -1,0 +1,23 @@
+{
+ "report": "reports/tests/482-m18-audit-318-fix.md",
+ "git_commit": "57ed62b (working tree uncommitted: docs/report-14, docs/report-15, reports/fixes/003)",
+ "date": "2026-12-04",
+ "seed": "none (no stochastic check; result files read-only)",
+ "machine": "omnicommander",
+ "result_json_sha256_before_and_after": {
+  "gate-table.json": "867fd7cd54cb2dff3a7e57ad42fbacbd8cf065a53bfa12e695d6773b0093f84a",
+  "robust-pairs.json": "7c7129aea8238c37e28213291712324599d8fe345d7d06e16e920136039d8903",
+  "truncation.json": "de0af25583bb4698fe90ceaf3df6b5141ffc06bfa4ccfe679d2958952fe64356"},
+ "embed_changed": {"report15": false, "html": false},
+ "tests": {"m18_not_slow": "21 passed", "unit_k_m18_truncation_j1_report": "63 passed"},
+ "prose_numbers_checked": {
+  "reduction_cx": {"kslink": 0.9705, "spinnet": 0.9839, "lsh": 0.9809, "prose": "about 97-98 %"},
+  "state_growth": {"json": 150.69, "prose": "about 151"},
+  "headline_cx_growth": {"kslink": 13.9, "spinnet": 26.2, "lsh": 14.4, "prose": "more than an order of magnitude"},
+  "table4_g2_1": {"error_e0_half": 0.28076, "error_e0_one": 0.023605, "prose": "2.81e-01, 2.36e-02"},
+  "spinnet_half_to_one_cx": [31, 812],
+  "C06_rotations": {"constant_synthesised": 112, "constant_exact": 16},
+  "C03": {"n_ok": 19, "declined_pair": 9, "second_engine_codes_kslink": 12, "n_inputs_kslink": 38416, "n_inputs_other": 650},
+  "doubtful": ["decisions table: 'prompts/504 section 3 item 6' should be section 2 item 6 (stop rule is item 6 of '## 2. Decisions taken in this plan')"]
+ }
+}
