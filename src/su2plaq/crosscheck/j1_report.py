@@ -28,6 +28,8 @@ HEADLINE_RULE = "cx_first"
 EPS = 1e-6                                   # synthesis precision per rotation (METHODS §7)
 TOL_ERR = 1e-10                              # exact-angle acceptance (prompts/001 §1)
 CHUNK = 3                                    # circuits built per worker call in `robust_pairs`
+SPLIT_PAIRS = 3                              # first pairs of ANGLE_SET (plus the nominal pair) at which the rotation split is measured
+SECOND_ENGINE_KS_CODES = 12                  # seeded codes of the locked second-engine tests (M17-G3, M18-V2) for the KS link basis
 # (row name, name at j_max = 1/2 in results/crosscheck/gate-table.json, block, label); order of Report 11 with twelve -> kslink_j1
 ROWS = (("kslink_j1", "twelve", "A", "KS link basis"), ("spinnet_j1", "spinnet", "A", "spin network"), ("lsh_j1", "lsh", "A", "loop-string-hadron"),
         ("rishon", "rishon", "B", "rishon"), ("fuzzy", "fuzzy", "C", "fuzzy"))
@@ -262,6 +264,53 @@ def _verification_extra(h) -> dict:
     return (v[0] if isinstance(v, list) else v)["extra"]
 
 
+def classify_rotations(thetas, pairs) -> dict:
+    """Measure the rotation split of one program from its gate parameters.  `thetas`: array (pairs, n_params), one row per angle pair, the
+    NOMINAL pair last (equal skeletons); `pairs`: the matching (alpha, beta) list (at least three, not on one line).  Per parameter, as in the
+    loop of the KS link basis (`j1.kswrap.robust.linear_or_constant`): "linear" = c_a alpha + c_b beta (least squares over the pairs, residual
+    <= `LINEAR_TOL` at every pair) and not constant; "constant" = the same number at all pairs (spread <= `CONST_TOL`) and not linear (so not
+    the zero angle); a constant (or linear) parameter whose nominal value is a multiple of pi/4 is exact Clifford+T, otherwise it is synthesised.
+    -> {"n_params", "linear" (synthesised, angle-linear), "constant_synthesised", "constant_exact", "linear_exact", "idle"}.  ValueError for
+    a parameter that is neither linear nor constant, or for fewer than three pairs."""
+    import numpy as np
+    from su2plaq.compress import robust as RB
+    from su2plaq.j1.kswrap import robust as KR
+    from su2plaq.metrics.logical import is_clifford_t_angle
+
+    th, A = np.asarray(thetas, dtype=float), np.asarray(pairs, dtype=float)
+    if th.ndim != 2 or len(th) != len(A) or len(A) < 3:
+        raise ValueError(f"need an array (pairs >= 3, n_params) and one (alpha, beta) per row, got {th.shape} and {A.shape}")
+    if th.shape[1] == 0:
+        return {"n_params": 0, "linear": 0, "constant_synthesised": 0, "constant_exact": 0, "linear_exact": 0, "idle": 0}
+    coef = np.linalg.lstsq(A, th, rcond=None)[0]
+    lin = np.abs(A @ coef - th).max(axis=0) <= RB.LINEAR_TOL
+    const = (th.max(axis=0) - th.min(axis=0)) <= KR.CONST_TOL
+    bad = np.flatnonzero(~lin & ~const)
+    if bad.size:
+        raise ValueError(f"gate parameter {int(bad[0])} is neither linear in (alpha, beta) nor constant")
+    exact = np.array([is_clifford_t_angle(x) for x in th[-1]])
+    only_lin, only_const = lin & ~const, const & ~lin
+    return {"n_params": int(th.shape[1]), "linear": int((only_lin & ~exact).sum()), "constant_synthesised": int((only_const & ~exact).sum()),
+            "constant_exact": int((only_const & exact).sum()), "linear_exact": int((only_lin & exact).sum()), "idle": int((lin & const).sum())}
+
+
+def measure_rotation_split(root, enc="kslink_j1", n_pairs=SPLIT_PAIRS) -> dict:
+    """The rotation split of the headline of `enc`, measured: the headline is rebuilt from its program file at the first `n_pairs` pairs of
+    `compress.robust.ANGLE_SET` and at the nominal pair (stock build worker) and `classify_rotations` is applied to the raw gate parameters.
+    -> the dict of `classify_rotations` plus "pairs" (the pairs measured, nominal last)."""
+    from su2plaq.compress import robust as RB
+
+    root = _root(root)
+    EV, sp, prog, core, _ = _headline_parts(root, enc)
+    pairs = [tuple(float(x) for x in RB.ANGLE_SET[i]) for i in range(n_pairs)] + [(float(sp.alpha), float(sp.beta))]
+    specs = [sp.with_angles(*p) for p in pairs[:-1]] + [sp]
+    circuits = []
+    for i0 in range(0, len(specs), CHUNK):
+        circuits += _build(EV, enc, prog, core, specs[i0:i0 + CHUNK])[0]
+    out = classify_rotations([RB.rotation_angles(c) for c in circuits], pairs)
+    return {**out, "pairs": [list(p) for p in pairs]}
+
+
 def _headline_cell(root, enc) -> dict:
     d = _load(root, COMPRESSED[enc])
     h = d["headline"]
@@ -273,7 +322,7 @@ def _headline_cell(root, enc) -> dict:
     return {"entry": h["id"], "family": h["family"], "round": h["round"], "qubits": m["qubits"], "qubits_active": active_qubits(qc), "cx": m["cx"],
             "n_rot": m["n_rot"], "t_fixed": m["t_fixed"], "t_nominal": m["t_eps"], "t_bar": h.get("t_bar", h.get("t_mean")),
             "t_bar_sem": h.get("t_bar_sem", h.get("t_mean_sem")), "robust_key": list(h["robust_key"]),
-            "angle_rule": h.get("angle_rule", "linear"), "n_const": h.get("n_const", 0), "lean": "n_a",
+            "angle_rule": h.get("angle_rule", "linear"), "n_const": h.get("n_const", 0), "lean": entry["lean"]["status"],
             "method": ver[0]["method"], "n_inputs": ver[0]["n_inputs"], "total_error_max": max(r["total_error"] for r in ver),
             "gauss_residual_max": max(r["gauss_residual"] for r in ver), "outer_bits_read": entry["verdict_nominal"]["outer_bits_read"],
             "verified_pairs": [[r["alpha"], r["beta"]] for r in ver], "synthesis_bound": m["n_rot"] * EPS,
@@ -353,6 +402,9 @@ def _caveats(root, rows, pairs, src) -> list:
     n_dirty = {e: sum(1 for f in sorted((root / "results" / "compress" / e).glob("round-[0-9][0-9][0-9].json"))
                       if json.loads(f.read_text()).get("provenance", {}).get("git_dirty")) for e in J1}
     numpy_versions = sorted({_load(root, f[e])["provenance"]["versions"]["numpy"] for f in (GENERAL, COMPRESSED) for e in J1})
+    split = measure_rotation_split(root, "kslink_j1")
+    if split["linear"] + split["constant_synthesised"] != kh["n_rot"] or split["constant_synthesised"] + split["constant_exact"] != kh["n_const"]:
+        raise ValueError(f"measured rotation split {split} disagrees with the archive entry of the KS-link headline (n_rot {kh['n_rot']}, n_const {kh['n_const']})")
     cert_general = dg["result"]["error"] + dg["result"]["leak"] + dg["result"]["dropped_quadrature"] <= dg["checks"]["tol"]
     out = [
         {"id": "C01-class-product", "sources": ["docs/METHODS.md §14.3", GENERAL["spinnet_j1"], "reports/audits/312-m12-jmax1.md"],
@@ -383,8 +435,7 @@ def _caveats(root, rows, pairs, src) -> list:
          "numbers": {"headline": {"entry": kh["entry"], "cx": kh["cx"], "t_bar": kh["t_bar"], "t_fixed": kh["t_fixed"], "n_rot": kh["n_rot"]},
                      "seed": {"entry": kc["seed"]["id"], "cx": kc["seed"]["cx"], "t_bar": kc["seed"]["t_mean"], "t_fixed": seed_rob["t_fixed"], "n_rot": seed_rob["n_rot"]},
                      "t_bar_headline_over_seed": kh["t_bar"] / kc["seed"]["t_mean"] - 1.0,
-                     "rotations": {"linear": sn["headline"]["n_rot"], "constant_synthesised": kh["n_rot"] - sn["headline"]["n_rot"],
-                                   "constant_exact": kh["n_const"] - (kh["n_rot"] - sn["headline"]["n_rot"])},
+                     "rotations": {k: split[k] for k in ("linear", "constant_synthesised", "constant_exact")} | {"n_params": split["n_params"], "measured": True},
                      "t_lean": {"entry": kt["entry"], "cx": kt["cx"], "t_bar": kt["t_bar"], "n_rot": kt["n_rot"],
                                 "t_bar_vs_seed": kt["t_bar"] / kc["seed"]["t_mean"] - 1.0, "t_bar_vs_headline": kt["t_bar"] / kh["t_bar"] - 1.0,
                                 "cx_vs_headline": kt["cx"] / kh["cx"] - 1.0}}},
@@ -392,7 +443,7 @@ def _caveats(root, rows, pairs, src) -> list:
                                                "tests/acceptance/m17/test_j1_kswrap_gate.py::test_M17_G3_second_engine"],
          "numbers": {"headline": {k: dh["result"][k] for k in ("n_inputs", "error", "error_schur", "leak", "dropped_quadrature")} | {"certificate": dh["certificate"]},
                      "general": {k: dg["result"][k] for k in ("n_inputs", "error", "leak", "dropped_quadrature")} | {"certificate": bool(cert_general)},
-                     "shared_with_composition": ["T_ref (frame table)", "V (inner_target)", "sparse simulator"], "second_engine_codes": 12}},
+                     "shared_with_composition": ["T_ref (frame table)", "V (inner_target)", "sparse simulator"], "second_engine_codes": SECOND_ENGINE_KS_CODES}},
         {"id": "C08-synthesis-bound", "sources": ["docs/METHODS.md §14.7", "reports/audits/314-m14-lsh-jmax1.md (N5)"],
          "numbers": {"eps": EPS, "general": {e: by[e]["general"]["synthesis_bound"] for e in J1}, "headline": {e: by[e]["headline"]["synthesis_bound"] for e in J1},
                      "simulated": False}},
@@ -616,9 +667,12 @@ def _caveat_text(c, t) -> str:
     """The sentence of one caveat, made from its `numbers` (wording fixed here; every figure comes from the files)."""
     n, i = c["numbers"], c["id"]
     row = {r["encoding"]: r for r in t["rows"]}
+    cav = {x["id"]: x["numbers"] for x in t["caveats"]} if "caveats" in t else {}          # other caveats' numbers (one source for a shared figure)
     if i == "C01-class-product":
         return ("The magnetic layer at j_max = 1 is the ordered product over the " + f"{n['n_classes']} classes, not exp(-i beta H_B). Every count is for that target. Its distance from the exact exponential: "
-                + "; ".join(f"{float(v):.4f} at beta = {b}" for b, v in n["split_error_by_beta"].items()) + ". At j_max = 1/2 the layer is exact, so the growth factors compare an exact layer with a product formula.")
+                + "; ".join(f"{float(v):.4f} at beta = {b}" for b, v in n["split_error_by_beta"].items()) + ". At j_max = 1/2 the layer is exact, so the growth factors compare an exact layer with a product formula. "
+                f"The order of the {n['n_classes']} class factors (class 0000 first, s = 0 to {n['n_classes'] - 1}) is a convention of METHODS §14.3; no physics singles it out. "
+                "A different order is a different product formula with its own split error, and every count here is for this order.")
     if i == "C02-shared-core":
         return (f"The three j_max = 1 headlines are not three independent searches: all contain the same spin-network core {n['core_entry']} ({fmt_int(n['core_cx'])} CX). "
                 f"LSH adds {n['wrap_cx']['lsh_j1']} CX of basis change, the KS link basis {n['wrap_cx']['kslink_j1']} CX. The general LSH and KS-link steps are also the spin-network step "
@@ -629,9 +683,19 @@ def _caveat_text(c, t) -> str:
             return "PENDING: robust-pairs.json missing."
         dec = "; ".join(f"{e}: " + (", ".join(f"pair {x[0]} (beta = {x[2]:.4f}, {x[3]})" for x in v) or "none") for e, v in n["declined"].items())
         n_ver = len(row["spinnet_j1"]["verification"]["headline"])
+        k = cav["C06-tbar-above-seed"]["rotations"]
+        codes, n_in = cav["C07-direct-check"]["second_engine_codes"], {e: r["headline"]["n_inputs"] for e, r in row.items() if r["headline"]}
+        core = row["spinnet_j1"]["headline"]
         return (f"The project simulator stores at most {fmt_int(n['support_cap'])} amplitudes and declines a circuit above that (it never accepts it). At the {n['n_pairs']} angle pairs used for the averaged T count it accepts "
                 + ", ".join(f"{v} ({e})" for e, v in n["n_ok"].items()) + f" pairs (largest total error {fmt_e(max(n['max_total_error'].values()))}); declined: {dec}. "
-                f"The largest beta it accepted is {n['largest_beta_accepted']:.4f}. The declined pairs are covered by the second engine in a locked test (M18-V2). "
+                f"The largest beta it accepted is {n['largest_beta_accepted']:.4f}. "
+                f"At each declined pair (at the pair of largest beta if none is declined) the locked test M18-V2 runs a second engine, with no code shared with the project simulator: "
+                f"on all {fmt_int(n_in['spinnet_j1'])} inner codes for the spin network and all {fmt_int(n_in['lsh_j1'])} for LSH, but for the KS link basis on "
+                f"{codes} seeded codes of {fmt_int(n_in['kslink_j1'])} only. For the KS link basis that is a spot check, not a certificate (METHODS §14.15(e)). "
+                f"The other evidence for the KS-link headline at a declined pair is indirect: its pinned core is the spin-network headline {core['entry']}, which the second engine checks on all "
+                f"{fmt_int(n_in['spinnet_j1'])} codes at that pair; the measured rotation split of the KS-link headline (caveat C06) is {k['linear']} angle-linear rotations, "
+                f"as many as the core has ({core['n_rot']}), plus {k['constant_synthesised']} constant and {k['constant_exact']} exact constant rotations, so the basis change adds only "
+                "angle-independent rotations (an inference from these counts); and the composition verdict verifies the basis change at the accepted pairs. "
                 f"The loops verify {n_ver} angle pairs; the {n['n_pairs']} pairs are cost points. The search was limited to circuits this simulator can check, so each headline is the best circuit found among those.")
     if i == "C04-lsh-masks":
         return (f"For the LSH register the evaluator's admissibility masks ignore the corner spin fixed by the outer register, so its span-leak and Gauss numbers are not an independent Gauss-law check. "
@@ -667,7 +731,9 @@ def _caveat_text(c, t) -> str:
                 + f" (map: `{COMMIT_MAP}`). Round files written from a tree with uncommitted changes: " + ", ".join(f"{v} ({e})" for e, v in n["dirty_round_files"].items())
                 + "; every number of this report comes from a later evaluation on a clean commit. numpy recorded in the result files: " + ", ".join(n["numpy_recorded"]) + ".")
     if i == "C12-no-lean":
-        return ("No Lean certificate exists at j_max = 1 (status " + ", ".join(f"{v} ({e})" for e, v in n["lean_j1"].items()) + "); the Lean status of the j_max = 1/2 partners is "
+        j1 = ", ".join(f"{v} ({e})" for e, v in n["lean_j1"].items())
+        return (("No Lean certificate exists at j_max = 1 (status " + j1 + ")" if all(v == "n_a" for v in n["lean_j1"].values())
+                 else "Lean status of the j_max = 1 headlines, from their archive entries: " + j1) + "; the Lean status of the j_max = 1/2 partners is "
                 + ", ".join(f"{v} ({e})" for e, v in n["lean_half"].items()) + ".")
     if i == "C13-lineage":
         return ("Declared parents of the headlines, newest first: " + "; ".join(f"{e}: " + " <- ".join(v) for e, v in n.items()) + ". The family name in an entry id is the session that wrote it, not its ancestry.")
@@ -678,7 +744,8 @@ def _caveat_text(c, t) -> str:
         return (f"The LSH and KS-link loops wrapped one core, pinned CX first ({b['entry']}: {fmt_int(b['cx'])} CX, T_avg {fmt_t(b['t_bar'])}). The T-first entry of the core archive ({a['entry']}: {fmt_int(a['cx'])} CX, T_avg {fmt_t(a['t_bar'])}) was never wrapped, "
                 "so the T-first picks of those two rows are T-first only within their own archives.")
     if i == "C16-best-found":
-        return ("Every headline is the best circuit found, not a proven optimum. Loops stopped by: " + "; ".join(f"{e}: {v['reason']} after {v['rounds']} rounds, {v['sessions']} sessions" for e, v in n.items()) + ".")
+        return ("Every headline is the best circuit found, not a proven optimum. Loops stopped by: " + "; ".join(f"{e}: {v['reason']} after {v['rounds']} rounds, {v['sessions']} sessions" for e, v in n.items())
+                + ". The round counts include the seed round 0 (the seeds, before any proposer round).")
     raise KeyError(i)
 
 

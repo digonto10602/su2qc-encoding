@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import math
 import pathlib
 import types
 
@@ -20,6 +21,7 @@ from su2plaq.crosscheck import j1_report as R
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 GIT = {"git_commit": "abc1234", "git_dirty": False}
+REAL_MEASURE = R.measure_rotation_split          # the scratch fixture below replaces R.measure_rotation_split for the rest of the module
 
 
 # ------------------------------------------------------------------------------------------------------------ formatters
@@ -224,6 +226,15 @@ def _scratch_root(tmp_path):
     return root
 
 
+def _split_stand_in(root, enc="kslink_j1", n_pairs=3):
+    """Stand-in for the build-and-measure step in the scratch fixture: the split of the committed KS-link headline from the archive numbers."""
+    kc = json.loads((REPO / R.COMPRESSED["kslink_j1"]).read_text())["headline"]
+    sn = json.loads((REPO / R.COMPRESSED["spinnet_j1"]).read_text())["headline"]
+    n_rot, n_core = (kc.get("metrics") or kc)["n_rot"], (sn.get("metrics") or sn)["n_rot"]
+    return {"n_params": n_rot + kc["n_const"] - (n_rot - n_core), "linear": n_core, "constant_synthesised": n_rot - n_core,
+            "constant_exact": kc["n_const"] - (n_rot - n_core), "linear_exact": 0, "idle": 0, "pairs": []}
+
+
 @pytest.fixture(scope="module")
 def scratch(tmp_path_factory):
     """Scratch root with truncation.json, a complete (synthetic, all pairs accepted) robust-pairs.json and the gate table."""
@@ -234,6 +245,7 @@ def scratch(tmp_path_factory):
     qc.cx(0, 1)
     qc.h(3)
     mp.setattr(R, "headline_circuit", lambda enc, alpha=None, beta=None, root=None: (qc, None, None))
+    mp.setattr(R, "measure_rotation_split", _split_stand_in)          # the real measurement (14 s) has its own slow test below
     out = root / R.OUT_DIR
     # gate_table before the other two files exist: pending
     pending = R.gate_table(out=False, root=root, command="python scripts/m18_results.py", git=GIT)
@@ -416,3 +428,142 @@ def test_script_embed_mode_bad_markers_raise(scratch, tmp_path):
     md.write_text("# no markers\n")
     with pytest.raises(ValueError):
         _script().main(["--root", str(scratch["root"]), "--embed", str(md)])
+
+
+# ------------------------------------------------------------------------------------------------------------ rotation split (audit 318 N13b)
+NOMINAL = (0.4, 0.3)
+PAIRS = [*[tuple(p) for p in RB.ANGLE_SET[:3]], NOMINAL]
+
+
+def _thetas(columns):
+    """(pairs, n_params) array: each column is a function (alpha, beta) -> angle."""
+    return [[f(a, b) for f in columns] for a, b in PAIRS]
+
+
+def test_classify_rotations_measures_linear_constant_exact_and_idle():
+    cols = [lambda a, b: a,                         # linear, synthesised
+            lambda a, b: 2.0 * a - 0.5 * b,         # linear, synthesised
+            lambda a, b: 0.3,                       # constant, synthesised
+            lambda a, b: 0.7,                       # constant, synthesised
+            lambda a, b: math.pi / 4,               # constant, exact Clifford+T (T gate)
+            lambda a, b: -math.pi / 2,              # constant, exact (S gate)
+            lambda a, b: 0.0]                       # zero angle: no rotation at all
+    out = R.classify_rotations(_thetas(cols), PAIRS)
+    assert out == {"n_params": 7, "linear": 2, "constant_synthesised": 2, "constant_exact": 2, "linear_exact": 0, "idle": 1}
+
+
+def test_classify_rotations_sums_to_the_parameters_and_ignores_the_order_of_columns():
+    cols = [lambda a, b: b, lambda a, b: 1.234, lambda a, b: math.pi / 4, lambda a, b: a + b]
+    a = R.classify_rotations(_thetas(cols), PAIRS)
+    b = R.classify_rotations(_thetas(cols[::-1]), PAIRS)
+    assert a == b and a["linear"] + a["constant_synthesised"] + a["constant_exact"] + a["linear_exact"] + a["idle"] == a["n_params"]
+
+
+def test_classify_rotations_refuses_nonlinear_and_too_few_pairs_and_handles_no_parameters():
+    with pytest.raises(ValueError, match="neither linear"):
+        R.classify_rotations(_thetas([lambda a, b: a * a]), PAIRS)
+    with pytest.raises(ValueError, match="pairs"):
+        R.classify_rotations([[0.1], [0.2]], PAIRS[:2])
+    assert R.classify_rotations([[], [], [], []], PAIRS)["n_params"] == 0
+
+
+class _SpecAB:
+    def __init__(self, alpha=NOMINAL[0], beta=NOMINAL[1]):
+        self.alpha, self.beta = alpha, beta
+
+    def with_angles(self, a, b):
+        return _SpecAB(a, b)
+
+
+def _patch_build(monkeypatch, params):
+    """`measure_rotation_split` with a stub loop: `params(spec)` lists the rz angles of the circuit built for that spec."""
+    seen = []
+
+    def build(EV, enc, prog, core, specs):
+        seen.append([(s.alpha, s.beta) for s in specs])
+        out = []
+        for sp in specs:
+            qc = QuantumCircuit(1)
+            for th in params(sp):
+                qc.rz(th, 0)
+            out.append(qc)
+        return out, None
+
+    monkeypatch.setattr(R, "_headline_parts", lambda root, enc: (None, _SpecAB(), b"", None, {}))
+    monkeypatch.setattr(R, "_build", build)
+    return seen
+
+
+def test_measure_rotation_split_uses_three_ansatz_pairs_plus_nominal_and_counts_from_the_circuit(monkeypatch, tmp_path):
+    seen = _patch_build(monkeypatch, lambda s: [s.alpha, s.alpha + s.beta, 0.9, math.pi / 4, 3 * math.pi / 2, s.beta])
+    out = REAL_MEASURE(tmp_path, "kslink_j1")
+    assert (out["n_params"], out["linear"], out["constant_synthesised"], out["constant_exact"]) == (6, 3, 1, 2)
+    assert out["pairs"] == [list(p) for p in PAIRS] and sum(seen, []) == PAIRS
+    assert [len(x) for x in seen] == [R.CHUNK, 1]                                      # built in chunks of CHUNK specs
+
+
+def test_measure_rotation_split_does_not_follow_a_formula(monkeypatch, tmp_path):
+    """The same number of rotations split differently is measured differently: nothing is derived from the archive numbers."""
+    _patch_build(monkeypatch, lambda s: [0.9, 1.1, 1.3, s.alpha])
+    assert REAL_MEASURE(tmp_path)["linear"] == 1
+    _patch_build(monkeypatch, lambda s: [s.beta, 1.1, s.alpha, s.alpha - s.beta])
+    out = REAL_MEASURE(tmp_path)
+    assert (out["linear"], out["constant_synthesised"]) == (3, 1)
+
+
+def test_rotation_split_check_in_caveats_rejects_a_disagreement_with_the_archive(scratch, monkeypatch):
+    bad = {**_split_stand_in(None), "linear": _split_stand_in(None)["linear"] + 1}
+    monkeypatch.setattr(R, "measure_rotation_split", lambda *a, **k: bad)
+    with pytest.raises(ValueError, match="disagrees with the archive"):
+        R.gate_table(out=False, root=scratch["root"], git=GIT)
+
+
+# ------------------------------------------------------------------------------------------------------------ Lean status and caveat wording (audit 318 N13a, N3, N5, N15)
+def test_headline_lean_is_read_from_the_archive_entry(scratch, monkeypatch, tmp_path):
+    root = tmp_path / "r"
+    kc = json.loads((REPO / R.COMPRESSED["kslink_j1"]).read_text())
+    eid = kc["headline"]["id"]
+    for rel in (R.COMPRESSED["kslink_j1"],):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_bytes((REPO / rel).read_bytes())
+    entry = json.loads((REPO / f"compress/archive/kslink_j1/entries/{eid}.json").read_text())
+    assert entry["lean"]["status"] == R._headline_cell(REPO, "kslink_j1")["lean"] == "n_a"
+    entry["lean"]["status"] = "certified"
+    f = root / f"compress/archive/kslink_j1/entries/{eid}.json"
+    f.parent.mkdir(parents=True)
+    f.write_text(json.dumps(entry))
+    monkeypatch.setattr(R, "headline_circuit", lambda enc, alpha=None, beta=None, root=None: (QuantumCircuit(1), None, None))
+    assert R._headline_cell(root, "kslink_j1")["lean"] == "certified"
+
+
+def _caveat_line(scratch, cid):
+    cav = R.render(root=scratch["root"])["caveats"]
+    return next(ln for ln in cav.splitlines() if ln.startswith(f"- **{cid}."))
+
+
+def test_caveat_c12_says_no_lean_only_when_every_status_is_n_a():
+    n = {"lean_j1": {"kslink_j1": "n_a", "spinnet_j1": "n_a"}, "lean_half": {"twelve": "certified"}}
+    c = {"id": "C12-no-lean", "numbers": n}
+    assert R._caveat_text(c, {"rows": []}).startswith("No Lean certificate exists at j_max = 1 (status n_a (kslink_j1)")
+    n2 = {**n, "lean_j1": {"kslink_j1": "certified", "spinnet_j1": "n_a"}}
+    txt = R._caveat_text({"id": "C12-no-lean", "numbers": n2}, {"rows": []})
+    assert "No Lean certificate" not in txt and "certified (kslink_j1)" in txt
+
+
+def test_caveat_c03_calls_the_ks_link_second_engine_a_spot_check(scratch):
+    ln = _caveat_line(scratch, "C03-simulator-limit")
+    assert "covered" not in ln and "declines" in ln
+    assert "12 seeded codes of 38 416 only" in ln and "spot check, not a certificate" in ln
+    assert ln.count("on all 650 inner codes for the spin network and all 650 for LSH") == 1
+    t = json.loads((scratch["root"] / R.OUT_DIR / "gate-table.json").read_text())
+    assert next(c for c in t["caveats"] if c["id"] == "C07-direct-check")["numbers"]["second_engine_codes"] == R.SECOND_ENGINE_KS_CODES == 12
+
+
+def test_caveat_c01_names_the_class_order_as_a_convention(scratch):
+    ln = _caveat_line(scratch, "C01-class-product")
+    assert "(class 0000 first, s = 0 to 15) is a convention of METHODS §14.3" in ln and "no physics singles it out" in ln
+
+
+def test_caveat_c16_says_the_round_counts_include_the_seed_round(scratch):
+    ln = _caveat_line(scratch, "C16-best-found")
+    assert "The round counts include the seed round 0" in ln and "not a proven optimum" in ln and "after 5 rounds" in ln
