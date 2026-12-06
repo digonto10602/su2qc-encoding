@@ -649,11 +649,42 @@ def check_certificate(path, timeout: float = 900.0) -> dict:
             "checker_sha256": sha}
 
 
+# provenance keys that change on every export of the same circuit (the commit the code runs at, the wall time); nothing
+# the Lean checker reads.  Every other key, inside and outside `provenance`, must agree for an existing file to be kept.
+_PER_RUN_PROVENANCE = ("git_commit", "export_seconds")
+
+
+def same_certificate(existing, fresh) -> bool:
+    """True if the certificate file `existing` exists and equals the freshly exported `fresh` in every key except the per-run
+    provenance keys `_PER_RUN_PROVENANCE`.  `certify` then keeps `existing` unchanged: certificate files are
+    content-addressed (`circuit_id` = gate-list hash) and the tracked ones under results/spinnet/certs/ are cited by archive
+    entries and theorem files (lean/certs/*.lean pin the certificate's sha256), so a re-export of the same circuit must not
+    rewrite them with a new commit / timing (reports/fixes/004)."""
+    existing, fresh = pathlib.Path(existing), pathlib.Path(fresh)
+    if not existing.is_file():
+        return False
+    try:
+        a, b = json.loads(existing.read_text()), json.loads(fresh.read_text())
+    except (OSError, ValueError):
+        return False             # unreadable / malformed existing file: let the caller overwrite it with the fresh export
+    if not (isinstance(a, dict) and isinstance(b, dict)):
+        return False
+
+    def strip(d):
+        d = dict(d)
+        prov = d.get("provenance")
+        if isinstance(prov, dict):
+            d["provenance"] = {k: v for k, v in prov.items() if k not in _PER_RUN_PROVENANCE}
+        return d
+    return strip(a) == strip(b)
+
+
 def certify(qc, enc, kind, alpha, beta, order, out_dir=None, timeout: float = 900.0) -> dict:
     """Export + check: {"status": "certified"|"rejected"|"n_a"|"failed", "reason", "cert_path", "seconds", "axioms": [],
     "check_seconds", "checker_sha256"}.  The checker is a compiled executable (computable Lean code, no kernel axiom is
     involved: `axioms` is empty); `n_a` carries the exporter's reason (angles that are not rational multiples of
-    alpha / beta, unitary gates, ...).  Certificates go to results/spinnet/certs/<circuit_id>.json by default."""
+    alpha / beta, unitary gates, ...).  Certificates go to results/spinnet/certs/<circuit_id>.json by default; an existing file
+    there that `same_certificate` finds identical (up to commit / timing) is kept unchanged and checked as it is."""
     t0 = time.time()
     out_dir = pathlib.Path(out_dir) if out_dir is not None else CERT_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -666,7 +697,10 @@ def certify(qc, enc, kind, alpha, beta, order, out_dir=None, timeout: float = 90
     if isinstance(res, str):
         return {"status": "n_a", "reason": res, "cert_path": None, "seconds": time.time() - t0, "axioms": []}
     final = out_dir / (json.loads(res.read_text())["circuit_id"] + ".json")
-    res.replace(final)
+    if same_certificate(final, res):
+        res.unlink()             # identical certificate already on disk: keep it byte-for-byte (see same_certificate)
+    else:
+        res.replace(final)
     out = check_certificate(final, timeout=timeout)
     return {"status": out["status"], "reason": out["reason"], "cert_path": str(final), "seconds": time.time() - t0,
             "axioms": [], "check_seconds": out["seconds"], "checker_sha256": out["checker_sha256"]}
