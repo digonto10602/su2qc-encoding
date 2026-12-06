@@ -898,21 +898,21 @@
   },
   {
    "path": "results/j1/crosscheck/robust-pairs.json",
-   "sha256": "7c7129aea8238c37e28213291712324599d8fe345d7d06e16e920136039d8903",
-   "recorded_commit": "5b95b74",
+   "sha256": "7e51855427353f238e513cac558e6132085d0ba173f118e54e7383bd0780283d",
+   "recorded_commit": "4620b6d",
    "recorded_dirty": false,
-   "resolved_commit": "5b95b74",
+   "resolved_commit": "4620b6d",
    "command": "python scripts/m18_results.py",
-   "file_commit": ""
+   "file_commit": "9d7e26d"
   },
   {
    "path": "results/j1/crosscheck/truncation.json",
-   "sha256": "de0af25583bb4698fe90ceaf3df6b5141ffc06bfa4ccfe679d2958952fe64356",
-   "recorded_commit": "5b95b74",
+   "sha256": "71e07b7c6c9e43afa0fc1124b5e31f3477f8609adc4e2a183548bfc67cb66a8b",
+   "recorded_commit": "4620b6d",
    "recorded_dirty": false,
-   "resolved_commit": "5b95b74",
+   "resolved_commit": "4620b6d",
    "command": "python scripts/m18_results.py",
-   "file_commit": ""
+   "file_commit": "9d7e26d"
   }
  ],
  "caveats": [
@@ -1062,7 +1062,9 @@
     "rotations": {
      "linear": 321,
      "constant_synthesised": 112,
-     "constant_exact": 16
+     "constant_exact": 16,
+     "n_params": 449,
+     "measured": true
     },
     "t_lean": {
      "entry": "r02-F3-tcount-002",
@@ -1304,7 +1306,7 @@
   }
  ],
  "provenance": {
-  "git_commit": "5b95b74",
+  "git_commit": "4620b6d",
   "git_dirty": false,
   "versions": {
    "python": "3.12.16",
@@ -1314,10 +1316,10 @@
    "qiskit_aer": "0.17.2",
    "pygridsynth": "1.2.0"
   },
-  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
   "cpu_count": 20,
   "seeds": {},
-  "timestamp_utc": "2026-12-04T13:21:44Z",
+  "timestamp_utc": "2026-12-06T17:44:08Z",
   "root": "/home/digimonk/Projects/su2qc-encoding",
   "command": "python scripts/m18_results.py"
  }
