@@ -1,6 +1,6 @@
 # STATUS — su2qc-encoding
 
-Last updated: 2026-12-06 (coordinator, omnicommander; jmax=1 milestones M12-M18 DONE, tags local only; force-push pending (Digonto runs it); follow-ups: cert rewrite fixed, audit 318 N13 cleanup next)
+Last updated: 2026-12-07 (coordinator, omnicommander; jmax=1 milestones M12-M18 DONE; master 89153e1 and all 54 tags pushed to origin (force-push of rewritten history done by Digonto 2026-12-07); follow-ups done: cert rewrite fix 27ed7fe, audit 318 cleanup 4620b6d, regeneration 89153e1; open: Q1 KS-link headline 1548 vs 1748, lean_certify root fix, Q5 low-T wraps, jmax=3/2)
 
 ## Goal
 One SU(2) plaquette with 8 outer links (12 links, 4 four-valent corners), $j_{\max}=1/2$.
