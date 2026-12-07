@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaquette project status</title>
+<meta name="claude:search" content="A status page for a quantum-circuit project that simulates one SU(2) lattice-gauge plaquette in five qubit encodings at two truncations. It shows interactive descent charts of how a compression loop shrank each circuit round by round, a progress grid, before-and-after gate counts, a truncation physics check and a timeline. Styled like a survey map with contour-brown routes and a magenta highlight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a status report for one physicist, read like a newspaper graphics page
+   IDEA a survey map: each compression loop is a route descending from the general circuit to its headline
+   PICTURE log-scale descent routes, round by round, one highlighted in magenta, with a legend panel
+   COLOUR land ground, sea bands, contour brown for quiet routes and rules, route magenta for the selected one
+   TYPE Overpass 800 titles, Overpass text
+   LAYOUT laptop: legend panel left (finding, figures, controls), chart right; phone: title, chart, controls */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e4edf0);--sea:light-dark(#bfe3ee,#123444);--seaink:light-dark(#13242e,#e4edf0);--brown:light-dark(#a8551b,#d6935f);--mag:light-dark(#d6127e,#ff5aa8);--rule:light-dark(#e3dccb,#24404d);--soft:light-dark(#5b6870,#9fb2ba);--card:light-dark(#ffffff,#112630)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--mag)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sea{background:var(--sea);color:var(--seaink)}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 0}
+.nav a:hover{color:var(--mag)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.first{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:stretch}
+.legend{display:flex;flex-direction:column;gap:16px}
+.legend .seg{align-self:flex-start}
+.figwrap{display:flex;flex-direction:column}
+.figwrap .fig{flex:1}
+.lede{font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;border-top:1px solid var(--rule);padding-top:14px}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--soft)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{font:600 15px Overpass,sans-serif;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,.chip:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 14px Overpass,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--brown);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:#fff}
+.readout{font-size:15px;border-left:3px solid var(--mag);padding:4px 0 4px 12px}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Overpass,sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.sea svg text{stroke:var(--sea)}
+.cap{font-size:13px;color:var(--soft);margin-top:8px}
+.sea .cap{color:var(--seaink);opacity:.8}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.st.ok{background:var(--ink);color:var(--bg)}
+.st.no{border:1px solid var(--brown);color:var(--brown)}
+.st.na{color:var(--soft);border:1px dashed var(--soft)}
+.dumb{display:grid;gap:4px}
+.drow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 11em;gap:12px;align-items:center;min-height:40px}
+.track{position:relative;height:24px}
+.track .ln{position:absolute;top:11px;height:3px;background:var(--brown)}
+.track .dot{position:absolute;top:5px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.dot.g{background:var(--bg);border:3px solid var(--brown)}
+.dot.h{background:var(--mag)}
+.dv{font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.axis{position:relative;height:22px;margin-left:calc(9.5em + 12px);margin-right:calc(11em + 12px);font-size:12px;color:var(--soft)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.core{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center}
+.cbar{display:flex;height:34px;border-radius:4px;overflow:hidden;font-size:13px;font-weight:600}
+.cbar div{display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.cbar .c{background:var(--ink);color:var(--bg)}
+.cbar .w{background:var(--mag);color:#fff}
+.tl{position:relative;height:70px;margin:8px 0 18px;border-bottom:2px solid var(--ink)}
+.tl i{position:absolute;bottom:-7px;width:12px;height:12px;border-radius:50%;background:var(--mag);margin-left:-6px;border:2px solid var(--bg)}
+.tl .ph{position:absolute;bottom:0;height:46px;background:color-mix(in srgb,var(--brown) 18%,transparent);border-left:2px solid var(--brown);font-size:13px;padding:4px 8px;line-height:1.2}
+.tl .tk{position:absolute;bottom:-26px;font-size:12px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
+.events{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:8px}
+.events li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px}
+.events time{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.left{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px}
+.box.ask{border-color:var(--mag);border-width:2px}
+details{border-top:1px solid var(--rule);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+dl{display:grid;grid-template-columns:minmax(8em,12em) minmax(0,1fr);gap:6px 16px;margin:0}
+dt{font-weight:600}
+dd{margin:0}
+code{overflow-wrap:anywhere;font-size:14px}
+@media(max-width:900px){.first{grid-template-columns:minmax(0,1fr)}.legend{display:contents}.legend h1{order:1}.lede{order:2}.figwrap{order:3}.legend .seg{order:4;justify-self:start}.chips{order:5}.readout{order:6}.figs{order:7}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:340px}table{font-size:13px}th,td{padding:6px 4px}.drow,.crow{grid-template-columns:6.5em minmax(0,1fr)}.drow .dv{grid-column:2;text-align:left}.axis{margin-left:calc(6.5em + 12px);margin-right:0}dl{grid-template-columns:minmax(0,1fr)}.events li{grid-template-columns:5.5em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.route{transition:stroke .25s,stroke-width .25s,opacity .25s}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+<a href="#routes">Compression routes</a><a href="#progress">Progress grid</a><a href="#before-after">Before and after</a><a href="#core">Shared core</a><a href="#physics">Physics check</a><a href="#timeline">Timeline</a><a href="#left">What is left</a><a href="#terms">Terms</a>
+</nav>
+
+<section class="band" id="routes">
+<div class="wrap first">
+<div class="legend">
+<h1>Every planned circuit is built, verified and compressed</h1>
+<p class="lede">One SU(2) plaquette, five ways of writing it into qubits. At $j_{\max}=\tfrac12$ all five are done; at $j_{\max}=1$ the three encodings that have that truncation are done, each cut by about 98&nbsp;% in CX gates.</p>
+<div class="figs">
+<div><b>23</b><span>milestone tags (M0–M18), all on GitHub</span></div>
+<div><b>670</b><span>locked acceptance tests pass</span></div>
+<div><b>812 CX</b><span>smallest step at $j_{\max}=1$ (spin network)</span></div>
+<div><b>31 CX</b><span>smallest step at $j_{\max}=\tfrac12$ (spin network)</span></div>
+</div>
+<div class="seg" role="group" aria-label="Truncation"><button id="tj1" aria-pressed="true">$j_{\max}=1$</button><button id="tj12" aria-pressed="false">$j_{\max}=\tfrac12$</button></div>
+<div class="chips" id="chips"></div>
+<div class="readout" id="readout"></div>
+</div>
+<div class="figwrap">
+<div class="fig" id="f1"><svg id="s1" role="img" aria-label="Best CX count per compression round, log scale"></svg></div>
+<p class="cap">Best valid CX count after each round, log scale. "Gen." is the general circuit; round 0 is the best seed. Fuzzy = magnetic part + 4 × link part (two loops, added; arithmetic). Source: <code>compress/archive/*/entries/*.json</code>, field <code>key[0]</code>.</p>
+</div>
+</div>
+</section>
+
+<section class="band sea" id="progress">
+<div class="wrap">
+<h2>Block A is done at both truncations; rishon and fuzzy stop at $j_{\max}=\tfrac12$</h2>
+<p>Rishon and fuzzy have no $j_{\max}$: their link space (6 and 16 states) is fixed by how the model is built, so there is nothing to raise (prompts/500 §1; your decision of 2026-12-02).</p>
+<div class="scroll"><table id="grid"></table></div>
+<p class="cap">"Verified" = simulated on every relevant input with total error at most $10^{-10}$. Lean = machine-checked proof of the gate algebra; none exists at $j_{\max}=1$ (Report 15, caveat C12).</p>
+</div>
+</section>
+
+<section class="band" id="before-after">
+<div class="wrap">
+<h2 id="bah">Compression removed 97–98 % of CX at $j_{\max}=1$</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 18px">
+<div class="seg" role="group" aria-label="Truncation"><button id="bj1" aria-pressed="true">$j_{\max}=1$</button><button id="bj12" aria-pressed="false">$j_{\max}=\tfrac12$</button></div>
+<div class="seg" role="group" aria-label="Count"><button id="mcx" aria-pressed="true">CX</button><button id="mt" aria-pressed="false">T</button></div>
+</div>
+<div class="dumb" id="dumb"></div>
+<div class="axis" id="dax"></div>
+<p class="cap" id="dcap" style="margin-top:30px"></p>
+</div>
+</section>
+
+<section class="band sea" id="core">
+<div class="wrap grid2">
+<div>
+<h2>At $j_{\max}=1$ one 812-CX core does the physics for all three encodings</h2>
+<p>The spin-network circuit (the <b>core</b>) is the only one that acts on the physics. The LSH and Kogut–Susskind circuits translate their register into spin-network labels, run the same core, and translate back. That translation is the <b>wrap</b>.</p>
+<p>So the three headlines are one search plus two small ones: $812=812+0$, $978=812+166$, $1548=812+736$. Every CX saved in the core is saved three times.</p>
+<p class="cap">Source: Report 15 Table 2, <code>results/j1/crosscheck/gate-table.json</code> @ 4620b6d; caveat C02.</p>
+</div>
+<div class="core" id="corebars"></div>
+</div>
+</section>
+
+<section class="band" id="physics">
+<div class="wrap grid2">
+<div>
+<h2>Raising the truncation cuts the energy error 4 to 120 times</h2>
+<p>The lowest energy of the closed sector, compared with the exact value from a Mathieu equation with $q=-16/g^4$. At strong coupling ($g^2=2$) $j_{\max}=\tfrac12$ is already within about 1 %, $j_{\max}=1$ within about $10^{-4}$; at $g^2=0.5$ both are poor. That is the reason to pay for larger $j_{\max}$.</p>
+<div class="scroll"><table>
+<thead><tr><th class="n">$g^2$</th><th class="n">$j_{\max}=\tfrac12$</th><th class="n">$j_{\max}=1$</th><th class="n">exact</th></tr></thead>
+<tbody id="ttab"></tbody></table></div>
+<p class="cap">Energies dimensionless, in units of $H=\tfrac{g^2}{2}H_E+\tfrac1{g^2}H_B$. Source: <code>results/j1/crosscheck/truncation.json</code> @ 4620b6d (Report 15 Table 4).</p>
+</div>
+<div><div class="fig" id="f2" style="min-height:340px"><svg id="s2" role="img" aria-label="Error of the lowest level against coupling, log scale"></svg></div>
+<p class="cap">Error of the lowest level, $E_{\text{trunc}}-E_{\text{exact}}$, log scale.</p></div>
+</div>
+</section>
+
+<section class="band sea" id="timeline">
+<div class="wrap">
+<h2>Five weeks: $j_{\max}=\tfrac12$ in November, $j_{\max}=1$ in three days of December</h2>
+<div class="tl" id="tl"></div>
+<ol class="events" id="ev"></ol>
+<p class="cap">Dates of the milestone tags (<code>git for-each-ref refs/tags/milestone-*</code>).</p>
+</div>
+</section>
+
+<section class="band" id="left">
+<div class="wrap">
+<h2>Nothing is required; one decision and four options remain</h2>
+<div class="left">
+<div class="box ask"><h3>Your decision: Q1</h3><p>Which Kogut–Susskind circuit to quote at $j_{\max}=1$: <b>1548 CX</b>, $\bar T$ 28 140.1 (now quoted, CX first) or <b>1748 CX</b>, $\bar T$ 22 372.1 (lower T). The 1548 circuit has 18.0 % more $\bar T$ than its own seed, because its translation uses 112 constant-angle rotations.</p></div>
+<div class="box"><h3>(a) More core rounds</h3><p>The 812-CX core was still improving when its 20 proposer sessions ran out: −19 then −9 CX in the last two rounds. A gain there helps all three encodings. Then the two wraps and Report 15 are re-checked (≈ 14 min regeneration).</p></div>
+<div class="box"><h3>(b) Wrap the low-T core</h3><p>A 1254-CX core with $\bar T$ 14 581.8 exists but was never wrapped for LSH and Kogut–Susskind. Would give a T-optimised headline set.</p></div>
+<div class="box"><h3>(c) Rishon determinant layer</h3><p>At $j_{\max}=\tfrac12$ it holds 496 of the 1342 T of the three-layer rishon step; hand optimisation was set aside as optional on 2026-11-10.</p></div>
+<div class="box"><h3>(d) $j_{\max}=\tfrac32$</h3><p>New research for block A. General circuits would grow again by a large factor, as $j_{\max}=1$ grew them about 180–940 times.</p></div>
+</div>
+<p class="cap" style="margin-top:16px">Each option needs a planner run first (plan, locked tests, then rounds). Small open gap: a trial compression round in a temporary folder can still write a certificate file into <code>results/spinnet/certs/</code> for a brand-new circuit; bookkeeping only.</p>
+</div>
+</section>
+
+<section class="band sea" id="terms">
+<div class="wrap">
+<h2>Terms used on this page</h2>
+<details open><summary>Physics</summary><dl>
+<dt>Plaquette</dt><dd>The smallest closed loop of the lattice: 4 inner links around a square, plus 8 outer links, 4 corners.</dd>
+<dt>$j_{\max}$</dt><dd>The largest spin kept on a link. $j_{\max}=\tfrac12$ keeps 5 states per link, $j_{\max}=1$ keeps 14.</dd>
+<dt>Gauss law</dt><dd>At every corner the spins must couple to total spin 0. States that obey it are the physical states: 433 at $\tfrac12$, 65 250 at 1.</dd>
+<dt>Trotter step</dt><dd>One time step $U=U_B(\beta)\,U_E(\alpha)$ of the Hamiltonian; every circuit here is one step at $(\alpha,\beta)=(0.37,0.61)$.</dd>
+<dt>Encodings</dt><dd>Kogut–Susskind link basis (stores $\lvert j,m_L,m_R\rangle$ per link), spin network (only gauge-invariant labels), loop-string-hadron (integer loop and flux numbers), rishon (fermion pairs on each link, a different model), fuzzy (16-state SO(5) spinor per link, a different model).</dd>
+</dl></details>
+<details><summary>Circuits and the loop</summary><dl>
+<dt>CX</dt><dd>The two-qubit CNOT gate, the costly gate on today's hardware; counted first.</dd>
+<dt>T, $\bar T$</dt><dd>The costly gate on future error-corrected machines. Each arbitrary rotation becomes a string of T gates (error $10^{-6}$ per rotation); $\bar T$ averages over 20 angle pairs.</dd>
+<dt>General circuit</dt><dd>The first straightforward correct circuit for the step.</dd>
+<dt>Compression loop</dt><dd>Gu, Kemeny, Yelin, Lukin (arXiv:2610.22367): each round, AI proposers write circuit programs, a fixed evaluator checks them, the best become parents.</dd>
+<dt>Headline</dt><dd>The quoted circuit: smallest CX, then smallest $\bar T$, then tie-breaks.</dd>
+<dt>Verified</dt><dd>Simulated on every relevant input with total error at most $10^{-10}$ and no leak out of the physical states.</dd>
+</dl></details>
+<p class="cap">Full written report: <code>docs/report-16-project-status.md</code> at commit 80c1232. Every number here is copied from it.</p>
+</div>
+</section>
+
+<script>
+{
+const R={
+ j1:{gen:{sn:50574,lsh:51078,ks:52518},
+  r:{sn:[42698,1094,1028,973,911,840,821,812],lsh:[1316,994,984,978,978],ks:[2756,1804,1676,1548,1548]},
+  stop:{sn:'all 20 proposer sessions used; still improving (−19, −9 CX in the last two rounds)',lsh:'4 rounds done; flat in the last round',ks:'4 rounds done; flat in the last round'}},
+ j12:{gen:{ks:294,sn:54,lsh:94,ri:10134,fz:1862},
+  r:{ks:[162,126,120,112,111,111],sn:[34,32,31,31,31,31],lsh:[71,71,71,70,68,68,68],ri:[6874,256,252,232,228,220,216],fz:[1716,252,220,199,164,142,135,132,131,131,131,131,131,131]},
+  stop:{ks:'flat for the last round',sn:'flat for the last three rounds',lsh:'flat for the last two rounds',ri:'still −4 CX in the last round',fz:'flat for the last five rounds'}}
+};
+const NM={ks:'Kogut–Susskind',sn:'spin network',lsh:'loop-string-hadron',ri:'rishon',fz:'fuzzy'};
+const SH={ks:'KS',sn:'SN',lsh:'LSH',ri:'rishon',fz:'fuzzy'};
+const fmt=n=>n>=1e4?n.toLocaleString('en-US').replace(/,/g,' '):String(n);
+let tr='j1',sel='sn';
+const s1=document.getElementById('s1');
+function chips(){
+ const keys=Object.keys(R[tr].r);
+ if(!keys.includes(sel))sel='sn';
+ document.getElementById('chips').innerHTML=keys.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===sel}">${NM[k]}</button>`).join('');
+ const g=R[tr].gen[sel],f=R[tr].r[sel].at(-1);
+ document.getElementById('readout').innerHTML=`<b>${NM[sel]}</b>: ${fmt(g)} → ${fmt(f)} CX (−${(100*(1-f/g)).toFixed(2)} %), ${R[tr].r[sel].length-1} rounds after the seed. Stop: ${R[tr].stop[sel]}.`;
+}
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){sel=b.dataset.k;chips();draw1();}});
+function draw1(){
+ const W=s1.clientWidth,H=s1.clientHeight,narrow=W<520;
+ const d=R[tr],keys=Object.keys(d.r);
+ const n=Math.max(...keys.map(k=>d.r[k].length))+1;
+ const all=keys.flatMap(k=>[d.gen[k],...d.r[k]]);
+ const lo=Math.log10(Math.min(...all)*0.8),hi=Math.log10(Math.max(...all)*1.3);
+ const L=narrow?56:62,Rm=narrow?78:150,T=14,B=34;
+ const x=i=>L+(W-L-Rm)*i/(n-1),y=v=>T+(H-T-B)*(hi-Math.log10(v))/(hi-lo);
+ let o='';
+ for(let e=Math.floor(lo);e<=Math.ceil(hi);e++)for(const m of [1,2,5]){const v=m*10**e;if(Math.log10(v)<lo||Math.log10(v)>hi)continue;
+  o+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" ${m===1?'':'stroke-dasharray="2 4"'}/>`;
+  if(m===1||!narrow)o+=`<text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;}
+ for(let i=0;i<n;i++){if(narrow&&n>9&&i%2)continue;o+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle">${i===0?'Gen.':'r'+(i-1)}</text>`;}
+ const ends=[];
+ for(const k of [...keys.filter(k=>k!==sel),sel]){
+  const pts=[d.gen[k],...d.r[k]].map((v,i)=>[x(i),y(v)]);
+  const on=k===sel;
+  o+=`<polyline class="route" points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${on?'var(--mag)':'var(--brown)'}" stroke-width="${on?4:2}" opacity="${on?1:.55}" stroke-linejoin="round"/>`;
+  pts.forEach(p=>o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${on?4.5:2.5}" fill="${on?'var(--mag)':'var(--brown)'}" opacity="${on?1:.7}"/>`);
+  ends.push({k,on,x:pts.at(-1)[0],y:pts.at(-1)[1],v:d.r[k].at(-1)});
+ }
+ ends.sort((a,b)=>a.y-b.y);
+ for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<17)ends[i].y=ends[i-1].y+17;
+ const lx=W-Rm+10;
+ ends.forEach(e=>{o+=`<text x="${lx}" y="${e.y+4}" style="font-weight:${e.on?800:400}">${narrow?SH[e.k]:NM[e.k]} ${fmt(e.v)}</text>`;});
+ const p0=[x(0),y(d.gen[sel])];
+ o+=`<text x="${p0[0]+10}" y="${p0[1]-10}">general ${fmt(d.gen[sel])}</text>`;
+ s1.innerHTML=o;
+}
+function setTr(t){tr=t;document.getElementById('tj1').setAttribute('aria-pressed',t==='j1');document.getElementById('tj12').setAttribute('aria-pressed',t==='j12');chips();draw1();}
+document.getElementById('tj1').onclick=()=>setTr('j1');
+document.getElementById('tj12').onclick=()=>setTr('j12');
+const ro1=new ResizeObserver(draw1);ro1.observe(s1);
+chips();
+
+const ok='<span class="st ok">done</span>',na='<span class="st na">not applicable</span>',no='<span class="st no">none</span>';
+const G=[['Kogut–Susskind link',[ok,ok,ok,ok],[ok,ok,ok,no]],['spin network',[ok,ok,ok,ok],[ok,ok,ok,no]],['loop-string-hadron',[ok,ok,ok,ok],[ok,ok,ok,no]],['rishon',[ok,ok,ok,ok],[na,na,na,na]],['fuzzy',[ok,ok,ok,no],[na,na,na,na]]];
+document.getElementById('grid').innerHTML='<thead><tr><th rowspan="2">encoding</th><th colspan="4">$j_{\\max}=\\tfrac12$</th><th colspan="4">$j_{\\max}=1$</th></tr><tr>'+['general','verified','compressed','Lean'].concat(['general','verified','compressed','Lean']).map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+G.map(r=>`<tr><td>${r[0]}</td>${r[1].concat(r[2]).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+'</tbody>';
+
+const D={
+ j1:[{k:'sn',g:50574,h:812,gt:76176.4,ht:20572.1},{k:'lsh',g:51078,h:978,gt:76696.4,ht:20692.1},{k:'ks',g:52518,h:1548,gt:79448.4,ht:28140.1}],
+ j12:[{k:'sn',g:54,h:31,gt:566,ht:1092.0},{k:'lsh',g:94,h:68,gt:598,ht:1417.4},{k:'ks',g:294,h:111,gt:952,ht:927.4},{k:'fz',g:1862,h:131,gt:5398,ht:3149.6},{k:'ri',g:10134,h:216,gt:21146,ht:829.8}]};
+let bt='j1',bm='cx';
+const nice=v=>v>=1e4?fmt(Math.round(v)):(Number.isInteger(v)?String(v):v.toFixed(1));
+function dumb(){
+ const rows=D[bt],gk=bm==='cx'?'g':'gt',hk=bm==='cx'?'h':'ht';
+ const vals=rows.flatMap(r=>[r[gk],r[hk]]);
+ const lo=Math.floor(Math.log10(Math.min(...vals))),hi=Math.ceil(Math.log10(Math.max(...vals)));
+ const p=v=>100*(Math.log10(v)-lo)/(hi-lo);
+ document.getElementById('dumb').innerHTML=rows.map(r=>{const a=p(r[gk]),b=p(r[hk]);const ch=100*(r[hk]/r[gk]-1);
+  return `<div class="drow"><div>${NM[r.k]}</div><div class="track"><div class="ln" style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></div><div class="dot g" style="left:${a}%" title="general"></div><div class="dot h" style="left:${b}%" title="headline"></div></div><div class="dv">${nice(r[gk])} → <b>${nice(r[hk])}</b> (${ch>0?'+':'−'}${Math.abs(ch).toFixed(1)} %)</div></div>`;}).join('');
+ let ax='';for(let e=lo;e<=hi;e++)ax+=`<span style="left:${p(10**e)}%">${fmt(10**e)}</span>`;
+ document.getElementById('dax').innerHTML=ax;
+ const t1=bt==='j1';
+ const J=t1?'$j_{\\max}=1$':'$j_{\\max}=\\tfrac12$';document.getElementById('bah').innerHTML=bm==='cx'?(t1?'Compression removed 97–98 % of CX at '+J:'At '+J+' the loop removed 28–98 % of CX'):(t1?'$\\bar T$ fell by 65–73 % at '+J:'At '+J+', CX-first compression raised T for spin network and LSH');
+ document.getElementById('dcap').innerHTML='Open ring = general circuit, filled dot = headline; log scale. '+(bm==='cx'?'CX count of one Trotter step.':(t1?'$\\bar T$ averaged over 20 angle pairs for both circuits.':'General: T at the nominal angles; headline: $\\bar T$ over 20 angle pairs (the general $\\bar T$ was not tabulated at $j_{\\max}=\\tfrac12$). The loop ranks CX first, so it accepted more rotations.'))+' Source: <code>results/j1/crosscheck/tables.md</code> Tables 1–2.';
+ ['bj1','bj12'].forEach(id=>document.getElementById(id).setAttribute('aria-pressed',(id==='bj1')===t1));
+ document.getElementById('mcx').setAttribute('aria-pressed',bm==='cx');document.getElementById('mt').setAttribute('aria-pressed',bm==='t');
+ typeset(document.getElementById('before-after'));
+}
+document.getElementById('bj1').onclick=()=>{bt='j1';dumb();};
+document.getElementById('bj12').onclick=()=>{bt='j12';dumb();};
+document.getElementById('mcx').onclick=()=>{bm='cx';dumb();};
+document.getElementById('mt').onclick=()=>{bm='t';dumb();};
+
+const C=[['spin network',812,0],['loop-string-hadron',812,166],['Kogut–Susskind',812,736]];
+document.getElementById('corebars').innerHTML='<h3>CX of each $j_{\\max}=1$ headline</h3>'+C.map(c=>`<div class="crow"><div>${c[0]}<br><b>${c[1]+c[2]} CX</b></div><div class="cbar" style="width:${100*(c[1]+c[2])/1548}%"><div class="c" style="width:${100*c[1]/(c[1]+c[2])}%">core 812</div>${c[2]?`<div class="w" style="width:${100*c[2]/(c[1]+c[2])}%">${c[2]}</div>`:''}</div></div>`).join('')+'<p class="cap">Dark = shared core, magenta = wrap (translation). Bar length to scale.</p>';
+
+const P=[{g:0.5,a:-3.642540,b:-4.867213,x:-5.330516,ea:1.69,eb:0.463},{g:1.0,a:-1.386001,b:-1.643159,x:-1.666764,ea:0.281,eb:0.0236},{g:2.0,a:-0.302776,b:-0.313195,x:-0.313280,ea:0.0105,eb:8.52e-5}];
+document.getElementById('ttab').innerHTML=P.map(r=>`<tr><td class="n">${r.g}</td><td class="n">${r.a.toFixed(6)}</td><td class="n">${r.b.toFixed(6)}</td><td class="n">${r.x.toFixed(6)}</td></tr>`).join('');
+const s2=document.getElementById('s2');
+function draw2(){
+ const W=s2.clientWidth,H=s2.clientHeight,L=52,Rm=W<520?70:110,T=16,B=36;
+ const lo=-5,hi=1,x=i=>L+(W-L-Rm)*i/2,y=v=>T+(H-T-B)*(hi-Math.log10(v))/(hi-lo);
+ let o='';
+ for(let e=lo;e<=hi;e++)o+=`<line x1="${L}" x2="${W-Rm}" y1="${y(10**e)}" y2="${y(10**e)}" stroke="var(--rule)"/><text x="${L-8}" y="${y(10**e)+4}" text-anchor="end">1e${e}</text>`;
+ P.forEach((r,i)=>o+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle">g² = ${r.g}</text>`);
+ const ser=[['ea','jmax ½','var(--brown)'],['eb','jmax 1','var(--mag)']];
+ ser.forEach(([k,lab,c])=>{const pts=P.map((r,i)=>[x(i),y(r[k])]);
+  o+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="3"/>`;
+  pts.forEach((p,i)=>o+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${c}"/>`);
+  o+=`<text x="${pts[2][0]+10}" y="${pts[2][1]+4}" style="font-weight:800">${lab}</text>`;});
+ s2.innerHTML=o;
+}
+const ro2=new ResizeObserver(draw2);ro2.observe(s2);
+
+const day=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5;};
+const d0=day('2026-11-02'),d1=day('2026-12-07'),pc=s=>100*(day(s)-d0)/(d1-d0);
+const EV=[['2026-11-02','First commit.'],['2026-11-04','M0: geometry, Hamiltonian, the 433 physical states.'],['2026-11-05','M1: Kogut–Susskind (twelve-qubit) general circuit.'],['2026-11-06','M2, M3, M5, M5x, M9, M10: twelve compression; spin-network, rishon, fuzzy general circuits; fuzzy compression.'],['2026-11-13','M4, M7, M5d: spin-network compression; LSH general; rishon with determinant term.'],['2026-11-19','M2c, M6: compression tools consolidated; rishon compression.'],['2026-11-20','M8, M11: LSH compression; five-encoding comparison (Report 11).'],['2026-12-02','M12: spin-network general circuit at jmax = 1 (50 574 CX).'],['2026-12-03','M13–M16: core compressed to 812 CX; LSH general and wrap (978); Kogut–Susskind general (52 518).'],['2026-12-04','M17, M18: Kogut–Susskind wrap (1548); jmax = 1 comparison (Report 15).'],['2026-12-06','Follow-ups: certificate-file fix, audit clean-up, results regenerated.'],['2026-12-07','Everything pushed to GitHub.']];
+document.getElementById('tl').innerHTML=`<div class="ph" style="left:${pc('2026-11-02')}%;width:${pc('2026-11-20')-pc('2026-11-02')}%">jmax ½</div><div class="ph" style="left:${pc('2026-12-02')}%;width:${pc('2026-12-07')-pc('2026-12-02')}%">jmax 1</div>`+EV.map(e=>`<i style="left:${pc(e[0])}%" title="${e[0]}"></i>`).join('')+['2026-11-02','2026-11-16','2026-12-01'].map(s=>`<span class="tk" style="left:${pc(s)}%">${s.slice(5).replace('-','/')}</span>`).join('');
+document.getElementById('ev').innerHTML=EV.map(e=>`<li><time datetime="${e[0]}">${e[0].slice(5).replace('-','/')}</time><span>${e[1]}</span></li>`).join('');
+
+function typeset(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}
+dumb();
+window.addEventListener('load',()=>typeset());
+}
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</body>
+</html>
